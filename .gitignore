@@ -49,6 +49,7 @@ pnpm-debug.log*
 .vscode/
 .idea/
 .fleet/
+.claude/
 *.swp
 *.swo
 *~
