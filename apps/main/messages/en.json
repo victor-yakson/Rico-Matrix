@@ -10,7 +10,7 @@
       ]
     },
     "title": "Learn. Publish. Earn. On-Chain.",
-    "subtitle": "Chapter-based learning with RICO token rewards, royalties, and staking. Buy chapters on BNB Smart Chain, Ethereum, Base, or Polygon and your access syncs across all supported networks.",
+    "subtitle": "Chapter-based learning with RICO token rewards and royalties. Buy chapters on BNB Smart Chain, Ethereum, Base, or Polygon and your access syncs across all supported networks.",
     "activateLevel": "Connect Wallet",
     "joinTelegram": "Join Telegram",
     "nav": {
@@ -299,7 +299,7 @@
         },
         {
           "question": "How does the tiered access model work?",
-          "answer": "Each track (X3 and X6) has 12 chapters. Every chapter costs roughly double the one before it and unlocks new earning potential. Chapter 3 unlocks publishing and listing rights inside the Rico Library, and Chapter 5 unlocks premium AI and marketing skill training. Unlocking a chapter is permanent — you own that content and its resale rights for good."
+          "answer": "Each track (X3 and X6) has 12 chapters. Every chapter costs roughly double the one before it and unlocks new earning potential. Chapter 5 unlocks premium AI and marketing skill training. Unlocking a chapter is permanent — you own that content and its resale rights for good."
         }
       ]
     },
@@ -344,10 +344,6 @@
           "label": "Learning pillars: AI + Marketing"
         },
         {
-          "value": "3+",
-          "label": "Chapter level to publish books"
-        },
-        {
           "value": "5+",
           "label": "Chapter level to unlock skill training"
         }
@@ -356,7 +352,7 @@
     "ecosystem": {
       "kicker": "Ecosystem Overview",
       "title": "Everything inside the Rico Matrix platform",
-      "subtitle": "More than a chapter marketplace, Rico Matrix is a learn-to-earn platform built around synced chapter access across BSC, Ethereum, Base, and Polygon, plus publishing, community royalties, airdrops, and staking.",
+      "subtitle": "More than a chapter marketplace, Rico Matrix is a learn-to-earn platform built around synced chapter access across BSC, Ethereum, Base, and Polygon, plus community royalties.",
       "cards": {
         "skills": {
           "kicker": "Skills Hub",
@@ -399,11 +395,6 @@
           "step": "1",
           "title": "Chapter 1–2: Start your entry journey",
           "description": "Join the ecosystem, activate synced chapter ownership, and begin your learning and reward journey inside the X3 and X6 system."
-        },
-        {
-          "step": "3",
-          "title": "Chapter 3+: Publish your books",
-          "description": "From Chapter 3 upward, users can publish and list books inside the Rico Library and begin building creator visibility."
         },
         {
           "step": "5",

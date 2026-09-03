@@ -211,7 +211,6 @@ export default function RICOStatsPage() {
   const [newOwner, setNewOwner] = useState('');
   const [restakeDurations, setRestakeDurations] = useState<Record<number, string>>({});
   const [activeAction, setActiveAction] = useState<string | null>(null);
-  const [isAddingToken, setIsAddingToken] = useState(false);
   const [stakes, setStakes] = useState<StakeRecord[]>([]);
   const [stakesLoading, setStakesLoading] = useState(false);
 
@@ -351,11 +350,6 @@ export default function RICOStatsPage() {
 
   const hasAllowance = typeof ricoAllowanceValue === 'bigint' && ricoAllowanceValue >= parsedStakeAmount;
   const hasBalance = typeof ricoBalanceValue === 'bigint' && ricoBalanceValue >= parsedStakeAmount;
-  const walletTokenAddress = useMemo(() => effectiveRicoTokenAddress, [effectiveRicoTokenAddress]);
-  const tokenImportImage = useMemo(() => {
-    if (typeof window === 'undefined') return undefined;
-    return `${window.location.origin}/logo.png`;
-  }, []);
 
   const loadStakes = useCallback(async () => {
     if (!publicClient || !address) {
@@ -609,69 +603,6 @@ export default function RICOStatsPage() {
       functionName: 'renounceOwnership',
     });
   };
-
-  const handleCopyTokenAddress = useCallback(async () => {
-    if (!walletTokenAddress) {
-      toast.error('RICO token address unavailable.');
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(walletTokenAddress);
-      toast.success('RICO token address copied.');
-    } catch {
-      toast.error('Unable to copy token address.');
-    }
-  }, [walletTokenAddress]);
-
-  const handleAddTokenToWallet = useCallback(async () => {
-    if (!walletTokenAddress) {
-      toast.error('RICO token address unavailable.');
-      return;
-    }
-
-    if (typeof window === 'undefined') {
-      toast.error('Wallet integration unavailable.');
-      return;
-    }
-
-    const walletProvider = (
-      window as Window & {
-        ethereum?: { request: (args: { method: string; params?: unknown }) => Promise<unknown> };
-      }
-    ).ethereum;
-
-    if (!walletProvider) {
-      toast.error('No compatible wallet detected.');
-      return;
-    }
-
-    setIsAddingToken(true);
-    try {
-      const wasAdded = await walletProvider.request({
-        method: 'wallet_watchAsset',
-        params: {
-          type: 'ERC20',
-          options: {
-            address: walletTokenAddress,
-            symbol: 'RICO',
-            decimals: 18,
-            image: tokenImportImage,
-          },
-        },
-      });
-
-      if (wasAdded) {
-        toast.success('RICO token added to wallet.');
-      } else {
-        toast.error('Wallet rejected the token import.');
-      }
-    } catch (error: any) {
-      toast.error(error?.shortMessage || error?.message || 'Unable to add token to wallet.');
-    } finally {
-      setIsAddingToken(false);
-    }
-  }, [tokenImportImage, walletTokenAddress]);
 
   if (loading && !readerSummary.exists) {
     return (
@@ -1104,67 +1035,6 @@ export default function RICOStatsPage() {
                 <div className="theme-card-compact">
                   <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">RICO Token</p>
                   <p className="mt-1 text-sm font-semibold text-rico-text">{shortAddress(effectiveRicoTokenAddress)}</p>
-                </div>
-              </div>
-            </SectionCard>
-          </div>
-
-          {/* Token Tools — one action (add RICO to your wallet), with the manual-
-              import details it depends on grouped alongside it. Previously this
-              split the address/symbol/decimals into three separate tiles that
-              duplicated the "RICO Token" fact already shown in Protocol Overview,
-              showed the address a second time inside the CTA card, and had a
-              "Copy Address" button in two different places — down to one address
-              readout with one copy action next to it. */}
-          <div className="mt-6">
-            <SectionCard
-              id="token-tools"
-              title={copy.nav.tokenTools}
-              description={copy.sections.tokenToolsDescription}
-            >
-              <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-                <div className="theme-panel border-[rgba(241,210,133,0.22)] p-5">
-                  <p className="text-xs uppercase tracking-[0.16em] text-rico-gold/80">{copy.labels.walletSupport}</p>
-                  <h3 className="mt-2 text-xl font-semibold text-rico-text">{copy.actions.addToken}</h3>
-                  <p className="mt-2 text-sm text-rico-muted">
-                    One click for MetaMask, Trust Wallet, or Coinbase Wallet — or copy the details alongside to add it manually.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => void handleAddTokenToWallet()}
-                    disabled={isAddingToken || !walletTokenAddress}
-                    className="mt-4 w-full theme-button-primary text-sm disabled:opacity-50"
-                  >
-                    {isAddingToken ? copy.actions.addingToken : copy.actions.addToken}
-                  </button>
-                </div>
-
-                <div className="theme-panel-soft space-y-3 p-5">
-                  <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">{copy.labels.manualImport}</p>
-                  <div className="theme-card-compact flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">{copy.labels.tokenAddress}</p>
-                      <p className="mt-1 break-all text-sm font-medium text-rico-text">{walletTokenAddress ?? '--'}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyTokenAddress()}
-                      disabled={!walletTokenAddress}
-                      className="theme-button-secondary shrink-0 px-3 py-2 text-xs disabled:opacity-50"
-                    >
-                      {copy.actions.copyTokenAddress}
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="theme-card-compact">
-                      <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">{copy.labels.tokenSymbol}</p>
-                      <p className="mt-1 text-lg font-semibold text-rico-text">RICO</p>
-                    </div>
-                    <div className="theme-card-compact">
-                      <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">{copy.labels.tokenDecimals}</p>
-                      <p className="mt-1 text-lg font-semibold text-rico-text">18</p>
-                    </div>
-                  </div>
                 </div>
               </div>
             </SectionCard>

@@ -10,7 +10,7 @@
       ]
     },
     "title": "Apprenez, publiez, gagnez et stakez dans un seul écosystème éducatif Web3",
-    "subtitle": "Rico Matrix combine la propriété de chapitres, la formation en IA et en marketing, l’édition dans une bibliothèque, les royalties communautaires, les airdrops et le staking. Achetez des chapitres sur BNB Smart Chain, Ethereum, Base ou Polygon : votre accès se synchronise sur tous les réseaux pris en charge.",
+    "subtitle": "Rico Matrix combine la propriété de chapitres, la formation en IA et en marketing, et les royalties communautaires. Achetez des chapitres sur BNB Smart Chain, Ethereum, Base ou Polygon : votre accès se synchronise sur tous les réseaux pris en charge.",
     "activateLevel": "Connecter le portefeuille",
     "joinTelegram": "Rejoindre Telegram",
     "nav": {
@@ -299,7 +299,7 @@
         },
         {
           "question": "Comment fonctionne le modèle d'accès par paliers ?",
-          "answer": "Chaque piste (X3 et X6) comporte 12 chapitres. Chaque chapitre coûte environ le double du précédent et débloque un nouveau potentiel de gains. Le Chapitre 3 débloque les droits de publication et de mise en vente dans la Rico Library, et le Chapitre 5 débloque une formation premium en IA et marketing. Le déblocage d'un chapitre est permanent — vous possédez ce contenu et ses droits de revente pour toujours."
+          "answer": "Chaque piste (X3 et X6) comporte 12 chapitres. Chaque chapitre coûte environ le double du précédent et débloque un nouveau potentiel de gains. Le Chapitre 5 débloque une formation premium en IA et marketing. Le déblocage d'un chapitre est permanent — vous possédez ce contenu et ses droits de revente pour toujours."
         }
       ]
     },
@@ -344,10 +344,6 @@
           "label": "Piliers d’apprentissage : IA + marketing"
         },
         {
-          "value": "3+",
-          "label": "Niveau de chapitre pour publier des livres"
-        },
-        {
           "value": "5+",
           "label": "Niveau de chapitre pour débloquer la formation en compétences"
         }
@@ -356,7 +352,7 @@
     "ecosystem": {
       "kicker": "Vue d’ensemble de l’écosystème",
       "title": "Tout ce qui se trouve dans la plateforme Rico Matrix",
-      "subtitle": "Plus qu’une marketplace de chapitres, Rico Matrix est une plateforme learn-to-earn construite autour d’un accès synchronisé aux chapitres sur BSC, Ethereum, Base et Polygon, ainsi que la publication, les royalties communautaires, les airdrops et le staking.",
+      "subtitle": "Plus qu’une marketplace de chapitres, Rico Matrix est une plateforme learn-to-earn construite autour d’un accès synchronisé aux chapitres sur BSC, Ethereum, Base et Polygon, ainsi que les royalties communautaires.",
       "cards": {
         "skills": {
           "kicker": "Centre de compétences",
@@ -399,11 +395,6 @@
           "step": "1",
           "title": "Chapitre 1–2 : commencez votre parcours d’entrée",
           "description": "Rejoignez l’écosystème, activez la propriété synchronisée des chapitres et commencez votre parcours d’apprentissage et de récompenses au sein du système X3 et X6."
-        },
-        {
-          "step": "3",
-          "title": "Chapitre 3+ : publiez vos livres",
-          "description": "À partir du Chapitre 3, les utilisateurs peuvent publier et lister des livres dans la bibliothèque Rico et commencer à développer leur visibilité créative."
         },
         {
           "step": "5",

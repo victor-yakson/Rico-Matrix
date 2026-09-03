@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import MobileWalletConnector from "../Common/MobileWalletConnector";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
 import WorldMap, { type WorldMapCountryStat } from "../WorldMap";
-import { isRicoQuantEngineLive } from "@/lib/launchSchedule";
 import styles from "./Landingpage.module.css";
 
 type MapTotals = {
@@ -209,7 +208,6 @@ export default function RicoMatrixLandingPage() {
   });
   const [mapState, setMapState] = useState<"loading" | "ready" | "empty" | "error">("loading");
   const [cursor, setCursor] = useState({ x: 0, y: 0, visible: false });
-  const [currentTime, setCurrentTime] = useState(() => Date.now());
 
   const heroWords = useMemo(
     () => [t("heroTyping.words.0"), t("heroTyping.words.1"), t("heroTyping.words.2")],
@@ -220,8 +218,6 @@ export default function RicoMatrixLandingPage() {
     () => [
       { id: "ecosystem", label: t("nav.ecosystem") },
       { id: "skills", label: t("nav.skills") },
-      { id: "library", label: t("nav.library") },
-      { id: "staking", label: t("nav.staking") },
       { id: "levels", label: t("nav.levels") },
       { id: "faq", label: t("nav.faq") },
     ],
@@ -243,7 +239,6 @@ export default function RicoMatrixLandingPage() {
       { value: t("proof.stats.0.value"), label: t("proof.stats.0.label") },
       { value: t("proof.stats.1.value"), label: t("proof.stats.1.label") },
       { value: t("proof.stats.2.value"), label: t("proof.stats.2.label") },
-      { value: t("proof.stats.3.value"), label: t("proof.stats.3.label") },
     ],
     [t]
   );
@@ -251,10 +246,7 @@ export default function RicoMatrixLandingPage() {
   const ecosystemCards = useMemo(
     () => [
       { kind: "skills" as const, kicker: t("ecosystem.cards.skills.kicker"), title: t("ecosystem.cards.skills.title"), description: t("ecosystem.cards.skills.description") },
-      { kind: "library" as const, kicker: t("ecosystem.cards.library.kicker"), title: t("ecosystem.cards.library.title"), description: t("ecosystem.cards.library.description") },
       { kind: "token" as const, kicker: t("ecosystem.cards.token.kicker"), title: t("ecosystem.cards.token.title"), description: t("ecosystem.cards.token.description") },
-      { kind: "airdrop" as const, kicker: t("ecosystem.cards.airdrop.kicker"), title: t("ecosystem.cards.airdrop.title"), description: t("ecosystem.cards.airdrop.description") },
-      { kind: "staking" as const, kicker: t("ecosystem.cards.staking.kicker"), title: t("ecosystem.cards.staking.title"), description: t("ecosystem.cards.staking.description") },
       { kind: "royalty" as const, kicker: t("ecosystem.cards.royalty.kicker"), title: t("ecosystem.cards.royalty.title"), description: t("ecosystem.cards.royalty.description") },
     ],
     [t]
@@ -265,7 +257,6 @@ export default function RicoMatrixLandingPage() {
       { step: t("access.steps.0.step"), title: t("access.steps.0.title"), description: t("access.steps.0.description") },
       { step: t("access.steps.1.step"), title: t("access.steps.1.title"), description: t("access.steps.1.description") },
       { step: t("access.steps.2.step"), title: t("access.steps.2.title"), description: t("access.steps.2.description") },
-      { step: t("access.steps.3.step"), title: t("access.steps.3.title"), description: t("access.steps.3.description") },
     ],
     [t]
   );
@@ -275,22 +266,8 @@ export default function RicoMatrixLandingPage() {
     [t]
   );
 
-  const libraryPoints = useMemo(
-    () => [t("libraryFeature.points.0"), t("libraryFeature.points.1"), t("libraryFeature.points.2"), t("libraryFeature.points.3")],
-    [t]
-  );
-
   const tokenUtilityCards = useMemo(
     () => [t("tokenUtility.cards.0"), t("tokenUtility.cards.1"), t("tokenUtility.cards.2"), t("tokenUtility.cards.3")],
-    [t]
-  );
-
-  const stakingCards = useMemo(
-    () => [
-      { title: t("staking.cards.0.title"), description: t("staking.cards.0.description") },
-      { title: t("staking.cards.1.title"), description: t("staking.cards.1.description") },
-      { title: t("staking.cards.2.title"), description: t("staking.cards.2.description") },
-    ],
     [t]
   );
 
@@ -393,29 +370,7 @@ export default function RicoMatrixLandingPage() {
     };
   }, []);
 
-  useEffect(() => {
-    const timerId = window.setInterval(() => {
-      setCurrentTime(Date.now());
-    }, 30000);
-
-    return () => window.clearInterval(timerId);
-  }, []);
-
   const closeDrawer = () => setMobileNavOpen(false);
-
-  const isQuantEngineLive = useMemo(() => isRicoQuantEngineLive(currentTime), [currentTime]);
-  const quantEngineBadge = isQuantEngineLive
-    ? t("quantEngine.liveBadge")
-    : t("quantEngine.launchBadge");
-  const quantEngineTimeLabel = isQuantEngineLive
-    ? t("quantEngine.liveTime")
-    : t("quantEngine.launchTime");
-  const quantEngineTitle = isQuantEngineLive
-    ? t("quantEngine.liveTitle")
-    : t("quantEngine.title");
-  const quantEngineSubtitle = isQuantEngineLive
-    ? t("quantEngine.liveSubtitle")
-    : t("quantEngine.subtitle");
 
   return (
     <div className={styles.page} id="top">
@@ -512,7 +467,6 @@ export default function RicoMatrixLandingPage() {
               <motion.div initial="hidden" animate="visible" variants={revealMotion} className={styles.heroCopy}>
                 <div className={styles.badgeRow}>
                   <span className={styles.liveBadge}>{t("launchInfo.launching")}</span>
-                  <span className={styles.liveBadgeSecondary}>{quantEngineTimeLabel}</span>
                 </div>
                 <div className={styles.glitchTag} aria-label="Read Earn Own">
                   <span>READ • EARN • OWN</span>
@@ -630,71 +584,6 @@ export default function RicoMatrixLandingPage() {
           </div>
         </motion.section>
 
-        <motion.section className={`${styles.section} ${styles.sectionTight}`} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={revealMotion}>
-          <div className={styles.container}>
-            <div className={styles.engineLaunchPanel}>
-              <div className={styles.engineLaunchCopy}>
-                <div className={styles.badgeRow}>
-                  <span className={styles.liveBadge}>{quantEngineBadge}</span>
-                  <span className={styles.liveBadgeSecondary}>{quantEngineTimeLabel}</span>
-                </div>
-                <SectionHeading
-                  kicker={t("quantEngine.kicker")}
-                  title={quantEngineTitle}
-                  subtitle={quantEngineSubtitle}
-                  align="left"
-                />
-                <p className={styles.engineLaunchDescription}>{t("quantEngine.description")}</p>
-                <div className={styles.engineLaunchPoints}>
-                  {[t("quantEngine.points.0"), t("quantEngine.points.1"), t("quantEngine.points.2")].map((item) => (
-                    <div key={item} className={styles.engineLaunchPoint}>
-                      <span className={styles.videoPointDot} aria-hidden="true" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className={styles.heroCtas}>
-                  <a href="https://app.ricomatrix.com" target="_blank" rel="noreferrer" className={styles.engineLaunchCta}>
-                    {isQuantEngineLive ? t("quantEngine.ctaLive") : t("quantEngine.ctaLaunch")}
-                  </a>
-                  <a
-                    href="https://app.ricomatrix.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className={styles.engineLaunchGhostLink}
-                  >
-                    app.ricomatrix.com
-                  </a>
-                </div>
-              </div>
-              <a
-                href="https://app.ricomatrix.com"
-                target="_blank"
-                rel="noreferrer"
-                className={styles.engineLaunchCard}
-                aria-label="Open Rico Quant Bot on app.ricomatrix.com"
-              >
-                <span className={styles.statementKicker}>{t("quantEngine.card.kicker")}</span>
-                <h3>{t("quantEngine.card.title")}</h3>
-                <p>{t("quantEngine.card.description")}</p>
-                <div className={styles.engineLaunchStatGrid}>
-                  <div className={styles.engineLaunchStat}>
-                    <span>{t("quantEngine.card.stats.0.label")}</span>
-                    <strong>{t("quantEngine.card.stats.0.value")}</strong>
-                  </div>
-                  <div className={styles.engineLaunchStat}>
-                    <span>{t("quantEngine.card.stats.1.label")}</span>
-                    <strong>{t("quantEngine.card.stats.1.value")}</strong>
-                  </div>
-                </div>
-                <span className={styles.engineLaunchCardAction}>
-                  {isQuantEngineLive ? t("quantEngine.ctaLive") : t("quantEngine.ctaLaunch")}
-                </span>
-              </a>
-            </div>
-          </div>
-        </motion.section>
-
         <motion.section id="ecosystem" className={styles.section} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={revealMotion}>
           <div className={styles.container}>
             <SectionHeading kicker={t("ecosystem.kicker")} title={t("ecosystem.title")} subtitle={t("ecosystem.subtitle")} />
@@ -744,26 +633,6 @@ export default function RicoMatrixLandingPage() {
                 <span className={styles.statementKicker}>{t("skills.sideCard.kicker")}</span>
                 <h3>{t("skills.sideCard.title")}</h3>
                 <p>{t("skills.sideCard.description")}</p>
-              </div>
-            </div>
-          </div>
-        </motion.section>
-
-        <motion.section id="library" className={styles.section} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }} variants={revealMotion}>
-          <div className={styles.container}>
-            <div className={styles.splitPanelReverse}>
-              <div className={styles.statementCardGold}>
-                <span className={styles.statementKicker}>{t("libraryFeature.kicker")}</span>
-                <h3>{t("libraryFeature.title")}</h3>
-                <p>{t("libraryFeature.subtitle")}</p>
-              </div>
-              <div className={styles.splitPrimary}>
-                <div className={styles.tagCloud}>
-                  {libraryPoints.map((point) => (
-                    <span key={point} className={styles.tagChip}>{point}</span>
-                  ))}
-                </div>
-                <p className={styles.detailNote}>{t("libraryFeature.note")}</p>
               </div>
             </div>
           </div>
@@ -887,49 +756,6 @@ export default function RicoMatrixLandingPage() {
               ))}
             </div>
             <p className={styles.pricingNote}>{t("levels.note")}</p>
-          </div>
-        </motion.section>
-
-        <motion.section id="airdrop" className={styles.section} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={revealMotion}>
-          <div className={styles.container}>
-            <SectionHeading kicker={t("airdropFlow.kicker")} title={t("airdropFlow.title")} subtitle={t("airdropFlow.subtitle")} />
-            <div className={styles.airdropTrack}>
-              <div className={styles.airdropConnector} aria-hidden="true" />
-              <span className={styles.airdropToken} aria-hidden="true">◈</span>
-              {[0, 1, 2, 3].map((index) => (
-                <div key={index} className={styles.airdropStep}>
-                  <span className={styles.airdropIndex}>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{t(`airdropFlow.steps.${index}.title`)}</h3>
-                  <p>{t(`airdropFlow.steps.${index}.description`)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.section>
-
-        <motion.section id="staking" className={styles.section} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={revealMotion}>
-          <div className={styles.container}>
-            <div className={styles.stakingPanel}>
-              <SectionHeading kicker={t("staking.kicker")} title={t("staking.title")} subtitle={t("staking.subtitle")} />
-              <div className={styles.stakingBody}>
-                <div className={styles.stakingRingWrap}>
-                  <div className={styles.stakingRing}>
-                    <div className={styles.stakingRingInner}>
-                      <span className={styles.stakingToken}>RICO</span>
-                      <strong>APY</strong>
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.stakingColumns}>
-                  {stakingCards.map((card) => (
-                    <div key={card.title} className={styles.stakingCard}>
-                      <h3>{card.title}</h3>
-                      <p>{card.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </motion.section>
 
