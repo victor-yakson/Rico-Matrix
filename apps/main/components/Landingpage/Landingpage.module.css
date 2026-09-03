@@ -1,4 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+/* Cormorant Garamond (headings) and DM Sans (body) are already loaded
+   globally by app/globals.css for the shared dashboard theme — reused here
+   instead of the page's own Orbitron/Inter import so the landing page reads
+   as the same product as the dashboard, not a different one. */
 
 .page {
   --rm-bg: #05070d;
@@ -11,24 +14,24 @@
   --rm-gold: #f1d285;
   --rm-gold-strong: #f5a623;
   --rm-amber: #d6a13c;
-  --rm-orange: #ff9f43;
-  --rm-cyan: #00d4ff;
-  --rm-cyan-deep: #0099cc;
+  --rm-orange: #d6a13c;
+  --rm-cyan: #f1d285;
+  --rm-cyan-deep: #a66b22;
   --rm-text: #f6ecd4;
   --rm-text-muted: #a0aec0;
   --rm-text-soft: rgba(214, 223, 238, 0.72);
   --rm-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-  --rm-shadow-glow: 0 0 0 1px rgba(241, 210, 133, 0.12), 0 18px 40px rgba(0, 0, 0, 0.34), 0 0 35px rgba(0, 212, 255, 0.1);
+  --rm-shadow-glow: 0 0 0 1px rgba(241, 210, 133, 0.12), 0 18px 40px rgba(0, 0, 0, 0.34), 0 0 35px rgba(241, 210, 133, 0.1);
   --rm-radius: 24px;
   position: relative;
   min-height: 100vh;
   overflow: hidden;
   background:
     radial-gradient(circle at top left, rgba(241, 210, 133, 0.08), transparent 24%),
-    radial-gradient(circle at top right, rgba(0, 212, 255, 0.08), transparent 22%),
+    radial-gradient(circle at top right, rgba(241, 210, 133, 0.08), transparent 22%),
     linear-gradient(180deg, #050a14 0%, #0a0f1e 32%, #05070d 100%);
   color: var(--rm-text);
-  font-family: "Inter", "DM Sans", Arial, sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
 .page::after {
@@ -38,8 +41,8 @@
   pointer-events: none;
   background-image:
     radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1px, transparent 0),
-    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(241, 210, 133, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 210, 133, 0.05) 1px, transparent 1px);
   background-size: 130px 130px, 52px 52px, 52px 52px;
   background-position: 0 0, 0 0, 0 0;
   mix-blend-mode: screen;
@@ -59,7 +62,7 @@
 .ambientBackdrop {
   background:
     radial-gradient(620px 420px at 10% 12%, rgba(245, 166, 35, 0.15), transparent 60%),
-    radial-gradient(520px 380px at 88% 14%, rgba(0, 212, 255, 0.12), transparent 60%),
+    radial-gradient(520px 380px at 88% 14%, rgba(241, 210, 133, 0.12), transparent 60%),
     radial-gradient(680px 420px at 50% 100%, rgba(245, 166, 35, 0.08), transparent 68%);
   filter: blur(10px);
 }
@@ -88,7 +91,7 @@
   height: 24rem;
   inset: auto -6rem 10% auto;
   border-radius: 999px;
-  background: rgba(0, 212, 255, 0.12);
+  background: rgba(241, 210, 133, 0.12);
   animation: floatGlow 18s ease-in-out infinite reverse;
 }
 
@@ -107,7 +110,7 @@
   width: 220px;
   height: 220px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.18) 0%, rgba(241, 210, 133, 0.1) 32%, transparent 72%);
+  background: radial-gradient(circle, rgba(241, 210, 133, 0.18) 0%, rgba(241, 210, 133, 0.1) 32%, transparent 72%);
   mix-blend-mode: screen;
 }
 
@@ -118,7 +121,7 @@
   margin-top: -7px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 0 18px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 18px rgba(241, 210, 133, 0.4);
   background: rgba(255, 255, 255, 0.14);
 }
 
@@ -170,7 +173,7 @@
 
 .logoText {
   position: relative;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 0.96rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -236,7 +239,7 @@
 .walletButtonSkin :global(button),
 .heroWalletSkin :global(button) {
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(135deg, rgba(245, 166, 35, 0.16), rgba(0, 212, 255, 0.12));
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.16), rgba(241, 210, 133, 0.12));
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 24px rgba(245, 166, 35, 0.18);
   color: white;
 }
@@ -402,12 +405,12 @@
 }
 
 .liveBadge {
-  background: linear-gradient(135deg, rgba(245, 166, 35, 0.28), rgba(255, 159, 67, 0.16));
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.28), rgba(214, 161, 60, 0.16));
   box-shadow: 0 0 25px rgba(245, 166, 35, 0.15);
 }
 
 .liveBadgeSecondary {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), rgba(0, 153, 204, 0.12));
+  background: linear-gradient(135deg, rgba(241, 210, 133, 0.18), rgba(0, 153, 204, 0.12));
 }
 
 .glitchTag {
@@ -415,7 +418,7 @@
   display: inline-flex;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid rgba(0, 212, 255, 0.18);
+  border: 1px solid rgba(241, 210, 133, 0.18);
   color: rgba(255, 255, 255, 0.92);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -441,7 +444,7 @@
 .mapStatCard strong,
 .faqButton,
 .ctaPanel :global(h2) {
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
 }
 /* Hero title — was clamp(2.6rem, 7vw, 5.6rem) */
 .heroTitle {
@@ -476,7 +479,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 0 28px rgba(0, 212, 255, 0.08);
+  text-shadow: 0 0 28px rgba(241, 210, 133, 0.08);
 }
 
 .heroDynamicLine {
@@ -571,8 +574,8 @@
 }
 
 .secondaryCta:hover {
-  border-color: rgba(0, 212, 255, 0.5);
-  box-shadow: 0 0 24px rgba(0, 212, 255, 0.18);
+  border-color: rgba(241, 210, 133, 0.5);
+  box-shadow: 0 0 24px rgba(241, 210, 133, 0.18);
 }
 
 .engineLaunchCta,
@@ -590,13 +593,13 @@
   border: 1px solid rgba(103, 232, 249, 0.38);
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(6, 182, 212, 0.38), rgba(15, 23, 42, 0.96));
   color: white;
-  box-shadow: 0 0 28px rgba(0, 212, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 28px rgba(241, 210, 133, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .engineLaunchCta:hover {
   transform: translateY(-1px);
   border-color: rgba(165, 243, 252, 0.72);
-  box-shadow: 0 0 32px rgba(0, 212, 255, 0.28);
+  box-shadow: 0 0 32px rgba(241, 210, 133, 0.28);
 }
 
 .engineLaunchGhostLink {
@@ -627,7 +630,7 @@ margin-top: 1.2rem;
 }
 
 .heroChip strong {
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 0.96rem;
   color: white;
 }
@@ -660,7 +663,7 @@ margin-top: 1.2rem;
   inset: 18% 10% auto;
   height: 260px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.28), rgba(245, 166, 35, 0.18) 35%, transparent 72%);
+  background: radial-gradient(circle, rgba(241, 210, 133, 0.28), rgba(245, 166, 35, 0.18) 35%, transparent 72%);
   filter: blur(20px);
 }
 
@@ -681,10 +684,10 @@ margin-top: 1.2rem;
   position: absolute;
   inset: 11% 8% 12%;
   border-radius: 30px;
-  border: 1px solid rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(241, 210, 133, 0.12);
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(241, 210, 133, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 210, 133, 0.08) 1px, transparent 1px);
   background-size: 26px 26px;
   transform: perspective(1200px) rotateX(68deg) rotateZ(-18deg) translateY(12%);
   transform-origin: center;
@@ -709,7 +712,7 @@ margin-top: 1.2rem;
   border: 1px solid rgba(255, 255, 255, 0.07);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
-    linear-gradient(135deg, rgba(245, 166, 35, 0.12), rgba(0, 212, 255, 0.05));
+    linear-gradient(135deg, rgba(245, 166, 35, 0.12), rgba(241, 210, 133, 0.05));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.28);
   animation: tileFloat 8s ease-in-out infinite;
   animation-delay: calc(var(--tile-index) * 0.2s);
@@ -725,7 +728,7 @@ margin-top: 1.2rem;
 .bookTileLabel {
   position: relative;
   display: inline-flex;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.85);
@@ -772,7 +775,7 @@ margin-top: 1.2rem;
 
 .heroVisualCard strong {
   display: block;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 1.05rem;
   margin-bottom: 0.45rem;
 }
@@ -821,7 +824,7 @@ margin-top: 1.2rem;
 
 .counterValue {
   display: block;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: clamp(1.55rem, 3vw, 2.5rem);
   color: white;
 }
@@ -873,7 +876,7 @@ margin-top: 1.2rem;
 .engineLaunchPanel {
   grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
   background:
-    radial-gradient(circle at top right, rgba(0, 212, 255, 0.1), transparent 28%),
+    radial-gradient(circle at top right, rgba(241, 210, 133, 0.1), transparent 28%),
     radial-gradient(circle at bottom left, rgba(245, 166, 35, 0.16), transparent 32%),
     linear-gradient(180deg, rgba(8, 12, 20, 0.98), rgba(5, 8, 14, 0.98));
 }
@@ -920,7 +923,7 @@ margin-top: 1.2rem;
 .engineLaunchCard:hover {
   transform: translateY(-3px);
   border-color: rgba(103, 232, 249, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 32px rgba(0, 212, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 32px rgba(241, 210, 133, 0.14);
 }
 
 .engineLaunchCard h3 {
@@ -928,7 +931,7 @@ margin-top: 1.2rem;
   font-size: 1.08rem;
   line-height: 1.45;
   color: white;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
 }
 
 .engineLaunchCard p {
@@ -963,7 +966,7 @@ margin-top: 1.2rem;
   display: block;
   margin-top: 0.55rem;
   color: white;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -1035,7 +1038,7 @@ margin-top: 1.2rem;
   margin-top: 0.45rem;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--rm-cyan), var(--rm-gold));
-  box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+  box-shadow: 0 0 18px rgba(241, 210, 133, 0.35);
 }
 
 .sectionHead {
@@ -1094,8 +1097,8 @@ margin-top: 1.2rem;
 .statementCard:hover,
 .statementCardGold:hover {
   transform: translateY(-6px);
-  border-color: rgba(0, 212, 255, 0.28);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3), 0 0 28px rgba(0, 212, 255, 0.08);
+  border-color: rgba(241, 210, 133, 0.28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3), 0 0 28px rgba(241, 210, 133, 0.08);
 }
 
 .featureCard {
@@ -1111,7 +1114,7 @@ margin-top: 1.2rem;
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(245, 166, 35, 0.08), transparent 46%, rgba(0, 212, 255, 0.08));
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.08), transparent 46%, rgba(241, 210, 133, 0.08));
   opacity: 0;
   transition: opacity 0.28s ease;
 }
@@ -1132,8 +1135,8 @@ margin-top: 1.2rem;
   justify-content: center;
   border-radius: 18px;
   color: var(--rm-cyan);
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.12);
+  background: rgba(241, 210, 133, 0.08);
+  border: 1px solid rgba(241, 210, 133, 0.12);
   margin-bottom: 1rem;
 }
 
@@ -1173,7 +1176,7 @@ margin-top: 1.2rem;
   top: 0;
   bottom: 0;
   width: 1px;
-  background: linear-gradient(180deg, rgba(0, 212, 255, 0.25), rgba(245, 166, 35, 0.35), rgba(0, 212, 255, 0.1));
+  background: linear-gradient(180deg, rgba(241, 210, 133, 0.25), rgba(245, 166, 35, 0.35), rgba(241, 210, 133, 0.1));
   transform: translateX(-50%);
 }
 
@@ -1201,7 +1204,7 @@ margin-top: 1.2rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 0.74rem;
   letter-spacing: 0.12em;
 }
@@ -1211,7 +1214,7 @@ margin-top: 1.2rem;
 .airdropIndex {
   min-width: 54px;
   min-height: 54px;
-  background: radial-gradient(circle, rgba(245, 166, 35, 0.4), rgba(0, 212, 255, 0.12));
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.4), rgba(241, 210, 133, 0.12));
   border: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 0.9rem;
 }
@@ -1290,7 +1293,7 @@ margin-top: 1.2rem;
   left: 10%;
   right: 10%;
   height: 1px;
-  background: repeating-linear-gradient(90deg, rgba(0, 212, 255, 0.55), rgba(0, 212, 255, 0.55) 10px, transparent 10px, transparent 18px);
+  background: repeating-linear-gradient(90deg, rgba(241, 210, 133, 0.55), rgba(241, 210, 133, 0.55) 10px, transparent 10px, transparent 18px);
   z-index: 0;
 }
 
@@ -1323,7 +1326,7 @@ margin-top: 1.2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.74);
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   cursor: pointer;
 }
 
@@ -1378,7 +1381,7 @@ margin-top: 1.2rem;
   width: 1px;
   height: 26px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(245, 166, 35, 0.85), rgba(0, 212, 255, 0.18));
+  background: linear-gradient(180deg, rgba(245, 166, 35, 0.85), rgba(241, 210, 133, 0.18));
 }
 
 .matrixConnectorsX3 span,
@@ -1387,7 +1390,7 @@ margin-top: 1.2rem;
   position: absolute;
   bottom: 8px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.18), rgba(245, 166, 35, 0.9), rgba(0, 212, 255, 0.18));
+  background: linear-gradient(90deg, rgba(241, 210, 133, 0.18), rgba(245, 166, 35, 0.9), rgba(241, 210, 133, 0.18));
 }
 
 .matrixConnectorsX3 span:nth-child(1) { left: 16%; right: 50%; }
@@ -1413,7 +1416,7 @@ margin-top: 1.2rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: radial-gradient(circle, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
-  box-shadow: 0 0 22px rgba(0, 212, 255, 0.12);
+  box-shadow: 0 0 22px rgba(241, 210, 133, 0.12);
   position: relative;
 }
 
@@ -1431,11 +1434,11 @@ margin-top: 1.2rem;
 }
 
 .matrixNodeDirect .matrixNodeCore {
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.38), rgba(0, 212, 255, 0.1));
+  background: radial-gradient(circle, rgba(241, 210, 133, 0.38), rgba(241, 210, 133, 0.1));
 }
 
 .matrixNodeSpillover .matrixNodeCore {
-  background: radial-gradient(circle, rgba(255, 159, 67, 0.28), rgba(255, 159, 67, 0.08));
+  background: radial-gradient(circle, rgba(214, 161, 60, 0.28), rgba(214, 161, 60, 0.08));
 }
 
 .matrixNodeLabel {
@@ -1477,7 +1480,7 @@ margin-top: 1.2rem;
 
 .pricingValue {
   display: block;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 2rem;
   color: white;
 }
@@ -1507,7 +1510,7 @@ margin-top: 1.2rem;
   right: 9%;
   top: 28px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(245, 166, 35, 0.12), rgba(245, 166, 35, 0.8), rgba(0, 212, 255, 0.75), rgba(245, 166, 35, 0.12));
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0.12), rgba(245, 166, 35, 0.8), rgba(241, 210, 133, 0.75), rgba(245, 166, 35, 0.12));
 }
 
 .airdropToken {
@@ -1547,7 +1550,7 @@ margin-top: 1.2rem;
   height: 240px;
   border-radius: 999px;
   padding: 18px;
-  background: conic-gradient(from 210deg, rgba(0, 212, 255, 0.25), rgba(245, 166, 35, 0.85), rgba(255, 159, 67, 0.72), rgba(0, 212, 255, 0.2));
+  background: conic-gradient(from 210deg, rgba(241, 210, 133, 0.25), rgba(245, 166, 35, 0.85), rgba(214, 161, 60, 0.72), rgba(241, 210, 133, 0.2));
   box-shadow: 0 0 40px rgba(245, 166, 35, 0.16);
   animation: ringSpin 16s linear infinite;
 }
@@ -1564,13 +1567,13 @@ margin-top: 1.2rem;
 
 .stakingToken {
   display: block;
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   color: var(--rm-cyan);
   margin-bottom: 0.35rem;
 }
 
 .stakingRingInner strong {
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 1.9rem;
 }
 
@@ -1712,7 +1715,7 @@ margin-top: 1.2rem;
 .ctaPanel {
   text-align: center;
   background:
-    radial-gradient(circle at top center, rgba(0, 212, 255, 0.12), transparent 28%),
+    radial-gradient(circle at top center, rgba(241, 210, 133, 0.12), transparent 28%),
     radial-gradient(circle at bottom center, rgba(245, 166, 35, 0.15), transparent 34%),
     linear-gradient(180deg, rgba(8, 11, 18, 0.96), rgba(5, 7, 12, 0.98));
 }
@@ -1741,7 +1744,7 @@ margin-top: 1.2rem;
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.8), rgba(0, 212, 255, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.8), rgba(241, 210, 133, 0.6), transparent);
 }
 
 .footerGrid {
@@ -1763,7 +1766,7 @@ margin-top: 1.2rem;
 }
 
 .footerBrand strong {
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 1rem;
 }
 
@@ -1856,7 +1859,7 @@ margin-top: 1.2rem;
 }
 
 .mapFrame :global(.map-tooltip-title) {
-  font-family: "Orbitron", sans-serif;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
   color: white;
   font-size: 0.82rem;
   margin-bottom: 0.3rem;
@@ -1884,7 +1887,7 @@ margin-top: 1.2rem;
 
 @keyframes glitchShift {
   0%, 100% { text-shadow: 0 0 0 rgba(0,0,0,0); transform: translate(0); }
-  18% { text-shadow: 1px 0 rgba(0, 212, 255, 0.5), -1px 0 rgba(245, 166, 35, 0.45); }
+  18% { text-shadow: 1px 0 rgba(241, 210, 133, 0.5), -1px 0 rgba(245, 166, 35, 0.45); }
   20% { transform: translate(-1px, 0); }
   22% { transform: translate(1px, 0); }
   24% { transform: translate(0, 0); }
@@ -1902,7 +1905,7 @@ margin-top: 1.2rem;
 
 @keyframes ctaPulse {
   0%, 100% { box-shadow: 0 0 24px rgba(245, 166, 35, 0.24), inset 0 1px 0 rgba(255,255,255,0.3); }
-  50% { box-shadow: 0 0 36px rgba(245, 166, 35, 0.34), 0 0 54px rgba(0, 212, 255, 0.12), inset 0 1px 0 rgba(255,255,255,0.42); }
+  50% { box-shadow: 0 0 36px rgba(245, 166, 35, 0.34), 0 0 54px rgba(241, 210, 133, 0.12), inset 0 1px 0 rgba(255,255,255,0.42); }
 }
 
 @keyframes tokenDrift {
