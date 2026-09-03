@@ -1,5 +1,5 @@
 // /proxy.ts
-import { createGateMiddleware, DEFAULT_MIDDLEWARE_MATCHER } from "@rico-matrix/auth-gate";
+import { createGateMiddleware } from "@rico-matrix/auth-gate";
 
 // The library is standalone now, with no cross-app nav back to main — so
 // bouncing a disconnected visitor there (the old behavior) just stranded them
@@ -12,6 +12,9 @@ export default createGateMiddleware({
   trackingEnabled: false,
 });
 
+// Next.js requires this matcher to be a literal array in this file (not an
+// imported reference) so it can statically extract it at build time — kept
+// in sync by hand with @rico-matrix/auth-gate's DEFAULT_MIDDLEWARE_MATCHER.
 export const config = {
-  matcher: DEFAULT_MIDDLEWARE_MATCHER,
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico).*)"],
 };

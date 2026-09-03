@@ -1,0 +1,9 @@
+# Vercel CLI deploys from the repo root for this monorepo (so each app's
+# rootDirectory setting can find pnpm-lock.yaml/pnpm-workspace.yaml), which
+# means the upload isn't scoped to just the app being built — anything large
+# and local-only at the repo root needs excluding explicitly here.
+Archive.zip
+Archive/
+.git/
+.turbo/
+.DS_Store
