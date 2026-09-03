@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { Web3Provider } from "@rico-matrix/web3";
+import { PageTransition } from "@/components/Layout/PageTransition";
+import { Toaster } from "sonner";
+import { getLocale, getMessages } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import WalletCookieSync from "@/components/Common/WalletCookieSync";
+import NetworkShowcase from "@/components/Common/NetworkShowcase";
+
+const SITE_URL = "https://library.ricomatrix.com";
+const SITE_DESCRIPTION =
+  "The RicoMatrix Library: browse, publish, and read chapter-unlocked books on-chain — part of the RicoMatrix Learn-to-Earn ecosystem.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "RicoMatrix Library",
+    template: "%s | RicoMatrix Library",
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "RicoMatrix Library",
+    title: "RicoMatrix Library",
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    images: [{ url: "/logo.png" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "RicoMatrix Library",
+    description: SITE_DESCRIPTION,
+    images: ["/logo.png"],
+  },
+};
+
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
+  return (
+    <html lang={locale} style={{ backgroundColor: "#070707" }}>
+      <body
+        className="theme-app min-h-screen text-slate-50 relative"
+        style={{ backgroundColor: "#070707" }}
+      >
+        <div className="theme-background" />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Web3Provider appName="RicoMatrix Library">
+            <Toaster
+              position="top-center"
+              expand={true}
+              richColors
+              closeButton
+            />
+            <WalletCookieSync />
+            <NetworkShowcase />
+            <PageTransition>{children}</PageTransition>
+          </Web3Provider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

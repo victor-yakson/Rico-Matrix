@@ -1,0 +1,40 @@
+{
+  "name": "@rico-matrix/staking",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack -p 3001",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rainbow-me/rainbowkit": "^2.2.9",
+    "@rico-matrix/auth-gate": "workspace:*",
+    "@rico-matrix/contracts": "workspace:*",
+    "@rico-matrix/theme": "workspace:*",
+    "@rico-matrix/ui": "workspace:*",
+    "@rico-matrix/web3": "workspace:*",
+    "@tanstack/react-query": "^5.90.11",
+    "framer-motion": "^12.23.24",
+    "next": "^16.0.7",
+    "next-intl": "^4.5.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sonner": "^2.0.7",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4.3.0",
+    "viem": "^2.40.3",
+    "wagmi": "^2.19.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.4",
+    "typescript": "^5",
+    "webpack": "^5"
+  }
+}

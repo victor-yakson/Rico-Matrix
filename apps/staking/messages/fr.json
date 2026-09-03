@@ -1,0 +1,222 @@
+{
+  "Header": {
+    "logo": {
+      "alt": "Logo Rico Matrix",
+      "text": "RICO MATRIX"
+    },
+    "navigation": {
+      "dashboard": "Tableau de bord",
+      "authors": "Bibliothèque",
+      "rico": "Staking",
+      "chapters": "Chapitres",
+      "skills": "Compétences",
+      "royalty": "Royalties",
+      "profile": "Profil",
+      "documentation": "Docs",
+      "matrix": "Matrix",
+      "whitepaper": "Whitepaper",
+      "voting": "Vote",
+      "rewards": "Récompenses",
+      "token": "Token RICO"
+    },
+    "socials": {
+      "followUs": "Suivez-nous",
+      "connect": "Connecter",
+      "connectWithUs": "Connectez-vous avec nous",
+      "community": "Rejoignez notre communauté sur toutes les plateformes",
+      "emailSupport": "Support par email"
+    },
+    "mobile": {
+      "menuButton": "Basculer le menu",
+      "more": "Plus"
+    }
+  },
+  "RicoPage": {
+    "hero": {
+      "kicker": "Ecosysteme RICO",
+      "title": "Airdrop, staking, recompenses et controle du tresor",
+      "description": "Gerez votre position RICO depuis un seul tableau: airdrops, approbation, staking, suivi des positions, restake, unstake et controles owner."
+    },
+    "nav": {
+      "refresh": "Actualiser",
+      "refreshing": "Actualisation...",
+      "staking": "Staking",
+      "airdrop": "Airdrop",
+      "portfolio": "Portefeuille",
+      "ownerControls": "Controles owner",
+      "tokenTools": "Outils token"
+    },
+    "summary": {
+      "walletRico": "RICO du wallet",
+      "allowance": "Allowance",
+      "yourStaked": "Vos tokens stakes",
+      "karma": "Karma",
+      "rewardPool": "Pool de recompenses",
+      "accShare": "acc/share",
+      "airdrop": "Airdrop",
+      "enabled": "Active",
+      "disabled": "Desactive"
+    },
+    "sections": {
+      "portfolioTitle": "Vue farming RICO",
+      "portfolioDescription": "La visibilite de farming historique reste disponible avec le nouveau systeme de staking et d'airdrop.",
+      "stakeTitle": "Staker RICO",
+      "stakeDescription": "Approuvez le contrat une fois, puis creez des positions avec une duree de verrouillage choisie.",
+      "positionsTitle": "Vos positions de staking",
+      "positionsDescription": "Suivez chaque position, verifiez les recompenses en attente, restakez ou retirez par index.",
+      "airdropTitle": "Centre d'airdrop",
+      "airdropDescription": "Suivez l'etat de l'airdrop, le cap et votre eligibilite.",
+      "totalsTitle": "Totaux du protocole",
+      "totalsDescription": "Principales metriques de staking et de burn.",
+      "navigationTitle": "Navigation",
+      "navigationDescription": "Accedez rapidement aux zones de l'ecosysteme.",
+      "ownerTitle": "Controles owner",
+      "ownerDescription": "Outils administratifs pour le tresor, l'etat du protocole et la propriete.",
+      "tokenToolsDescription": "Ajoutez le RICO a votre wallet en un clic, ou copiez les details du contrat pour l'importer manuellement."
+    },
+    "labels": {
+      "balanceCheck": "Verification du solde",
+      "sufficientBalance": "Solde suffisant",
+      "insufficientBalance": "Solde insuffisant",
+      "allowanceCheck": "Verification de l'allowance",
+      "allowanceReady": "Allowance prete",
+      "approvalRequired": "Approbation requise",
+      "protocolRules": "Regles du protocole",
+      "minimumHolder": "Minimum holder",
+      "paused": "En pause",
+      "yes": "Oui",
+      "no": "Non",
+      "pendingReward": "Recompense en attente",
+      "bonus": "Bonus",
+      "unlockStatus": "Statut de deblocage",
+      "progress": "Progression",
+      "active": "Active",
+      "closed": "Fermee",
+      "noPositions": "Aucune position de staking trouvee pour ce wallet.",
+      "claimAmount": "Montant du claim",
+      "airdroppedCap": "Airdrop / Cap",
+      "cooldown": "Cooldown",
+      "totalStaked": "Total stake",
+      "totalBurned": "Total burn",
+      "penaltyDistributed": "Penalite distribuee",
+      "contractOwner": "Owner du contrat",
+      "recoverToken": "Recuperer un token",
+      "ownership": "Propriete",
+      "buyChapters": "Acheter des chapitres",
+      "buyChaptersDesc": "Depensez de l'USDT et etendez votre empreinte RICO.",
+      "dashboard": "Tableau de bord",
+      "dashboardDesc": "Consultez les recompenses, revenus upline et performances.",
+      "skillLab": "Skill Lab",
+      "skillLabDesc": "Continuez le parcours d'apprentissage de l'ecosysteme.",
+      "tokenAddress": "Adresse du token",
+      "tokenSymbol": "Symbole",
+      "tokenDecimals": "Decimales",
+      "walletSupport": "Support wallet",
+      "manualImport": "Import manuel",
+      "airdropRequirements": "Conditions du claim",
+      "airdropRequirementHint": "Aucune approbation de token n'est requise pour claim l'airdrop.",
+      "requirementPaused": "Le contrat est actif",
+      "requirementEnabled": "L'airdrop est active",
+      "requirementSupply": "Le stock d'airdrop est disponible",
+      "requirementCooldown": "Le cooldown de 10 heures est termine",
+      "requirementEligibility": "Detenir 5 RICO ou garder un stake actif",
+      "requirementFunds": "Le protocole a assez de RICO liquide"
+    },
+    "actions": {
+      "approveRico": "Approuver RICO",
+      "approving": "Approbation...",
+      "createStake": "Creer un stake",
+      "staking": "Staking...",
+      "restake": "Restaker",
+      "restaking": "Restaking...",
+      "unstake": "Retirer",
+      "unstaking": "Retrait...",
+      "claimAirdrop": "Claim airdrop",
+      "claiming": "Claim en cours...",
+      "fundRewardPool": "Alimenter le pool",
+      "funding": "Alimentation...",
+      "enableAirdrop": "Activer l'airdrop",
+      "disableAirdrop": "Desactiver l'airdrop",
+      "pauseContract": "Mettre en pause",
+      "unpauseContract": "Retirer la pause",
+      "recoverToken": "Recuperer le token",
+      "recovering": "Recuperation...",
+      "transferOwnership": "Transferer la propriete",
+      "renounceOwnership": "Renoncer a la propriete",
+      "addToken": "Ajouter RICO au wallet",
+      "addingToken": "Ajout du token...",
+      "copyTokenAddress": "Copier l'adresse du token",
+      "readWhitepaper": "Lire le whitepaper"
+    },
+    "inputs": {
+      "amountRico": "Montant (RICO)",
+      "duration": "Duree",
+      "fundRewardPool": "Alimenter le pool",
+      "tokenAddress": "Adresse du token",
+      "amount": "Montant",
+      "decimals": "Decimales",
+      "newOwnerAddress": "Nouvelle adresse owner"
+    }
+  },
+  "GlobalNetworks": {
+    "availableOn": "Disponible sur :"
+  },
+  "TokenPage": {
+    "hero": {
+      "kicker": "Le Token RICO",
+      "title": "Comprendre le $RICO et comment l'obtenir",
+      "description": "RICO est le token de recompense de l'ecosysteme RicoMatrix. Cette page explique d'ou il vient et comment le staking s'y integre — pour la tokenomics complete, consultez le whitepaper.",
+      "whitepaper": "Lire le Whitepaper",
+      "backToStaking": "Aller au Staking"
+    },
+    "earn": {
+      "kicker": "Comment Obtenir Du RICO",
+      "title": "Le RICO ne s'achete pas ici — il se gagne",
+      "description": "Cette application gere uniquement le staking. Le RICO lui-meme provient de l'activite sur l'application principale RicoMatrix : la lecture de chapitres et le developpement de votre reseau de parrainage.",
+      "cards": [
+        {
+          "icon": "📖",
+          "title": "Lire Et Debloquer Des Chapitres",
+          "description": "Acheter et progresser dans les chapitres RicoMatrix genere automatiquement du RICO via le suivi des recompenses on-chain du contrat matrix.",
+          "cta": "Ouvrir Les Chapitres"
+        },
+        {
+          "icon": "🎁",
+          "title": "Recompenses De Parrainage Et Paliers",
+          "description": "Les inscriptions directes et les achats de chapitres dans votre ligne de parrainage sont enregistres on-chain et debloquent des recompenses RICO a reclamer depuis la page Recompenses.",
+          "cta": "Ouvrir Les Recompenses"
+        },
+        {
+          "icon": "🔒",
+          "title": "Stakez Ce Que Vous Gagnez",
+          "description": "Une fois que vous detenez du RICO, bloquez-le ici dans un plan a duree fixe pour faire croitre votre position.",
+          "cta": "Voir les plans de staking"
+        }
+      ]
+    },
+    "staking": {
+      "kicker": "Plans De Staking",
+      "title": "Bloquez du RICO, gagnez un APY fixe",
+      "description": "Les recompenses sont calculees on-chain pour chaque position, selon l'APY du plan sur sa duree de blocage, plus un bonus de taille pour les stakes plus importants.",
+      "plans": [
+        { "label": "30 Jours", "apy": "5% APY" },
+        { "label": "180 Jours", "apy": "35% APY" },
+        { "label": "365 Jours", "apy": "110% APY" }
+      ],
+      "bonusTitle": "Bonus De Taille",
+      "bonusDescription": "Les stakes de 15 000 RICO ou plus gagnent un bonus supplementaire de 1%. Les stakes de 70 000 RICO ou plus gagnent un bonus supplementaire de 5%, en plus de l'APY du plan.",
+      "rulesTitle": "A savoir",
+      "rules": [
+        "Le restaking fait passer une position active a une nouvelle periode de blocage parmi les plans ci-dessus, sans avoir a unstaker d'abord.",
+        "Unstaker avant la fin de votre periode de blocage est enregistre on-chain comme une sortie anticipee et peut reduire votre recompense — les modalites exactes sont appliquees par le contrat de staking lui-meme.",
+        "Le montant minimum de stake est lu en direct depuis le contrat et affiche sur la page Staking."
+      ]
+    },
+    "ecosystem": {
+      "kicker": "Dans L'ecosysteme",
+      "title": "La place du staking",
+      "description": "Les recompenses RICO proviennent de l'application principale RicoMatrix — les achats de chapitres et l'activite de parrainage alimentent une reserve de recompenses commune, suivie via les contrats matrix et giveaway. Le staking est une couche separee par-dessus : une fois que vous detenez du RICO, il vous appartient de le bloquer ici pour un rendement supplementaire, independamment de votre lecture ou de votre activite de parrainage."
+    },
+    "disclaimer": "L'offre totale, la repartition et le calendrier de vesting ne sont pas publies dans cette application — consultez le whitepaper pour la tokenomics complete."
+  }
+}

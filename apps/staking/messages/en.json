@@ -1,0 +1,222 @@
+{
+  "Header": {
+    "logo": {
+      "alt": "Rico Matrix Logo",
+      "text": "RICO MATRIX"
+    },
+    "navigation": {
+      "dashboard": "Dashboard",
+      "authors": "Library",
+      "rico": "Staking",
+      "chapters": "Chapters",
+      "skills": "Skills",
+      "royalty": "Royalty",
+      "profile": "Profile",
+      "documentation": "Docs",
+      "matrix": "Matrix",
+      "whitepaper": "Whitepaper",
+      "voting": "Voting",
+      "rewards": "Rewards",
+      "token": "RICO Token"
+    },
+    "socials": {
+      "followUs": "Follow Us",
+      "connect": "Connect",
+      "connectWithUs": "Connect With Us",
+      "community": "Join our community across platforms",
+      "emailSupport": "Email Support"
+    },
+    "mobile": {
+      "menuButton": "Toggle menu",
+      "more": "More"
+    }
+  },
+  "RicoPage": {
+    "hero": {
+      "kicker": "RICO Ecosystem",
+      "title": "Airdrop, Staking, Rewards, and Treasury Control",
+      "description": "Manage your RICO position from one dashboard: claim airdrops, approve and stake tokens, monitor active positions, restake or unstake, and access owner treasury controls."
+    },
+    "nav": {
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "staking": "Staking",
+      "airdrop": "Airdrop",
+      "portfolio": "Portfolio",
+      "ownerControls": "Owner Controls",
+      "tokenTools": "Token Tools"
+    },
+    "summary": {
+      "walletRico": "Wallet RICO",
+      "allowance": "Allowance",
+      "yourStaked": "Your Staked",
+      "karma": "Karma",
+      "rewardPool": "Reward Pool",
+      "accShare": "acc/share",
+      "airdrop": "Airdrop",
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "sections": {
+      "portfolioTitle": "RICO Farming Snapshot",
+      "portfolioDescription": "Legacy farming visibility remains available alongside the new staking and airdrop system.",
+      "stakeTitle": "Stake RICO",
+      "stakeDescription": "Approve the staking contract once, then create stake positions with a chosen lock period.",
+      "positionsTitle": "Your Stake Positions",
+      "positionsDescription": "Monitor each position, check pending rewards, and restake or unstake per index.",
+      "airdropTitle": "Airdrop Center",
+      "airdropDescription": "Track airdrop state, supply usage, and claim eligibility from one place.",
+      "totalsTitle": "Protocol Totals",
+      "totalsDescription": "Key staking and burn metrics for the current contract state.",
+      "navigationTitle": "Navigation",
+      "navigationDescription": "Jump to the ecosystem areas that drive RICO accumulation and utility.",
+      "ownerTitle": "Owner Controls",
+      "ownerDescription": "Administrative tools for treasury operations, protocol state, and ownership management.",
+      "tokenToolsDescription": "Add RICO to your wallet with one click, or copy the contract details to import it manually."
+    },
+    "labels": {
+      "balanceCheck": "Balance Check",
+      "sufficientBalance": "Sufficient balance",
+      "insufficientBalance": "Insufficient wallet balance",
+      "allowanceCheck": "Allowance Check",
+      "allowanceReady": "Allowance ready",
+      "approvalRequired": "Approval required",
+      "protocolRules": "Protocol Rules",
+      "minimumHolder": "Minimum Holder",
+      "paused": "Paused",
+      "yes": "Yes",
+      "no": "No",
+      "pendingReward": "Pending Reward",
+      "bonus": "Bonus",
+      "unlockStatus": "Unlock Status",
+      "progress": "Progress",
+      "active": "Active",
+      "closed": "Closed",
+      "noPositions": "No stake positions found for this wallet yet.",
+      "claimAmount": "Claim Amount",
+      "airdroppedCap": "Airdropped / Cap",
+      "cooldown": "Cooldown",
+      "totalStaked": "Total Staked",
+      "totalBurned": "Total Burned",
+      "penaltyDistributed": "Penalty Distributed",
+      "contractOwner": "Contract Owner",
+      "recoverToken": "Recover Token",
+      "ownership": "Ownership",
+      "buyChapters": "Buy Chapters",
+      "buyChaptersDesc": "Spend USDT and expand your RICO farming footprint.",
+      "dashboard": "Dashboard",
+      "dashboardDesc": "Review rewards, upline income, and account performance.",
+      "skillLab": "Skill Lab",
+      "skillLabDesc": "Continue the learning side of the ecosystem.",
+      "tokenAddress": "Token Address",
+      "tokenSymbol": "Token Symbol",
+      "tokenDecimals": "Decimals",
+      "walletSupport": "Wallet Support",
+      "manualImport": "Manual Import",
+      "airdropRequirements": "Claim Requirements",
+      "airdropRequirementHint": "No token approval is required to claim the airdrop.",
+      "requirementPaused": "Contract is live",
+      "requirementEnabled": "Airdrop is enabled",
+      "requirementSupply": "Airdrop supply remains",
+      "requirementCooldown": "10 hour cooldown completed",
+      "requirementEligibility": "Hold 5 RICO or keep an active stake",
+      "requirementFunds": "Protocol has enough liquid RICO"
+    },
+    "actions": {
+      "approveRico": "Approve RICO",
+      "approving": "Approving...",
+      "createStake": "Create Stake",
+      "staking": "Staking...",
+      "restake": "Restake",
+      "restaking": "Restaking...",
+      "unstake": "Unstake",
+      "unstaking": "Unstaking...",
+      "claimAirdrop": "Claim Airdrop",
+      "claiming": "Claiming...",
+      "fundRewardPool": "Fund Reward Pool",
+      "funding": "Funding...",
+      "enableAirdrop": "Enable Airdrop",
+      "disableAirdrop": "Disable Airdrop",
+      "pauseContract": "Pause Contract",
+      "unpauseContract": "Unpause Contract",
+      "recoverToken": "Recover Token",
+      "recovering": "Recovering...",
+      "transferOwnership": "Transfer Ownership",
+      "renounceOwnership": "Renounce Ownership",
+      "addToken": "Add RICO To Wallet",
+      "addingToken": "Adding Token...",
+      "copyTokenAddress": "Copy Token Address",
+      "readWhitepaper": "Read Whitepaper"
+    },
+    "inputs": {
+      "amountRico": "Amount (RICO)",
+      "duration": "Duration",
+      "fundRewardPool": "Fund Reward Pool",
+      "tokenAddress": "Token address",
+      "amount": "Amount",
+      "decimals": "Decimals",
+      "newOwnerAddress": "New owner address"
+    }
+  },
+  "GlobalNetworks": {
+    "availableOn": "Available On:"
+  },
+  "TokenPage": {
+    "hero": {
+      "kicker": "The RICO Token",
+      "title": "Understand $RICO, and how to earn it",
+      "description": "RICO is the reward token behind the RicoMatrix ecosystem. This page explains where it comes from and how staking fits in — for full tokenomics, see the whitepaper.",
+      "whitepaper": "Read Whitepaper",
+      "backToStaking": "Go to Staking"
+    },
+    "earn": {
+      "kicker": "How To Get RICO",
+      "title": "RICO isn't bought here — it's earned",
+      "description": "This app only handles staking. RICO itself comes from activity on the main RicoMatrix app: reading chapters and growing your referral network.",
+      "cards": [
+        {
+          "icon": "📖",
+          "title": "Read & Unlock Chapters",
+          "description": "Buying and progressing through RicoMatrix chapters accrues RICO automatically through the matrix contract's on-chain reward tracking.",
+          "cta": "Open Chapters"
+        },
+        {
+          "icon": "🎁",
+          "title": "Referral & Milestone Rewards",
+          "description": "Direct joins and chapter purchases in your referral line are recorded on-chain and unlock milestone RICO rewards you can claim from the Rewards page.",
+          "cta": "Open Rewards"
+        },
+        {
+          "icon": "🔒",
+          "title": "Stake What You Earn",
+          "description": "Once you hold RICO, lock it here in a fixed-term plan to grow your position further.",
+          "cta": "See staking plans"
+        }
+      ]
+    },
+    "staking": {
+      "kicker": "Staking Plans",
+      "title": "Lock RICO, earn a fixed APY",
+      "description": "Rewards are calculated on-chain per position, using the plan's APY over its lock duration, plus a size bonus for larger stakes.",
+      "plans": [
+        { "label": "30 Days", "apy": "5% APY" },
+        { "label": "180 Days", "apy": "35% APY" },
+        { "label": "365 Days", "apy": "110% APY" }
+      ],
+      "bonusTitle": "Size Bonus",
+      "bonusDescription": "Stakes of 15,000 RICO or more earn an extra 1% bonus. Stakes of 70,000 RICO or more earn an extra 5% bonus, on top of the plan's APY.",
+      "rulesTitle": "Good to know",
+      "rules": [
+        "Restaking rolls an active position into a new lock period from the plans above, without unstaking first.",
+        "Unstaking before your lock period ends is tracked on-chain as an early exit and can reduce your reward — the exact terms are enforced by the staking contract itself.",
+        "The minimum stake amount is read live from the contract and shown on the Staking page."
+      ]
+    },
+    "ecosystem": {
+      "kicker": "In The Ecosystem",
+      "title": "Where staking fits",
+      "description": "RICO rewards originate from the main RicoMatrix app — chapter purchases and referral activity feed a shared reward pool, tracked through the matrix and giveaway contracts. Staking is a separate layer on top: once you hold RICO, it's yours to lock here for additional yield, independent of your reading or referral activity."
+    },
+    "disclaimer": "Total supply, allocation, and vesting details aren't published in this app — see the whitepaper for full tokenomics."
+  }
+}

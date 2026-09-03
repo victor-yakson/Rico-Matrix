@@ -1,56 +1,18 @@
 {
-  "name": "rico-matrix",
+  "name": "rico-matrix-monorepo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "next start",
-    "lint": "eslint",
-    "books:extract": "node --experimental-modules scripts/extractBooksToJson.ts",
-    "books:backfill": "node scripts/backfillBookListed.mjs"
-  },
-  "dependencies": {
-    "@prisma/client": "^5.22.0",
-    "@rainbow-me/rainbowkit": "^2.2.9",
-    "@supabase/supabase-js": "^2.57.4",
-    "@tanstack/react-query": "^5.90.11",
-    "@walletconnect/modal": "^2.7.0",
-    "axios": "^1.13.5",
-    "framer-motion": "^12.23.24",
-    "geoip-lite": "^1.4.10",
-    "leaflet": "^1.9.4",
-    "mespeak": "^2.0.2",
-    "mysql2": "^3.17.0",
-    "nanoid": "^5.1.6",
-    "next": "^16.0.7",
-    "next-intl": "^4.5.8",
-    "pdfjs-dist": "^4.10.38",
-    "prisma": "^5.22.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-hook-form": "^7.53.0",
-    "react-leaflet": "^4.2.1",
-    "react-pdf": "^9.1.0",
-    "react-qr-code": "^2.0.18",
-    "react-simple-maps": "^3.0.0",
-    "recharts": "^3.7.0",
-    "sequelize": "^6.37.7",
-    "sonner": "^2.0.7",
-    "tailwindcss": "^4",
-    "@tailwindcss/postcss": "^4.3.0",
-    "viem": "^2.40.3",
-    "wagmi": "^2.19.5"
+    "dev": "turbo run dev",
+    "dev:main": "turbo run dev --filter=@rico-matrix/main",
+    "dev:library": "turbo run dev --filter=@rico-matrix/library",
+    "dev:staking": "turbo run dev --filter=@rico-matrix/staking",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
-    "@types/geoip-lite": "^1.4.4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/react-simple-maps": "^3.0.6",
-    "eslint": "^9",
-    "eslint-config-next": "16.0.4",
-    "supabase": "^2.76.17",
-    "typescript": "^5"
-  }
+    "turbo": "^2.3.3"
+  },
+  "packageManager": "pnpm@9.15.0"
 }
