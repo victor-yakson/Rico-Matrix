@@ -50,7 +50,7 @@ type ReaderSummary = {
   royaltiesClaimedV3: bigint;
 };
 
-const DEFAULT_CHANNEL = "@rico_update";
+const DEFAULT_CHANNEL = "@ricomatrixdapp";
 const USDT_DECIMALS = 18;
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
 const TELEGRAM_CONTRACT_ABI = [
