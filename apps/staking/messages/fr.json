@@ -17,6 +17,7 @@
       "whitepaper": "Whitepaper",
       "voting": "Vote",
       "rewards": "Récompenses",
+      "migrate": "Migration",
       "token": "Token RICO"
     },
     "socials": {
@@ -160,63 +161,5 @@
   },
   "GlobalNetworks": {
     "availableOn": "Disponible sur :"
-  },
-  "TokenPage": {
-    "hero": {
-      "kicker": "Le Token RICO",
-      "title": "Comprendre le $RICO et comment l'obtenir",
-      "description": "RICO est le token de recompense de l'ecosysteme RicoMatrix. Cette page explique d'ou il vient et comment le staking s'y integre — pour la tokenomics complete, consultez le whitepaper.",
-      "whitepaper": "Lire le Whitepaper",
-      "backToStaking": "Aller au Staking"
-    },
-    "earn": {
-      "kicker": "Comment Obtenir Du RICO",
-      "title": "Le RICO ne s'achete pas ici — il se gagne",
-      "description": "Cette application gere uniquement le staking. Le RICO lui-meme provient de l'activite sur l'application principale RicoMatrix : la lecture de chapitres et le developpement de votre reseau de parrainage.",
-      "cards": [
-        {
-          "icon": "📖",
-          "title": "Lire Et Debloquer Des Chapitres",
-          "description": "Acheter et progresser dans les chapitres RicoMatrix genere automatiquement du RICO via le suivi des recompenses on-chain du contrat matrix.",
-          "cta": "Ouvrir Les Chapitres"
-        },
-        {
-          "icon": "🎁",
-          "title": "Recompenses De Parrainage Et Paliers",
-          "description": "Les inscriptions directes et les achats de chapitres dans votre ligne de parrainage sont enregistres on-chain et debloquent des recompenses RICO a reclamer depuis la page Recompenses.",
-          "cta": "Ouvrir Les Recompenses"
-        },
-        {
-          "icon": "🔒",
-          "title": "Stakez Ce Que Vous Gagnez",
-          "description": "Une fois que vous detenez du RICO, bloquez-le ici dans un plan a duree fixe pour faire croitre votre position.",
-          "cta": "Voir les plans de staking"
-        }
-      ]
-    },
-    "staking": {
-      "kicker": "Plans De Staking",
-      "title": "Bloquez du RICO, gagnez un APY fixe",
-      "description": "Les recompenses sont calculees on-chain pour chaque position, selon l'APY du plan sur sa duree de blocage, plus un bonus de taille pour les stakes plus importants.",
-      "plans": [
-        { "label": "30 Jours", "apy": "5% APY" },
-        { "label": "180 Jours", "apy": "35% APY" },
-        { "label": "365 Jours", "apy": "110% APY" }
-      ],
-      "bonusTitle": "Bonus De Taille",
-      "bonusDescription": "Les stakes de 15 000 RICO ou plus gagnent un bonus supplementaire de 1%. Les stakes de 70 000 RICO ou plus gagnent un bonus supplementaire de 5%, en plus de l'APY du plan.",
-      "rulesTitle": "A savoir",
-      "rules": [
-        "Le restaking fait passer une position active a une nouvelle periode de blocage parmi les plans ci-dessus, sans avoir a unstaker d'abord.",
-        "Unstaker avant la fin de votre periode de blocage est enregistre on-chain comme une sortie anticipee et peut reduire votre recompense — les modalites exactes sont appliquees par le contrat de staking lui-meme.",
-        "Le montant minimum de stake est lu en direct depuis le contrat et affiche sur la page Staking."
-      ]
-    },
-    "ecosystem": {
-      "kicker": "Dans L'ecosysteme",
-      "title": "La place du staking",
-      "description": "Les recompenses RICO proviennent de l'application principale RicoMatrix — les achats de chapitres et l'activite de parrainage alimentent une reserve de recompenses commune, suivie via les contrats matrix et giveaway. Le staking est une couche separee par-dessus : une fois que vous detenez du RICO, il vous appartient de le bloquer ici pour un rendement supplementaire, independamment de votre lecture ou de votre activite de parrainage."
-    },
-    "disclaimer": "L'offre totale, la repartition et le calendrier de vesting ne sont pas publies dans cette application — consultez le whitepaper pour la tokenomics complete."
   }
 }

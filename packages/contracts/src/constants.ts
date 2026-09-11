@@ -40,6 +40,76 @@ export const RICO_GIVEAWAY_ENGINE_ADDRESS =
   (process.env.NEXT_PUBLIC_RICO_GIVEAWAY_ENGINE_ADDRESS as `0x${string}`) ||
   "0x8A00eeB5704b2D7575ce3EaB6f3d11d5A5EFF0B4";
 
+// =============================================================
+//   TOKEN / STAKING / REWARD UPGRADE
+//
+//   The five contracts that replace the legacy token, the legacy
+//   staking contract and the giveaway engine above. Every one is
+//   env-driven with no hardcoded fallback on purpose: an unset
+//   address reads as "" and the helpers below report the feature
+//   as not-yet-deployed, rather than the app silently pointing a
+//   migration button at address zero.
+// =============================================================
+
+/// Replacement $RICO — "RICO MATRIX", already deployed on BSC. Fixed
+/// 100,000,000 supply, no mint function, ownership renounced. Legacy holders
+/// swap into it 1:1 out of the TokenMigrator's pre-funded reserve.
+export const RICO_TOKEN_V2_ADDRESS =
+  (process.env.NEXT_PUBLIC_RICO_TOKEN_V2_ADDRESS as `0x${string}`) ||
+  "0x484ea3834a2A9734298FeAa077f6728A77E3c533";
+
+/// Legacy $RICO -> RicoTokenV2, open for 30 days from deployment.
+export const TOKEN_MIGRATOR_ADDRESS = (process.env
+  .NEXT_PUBLIC_TOKEN_MIGRATOR_ADDRESS ?? "") as `0x${string}`;
+
+/// Carries legacy staking positions into RicoStakingV2, same window.
+export const STAKING_MIGRATOR_ADDRESS = (process.env
+  .NEXT_PUBLIC_STAKING_MIGRATOR_ADDRESS ?? "") as `0x${string}`;
+
+/// Replacement staking contract, denominated in RicoTokenV2.
+export const RICO_STAKING_V2_ADDRESS = (process.env
+  .NEXT_PUBLIC_RICO_STAKING_V2_ADDRESS ?? "") as `0x${string}`;
+
+/// RicoRewardEngineV2 — 20% cashback + Game of Thrones. Unlike the giveaway
+/// engine it replaces, this reads volume straight off the Hub, so rewards no
+/// longer depend on the off-chain relayer having recorded each purchase.
+export const RICO_REWARD_ENGINE_V2_ADDRESS = (process.env
+  .NEXT_PUBLIC_RICO_REWARD_ENGINE_V2_ADDRESS ?? "") as `0x${string}`;
+
+const isDeployed = (address: string) => /^0x[a-fA-F0-9]{40}$/.test(address);
+
+/// True once the migration contracts are live. The apps gate every migration
+/// entry point on this so the UI degrades to "coming soon" pre-deployment
+/// instead of rendering buttons that would revert.
+export const IS_MIGRATION_LIVE =
+  isDeployed(TOKEN_MIGRATOR_ADDRESS) && isDeployed(RICO_TOKEN_V2_ADDRESS);
+
+/// The staking migrator needs the token migrator too — it routes the swap
+/// through it — so both must be set before the stake path is offered.
+export const IS_STAKE_MIGRATION_LIVE =
+  IS_MIGRATION_LIVE &&
+  isDeployed(STAKING_MIGRATOR_ADDRESS) &&
+  isDeployed(RICO_STAKING_V2_ADDRESS);
+
+/// True once the reward rewrite is live. While false the rewards page keeps
+/// rendering the legacy giveaway engine.
+export const IS_REWARD_V2_LIVE = isDeployed(RICO_REWARD_ENGINE_V2_ADDRESS);
+
+/// Where the migration UI actually lives. The migrators are configured in the
+/// staking app, so every "Migrate" call to action across the apps points here.
+export const STAKING_APP_URL =
+  process.env.NEXT_PUBLIC_STAKING_APP_URL || "https://staking.ricomatrix.com";
+
+export const MAIN_APP_URL =
+  process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://ricomatrix.com";
+
+/// The $RICO token info site — split out of apps/staking's old /token route
+/// into its own app so token info isn't coupled to the staking deploy.
+export const TOKEN_APP_URL =
+  process.env.NEXT_PUBLIC_TOKEN_APP_URL || "https://token.ricomatrix.com";
+
+export const MIGRATION_APP_URL = `${STAKING_APP_URL}/migrate`;
+
 export const CONTRACT_ADDRESS =
   (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS as `0x${string}`) ||
   RICO_MATRIX_V3_ADDRESS;

@@ -1,0 +1,82 @@
+{
+  "Header": {
+    "logo": {
+      "alt": "Rico Matrix Logo",
+      "text": "RICO MATRIX"
+    },
+    "navigation": {
+      "token": "RICO Token",
+      "rico": "Staking",
+      "matrix": "Matrix"
+    },
+    "socials": {
+      "followUs": "Follow Us",
+      "connect": "Connect",
+      "connectWithUs": "Connect With Us",
+      "community": "Join our community across platforms",
+      "emailSupport": "Email Support"
+    },
+    "mobile": {
+      "menuButton": "Toggle menu",
+      "more": "More"
+    }
+  },
+  "TokenPage": {
+    "hero": {
+      "kicker": "The RICO Token",
+      "title": "Understand $RICO, and how to earn it",
+      "description": "RICO is the reward token behind the RicoMatrix ecosystem — earned by reading, referring, and growing the network, then put to work by staking it.",
+      "whitepaper": "Read Whitepaper",
+      "viewContract": "View Contract"
+    },
+    "contract": {
+      "kicker": "Token Contract",
+      "title": "$RICO on BNB Smart Chain",
+      "description": "Always verify the address below before interacting with $RICO anywhere — copy it directly from here or the whitepaper, never from a link elsewhere.",
+      "addressLabel": "Contract Address",
+      "copy": "Copy",
+      "copied": "Copied",
+      "viewOnBscScan": "View on BscScan",
+      "factsSupply": "Total Supply",
+      "factsSupplyValue": "100,000,000 RICO",
+      "factsOwnership": "Ownership",
+      "factsOwnershipValue": "Renounced",
+      "factsStandard": "Standard",
+      "factsStandardValue": "BEP-20"
+    },
+    "earn": {
+      "kicker": "How To Get RICO",
+      "title": "RICO isn't bought here — it's earned",
+      "description": "RICO comes from activity across the RicoMatrix ecosystem: reading chapters, growing your referral network, and staking what you earn for extra yield.",
+      "cards": [
+        {
+          "icon": "📖",
+          "title": "Read & Unlock Chapters",
+          "description": "Buying and progressing through RicoMatrix chapters accrues RICO automatically through the matrix contract's on-chain reward tracking.",
+          "cta": "Open Chapters"
+        },
+        {
+          "icon": "🎁",
+          "title": "Referral & Milestone Rewards",
+          "description": "Direct joins and chapter purchases in your referral line are recorded on-chain and unlock milestone RICO rewards you can claim from the Rewards page.",
+          "cta": "Open Rewards"
+        },
+        {
+          "icon": "🔒",
+          "title": "Stake What You Earn",
+          "description": "Once you hold RICO, lock it in a fixed-term plan on the staking app to grow your position further.",
+          "cta": "Open Staking"
+        }
+      ]
+    },
+    "ecosystem": {
+      "kicker": "In The Ecosystem",
+      "title": "Where $RICO fits",
+      "description": "RICO rewards originate from the main RicoMatrix app — chapter purchases and referral activity feed a shared reward pool. Staking is a separate layer on top: once you hold RICO, it's yours to lock for additional yield, independent of your reading or referral activity."
+    },
+    "disclaimer": "Total supply, allocation, and vesting details are summarized here for convenience — see the whitepaper for full tokenomics."
+  },
+  "GlobalNetworks": {
+    "availableOn": "Available On:"
+  }
+}

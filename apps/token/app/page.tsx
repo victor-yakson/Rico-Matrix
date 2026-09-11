@@ -1,16 +1,19 @@
 'use client';
 
+import { useState } from 'react';
 import { Header } from '@/components/Navigation/AppHeader';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
+import { RICO_TOKEN_V2_ADDRESS } from '@rico-matrix/contracts';
 
 const WHITEPAPER_URL = 'https://rico-token.gitbook.io/rico';
+const BSCSCAN_URL = `https://bscscan.com/token/${RICO_TOKEN_V2_ADDRESS}`;
 const MAIN_APP_URL =
   process.env.NEXT_PUBLIC_MAIN_APP_URL || 'https://ricomatrix.com';
+const STAKING_APP_URL =
+  process.env.NEXT_PUBLIC_STAKING_APP_URL || 'https://stake.ricomatrix.com';
 
 type EarnCard = { icon: string; title: string; description: string; cta: string };
-type StakePlan = { label: string; apy: string };
 
 const EARN_ICONS = [
   <svg key="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
@@ -29,14 +32,85 @@ const EARN_ICONS = [
   </svg>,
 ];
 
+function ContractCard() {
+  const t = useTranslations('TokenPage.contract');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(RICO_TOKEN_V2_ADDRESS);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable — the address is still selectable/visible.
+    }
+  };
+
+  const facts: Array<[string, string]> = [
+    [t('factsSupply'), t('factsSupplyValue')],
+    [t('factsOwnership'), t('factsOwnershipValue')],
+    [t('factsStandard'), t('factsStandardValue')],
+  ];
+
+  return (
+    <section className="theme-section mt-6">
+      <div className="mb-4 max-w-2xl">
+        <p className="theme-kicker">{t('kicker')}</p>
+        <h2 className="theme-section-title">{t('title')}</h2>
+        <p className="theme-section-copy">{t('description')}</p>
+      </div>
+
+      <div className="theme-panel p-6 md:p-8">
+        <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">
+          {t('addressLabel')}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <code className="theme-panel-soft flex-1 min-w-0 truncate rounded-xl px-4 py-3 text-sm text-rico-text sm:text-base">
+            {RICO_TOKEN_V2_ADDRESS}
+          </code>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="theme-button-secondary shrink-0 px-4 py-3 text-xs uppercase tracking-[0.16em]"
+          >
+            {copied ? t('copied') : t('copy')}
+          </button>
+          <a
+            href={BSCSCAN_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="theme-button-ghost shrink-0 px-4 py-3 text-xs uppercase tracking-[0.16em]"
+          >
+            {t('viewOnBscScan')}
+          </a>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {facts.map(([label, value]) => (
+            <div key={label} className="theme-stat-panel p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">
+                {label}
+              </p>
+              <p className="mt-2 text-lg font-semibold text-rico-gold">
+                {value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function TokenPage() {
   const t = useTranslations('TokenPage');
 
   const earnCards = t.raw('earn.cards') as EarnCard[];
-  const stakePlans = t.raw('staking.plans') as StakePlan[];
-  const rules = t.raw('staking.rules') as string[];
-
-  const earnLinks = [`${MAIN_APP_URL}/chapters`, `${MAIN_APP_URL}/rewards`, '#plans'];
+  const earnLinks = [
+    `${MAIN_APP_URL}/chapters`,
+    `${MAIN_APP_URL}/rewards`,
+    STAKING_APP_URL,
+  ];
 
   return (
     <>
@@ -68,15 +142,19 @@ export default function TokenPage() {
                 >
                   {t('hero.whitepaper')}
                 </a>
-                <Link
-                  href="/"
+                <a
+                  href={BSCSCAN_URL}
+                  target="_blank"
+                  rel="noreferrer"
                   className="theme-button-secondary px-4 py-2 text-xs uppercase tracking-[0.18em]"
                 >
-                  {t('hero.backToStaking')}
-                </Link>
+                  {t('hero.viewContract')}
+                </a>
               </div>
             </div>
           </motion.section>
+
+          <ContractCard />
 
           <section className="theme-section mt-6">
             <div className="mb-4 max-w-2xl">
@@ -102,58 +180,14 @@ export default function TokenPage() {
                   <p className="theme-copy flex-1 text-sm">{card.description}</p>
                   <a
                     href={earnLinks[index]}
+                    target={earnLinks[index].startsWith('http') ? '_blank' : undefined}
+                    rel={earnLinks[index].startsWith('http') ? 'noreferrer' : undefined}
                     className="theme-button-ghost self-start px-4 py-2 text-xs uppercase tracking-[0.16em]"
                   >
                     {card.cta}
                   </a>
                 </motion.div>
               ))}
-            </div>
-          </section>
-
-          <section id="plans" className="theme-section mt-6 scroll-mt-24">
-            <div className="mb-4 max-w-2xl">
-              <p className="theme-kicker">{t('staking.kicker')}</p>
-              <h2 className="theme-section-title">{t('staking.title')}</h2>
-              <p className="theme-section-copy">{t('staking.description')}</p>
-            </div>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {stakePlans.map((plan) => (
-                <div key={plan.label} className="theme-stat-panel p-4">
-                  <p className="text-xs uppercase tracking-[0.16em] text-rico-muted">
-                    {plan.label}
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold tabular-nums text-rico-gold">
-                    {plan.apy}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="theme-panel-soft mt-4 p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-rico-text">
-                {t('staking.bonusTitle')}
-              </h3>
-              <p className="theme-copy mt-2 text-sm">
-                {t('staking.bonusDescription')}
-              </p>
-            </div>
-
-            <div className="theme-panel-soft mt-4 p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-rico-text">
-                {t('staking.rulesTitle')}
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {rules.map((rule) => (
-                  <li
-                    key={rule}
-                    className="theme-copy flex gap-2 text-sm before:content-['—'] before:text-rico-muted"
-                  >
-                    <span>{rule}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </section>
 

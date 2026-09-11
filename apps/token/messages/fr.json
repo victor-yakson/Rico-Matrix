@@ -1,0 +1,82 @@
+{
+  "Header": {
+    "logo": {
+      "alt": "Logo Rico Matrix",
+      "text": "RICO MATRIX"
+    },
+    "navigation": {
+      "token": "Jeton RICO",
+      "rico": "Staking",
+      "matrix": "Matrix"
+    },
+    "socials": {
+      "followUs": "Suivez-nous",
+      "connect": "Connexion",
+      "connectWithUs": "Connectez-vous avec nous",
+      "community": "Rejoignez notre communauté sur toutes les plateformes",
+      "emailSupport": "Support par e-mail"
+    },
+    "mobile": {
+      "menuButton": "Basculer le menu",
+      "more": "Plus"
+    }
+  },
+  "TokenPage": {
+    "hero": {
+      "kicker": "Le jeton RICO",
+      "title": "Comprendre le $RICO et comment le gagner",
+      "description": "RICO est le jeton de récompense de l'écosystème RicoMatrix — gagné en lisant, en parrainant et en développant le réseau, puis mis au travail en le stakant.",
+      "whitepaper": "Lire le Whitepaper",
+      "viewContract": "Voir le contrat"
+    },
+    "contract": {
+      "kicker": "Contrat du jeton",
+      "title": "$RICO sur BNB Smart Chain",
+      "description": "Vérifiez toujours l'adresse ci-dessous avant d'interagir avec $RICO où que ce soit — copiez-la directement ici ou depuis le whitepaper, jamais depuis un lien ailleurs.",
+      "addressLabel": "Adresse du contrat",
+      "copy": "Copier",
+      "copied": "Copié",
+      "viewOnBscScan": "Voir sur BscScan",
+      "factsSupply": "Offre totale",
+      "factsSupplyValue": "100 000 000 RICO",
+      "factsOwnership": "Propriété",
+      "factsOwnershipValue": "Renoncée",
+      "factsStandard": "Standard",
+      "factsStandardValue": "BEP-20"
+    },
+    "earn": {
+      "kicker": "Comment obtenir du RICO",
+      "title": "Le RICO ne s'achète pas ici — il se gagne",
+      "description": "Le RICO provient de l'activité dans tout l'écosystème RicoMatrix : lire des chapitres, développer votre réseau de parrainage et staker ce que vous gagnez pour un rendement supplémentaire.",
+      "cards": [
+        {
+          "icon": "📖",
+          "title": "Lire et débloquer des chapitres",
+          "description": "Acheter et progresser dans les chapitres RicoMatrix accumule automatiquement du RICO grâce au suivi des récompenses on-chain du contrat matrix.",
+          "cta": "Ouvrir les chapitres"
+        },
+        {
+          "icon": "🎁",
+          "title": "Récompenses de parrainage et de jalons",
+          "description": "Les inscriptions directes et les achats de chapitres dans votre ligne de parrainage sont enregistrés on-chain et débloquent des récompenses RICO que vous pouvez réclamer depuis la page Récompenses.",
+          "cta": "Ouvrir les récompenses"
+        },
+        {
+          "icon": "🔒",
+          "title": "Stakez ce que vous gagnez",
+          "description": "Une fois que vous détenez du RICO, bloquez-le dans un plan à terme fixe sur l'application de staking pour faire fructifier votre position.",
+          "cta": "Ouvrir le staking"
+        }
+      ]
+    },
+    "ecosystem": {
+      "kicker": "Dans l'écosystème",
+      "title": "La place du $RICO",
+      "description": "Les récompenses RICO proviennent de l'application principale RicoMatrix — les achats de chapitres et l'activité de parrainage alimentent une réserve de récompenses commune. Le staking est une couche distincte par-dessus : une fois que vous détenez du RICO, il vous appartient de le bloquer pour un rendement supplémentaire, indépendamment de votre activité de lecture ou de parrainage."
+    },
+    "disclaimer": "L'offre totale, l'allocation et les détails de vesting sont résumés ici par commodité — consultez le whitepaper pour la tokenomics complète."
+  },
+  "GlobalNetworks": {
+    "availableOn": "Disponible sur :"
+  }
+}

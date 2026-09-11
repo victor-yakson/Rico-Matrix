@@ -17,6 +17,7 @@
       "whitepaper": "Whitepaper",
       "voting": "Voting",
       "rewards": "Rewards",
+      "migrate": "Migrate",
       "token": "RICO Token"
     },
     "socials": {
@@ -160,63 +161,5 @@
   },
   "GlobalNetworks": {
     "availableOn": "Available On:"
-  },
-  "TokenPage": {
-    "hero": {
-      "kicker": "The RICO Token",
-      "title": "Understand $RICO, and how to earn it",
-      "description": "RICO is the reward token behind the RicoMatrix ecosystem. This page explains where it comes from and how staking fits in — for full tokenomics, see the whitepaper.",
-      "whitepaper": "Read Whitepaper",
-      "backToStaking": "Go to Staking"
-    },
-    "earn": {
-      "kicker": "How To Get RICO",
-      "title": "RICO isn't bought here — it's earned",
-      "description": "This app only handles staking. RICO itself comes from activity on the main RicoMatrix app: reading chapters and growing your referral network.",
-      "cards": [
-        {
-          "icon": "📖",
-          "title": "Read & Unlock Chapters",
-          "description": "Buying and progressing through RicoMatrix chapters accrues RICO automatically through the matrix contract's on-chain reward tracking.",
-          "cta": "Open Chapters"
-        },
-        {
-          "icon": "🎁",
-          "title": "Referral & Milestone Rewards",
-          "description": "Direct joins and chapter purchases in your referral line are recorded on-chain and unlock milestone RICO rewards you can claim from the Rewards page.",
-          "cta": "Open Rewards"
-        },
-        {
-          "icon": "🔒",
-          "title": "Stake What You Earn",
-          "description": "Once you hold RICO, lock it here in a fixed-term plan to grow your position further.",
-          "cta": "See staking plans"
-        }
-      ]
-    },
-    "staking": {
-      "kicker": "Staking Plans",
-      "title": "Lock RICO, earn a fixed APY",
-      "description": "Rewards are calculated on-chain per position, using the plan's APY over its lock duration, plus a size bonus for larger stakes.",
-      "plans": [
-        { "label": "30 Days", "apy": "5% APY" },
-        { "label": "180 Days", "apy": "35% APY" },
-        { "label": "365 Days", "apy": "110% APY" }
-      ],
-      "bonusTitle": "Size Bonus",
-      "bonusDescription": "Stakes of 15,000 RICO or more earn an extra 1% bonus. Stakes of 70,000 RICO or more earn an extra 5% bonus, on top of the plan's APY.",
-      "rulesTitle": "Good to know",
-      "rules": [
-        "Restaking rolls an active position into a new lock period from the plans above, without unstaking first.",
-        "Unstaking before your lock period ends is tracked on-chain as an early exit and can reduce your reward — the exact terms are enforced by the staking contract itself.",
-        "The minimum stake amount is read live from the contract and shown on the Staking page."
-      ]
-    },
-    "ecosystem": {
-      "kicker": "In The Ecosystem",
-      "title": "Where staking fits",
-      "description": "RICO rewards originate from the main RicoMatrix app — chapter purchases and referral activity feed a shared reward pool, tracked through the matrix and giveaway contracts. Staking is a separate layer on top: once you hold RICO, it's yours to lock here for additional yield, independent of your reading or referral activity."
-    },
-    "disclaimer": "Total supply, allocation, and vesting details aren't published in this app — see the whitepaper for full tokenomics."
   }
 }
