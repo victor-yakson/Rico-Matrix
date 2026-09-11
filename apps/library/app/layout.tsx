@@ -8,7 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import WalletCookieSync from "@/components/Common/WalletCookieSync";
 import NetworkShowcase from "@/components/Common/NetworkShowcase";
 
-const SITE_URL = "https://library.ricomatrix.com";
+const SITE_URL = "https://book.ricomatrix.com";
 const SITE_DESCRIPTION =
   "The RicoMatrix Library: browse, publish, and read chapter-unlocked books on-chain — part of the RicoMatrix Learn-to-Earn ecosystem.";
 
