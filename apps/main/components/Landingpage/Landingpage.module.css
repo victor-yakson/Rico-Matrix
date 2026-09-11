@@ -665,6 +665,7 @@ margin-top: 1.2rem;
   border-radius: 999px;
   background: radial-gradient(circle, rgba(241, 210, 133, 0.28), rgba(245, 166, 35, 0.18) 35%, transparent 72%);
   filter: blur(20px);
+  animation: heroGlowPulse 5.8s ease-in-out infinite;
 }
 
 .starField {
@@ -745,6 +746,7 @@ margin-top: 1.2rem;
   background: rgba(7, 10, 18, 0.76);
   backdrop-filter: blur(16px);
   box-shadow: var(--rm-shadow-glow);
+  animation: cardDrift 6.5s ease-in-out infinite;
 }
 
 .visualCardKicker,
@@ -784,6 +786,29 @@ margin-top: 1.2rem;
   margin: 0;
   color: var(--rm-text-soft);
   line-height: 1.65;
+}
+
+.waveDivider {
+  position: relative;
+  width: 100%;
+  height: clamp(70px, 10vw, 120px);
+  overflow: hidden;
+  margin-top: clamp(-1.5rem, -3vw, -0.5rem);
+  pointer-events: none;
+}
+
+.waveLayerBack,
+.waveLayerFront {
+  position: absolute;
+  inset: 0;
+  width: 106%;
+  left: -3%;
+  height: 100%;
+}
+
+.waveLayerBack {
+  opacity: 0.5;
+  filter: blur(1.5px);
 }
 
 .counterBarSection {
@@ -1182,7 +1207,7 @@ margin-top: 1.2rem;
 
 .pyramidGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   align-items: end;
 }
@@ -1192,9 +1217,8 @@ margin-top: 1.2rem;
 }
 
 .pyramidCard1 { transform: translateY(2.2rem); }
-.pyramidCard2 { transform: translateY(1.2rem); }
-.pyramidCard3 { transform: translateY(0.2rem); }
-.pyramidCard4 { transform: translateY(1.2rem); }
+.pyramidCard2 { transform: translateY(1.1rem); }
+.pyramidCard3 { transform: translateY(0); }
 
 .pyramidStep,
 .stepIndex,
@@ -1917,6 +1941,16 @@ margin-top: 1.2rem;
   to { transform: rotate(360deg); }
 }
 
+@keyframes heroGlowPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes cardDrift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 @media (max-width: 1180px) {
   .featureGrid,
   .pricingGrid {
@@ -1937,14 +1971,9 @@ margin-top: 1.2rem;
     display: none;
   }
 
-  .pyramidGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .pyramidCard1,
   .pyramidCard2,
-  .pyramidCard3,
-  .pyramidCard4 {
+  .pyramidCard3 {
     transform: none;
   }
 

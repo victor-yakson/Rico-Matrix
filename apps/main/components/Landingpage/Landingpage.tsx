@@ -36,6 +36,23 @@ const revealMotion = {
   },
 };
 
+// Staggers the hero copy's children (badge, title, subtitle, CTAs) so they
+// reveal one after another on load instead of all at once. Explicit
+// initial/animate per element rather than variant propagation from a parent
+// — simpler to reason about and avoids relying on a parent whose own
+// hidden/visible states have nothing to animate.
+function heroChild(index: number, reduceMotion: boolean | null) {
+  return {
+    initial: { opacity: 0, y: 32 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: reduceMotion ? 0 : 0.65,
+      delay: reduceMotion ? 0 : index * 0.12,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  };
+}
+
 function FeatureIcon({ kind }: { kind: "skills" | "library" | "token" | "airdrop" | "staking" | "royalty" }) {
   const common: React.SVGProps<SVGSVGElement> = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" };
 
@@ -98,6 +115,59 @@ function SectionHeading({ kicker, title, subtitle, align = "center" }: { kicker:
       <span className={styles.sectionKicker}>{kicker}</span>
       <h2 className={styles.sectionTitle}>{title}</h2>
       {subtitle ? <p className={styles.sectionSubtitle}>{subtitle}</p> : null}
+    </div>
+  );
+}
+
+// Two offset SVG wave layers drifting left/right at different speeds — the
+// translation is animated, not the path shape, so it's a cheap GPU transform
+// rather than a per-frame path recalculation.
+function WaveDivider() {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <div className={styles.waveDivider} aria-hidden="true">
+      <motion.svg
+        className={styles.waveLayerBack}
+        viewBox="0 0 1440 140"
+        preserveAspectRatio="none"
+        animate={shouldReduceMotion ? undefined : { x: ["3%", "-3%", "3%"] }}
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <path
+          d="M0 88 C220 40 460 132 720 84 C980 36 1220 118 1440 70 L1440 140 L0 140 Z"
+          fill="none"
+          stroke="var(--rm-gold)"
+          strokeOpacity="0.3"
+          strokeWidth="2"
+        />
+      </motion.svg>
+
+      <motion.svg
+        className={styles.waveLayerFront}
+        viewBox="0 0 1440 140"
+        preserveAspectRatio="none"
+        animate={shouldReduceMotion ? undefined : { x: ["-3%", "3%", "-3%"] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <defs>
+          <linearGradient id="landingWaveGlow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--rm-amber)" stopOpacity="0" />
+            <stop offset="50%" stopColor="var(--rm-gold)" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="var(--rm-amber)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 72 C180 18 360 122 540 70 C720 18 900 110 1080 70 C1260 32 1350 56 1440 34 L1440 140 L0 140 Z"
+          fill="var(--rm-bg)"
+        />
+        <path
+          d="M0 72 C180 18 360 122 540 70 C720 18 900 110 1080 70 C1260 32 1350 56 1440 34"
+          fill="none"
+          stroke="url(#landingWaveGlow)"
+          strokeWidth="2.5"
+        />
+      </motion.svg>
     </div>
   );
 }
@@ -464,15 +534,15 @@ export default function RicoMatrixLandingPage() {
         <section className={`${styles.section} ${styles.heroSection}`}>
           <div className={styles.container}>
             <div className={styles.heroGrid}>
-              <motion.div initial="hidden" animate="visible" variants={revealMotion} className={styles.heroCopy}>
-                <div className={styles.badgeRow}>
+              <div className={styles.heroCopy}>
+                <motion.div {...heroChild(0, shouldReduceMotion)} className={styles.badgeRow}>
                   <span className={styles.liveBadge}>{t("launchInfo.launching")}</span>
-                </div>
-                <div className={styles.glitchTag} aria-label="Read Earn Own">
+                </motion.div>
+                <motion.div {...heroChild(1, shouldReduceMotion)} className={styles.glitchTag} aria-label="Read Earn Own">
                   <span>READ • EARN • OWN</span>
-                </div>
-                <h1 className={styles.heroTitle}>{t("title")}</h1>
-                <p className={styles.heroDynamicLine}>
+                </motion.div>
+                <motion.h1 {...heroChild(2, shouldReduceMotion)} className={styles.heroTitle}>{t("title")}</motion.h1>
+                <motion.p {...heroChild(3, shouldReduceMotion)} className={styles.heroDynamicLine}>
                   {t("heroTyping.prefix")} {" "}
                   <AnimatePresence mode="wait">
                     <motion.span
@@ -487,17 +557,17 @@ export default function RicoMatrixLandingPage() {
                     </motion.span>
                   </AnimatePresence>
                   {" "}{t("heroTyping.suffix")}
-                </p>
-                <p className={styles.heroSubtitle}>{t("subtitle")}</p>
+                </motion.p>
+                <motion.p {...heroChild(4, shouldReduceMotion)} className={styles.heroSubtitle}>{t("subtitle")}</motion.p>
 
-                <div className={styles.heroMetaPills}>
+                <motion.div {...heroChild(5, shouldReduceMotion)} className={styles.heroMetaPills}>
                   <span className={styles.heroMiniPill}>{t("launchInfo.badges.decentralized")}</span>
                   <span className={styles.heroMiniPill}>{t("launchInfo.badges.omnichain")}</span>
                   <span className={styles.heroMiniPill}>{t("launchInfo.badges.earnings")}</span>
                   <span className={styles.heroMiniPill}>{t("launchInfo.badges.royalty")}</span>
-                </div>
+                </motion.div>
 
-                <div className={styles.heroCtas}>
+                <motion.div {...heroChild(6, shouldReduceMotion)} className={styles.heroCtas}>
                   <MemoizedMobileWalletConnector
                     className={styles.heroWalletSlot}
                     buttonClassName={styles.heroWalletSkin}
@@ -507,7 +577,7 @@ export default function RicoMatrixLandingPage() {
                   <a href="#ecosystem" className={styles.secondaryCta}>
                     {t("exploreEcosystem")}
                   </a>
-                </div>
+                </motion.div>
 
                 {/* <div className={styles.heroChipRow}>
                   {heroChips.map((chip) => (
@@ -517,7 +587,7 @@ export default function RicoMatrixLandingPage() {
                     </div>
                   ))}
                 </div> */}
-              </motion.div>
+              </div>
 
               <motion.div initial="hidden" animate="visible" variants={revealMotion} className={styles.heroVisual}>
                 <div className={styles.heroVisualShell}>
@@ -546,6 +616,8 @@ export default function RicoMatrixLandingPage() {
             </div>
           </div>
         </section>
+
+        <WaveDivider />
 
         <section className={styles.counterBarSection}>
           <div className={styles.containerWide}>
