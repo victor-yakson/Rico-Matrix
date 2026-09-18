@@ -154,6 +154,26 @@
         }
       }
     },
+    "tutorials": {
+      "kicker": "Pour commencer",
+      "title": "Apprenez à vous inscrire et à utiliser RICO MATRIX",
+      "subtitle": "Guides vidéo courts, étape par étape — de l’inscription à la matrice jusqu’à l’activation et l’achat groupé de chapitres.",
+      "watchLabel": "Regarder sur YouTube",
+      "videos": [
+        {
+          "title": "Rejoindre la Matrice",
+          "description": "Comment connecter votre portefeuille et vous inscrire pour activer l’accès à votre premier chapitre."
+        },
+        {
+          "title": "Activer un chapitre unique",
+          "description": "Comment acheter et activer un chapitre dans la piste matrice X3 ou X6 pour débloquer le niveau de gain suivant."
+        },
+        {
+          "title": "Achat groupé de chapitres",
+          "description": "Comment acheter plusieurs chapitres à la fois pour progresser plus vite et augmenter votre potentiel de gains."
+        }
+      ]
+    },
     "videos": {
       "kicker": "Guides d’apprentissage",
       "title": "Regardez ces 3 guides rapides avant de vous inscrire.",
@@ -542,7 +562,8 @@
       "matrix": "Matrix",
       "whitepaper": "Whitepaper",
       "voting": "Vote",
-      "rewards": "Récompenses"
+      "rewards": "Récompenses",
+      "migrate": "Migration"
     },
     "socials": {
       "followUs": "Suivez-nous",

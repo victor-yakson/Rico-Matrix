@@ -1106,7 +1106,8 @@ margin-top: 1.2rem;
 .mapStatCard,
 .stakingCard,
 .utilityCard,
-.pyramidCard {
+.pyramidCard,
+.tutorialCard {
   position: relative;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1325,6 +1326,119 @@ margin-top: 1.2rem;
   position: relative;
   z-index: 1;
   padding: 1.4rem;
+}
+
+.tutorialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.tutorialCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tutorialThumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 300px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(4, 8, 14, 0.86);
+}
+
+.tutorialThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tutorialCard:hover .tutorialThumb img {
+  transform: scale(1.05);
+}
+
+.tutorialPlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.05), rgba(5, 7, 13, 0.35));
+}
+
+.tutorialPlay span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(5, 7, 13, 0.55);
+  border: 1px solid rgba(241, 210, 133, 0.4);
+  color: var(--rm-gold);
+  backdrop-filter: blur(4px);
+  transition: transform 0.28s ease, background 0.28s ease;
+}
+
+.tutorialCard:hover .tutorialPlay span {
+  transform: scale(1.08);
+  background: rgba(241, 210, 133, 0.24);
+}
+
+.tutorialMeta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.tutorialStep {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 999px;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 0.78rem;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.4), rgba(241, 210, 133, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tutorialCard h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: white;
+}
+
+.tutorialCard p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--rm-text-soft);
+}
+
+.tutorialWatch {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rm-gold);
+}
+
+.tutorialCard:hover .tutorialWatch {
+  color: var(--rm-gold-strong);
 }
 
 .matrixPanel {
@@ -1960,7 +2074,8 @@ margin-top: 1.2rem;
   .stakingColumns,
   .utilityRibbon,
   .airdropTrack,
-  .stepsTrack {
+  .stepsTrack,
+  .tutorialGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2039,7 +2154,8 @@ margin-top: 1.2rem;
   .stepsTrack,
   .airdropTrack,
   .stakingColumns,
-  .pyramidGrid {
+  .pyramidGrid,
+  .tutorialGrid {
     grid-template-columns: 1fr;
   }
 

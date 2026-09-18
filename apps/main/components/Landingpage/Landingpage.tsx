@@ -331,6 +331,17 @@ export default function RicoMatrixLandingPage() {
     [t]
   );
 
+  // YouTube Shorts IDs are static (not user-facing copy), only the labels
+  // are translated.
+  const tutorialVideos = useMemo(
+    () => [
+      { id: "hx40ES2IyoE", title: t("tutorials.videos.0.title"), description: t("tutorials.videos.0.description") },
+      { id: "0z-COgK37ak", title: t("tutorials.videos.1.title"), description: t("tutorials.videos.1.description") },
+      { id: "ODy9463TFjw", title: t("tutorials.videos.2.title"), description: t("tutorials.videos.2.description") },
+    ],
+    [t]
+  );
+
   const skillsPoints = useMemo(
     () => [t("skills.points.0"), t("skills.points.1"), t("skills.points.2"), t("skills.points.3"), t("skills.points.4")],
     [t]
@@ -732,6 +743,47 @@ export default function RicoMatrixLandingPage() {
                   <h3>{t(`howItWorks.steps.${key}.title`)}</h3>
                   <p>{t(`howItWorks.steps.${key}.description`)}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </motion.section>
+
+        <motion.section id="tutorials" className={styles.section} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={revealMotion}>
+          <div className={styles.container}>
+            <SectionHeading kicker={t("tutorials.kicker")} title={t("tutorials.title")} subtitle={t("tutorials.subtitle")} />
+            <div className={styles.tutorialGrid}>
+              {tutorialVideos.map((video, index) => (
+                <a
+                  key={video.id}
+                  href={`https://youtube.com/shorts/${video.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.tutorialCard}
+                >
+                  <div className={styles.tutorialThumb}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
+                      alt={video.title}
+                      loading="lazy"
+                    />
+                    <div className={styles.tutorialPlay} aria-hidden="true">
+                      <span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div className={styles.tutorialMeta}>
+                    <span className={styles.tutorialStep}>{index + 1}</span>
+                    <div>
+                      <h3>{video.title}</h3>
+                      <p>{video.description}</p>
+                    </div>
+                  </div>
+                  <span className={styles.tutorialWatch}>{t("tutorials.watchLabel")}</span>
+                </a>
               ))}
             </div>
           </div>

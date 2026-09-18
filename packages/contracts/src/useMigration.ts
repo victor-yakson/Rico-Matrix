@@ -1,0 +1,616 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { formatUnits } from "viem";
+import { useAccount, usePublicClient, useReadContracts, useWriteContract } from "wagmi";
+
+import {
+  IS_MIGRATION_LIVE,
+  IS_STAKE_MIGRATION_LIVE,
+  RICO_STAKING_CONTRACT_ADDRESS,
+  RICO_STAKING_V2_ADDRESS,
+  STAKING_MIGRATOR_ADDRESS,
+  TOKEN_CONTRACT_ADDRESS,
+  TOKEN_MIGRATOR_ADDRESS,
+  RICO_TOKEN_V2_ADDRESS,
+  RICO_STAKING_ABI,
+  USDT_ABI,
+} from "./constants";
+import {
+  RICO_STAKING_V2_ABI,
+  STAKING_MIGRATOR_ABI,
+  TOKEN_MIGRATOR_ABI,
+} from "./upgradeAbi";
+
+// The migrators are BSC-only. Both apps read them through this chain id
+// explicitly rather than through the connected chain, so a user sitting on
+// Polygon still sees their real migration status instead of zeroes.
+const HUB_CHAIN_ID = 56;
+const ZERO = BigInt(0);
+
+export type LegacyStakePosition = {
+  index: number;
+  amount: bigint;
+  startTime: number;
+  duration: number;
+  apyBps: number;
+  /** Unix seconds at which the lock matures. */
+  endsAt: number;
+  /** Still locked, so the legacy contract will charge its exit penalty. */
+  locked: boolean;
+};
+
+export type MigrationStatus = {
+  /** Contracts are deployed and the address env vars are set. */
+  live: boolean;
+  stakeLive: boolean;
+
+  /** Window state. */
+  isOpen: boolean;
+  /** Unix seconds the migration window opened. */
+  startedAt: number;
+  deadline: number;
+  secondsLeft: number;
+
+  /** Token swap. */
+  legacyBalance: bigint;
+  legacyAllowance: bigint;
+  newTokenBalance: bigint;
+  amountIfAll: bigint;
+  alreadyMigrated: bigint;
+  needsApproval: boolean;
+  hasTokensToMigrate: boolean;
+
+  /** Stake migration. */
+  legacyPositions: LegacyStakePosition[];
+  legacyStakeTotal: bigint;
+  legacyKarma: bigint;
+  snapshotTaken: boolean;
+  stakeMigrated: boolean;
+  newStakeTotal: bigint;
+  compensationPool: bigint;
+  compensationEnabled: boolean;
+  /** Legacy RICO the staking migrator may pull — gates its Approve step. */
+  stakeAllowance: bigint;
+
+  /**
+   * Which step the user is on. Drives both the staking app's stepper and the
+   * main app's "what do I still need to do" summary, so the two never
+   * disagree about a user's position in the flow.
+   */
+  stakeStep: "none" | "snapshot" | "unstake" | "migrate" | "done";
+
+  /** Anything at all left for this wallet to do. */
+  hasWorkToDo: boolean;
+
+  refetch: () => Promise<unknown>;
+  isLoading: boolean;
+};
+
+const EMPTY: Omit<MigrationStatus, "refetch" | "isLoading"> = {
+  live: false,
+  stakeLive: false,
+  isOpen: false,
+  startedAt: 0,
+  deadline: 0,
+  secondsLeft: 0,
+  legacyBalance: ZERO,
+  legacyAllowance: ZERO,
+  newTokenBalance: ZERO,
+  amountIfAll: ZERO,
+  alreadyMigrated: ZERO,
+  needsApproval: false,
+  hasTokensToMigrate: false,
+  legacyPositions: [],
+  legacyStakeTotal: ZERO,
+  legacyKarma: ZERO,
+  snapshotTaken: false,
+  stakeMigrated: false,
+  newStakeTotal: ZERO,
+  compensationPool: ZERO,
+  compensationEnabled: false,
+  stakeAllowance: ZERO,
+  stakeStep: "none",
+  hasWorkToDo: false,
+};
+
+type PreviewTuple = readonly [bigint, bigint, bigint, bigint, bigint, boolean];
+type SnapshotPositionTuple = {
+  amount: bigint;
+  startTime: bigint;
+  duration: bigint;
+  apyBps: bigint;
+};
+type SnapshotTuple = readonly [
+  boolean, // taken
+  boolean, // migrated
+  bigint, // takenAt
+  bigint, // totalAmount
+  bigint, // karma
+  readonly SnapshotPositionTuple[],
+];
+
+/**
+ * One read of everything the migration flow needs, for one wallet.
+ *
+ * Deliberately read-only and shared: the staking app owns the write path, and
+ * the main app only surfaces status and routes users over. Both call this so
+ * the numbers on either side of that hand-off always match.
+ */
+export const useMigrationStatus = (): MigrationStatus => {
+  const { address } = useAccount();
+
+  const tokenMigrator = {
+    address: TOKEN_MIGRATOR_ADDRESS,
+    abi: TOKEN_MIGRATOR_ABI,
+    chainId: HUB_CHAIN_ID,
+  } as const;
+
+  const stakingMigrator = {
+    address: STAKING_MIGRATOR_ADDRESS,
+    abi: STAKING_MIGRATOR_ABI,
+    chainId: HUB_CHAIN_ID,
+  } as const;
+
+  const enabled = IS_MIGRATION_LIVE && Boolean(address);
+
+  const { data, refetch, isLoading } = useReadContracts({
+    contracts: enabled
+      ? [
+          { ...tokenMigrator, functionName: "previewFor", args: [address!] },
+          { ...tokenMigrator, functionName: "deadline" },
+          { ...tokenMigrator, functionName: "isOpen" },
+          {
+            address: RICO_TOKEN_V2_ADDRESS,
+            abi: USDT_ABI,
+            chainId: HUB_CHAIN_ID,
+            functionName: "balanceOf",
+            args: [address!],
+          },
+          // The stake reads are appended unconditionally so the result indices
+          // stay fixed; they simply resolve to undefined while the stake
+          // migrator is unset.
+          {
+            ...stakingMigrator,
+            functionName: "previewLegacyPositions",
+            args: [address!],
+          },
+          { ...stakingMigrator, functionName: "getSnapshot", args: [address!] },
+          { ...stakingMigrator, functionName: "compensationPool" },
+          { ...stakingMigrator, functionName: "compensationEnabled" },
+          {
+            address: RICO_STAKING_V2_ADDRESS,
+            abi: RICO_STAKING_V2_ABI,
+            chainId: HUB_CHAIN_ID,
+            functionName: "totalStakedBy",
+            args: [address!],
+          },
+          { ...tokenMigrator, functionName: "startedAt" },
+          {
+            address: TOKEN_CONTRACT_ADDRESS,
+            abi: USDT_ABI,
+            chainId: HUB_CHAIN_ID,
+            functionName: "allowance",
+            args: [address!, STAKING_MIGRATOR_ADDRESS],
+          },
+        ]
+      : [],
+    query: { enabled, refetchInterval: 30_000 },
+  });
+
+  return useMemo(() => {
+    const wrap = (extra: Partial<MigrationStatus>) => ({
+      ...EMPTY,
+      live: IS_MIGRATION_LIVE,
+      stakeLive: IS_STAKE_MIGRATION_LIVE,
+      refetch,
+      isLoading,
+      ...extra,
+    });
+
+    if (!enabled || !data) return wrap({});
+
+    const results = data as ReadonlyArray<{ result?: unknown; status: string }>;
+    const at = <T,>(i: number) => results[i]?.result as T | undefined;
+
+    const preview = at<PreviewTuple>(0);
+    const deadlineRaw = at<bigint>(1);
+    const isOpen = Boolean(at<boolean>(2));
+    const newTokenBalance = at<bigint>(3) ?? ZERO;
+
+    const legacyBalance = preview?.[0] ?? ZERO;
+    const legacyAllowance = preview?.[1] ?? ZERO;
+    const amountIfAll = preview?.[2] ?? ZERO;
+    const alreadyMigrated = preview?.[3] ?? ZERO;
+    const secondsLeft = Number(preview?.[4] ?? ZERO);
+
+    // --- stake side ---
+    const legacyPreview = at<
+      readonly [readonly SnapshotPositionTuple[], bigint, bigint]
+    >(4);
+    const snapshot = at<SnapshotTuple>(5);
+
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    const legacyPositions: LegacyStakePosition[] = (legacyPreview?.[0] ?? []).map(
+      (p, index) => {
+        const startTime = Number(p.startTime);
+        const duration = Number(p.duration);
+        const endsAt = startTime + duration;
+        return {
+          index,
+          amount: p.amount,
+          startTime,
+          duration,
+          apyBps: Number(p.apyBps),
+          endsAt,
+          locked: nowSeconds < endsAt,
+        };
+      },
+    );
+
+    const snapshotTaken = Boolean(snapshot?.[0]);
+    const stakeMigrated = Boolean(snapshot?.[1]);
+    const legacyStakeTotal = snapshotTaken
+      ? (snapshot?.[3] ?? ZERO)
+      : (legacyPreview?.[1] ?? ZERO);
+
+    // The legacy contract zeroes a position on unstake, so once a snapshot is
+    // taken an empty live list is the signal that the user has completed the
+    // unstake leg — not that they never had a stake.
+    const stakeStep: MigrationStatus["stakeStep"] = !IS_STAKE_MIGRATION_LIVE
+      ? "none"
+      : stakeMigrated
+        ? "done"
+        : !snapshotTaken
+          ? legacyPositions.length > 0
+            ? "snapshot"
+            : "none"
+          : legacyPositions.length > 0
+            ? "unstake"
+            : "migrate";
+
+    const hasTokensToMigrate = legacyBalance > ZERO;
+
+    return wrap({
+      isOpen,
+      deadline: Number(deadlineRaw ?? ZERO),
+      secondsLeft,
+      legacyBalance,
+      legacyAllowance,
+      newTokenBalance,
+      amountIfAll,
+      alreadyMigrated,
+      needsApproval: legacyAllowance < legacyBalance,
+      hasTokensToMigrate,
+      legacyPositions,
+      legacyStakeTotal,
+      legacyKarma: legacyPreview?.[2] ?? ZERO,
+      snapshotTaken,
+      stakeMigrated,
+      newStakeTotal: at<bigint>(8) ?? ZERO,
+      compensationPool: at<bigint>(6) ?? ZERO,
+      compensationEnabled: Boolean(at<boolean>(7)),
+      startedAt: Number(at<bigint>(9) ?? ZERO),
+      stakeAllowance: at<bigint>(10) ?? ZERO,
+      stakeStep,
+      hasWorkToDo:
+        isOpen && (hasTokensToMigrate || (stakeStep !== "none" && stakeStep !== "done")),
+    });
+  }, [data, enabled, isLoading, refetch]);
+};
+
+/**
+ * The write half of the migration flow. Lives in the staking app only — the
+ * main app imports `useMigrationStatus` and links across rather than
+ * duplicating these calls, so there is exactly one place that can send a
+ * migration transaction.
+ */
+export const useMigrationActions = () => {
+  const { writeContractAsync } = useWriteContract();
+
+  const approveLegacyFor = useCallback(
+    (spender: `0x${string}`, amount: bigint) =>
+      writeContractAsync({
+        address: TOKEN_CONTRACT_ADDRESS,
+        abi: USDT_ABI,
+        chainId: HUB_CHAIN_ID,
+        functionName: "approve",
+        args: [spender, amount],
+      }),
+    [writeContractAsync],
+  );
+
+  return {
+    /** Approve the token migrator to pull `amount` of legacy RICO. */
+    approveTokenMigrator: (amount: bigint) =>
+      approveLegacyFor(TOKEN_MIGRATOR_ADDRESS, amount),
+
+    /** Approve the staking migrator to pull the unstaked legacy RICO. */
+    approveStakingMigrator: (amount: bigint) =>
+      approveLegacyFor(STAKING_MIGRATOR_ADDRESS, amount),
+
+    migrateTokens: (amount: bigint) =>
+      writeContractAsync({
+        address: TOKEN_MIGRATOR_ADDRESS,
+        abi: TOKEN_MIGRATOR_ABI,
+        chainId: HUB_CHAIN_ID,
+        functionName: "migrate",
+        args: [amount],
+      }),
+
+    migrateAllTokens: () =>
+      writeContractAsync({
+        address: TOKEN_MIGRATOR_ADDRESS,
+        abi: TOKEN_MIGRATOR_ABI,
+        chainId: HUB_CHAIN_ID,
+        functionName: "migrateAll",
+      }),
+
+    /** Step 1. Must run before the legacy unstake, which erases the records. */
+    snapshotStakes: () =>
+      writeContractAsync({
+        address: STAKING_MIGRATOR_ADDRESS,
+        abi: STAKING_MIGRATOR_ABI,
+        chainId: HUB_CHAIN_ID,
+        functionName: "snapshot",
+      }),
+
+    /** Step 2. Only the position's owner can withdraw it from the legacy contract. */
+    unstakeLegacy: (index: number) =>
+      writeContractAsync({
+        address: RICO_STAKING_CONTRACT_ADDRESS,
+        abi: RICO_STAKING_ABI,
+        chainId: HUB_CHAIN_ID,
+        functionName: "unstake",
+        args: [BigInt(index)],
+      }),
+
+    /** Step 3. Swaps and reopens the positions on their original terms. */
+    migrateStakes: (legacyAmount: bigint) =>
+      writeContractAsync({
+        address: STAKING_MIGRATOR_ADDRESS,
+        abi: STAKING_MIGRATOR_ABI,
+        chainId: HUB_CHAIN_ID,
+        functionName: "migrate",
+        args: [legacyAmount],
+      }),
+  };
+};
+
+
+// ===================================================================
+//                       MIGRATION PROMPT
+// ===================================================================
+
+/**
+ * How close the deadline is. The prompt re-opens each time a wallet crosses
+ * into a more urgent tier, rather than showing once and never again: missing
+ * the window is irreversible, and someone who dismissed it on day 1 deserves
+ * another warning at day 27.
+ */
+export type MigrationUrgency = "normal" | "urgent" | "final";
+
+const URGENT_AFTER = 7 * 24 * 60 * 60; // 7 days left
+const FINAL_AFTER = 48 * 60 * 60; // 48 hours left
+
+const TIER_RANK: Record<MigrationUrgency, number> = {
+  normal: 0,
+  urgent: 1,
+  final: 2,
+};
+
+const urgencyFor = (secondsLeft: number): MigrationUrgency => {
+  if (secondsLeft <= FINAL_AFTER) return "final";
+  if (secondsLeft <= URGENT_AFTER) return "urgent";
+  return "normal";
+};
+
+const storageKey = (address: string) => `rico_migration_prompt_${address}`;
+
+/**
+ * localStorage throws outright in some privacy modes, so every access is
+ * wrapped. A failure means "not seen", which errs toward showing the notice —
+ * the right way to fail for a deadline the user cannot miss twice.
+ */
+const readSeenTier = (address: string): MigrationUrgency | null => {
+  try {
+    const raw = window.localStorage.getItem(storageKey(address));
+    if (!raw) return null;
+    return raw in TIER_RANK ? (raw as MigrationUrgency) : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeSeenTier = (address: string, tier: MigrationUrgency) => {
+  try {
+    window.localStorage.setItem(storageKey(address), tier);
+  } catch {
+    // Nothing to do — the notice simply shows again next visit.
+  }
+};
+
+export type MigrationPrompt = {
+  open: boolean;
+  urgency: MigrationUrgency;
+  status: MigrationStatus;
+  /** Dismiss, and do not show this tier again for this wallet. */
+  dismiss: () => void;
+  /** Close for now; it may reappear on the next visit. */
+  close: () => void;
+};
+
+/**
+ * Decides whether to show the migration notice for the connected wallet.
+ *
+ * Opens only when there is genuinely something to do — contracts deployed,
+ * window open, and this wallet holds legacy tokens or has an unmigrated stake.
+ * Both apps use this so the notice appears and disappears in lockstep.
+ */
+export const useMigrationPrompt = (): MigrationPrompt => {
+  const { address } = useAccount();
+  const status = useMigrationStatus();
+  const [open, setOpen] = useState(false);
+
+  const urgency = urgencyFor(status.secondsLeft);
+  const shouldPrompt =
+    status.live && status.isOpen && status.hasWorkToDo && Boolean(address);
+
+  useEffect(() => {
+    if (!shouldPrompt || !address) {
+      setOpen(false);
+      return;
+    }
+
+    // Show when never seen, or when the deadline has escalated since the
+    // last dismissal.
+    const seen = readSeenTier(address);
+    if (seen === null || TIER_RANK[urgency] > TIER_RANK[seen]) {
+      setOpen(true);
+    }
+  }, [address, shouldPrompt, urgency]);
+
+  const dismiss = useCallback(() => {
+    setOpen(false);
+    if (address) writeSeenTier(address, urgency);
+  }, [address, urgency]);
+
+  const close = useCallback(() => setOpen(false), []);
+
+  return { open: open && shouldPrompt, urgency, status, dismiss, close };
+};
+
+// ===================================================================
+//              WHAT WILL MIGRATE — before the migrators exist
+// ===================================================================
+
+export type LegacyHoldings = {
+  loading: boolean;
+  balance: bigint;
+  positions: LegacyStakePosition[];
+  stakedTotal: bigint;
+  karma: bigint;
+};
+
+/**
+ * A wallet's old RICO balance and active positions on the old staking
+ * contract, read directly — no migrator needed. Lets the migrate pages show
+ * what will carry across before the migration contracts are deployed.
+ */
+export const useLegacyHoldings = (enabled = true): LegacyHoldings => {
+  const { address } = useAccount();
+  const client = usePublicClient({ chainId: HUB_CHAIN_ID });
+  const on = enabled && Boolean(address);
+
+  const { data } = useReadContracts({
+    contracts: on
+      ? [
+          {
+            address: TOKEN_CONTRACT_ADDRESS,
+            abi: USDT_ABI,
+            chainId: HUB_CHAIN_ID,
+            functionName: "balanceOf",
+            args: [address!],
+          },
+          {
+            address: RICO_STAKING_CONTRACT_ADDRESS,
+            abi: RICO_STAKING_ABI,
+            chainId: HUB_CHAIN_ID,
+            functionName: "userKarma",
+            args: [address!],
+          },
+        ]
+      : [],
+    query: { enabled: on, refetchInterval: 60_000 },
+  });
+
+  const [scan, setScan] = useState<{ owner: string; list: LegacyStakePosition[] } | null>(null);
+
+  useEffect(() => {
+    if (!on || !client || !address) return;
+    let cancelled = false;
+    (async () => {
+      const list: LegacyStakePosition[] = [];
+      const now = Math.floor(Date.now() / 1000);
+      let misses = 0;
+      // Public array getter with no length: probe until reads stop.
+      for (let index = 0; index < 24 && misses < 3; index += 1) {
+        try {
+          const raw = (await client.readContract({
+            address: RICO_STAKING_CONTRACT_ADDRESS,
+            abi: RICO_STAKING_ABI,
+            functionName: "userStakes",
+            args: [address, BigInt(index)],
+          })) as readonly [bigint, bigint, bigint, bigint, bigint, bigint, boolean];
+          if (raw[0] === ZERO && raw[1] === ZERO) {
+            misses += 1;
+            continue;
+          }
+          misses = 0;
+          if (!raw[6] || raw[0] === ZERO) continue;
+          const startTime = Number(raw[1]);
+          const duration = Number(raw[2]);
+          list.push({
+            index,
+            amount: raw[0],
+            startTime,
+            duration,
+            // Stored as a whole percent on the old contract.
+            apyBps: Number(raw[3]) * 100,
+            endsAt: startTime + duration,
+            locked: now < startTime + duration,
+          });
+        } catch {
+          misses += 1;
+        }
+      }
+      if (!cancelled) setScan({ owner: address, list });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [on, client, address]);
+
+  const r = (data ?? []) as ReadonlyArray<{ result?: unknown }>;
+  const positions = scan && scan.owner === address ? scan.list : [];
+
+  return {
+    loading: on && (!scan || scan.owner !== address),
+    balance: (r[0]?.result as bigint | undefined) ?? ZERO,
+    karma: (r[1]?.result as bigint | undefined) ?? ZERO,
+    positions,
+    stakedTotal: positions.reduce((sum, p) => sum + p.amount, ZERO),
+  };
+};
+
+/** Shared formatter so both apps render migration amounts identically. */
+export const formatRico = (value?: bigint, fractionDigits = 2) => {
+  if (typeof value !== "bigint") return "0";
+  const parsed = Number(formatUnits(value, 18));
+  if (!Number.isFinite(parsed)) return "0";
+  return parsed.toLocaleString(undefined, {
+    maximumFractionDigits: fractionDigits,
+  });
+};
+
+/**
+ * 18-decimal amount as a plain number, for components like StatTile that
+ * animate a numeric value. Precision past a float is irrelevant for display
+ * and this keeps callers from round-tripping through a formatted string.
+ */
+export const ricoToNumber = (value?: bigint) => {
+  if (typeof value !== "bigint") return 0;
+  const parsed = Number(formatUnits(value, 18));
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+/** "12d 4h" / "3h 20m" / "closed" — used by every countdown in both apps. */
+export const formatCountdown = (seconds: number) => {
+  if (seconds <= 0) return "closed";
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  if (days > 0) return `${days}d ${hours}h`;
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  return `${minutes}m`;
+};

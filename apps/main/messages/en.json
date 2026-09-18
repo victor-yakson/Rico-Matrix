@@ -154,6 +154,26 @@
         }
       }
     },
+    "tutorials": {
+      "kicker": "Get Started",
+      "title": "Learn how to register and use RICO MATRIX",
+      "subtitle": "Short, step-by-step video guides — from joining the matrix to activating and batch-buying chapters.",
+      "watchLabel": "Watch on YouTube",
+      "videos": [
+        {
+          "title": "Join the Matrix",
+          "description": "How to connect your wallet and register to activate your first chapter access."
+        },
+        {
+          "title": "Activate a Single Chapter",
+          "description": "How to purchase and activate a single chapter in the X3 or X6 matrix track to unlock the next earning level."
+        },
+        {
+          "title": "Batch-Buy Chapters",
+          "description": "How to buy multiple chapters at once to move up faster and grow your earning potential."
+        }
+      ]
+    },
     "videos": {
       "kicker": "Learning Guides",
       "title": "Watch these 3 quick guides before you enroll.",
@@ -542,7 +562,8 @@
       "matrix": "Matrix",
       "whitepaper": "Whitepaper",
       "voting": "Voting",
-      "rewards": "Rewards"
+      "rewards": "Rewards",
+      "migrate": "Migrate"
     },
     "socials": {
       "followUs": "Follow Us",

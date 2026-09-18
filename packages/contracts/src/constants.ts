@@ -91,6 +91,10 @@ export const IS_STAKE_MIGRATION_LIVE =
   isDeployed(STAKING_MIGRATOR_ADDRESS) &&
   isDeployed(RICO_STAKING_V2_ADDRESS);
 
+/// True once the new staking contract is live. While false the staking app
+/// keeps rendering the legacy staking dashboard.
+export const IS_STAKING_V2_LIVE = isDeployed(RICO_STAKING_V2_ADDRESS);
+
 /// True once the reward rewrite is live. While false the rewards page keeps
 /// rendering the legacy giveaway engine.
 export const IS_REWARD_V2_LIVE = isDeployed(RICO_REWARD_ENGINE_V2_ADDRESS);
