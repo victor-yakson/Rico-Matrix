@@ -6,18 +6,13 @@ import {
   MicroLabel,
   PanelBand,
   PanelCard,
-  PanelChip,
   PanelDetails,
   PanelEmpty,
-  PanelHeader,
-  PanelHeading,
   PanelNotice,
   PanelPageHeading,
   PanelRow,
   PanelTabs,
-  PanelTarget,
   PanelTile,
-  PanelTrack,
   SplitActions,
   TrophyIcon,
   cx,
@@ -228,112 +223,117 @@ const CashbackCard = ({
 
   return (
     <PanelCard>
-      <PanelHeader
-        title={
-          <>
-            CASH<span className="text-[#e8b64c]">·</span>BACK
-          </>
-        }
-        subtitle={`${rate}% of volume · ${globalStats.active ? "live" : "paused"}`}
-        tag="HUB"
-        accent="Read straight from your Hub activity"
-        chips={
-          <>
-            <PanelChip tone="green">{rate}%</PanelChip>
-            <PanelChip tone="dark">BSC</PanelChip>
-          </>
-        }
-      />
+      {/* A rewards statement, not a position card: what you earned, then the
+          activity it came from, in plain reading order. */}
+      <div className="px-4 pt-5 pb-4 sm:px-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="!font-mono text-[15px] font-bold tracking-tight text-white">Your cashback</h2>
+          <span
+            className={cx(
+              "!font-mono text-[11px] font-medium",
+              globalStats.active ? "text-[#4fd1a1]" : "text-[#e8b64c]",
+            )}
+          >
+            {globalStats.active ? "Campaign live" : "Campaign paused"}
+          </span>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="!font-mono text-[34px] font-bold leading-none tabular-nums text-[#4fd1a1]">
+            {compact(num(breakdown.pendingRico))}
+          </span>
+          <span className="!font-mono text-[13px] font-bold text-[#4fd1a1]/80">RICO</span>
+          <span className="text-[13px] text-[#8b8f98]">earned and owed to you</span>
+        </div>
+
+        <p className="mt-2 text-[12.5px] leading-relaxed text-[#8b8f98]">
+          {rate}% of the <span className="font-mono text-white/85">{usd(total)}</span> of activity RicoMatrix has
+          recorded for your wallet. Nothing needs to be submitted on your behalf — it is read from the Hub directly.
+        </p>
+      </div>
 
       <PanelBand>
-        <div className="grid grid-cols-[1fr_auto_1.2fr] gap-3">
-          <div className="min-w-0">
-            <MicroLabel>Volume</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[15px] font-bold tabular-nums text-white">{usd(total)}</div>
-          </div>
-          <div className="text-center">
-            <MicroLabel>Rate</MicroLabel>
-            <div className="mt-1 font-mono text-[15px] font-bold text-white">{rate}%</div>
-          </div>
-          <div className="min-w-0 text-right">
-            <MicroLabel>Earned</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[17px] font-bold tabular-nums text-[#4fd1a1]">
-              +{compact(num(breakdown.pendingRico))}
-            </div>
-            <div className="font-mono text-[10.5px] text-[#4fd1a1]/80">RICO owed</div>
-          </div>
-        </div>
-      </PanelBand>
-
-      <PanelBand className="!pt-0 border-t-0">
-        <div className="grid grid-cols-2 gap-2 @lg:grid-cols-4">
-          <PanelTile label="Chapter spend" value={usd(breakdown.personalSpendUSD)} />
-          <PanelTile label="Matrix" value={usd(breakdown.matrixEarnedUSD)} />
-          <PanelTile label="Recovered" value={usd(breakdown.backfilledUSD)} />
-          <PanelTile
-            label="Not settled"
-            value={usd(unsynced)}
-            tone={hasUnsyncedVolume ? "gold" : "default"}
-          />
-        </div>
+        <MicroLabel className="mb-3">Where this came from</MicroLabel>
+        <PanelRow label="Chapter purchases" value={usd(breakdown.personalSpendUSD)} />
+        <PanelRow label="Matrix earnings" value={usd(breakdown.matrixEarnedUSD)} />
+        {num(breakdown.backfilledUSD) > 0 && (
+          <PanelRow label="Recovered from the old contract" value={usd(breakdown.backfilledUSD)} />
+        )}
+        <PanelRow
+          label="Not yet settled"
+          value={
+            <span className={hasUnsyncedVolume ? "text-[#e8b64c]" : undefined}>{usd(unsynced)}</span>
+          }
+        />
       </PanelBand>
 
       {throne && (
         <PanelBand>
-          <PanelHeading
-            left="Game of Thrones"
-            right={`Next at ${usd(throne.nextAt, 0)}`}
-            tone="gold"
-          />
-          <PanelTrack
-            progress={throne.progress}
-            marker={throne.progress > 0 && throne.progress < 1 ? Math.max(0.06, throne.progress) : null}
-            nodes={[
-              { label: throne.lo > 0 ? `T${throne.nums[0] - 1}` : "$0", at: 0, tone: throne.lo > 0 ? "done" : "start" },
-              ...throne.nums.map((n) => ({
-                label: `T${n}`,
-                at: throne.pos(throne.at(n)),
-                tone: throne.statusOf(n).tone,
-                title: `Throne ${n} at ${usd(throne.at(n), 0)}`,
-              })),
-            ]}
-          />
-          <div className="mt-3 flex items-center justify-between font-mono text-[12.5px] text-[#9aa0a9]">
-            <span>
-              THRONE {throne.crossed} · {Math.floor(throne.share * 100)}% to next
-            </span>
-            <span>{usd(throne.toNext, 0)} to go</span>
+          <div className="flex items-center gap-2">
+            <CrownIcon className="!h-4 !w-4 text-[#e8b64c]" />
+            <h3 className="!font-mono text-[13px] font-bold text-white">Game of Thrones</h3>
+          </div>
+          <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#8b8f98]">
+            Every {usd(step, 0)} of activity earns you a throne worth{" "}
+            <span className="font-mono text-[#e8b64c]">{fmt(throneBonus, 0)} RICO</span>, on top of your cashback.
+            You have won <span className="font-mono text-white/85">{breakdown.thronesWon}</span> so far.
+          </p>
+
+          {/* One bar toward the next throne, rather than a milestone track. */}
+          <div className="mt-4">
+            <div className="flex items-baseline justify-between text-[12px]">
+              <span className="text-[#8b8f98]">Next throne at {usd(throne.nextAt, 0)}</span>
+              <span className="!font-mono text-[#e8b64c]">{usd(throne.toNext, 0)} to go</span>
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
+              <div
+                className="h-full rounded-full bg-[#e8b64c] transition-[width] duration-500"
+                style={{ width: `${Math.max(2, Math.min(100, throne.share * 100))}%` }}
+              />
+            </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <ul className="mt-4 space-y-px">
             {throne.nums.map((n) => {
               const st = throne.statusOf(n);
+              const won = st.tone === "done";
+              const ready = st.tone === "ready";
               return (
-                <PanelTarget
+                <li
                   key={n}
-                  title={`T${n}`}
-                  status={st.label}
-                  statusTone={st.tone === "done" ? "green" : st.tone === "ready" ? "gold" : st.tone === "active" ? "white" : "muted"}
-                  value={`+${compact(throneBonus)}`}
-                  valueTone={st.tone === "done" ? "dim" : "green"}
-                  helper={
-                    st.tone === "done"
-                      ? `Paid at ${usd(throne.at(n), 0)}`
-                      : st.tone === "ready"
-                        ? "Reached · sync it"
-                        : `At ${usd(throne.at(n), 0)} volume`
-                  }
-                />
+                  className="flex items-center justify-between gap-3 border-b border-white/[0.04] py-2.5 last:border-0"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <CrownIcon
+                      className={cx(
+                        "!h-3.5 !w-3.5 shrink-0",
+                        won ? "text-[#4fd1a1]" : ready ? "text-[#e8b64c]" : "text-white/20",
+                      )}
+                    />
+                    <div className="min-w-0">
+                      <div className="truncate text-[12.5px] text-white/90">Throne {n}</div>
+                      <div className="!font-mono text-[11px] whitespace-nowrap text-[#8b8f98]">
+                        at {usd(throne.at(n), 0)}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div
+                      className={cx(
+                        "!font-mono text-[12.5px] font-bold tabular-nums",
+                        won ? "text-[#4fd1a1]" : ready ? "text-[#e8b64c]" : "text-white/35",
+                      )}
+                    >
+                      +{compact(throneBonus)}
+                    </div>
+                    <div className="!font-mono text-[10.5px] text-[#8b8f98]">
+                      {won ? "Won" : ready ? "Reached — sync it" : "Locked"}
+                    </div>
+                  </div>
+                </li>
               );
             })}
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            <PanelChip tone="green" className="!text-[10.5px]">Cashback {rate}%</PanelChip>
-            <PanelChip tone="gold" className="!text-[10.5px]">+{compact(throneBonus)} / throne</PanelChip>
-            <PanelChip tone="muted" className="!text-[10.5px]">No relayer</PanelChip>
-            <PanelChip tone="dark" className="!text-[10.5px]">Claim anytime</PanelChip>
-          </div>
+          </ul>
         </PanelBand>
       )}
 
@@ -359,18 +359,17 @@ const CashbackCard = ({
       )}
 
       <PanelBand>
-        <div className="mb-3 flex items-center gap-2">
-          <CrownIcon className="!h-4 !w-4 text-[#e8b64c]" />
-          <span className="font-mono text-[12.5px] font-bold uppercase tracking-wide text-white/90">Payout</span>
-          <span className="rounded bg-[#2b2415] px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-[#e8b64c]">
-            {total > 0 ? Math.floor((credited / total) * 100) : 0}% settled
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <PanelTile label="Owed" value={compact(num(breakdown.pendingRico))} tone="gold" />
-          <PanelTile label="Ready" value={compact(num(breakdown.claimableNowRico))} tone="green" />
-          <PanelTile label="Claimed" value={compact(num(breakdown.claimedRico))} />
-        </div>
+        <MicroLabel className="mb-3">Payout</MicroLabel>
+        <PanelRow label="Earned and owed" value={`${compact(num(breakdown.pendingRico))} RICO`} />
+        <PanelRow
+          label="Ready to claim now"
+          value={
+            <span className={num(breakdown.claimableNowRico) > 0 ? "text-[#4fd1a1]" : undefined}>
+              {compact(num(breakdown.claimableNowRico))} RICO
+            </span>
+          }
+        />
+        <PanelRow label="Already claimed" value={`${compact(num(breakdown.claimedRico))} RICO`} />
       </PanelBand>
 
       <PanelDetails title="Reward details" open={detailsOpen} onToggle={() => setDetailsOpen((v) => !v)}>
@@ -451,29 +450,33 @@ const ThroneRoomCard = ({ address, globalStats, throneRewardRico, fetchThroneRec
 
   return (
     <PanelCard>
-      <PanelHeader
-        badge="GT"
-        title={
-          <>
-            THRONES
-          </>
-        }
-        subtitle="Global leaderboard"
-        tag={`${total || globalStats.throneCount} won`}
-        accent="Every milestone crossed, newest last"
-        chips={<PanelChip tone="gold">+{compact(num(throneRewardRico))}</PanelChip>}
-      />
+      <div className="px-4 pt-5 pb-4 sm:px-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="!font-mono text-[15px] font-bold tracking-tight text-white">Thrones won</h2>
+          <span className="!font-mono text-[11px] text-[#8b8f98]">
+            {total || globalStats.throneCount} across everyone
+          </span>
+        </div>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#8b8f98]">
+          Every milestone anyone has crossed, each paying{" "}
+          <span className="font-mono text-[#e8b64c]">{compact(num(throneRewardRico))} RICO</span>.
+        </p>
+      </div>
 
       <PanelBand>
-        <div className="grid grid-cols-3 gap-2">
-          <PanelTile label="Pool" value={compact(num(globalStats.poolBalanceRico))} sub="RICO" />
-          <PanelTile label="Claimed" value={compact(num(globalStats.totalClaimedRico))} tone="green" sub="RICO" />
-          <PanelTile label="Rewarded" value={usdCompact(globalStats.volumeCreditedUSD)} sub="volume" />
-        </div>
+        <MicroLabel className="mb-3">Reward pool</MicroLabel>
+        <PanelRow label="Available to pay out" value={`${compact(num(globalStats.poolBalanceRico))} RICO`} />
+        <PanelRow label="Claimed so far" value={`${compact(num(globalStats.totalClaimedRico))} RICO`} />
+        <PanelRow label="Activity rewarded" value={usdCompact(globalStats.volumeCreditedUSD)} />
       </PanelBand>
 
       <PanelBand>
-        <PanelHeading left="Recent thrones" right={`${records.length}/${total}`} tone="gold" />
+        <div className="mb-3 flex items-baseline justify-between">
+          <MicroLabel>Recent thrones</MicroLabel>
+          <span className="!font-mono text-[11px] text-[#8b8f98]">
+            {records.length}/{total}
+          </span>
+        </div>
         {records.length === 0 ? (
           <p className="py-8 text-center text-[13px] text-[#8b8f98]">
             {status === "loading" ? "Loading…" : "No thrones claimed yet."}
