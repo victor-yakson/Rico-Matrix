@@ -61,6 +61,28 @@ export type MigrationStatus = {
   needsApproval: boolean;
   hasTokensToMigrate: boolean;
 
+  /**
+   * New RICO the token migrator actually holds. It mints nothing — every swap
+   * is paid out of this reserve — so `migrate` reverts with
+   * InsufficientReserve when the reserve cannot cover it, however open the
+   * window is.
+   */
+  reserve: bigint;
+  /** The reserve covers this wallet's whole legacy balance. */
+  reserveCoversUser: boolean;
+  /** Reserve is empty: nobody can migrate at all right now. */
+  reserveEmpty: boolean;
+  /** Owner has paused the token migrator. */
+  migrationPaused: boolean;
+  /** Owner has paused the staking migrator. */
+  stakeMigrationPaused: boolean;
+  /**
+   * A token migration submitted right now would succeed. The UI gates its
+   * Migrate button on this rather than on `isOpen`, so a user is never handed
+   * a transaction that is certain to revert and burn their gas.
+   */
+  canMigrateTokens: boolean;
+
   /** Stake migration. */
   legacyPositions: LegacyStakePosition[];
   legacyStakeTotal: bigint;
@@ -101,6 +123,12 @@ const EMPTY: Omit<MigrationStatus, "refetch" | "isLoading"> = {
   alreadyMigrated: ZERO,
   needsApproval: false,
   hasTokensToMigrate: false,
+  reserve: ZERO,
+  reserveCoversUser: false,
+  reserveEmpty: true,
+  migrationPaused: false,
+  stakeMigrationPaused: false,
+  canMigrateTokens: false,
   legacyPositions: [],
   legacyStakeTotal: ZERO,
   legacyKarma: ZERO,
@@ -193,6 +221,10 @@ export const useMigrationStatus = (): MigrationStatus => {
             functionName: "allowance",
             args: [address!, STAKING_MIGRATOR_ADDRESS],
           },
+          // Appended last so the indices above stay put.
+          { ...tokenMigrator, functionName: "reserve" },
+          { ...tokenMigrator, functionName: "paused" },
+          { ...stakingMigrator, functionName: "paused" },
         ]
       : [],
     query: { enabled, refetchInterval: 30_000 },
@@ -271,7 +303,21 @@ export const useMigrationStatus = (): MigrationStatus => {
 
     const hasTokensToMigrate = legacyBalance > ZERO;
 
+    // The migrator is reserve-funded, so an open window is not enough: a swap
+    // only succeeds while the reserve can cover the amount being swapped.
+    const reserve = at<bigint>(11) ?? ZERO;
+    const migrationPaused = Boolean(at<boolean>(12));
+    const stakeMigrationPaused = Boolean(at<boolean>(13));
+    const reserveCoversUser = hasTokensToMigrate && reserve >= amountIfAll;
+
     return wrap({
+      reserve,
+      reserveCoversUser,
+      reserveEmpty: reserve === ZERO,
+      migrationPaused,
+      stakeMigrationPaused,
+      canMigrateTokens:
+        isOpen && !migrationPaused && hasTokensToMigrate && reserveCoversUser,
       isOpen,
       deadline: Number(deadlineRaw ?? ZERO),
       secondsLeft,

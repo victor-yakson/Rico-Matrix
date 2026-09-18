@@ -122,8 +122,13 @@ export const MigrationView = (props: MigrationViewProps) => {
       )}
       {!open && (
         <PanelNotice tone="red">
-          The migration window is closed{status.isOpen ? "" : " or the swap reserve cannot currently cover your balance"}.
-          Legacy RICO can no longer be swapped here.
+          The migration window has closed. Legacy RICO can no longer be swapped here.
+        </PanelNotice>
+      )}
+      {open && status.reserveEmpty && (
+        <PanelNotice tone="red">
+          Migration is open but the swap reserve has not been funded yet, so no swap can complete right now. Nothing
+          is at risk — your legacy RICO stays in your wallet until a migration succeeds.
         </PanelNotice>
       )}
 
@@ -204,6 +209,18 @@ const SwapCard = ({
   const markTone = (at: number): PanelTrackTone => (now >= start + at ? "done" : "pending");
 
   const nothing = !status.hasTokensToMigrate;
+
+  // The migrator pays out of a pre-funded reserve rather than minting, so an
+  // open window does not mean a swap will go through. Surface the shortfall
+  // instead of letting the user spend gas discovering InsufficientReserve.
+  const reserveShort = !nothing && !status.reserveCoversUser;
+  const reserveNotice = status.migrationPaused
+    ? "Migration is paused by the contract owner. No swaps can be made right now."
+    : status.reserveEmpty
+      ? "The swap reserve is empty, so no migration can be processed yet. Your legacy RICO is safe — check back once the reserve is funded."
+      : reserveShort
+        ? `The swap reserve currently holds ${formatRicoAmount(status.reserve)} RICO, which does not cover your ${formatRicoAmount(status.legacyBalance)} RICO. Migrate a smaller amount, or wait for the reserve to be topped up.`
+        : null;
 
   return (
     <PanelCard>
@@ -326,10 +343,16 @@ const SwapCard = ({
             <div className="mt-3 grid grid-cols-3 gap-2">
               <PanelTile label="Receive" value={formatRicoCompact(target)} tone="green" />
               <PanelTile label="Approved" value={needsApproval ? "No" : "Yes"} tone={needsApproval ? "red" : "green"} />
-              <PanelTile label="Migrated" value={formatRicoCompact(status.alreadyMigrated)} />
+              <PanelTile
+                label="Reserve"
+                value={formatRicoCompact(status.reserve)}
+                tone={status.reserveCoversUser ? "green" : "red"}
+              />
             </div>
           </>
         )}
+
+        {reserveNotice && <div className="mt-3"><PanelNotice tone="red">{reserveNotice}</PanelNotice></div>}
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           <PanelChip tone="green" className="!text-[10.5px]">1:1 swap</PanelChip>
@@ -346,6 +369,7 @@ const SwapCard = ({
         <PanelRow label="Window closes" value={formatDateTime(status.deadline)} />
         <PanelRow label="Allowance" value={`${formatRicoAmount(status.legacyAllowance)} RICO`} />
         <PanelRow label="Already migrated" value={`${formatRicoAmount(status.alreadyMigrated)} RICO`} />
+        <PanelRow label="Swap reserve" value={`${formatRicoAmount(status.reserve)} RICO`} />
         <p className="pt-1 text-[11.5px] leading-relaxed text-[#8b8f98]">
           Your old tokens are sent to the burn address and the same amount of the new token is released to you
           in the same transaction.
@@ -363,9 +387,26 @@ const SwapCard = ({
         right={{
           label: "Migrate",
           onClick: () => onMigrateTokens(target, migrateAll),
-          disabled: nothing || !open || wrongChain || needsApproval || (typed && !valid) || busy,
+          // `target` is what actually gets swapped, so gate on the reserve
+          // covering that rather than the wallet's whole balance — a user with
+          // more legacy RICO than the reserve can still migrate part of it.
+          disabled:
+            nothing ||
+            !open ||
+            wrongChain ||
+            needsApproval ||
+            (typed && !valid) ||
+            busy ||
+            status.migrationPaused ||
+            target > status.reserve,
           busy: pending === "migrate-token",
-          hint: nothing ? undefined : `${migrateAll ? "all · " : ""}${formatRicoCompact(target)} RICO`,
+          hint: nothing
+            ? undefined
+            : status.migrationPaused
+              ? "paused"
+              : target > status.reserve
+                ? "reserve too low"
+                : `${migrateAll ? "all · " : ""}${formatRicoCompact(target)} RICO`,
         }}
       />
     </PanelCard>
@@ -415,6 +456,15 @@ const StakeCard = ({
   const covered = status.compensationEnabled && status.compensationPool > zero;
   const approvedForStake = status.legacyBalance > zero && status.stakeAllowance >= status.legacyBalance;
 
+  // Reopening a position swaps through the token migrator, so the stake leg
+  // needs the swap reserve just as much as the token leg does.
+  const stakeOpen = open && !status.stakeMigrationPaused && !status.migrationPaused;
+  const stakeBlocked = status.stakeMigrationPaused
+    ? "Stake migration is paused by the contract owner."
+    : status.reserveEmpty
+      ? "Stake migration swaps your unstaked RICO through the token migrator, whose reserve is currently empty. Snapshot now if you like — but hold off unstaking until the reserve is funded, so your position is not left idle."
+      : null;
+
   const stepCopy = [
     {
       title: "1 · Snapshot",
@@ -443,7 +493,7 @@ const StakeCard = ({
           left: {
             label: "Snapshot",
             onClick: onSnapshot,
-            disabled: !open || wrongChain || busy,
+            disabled: !stakeOpen || wrongChain || busy,
             busy: pending === "snapshot",
             hint: "before unstaking",
           },
@@ -454,7 +504,7 @@ const StakeCard = ({
             left: {
               label: "Re-snapshot",
               onClick: onSnapshot,
-              disabled: !open || wrongChain || busy,
+              disabled: !stakeOpen || wrongChain || busy,
               busy: pending === "snapshot",
               hint: "if you staked more",
             },
@@ -465,14 +515,14 @@ const StakeCard = ({
               left: {
                 label: approvedForStake ? "Approved" : "Approve",
                 onClick: () => onApproveStake(status.legacyBalance),
-                disabled: !open || wrongChain || busy || approvedForStake,
+                disabled: !stakeOpen || wrongChain || busy || approvedForStake,
                 busy: pending === "approve-stake",
                 hint: approvedForStake ? "✓" : "step 3a",
               },
               right: {
                 label: "Migrate",
                 onClick: () => onMigrateStake(status.legacyBalance),
-                disabled: !open || wrongChain || busy || !approvedForStake,
+                disabled: !stakeOpen || wrongChain || busy || !approvedForStake,
                 busy: pending === "migrate-stake",
                 hint: `${formatRicoCompact(status.legacyBalance)} RICO`,
               },
@@ -529,6 +579,11 @@ const StakeCard = ({
       </PanelBand>
 
       <PanelBand>
+        {stakeBlocked && step !== "done" && (
+          <div className="mb-3">
+            <PanelNotice tone="red">{stakeBlocked}</PanelNotice>
+          </div>
+        )}
         <PanelHeading
           left={step === "done" ? "Migrated" : `Step ${stepIndex + 1} of 3`}
           right={step === "done" ? "All positions moved" : "Order matters"}
