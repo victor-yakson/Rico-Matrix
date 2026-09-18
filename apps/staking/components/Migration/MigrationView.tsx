@@ -6,18 +6,14 @@ import {
   MicroLabel,
   PanelBand,
   PanelCard,
-  PanelChip,
   PanelDetails,
   PanelEmpty,
-  PanelHeader,
-  PanelHeading,
   PanelNotice,
   PanelPageHeading,
   PanelRow,
   PanelTabs,
   PanelTarget,
   PanelTile,
-  PanelTrack,
   SplitActions,
   StackIcon,
   SwapIcon,
@@ -73,7 +69,7 @@ type Tab = "swap" | "stake";
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 /**
- * The migration page in the position-card design. Presentational, so it can
+ * The migration page. Presentational, so it can
  * be driven by live contract state or by fixtures (app/dev/migrate-preview).
  */
 export const MigrationView = (props: MigrationViewProps) => {
@@ -201,12 +197,10 @@ const SwapCard = ({
   const needsApproval = target > zero && status.legacyAllowance < target;
   const busy = pending !== null;
 
-  // The 30-day window as a track: opened → week marks → closes.
+  // How far through the 30-day window we are, for the countdown bar.
   const start = status.startedAt || status.deadline - 30 * DAY_SECONDS;
   const span = Math.max(1, status.deadline - start);
   const elapsed = now > 0 ? Math.min(1, Math.max(0, (now - start) / span)) : 0;
-  const weekMarks = [7, 14, 21].map((d) => d * DAY_SECONDS).filter((s) => s < span);
-  const markTone = (at: number): PanelTrackTone => (now >= start + at ? "done" : "pending");
 
   const nothing = !status.hasTokensToMigrate;
 
@@ -224,77 +218,52 @@ const SwapCard = ({
 
   return (
     <PanelCard>
-      <PanelHeader
-        title={
-          <>
-            RICO<span className="text-[#e8b64c]">·</span>SWAP
-          </>
-        }
-        subtitle={`Legacy → RICO Matrix · ${open ? "open" : "closed"}`}
-        tag="1:1"
-        accent={status.deadline ? `Window closes ${formatDateTime(status.deadline)}` : undefined}
-        chips={
-          <>
-            <PanelChip tone={open ? "green" : "red"}>{open ? "Open" : "Closed"}</PanelChip>
-            <PanelChip tone="dark">BSC</PanelChip>
-          </>
-        }
-      />
-
-      <PanelBand>
-        <div className="grid grid-cols-[1fr_auto_1.2fr] gap-3">
-          <div className="min-w-0">
-            <MicroLabel>You hold</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[15px] font-bold tabular-nums text-white">
-              {formatRicoCompact(status.legacyBalance)}
-            </div>
-            <div className="font-mono text-[10.5px] text-[#8b8f98]">old RICO</div>
-          </div>
-          <div className="text-center">
-            <MicroLabel>Rate</MicroLabel>
-            <div className="mt-1 font-mono text-[15px] font-bold text-white">1:1</div>
-          </div>
-          <div className="min-w-0 text-right">
-            <MicroLabel>You get</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[17px] font-bold tabular-nums text-[#4fd1a1]">
-              +{formatRicoCompact(status.amountIfAll)}
-            </div>
-            <div className="font-mono text-[10.5px] text-[#4fd1a1]/80">RICO MATRIX</div>
-          </div>
-        </div>
-      </PanelBand>
-
-      <PanelBand>
-        <PanelHeading
-          left={open ? "Window open" : "Window closed"}
-          right={open ? `Closes in ${formatSpan(windowLeft)}` : formatDate(status.deadline)}
-          tone={open ? "green" : "red"}
-        />
-        <PanelTrack
-          progress={elapsed}
-          marker={open && now > 0 ? Math.min(1, Math.max(0.06, elapsed)) : null}
-          nodes={[
-            { label: "IN", at: 0, tone: "start", title: `Opened ${formatDate(start)}` },
-            ...weekMarks.map((s) => ({
-              label: `D${Math.round(s / DAY_SECONDS)}`,
-              at: s / span,
-              tone: markTone(s),
-            })),
-            {
-              label: `D${Math.round(span / DAY_SECONDS)}`,
-              at: 1,
-              tone: open ? ("pending" as const) : ("final" as const),
-              title: `Closes ${formatDate(status.deadline)}`,
-            },
-          ]}
-        />
-        <div className="mt-3 flex items-center justify-between font-mono text-[12.5px] text-[#9aa0a9]">
-          <span>
-            DAY {Math.min(Math.ceil(span / DAY_SECONDS), Math.max(1, Math.ceil((now - start) / DAY_SECONDS)))}/
-            {Math.round(span / DAY_SECONDS)}
+      {/* Read as an exchange form, not a position card: what you hold, what
+          you get, how long you have. */}
+      <div className="px-4 pt-5 pb-4 sm:px-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="!font-mono text-[15px] font-bold tracking-tight text-white">Swap your RICO</h2>
+          <span className={cx("!font-mono text-[11px]", open ? "text-[#4fd1a1]" : "text-[#ef6b6b]")}>
+            {open ? "Open" : "Closed"}
           </span>
-          <span>{Math.floor(elapsed * 100)}% elapsed</span>
         </div>
+
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="!font-mono text-[30px] font-bold leading-none tabular-nums text-white">
+            {formatRicoCompact(status.legacyBalance)}
+          </span>
+          <span className="text-[13px] text-[#8b8f98]">old RICO becomes</span>
+          <span className="!font-mono text-[30px] font-bold leading-none tabular-nums text-[#4fd1a1]">
+            {formatRicoCompact(status.amountIfAll)}
+          </span>
+          <span className="!font-mono text-[13px] font-bold text-[#4fd1a1]/80">RICO MATRIX</span>
+        </div>
+
+        <p className="mt-2 text-[12.5px] leading-relaxed text-[#8b8f98]">
+          One for one. Your old tokens are burned and the new token is released to you in the same transaction.
+        </p>
+      </div>
+
+      <PanelBand>
+        <div className="flex items-baseline justify-between text-[12.5px]">
+          <span className="text-[#8b8f98]">
+            {open ? "Swap window closes" : "Window closed"} {formatDate(status.deadline)}
+          </span>
+          <span className={cx("!font-mono", open ? "text-[#e8b64c]" : "text-[#ef6b6b]")}>
+            {open ? formatSpan(windowLeft) + " left" : "ended"}
+          </span>
+        </div>
+        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
+          <div
+            className={cx("h-full rounded-full transition-[width] duration-500", open ? "bg-[#e8b64c]" : "bg-[#ef6b6b]")}
+            style={{ width: `${Math.max(2, Math.min(100, elapsed * 100))}%` }}
+          />
+        </div>
+        <p className="mt-2 text-[11.5px] text-[#8b8f98]">
+          Opened {formatDate(start)} · day{" "}
+          {Math.min(Math.ceil(span / DAY_SECONDS), Math.max(1, Math.ceil((now - start) / DAY_SECONDS)))} of{" "}
+          {Math.round(span / DAY_SECONDS)}
+        </p>
       </PanelBand>
 
       <PanelBand>
@@ -340,25 +309,29 @@ const SwapCard = ({
               </p>
             )}
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              <PanelTile label="Receive" value={formatRicoCompact(target)} tone="green" />
-              <PanelTile label="Approved" value={needsApproval ? "No" : "Yes"} tone={needsApproval ? "red" : "green"} />
-              <PanelTile
-                label="Reserve"
-                value={formatRicoCompact(status.reserve)}
-                tone={status.reserveCoversUser ? "green" : "red"}
+            <div className="mt-4 space-y-px">
+              <PanelRow label="You will receive" value={`${formatRicoAmount(target)} RICO MATRIX`} />
+              <PanelRow
+                label="Approved to swap"
+                value={
+                  <span className={needsApproval ? "text-[#e8b64c]" : "text-[#4fd1a1]"}>
+                    {needsApproval ? "Not yet" : "Yes"}
+                  </span>
+                }
+              />
+              <PanelRow
+                label="Available in the reserve"
+                value={
+                  <span className={status.reserveCoversUser ? "text-[#4fd1a1]" : "text-[#ef6b6b]"}>
+                    {formatRicoAmount(status.reserve)} RICO
+                  </span>
+                }
               />
             </div>
           </>
         )}
 
-        {reserveNotice && <div className="mt-3"><PanelNotice tone="red">{reserveNotice}</PanelNotice></div>}
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          <PanelChip tone="green" className="!text-[10.5px]">1:1 swap</PanelChip>
-          <PanelChip tone="muted" className="!text-[10.5px]">Old token burned</PanelChip>
-          <PanelChip tone="dark" className="!text-[10.5px]">One transaction</PanelChip>
-        </div>
+        {reserveNotice && <div className="mt-4"><PanelNotice tone="red">{reserveNotice}</PanelNotice></div>}
       </PanelBand>
 
       <PanelDetails title="Swap details" open={detailsOpen} onToggle={() => setDetailsOpen((v) => !v)}>
@@ -448,7 +421,6 @@ const StakeCard = ({
   }
 
   const stepIndex = step === "done" ? 3 : STEPS.indexOf(step);
-  const progress = step === "done" ? 1 : stepIndex / 2;
   const toneFor = (i: number): PanelTrackTone =>
     step === "done" || i < stepIndex ? "done" : i === stepIndex ? "ready" : "pending";
 
@@ -538,44 +510,32 @@ const StakeCard = ({
 
   return (
     <PanelCard>
-      <PanelHeader
-        title={
-          <>
-            RICO<span className="text-[#e8b64c]">·</span>STAKE
-          </>
-        }
-        subtitle={`Old staking → new · ${step === "done" ? "migrated" : "pending"}`}
-        tag={`${status.legacyPositions.length || "—"} POS`}
-        accent="Original rates and lock dates kept"
-        chips={
-          <>
-            <PanelChip tone="green">Keep rate</PanelChip>
-            <PanelChip tone="dark">{Math.min(3, stepIndex + (step === "done" ? 0 : 1))}/3</PanelChip>
-          </>
-        }
-      />
+      <div className="px-4 pt-5 pb-4 sm:px-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="!font-mono text-[15px] font-bold tracking-tight text-white">Move your staked RICO</h2>
+          <span className={cx("!font-mono text-[11px]", step === "done" ? "text-[#4fd1a1]" : "text-[#8b8f98]")}>
+            {step === "done" ? "Migrated" : `Step ${stepIndex + 1} of 3`}
+          </span>
+        </div>
+        <p className="mt-2 text-[12.5px] leading-relaxed text-[#8b8f98]">
+          Your {status.legacyPositions.length || "old"}{" "}
+          {status.legacyPositions.length === 1 ? "position carries" : "positions carry"} across to the new staking
+          contract keeping their original rate and lock date.
+        </p>
+      </div>
 
       <PanelBand>
-        <div className="grid grid-cols-3 gap-3">
-          <div className="min-w-0">
-            <MicroLabel>Old stake</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[15px] font-bold tabular-nums text-white">
-              {formatRicoCompact(status.legacyStakeTotal)}
-            </div>
-          </div>
-          <div className="min-w-0">
-            <MicroLabel>Karma</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[15px] font-bold tabular-nums text-white">
-              {formatRicoCompact(status.legacyKarma)}
-            </div>
-          </div>
-          <div className="min-w-0 text-right">
-            <MicroLabel>New stake</MicroLabel>
-            <div className="mt-1 truncate font-mono text-[17px] font-bold tabular-nums text-[#4fd1a1]">
-              {formatRicoCompact(status.newStakeTotal)}
-            </div>
-          </div>
-        </div>
+        <MicroLabel className="mb-3">Your stake</MicroLabel>
+        <PanelRow label="On the old contract" value={`${formatRicoAmount(status.legacyStakeTotal)} RICO`} />
+        <PanelRow label="Karma earned" value={formatRicoAmount(status.legacyKarma)} />
+        <PanelRow
+          label="Moved across so far"
+          value={
+            <span className={status.newStakeTotal > zero ? "text-[#4fd1a1]" : undefined}>
+              {formatRicoAmount(status.newStakeTotal)} RICO
+            </span>
+          }
+        />
       </PanelBand>
 
       <PanelBand>
@@ -584,34 +544,47 @@ const StakeCard = ({
             <PanelNotice tone="red">{stakeBlocked}</PanelNotice>
           </div>
         )}
-        <PanelHeading
-          left={step === "done" ? "Migrated" : `Step ${stepIndex + 1} of 3`}
-          right={step === "done" ? "All positions moved" : "Order matters"}
-          tone={step === "done" ? "gold" : "green"}
-        />
-        <PanelTrack
-          progress={progress}
-          nodes={[
-            { label: "SNAP", at: 0, tone: toneFor(0) },
-            { label: "EXIT", at: 0.5, tone: toneFor(1) },
-            { label: "MOVE", at: 1, tone: step === "done" ? "final" : toneFor(2) },
-          ]}
-        />
-
-        <div className="mt-4 grid grid-cols-1 gap-2 @md:grid-cols-3">
+        <MicroLabel className="mb-1">
+          {step === "done" ? "All positions moved" : "Three steps, in this order"}
+        </MicroLabel>
+        <ol className="space-y-px">
           {stepCopy.map((c, i) => {
             const tone = toneFor(i);
+            const done = tone === "done";
+            const nowStep = tone === "ready";
             return (
-              <PanelTarget
+              <li
                 key={c.title}
-                title={c.title}
-                status={tone === "done" ? "DONE" : tone === "ready" ? "NOW" : "NEXT"}
-                statusTone={tone === "done" ? "green" : tone === "ready" ? "gold" : "muted"}
-                helper={tone === "done" ? c.done : tone === "ready" ? c.now : c.next || "—"}
-              />
+                className="flex items-start gap-3 border-b border-white/[0.04] py-3 last:border-0"
+              >
+                <span
+                  className={cx(
+                    "mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full !font-mono text-[10.5px] font-bold",
+                    done
+                      ? "bg-[#4fd1a1]/15 text-[#4fd1a1]"
+                      : nowStep
+                        ? "bg-[#e8b64c]/15 text-[#e8b64c]"
+                        : "bg-white/[0.06] text-white/35",
+                  )}
+                >
+                  {done ? "✓" : i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className={cx("text-[12.5px]", done || nowStep ? "text-white/90" : "text-white/45")}>
+                    {/* Titles arrive as "1 · Snapshot"; the number is the marker now. */}
+                    {c.title.replace(/^\d+\s*·\s*/, "")}
+                  </div>
+                  <div className="mt-0.5 text-[11.5px] leading-relaxed text-[#8b8f98]">
+                    {done ? c.done : nowStep ? c.now : c.next || "—"}
+                  </div>
+                </div>
+                {nowStep && (
+                  <span className="shrink-0 !font-mono text-[10.5px] font-bold text-[#e8b64c]">NOW</span>
+                )}
+              </li>
             );
           })}
-        </div>
+        </ol>
 
         {step === "snapshot" && (
           <div className="mt-3">
@@ -624,8 +597,11 @@ const StakeCard = ({
 
       {status.legacyPositions.length > 0 && (
         <PanelBand>
-          <PanelHeading left="Old positions" right={`${lockedCount} locked`} tone="muted" />
-          <div className="grid grid-cols-2 gap-2">
+          <div className="mb-3 flex items-baseline justify-between">
+            <MicroLabel>Your old positions</MicroLabel>
+            <span className="!font-mono text-[11px] text-[#8b8f98]">{lockedCount} still locked</span>
+          </div>
+          <ul className="space-y-px">
             {status.legacyPositions.map((p) => (
               <LegacyPositionTile
                 key={p.index}
@@ -636,22 +612,25 @@ const StakeCard = ({
                 onUnstake={() => onUnstakeLegacy(p.index)}
               />
             ))}
-          </div>
+          </ul>
         </PanelBand>
       )}
 
       <PanelBand>
-        <div className="flex flex-wrap gap-1.5">
-          <PanelChip tone="green" className="!text-[10.5px]">Original rate</PanelChip>
-          <PanelChip tone="gold" className="!text-[10.5px]">Lock date kept</PanelChip>
-          <PanelChip tone={covered ? "green" : "muted"} className="!text-[10.5px]">
-            {covered ? "Penalty covered" : "Penalty not covered"}
-          </PanelChip>
-        </div>
-        <p className="mt-3 text-[12px] leading-relaxed text-[#8b8f98]">
-          Migrated positions keep the old rates (30d 5%, 180d 35%, 365d 110%) and size bonus, and unlock on their
-          original date. Rewards are claimable every 30 days; there is no early exit. New stakes use the current
-          plans: 1Y 25%, 3Y 85%, 5Y 150%.
+        <MicroLabel className="mb-3">What carries across</MicroLabel>
+        <PanelRow label="Your rate" value="Unchanged (30d 5% · 180d 35% · 365d 110%)" />
+        <PanelRow label="Your unlock date" value="Unchanged" />
+        <PanelRow
+          label="Early-exit penalty"
+          value={
+            <span className={covered ? "text-[#4fd1a1]" : undefined}>
+              {covered ? "Covered for you" : "Not covered"}
+            </span>
+          }
+        />
+        <p className="pt-3 text-[12px] leading-relaxed text-[#8b8f98]">
+          Your size bonus carries across too. Rewards are claimable every 30 days and there is no early exit. Any
+          new stake you open uses the current plans: 1 year 25%, 3 years 85%, 5 years 150%.
         </p>
       </PanelBand>
 
@@ -689,21 +668,23 @@ const LegacyPositionTile = ({
 }) => {
   const locked = now > 0 ? now < p.endsAt : p.locked;
   return (
-    <PanelTarget
-      title={`#${p.index + 1}`}
-      status={locked ? "LOCKED" : "FREE"}
-      statusTone={locked ? "red" : "green"}
-      value={formatRicoCompact(p.amount)}
-      valueTone="white"
-      helper={`${planLabel(p.duration)} · ${formatApy(p.apyBps)} · ${locked ? formatMonth(p.endsAt) : "no penalty"}`}
-    >
-      {canUnstake && (
+    <li className="flex items-center justify-between gap-3 border-b border-white/[0.04] py-3 last:border-0">
+      <div className="min-w-0">
+        <div className="!font-mono text-[13px] font-bold tabular-nums text-white">
+          {formatRicoAmount(p.amount)} <span className="text-[11px] font-medium text-[#8b8f98]">RICO</span>
+        </div>
+        <div className="mt-0.5 text-[11.5px] text-[#8b8f98]">
+          {planLabel(p.duration)} at {formatApy(p.apyBps)} ·{" "}
+          {locked ? `unlocks ${formatMonth(p.endsAt)}` : "unlocked, no penalty"}
+        </div>
+      </div>
+      {canUnstake ? (
         <button
           type="button"
           onClick={onUnstake}
           disabled={busy}
           className={cx(
-            "mt-2 w-full rounded-lg border px-2 py-1.5 !font-mono text-[11px] font-bold transition disabled:opacity-50",
+            "shrink-0 rounded-lg border px-3 py-1.5 !font-mono text-[11px] font-bold transition disabled:opacity-50",
             locked
               ? "border-[#ef6b6b]/30 text-[#ef6b6b] hover:bg-[#ef6b6b]/10"
               : "border-[#e8b64c]/30 text-[#e8b64c] hover:bg-[#e8b64c]/10",
@@ -711,8 +692,14 @@ const LegacyPositionTile = ({
         >
           {busy ? "…" : locked ? "Unstake −20%" : "Unstake"}
         </button>
+      ) : (
+        <span
+          className={cx("shrink-0 !font-mono text-[11px]", locked ? "text-[#ef6b6b]" : "text-[#4fd1a1]")}
+        >
+          {locked ? "Locked" : "Unlocked"}
+        </span>
       )}
-    </PanelTarget>
+    </li>
   );
 };
 
@@ -759,43 +746,26 @@ const UpcomingView = ({
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
             <PanelCard>
-              <PanelHeader
-                title={
-                  <>
-                    RICO<span className="text-[#e8b64c]">·</span>SWAP
-                  </>
-                }
-                subtitle="Legacy → RICO Matrix · opens soon"
-                tag="1:1"
-                chips={<PanelChip tone="gold">Soon</PanelChip>}
-              />
-              <PanelBand>
-                <div className="grid grid-cols-[1fr_auto_1.2fr] gap-3">
-                  <div className="min-w-0">
-                    <MicroLabel>You hold</MicroLabel>
-                    <div className="mt-1 truncate font-mono text-[15px] font-bold tabular-nums text-white">
-                      {formatRicoCompact(balance)}
-                    </div>
-                  </div>
-                  <div className="text-center">
-                    <MicroLabel>Rate</MicroLabel>
-                    <div className="mt-1 font-mono text-[15px] font-bold text-white">1:1</div>
-                  </div>
-                  <div className="min-w-0 text-right">
-                    <MicroLabel>You get</MicroLabel>
-                    <div className="mt-1 truncate font-mono text-[17px] font-bold tabular-nums text-[#4fd1a1]">
-                      +{formatRicoCompact(balance)}
-                    </div>
-                  </div>
+              <div className="px-4 pt-5 pb-4 sm:px-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className="!font-mono text-[15px] font-bold tracking-tight text-white">Swap your RICO</h2>
+                  <span className="!font-mono text-[11px] text-[#e8b64c]">Opens soon</span>
                 </div>
-              </PanelBand>
-              <PanelBand>
-                <div className="flex flex-wrap gap-1.5">
-                  <PanelChip tone="green" className="!text-[10.5px]">1:1 swap</PanelChip>
-                  <PanelChip tone="muted" className="!text-[10.5px]">Old token burned</PanelChip>
-                  <PanelChip tone="dark" className="!text-[10.5px]">30-day window</PanelChip>
+                <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="!font-mono text-[30px] font-bold leading-none tabular-nums text-white">
+                    {formatRicoCompact(balance)}
+                  </span>
+                  <span className="text-[13px] text-[#8b8f98]">old RICO becomes</span>
+                  <span className="!font-mono text-[30px] font-bold leading-none tabular-nums text-[#4fd1a1]">
+                    {formatRicoCompact(balance)}
+                  </span>
+                  <span className="!font-mono text-[13px] font-bold text-[#4fd1a1]/80">RICO MATRIX</span>
                 </div>
-              </PanelBand>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-[#8b8f98]">
+                  One for one. Your old tokens are burned as the new token is released. The window will stay open
+                  for 30 days once it starts.
+                </p>
+              </div>
               <SplitActions
                 left={{ label: "Approve", disabled: true, hint: "when migration opens" }}
                 right={{ label: "Migrate", disabled: true, hint: `${formatRicoCompact(balance)} RICO` }}
@@ -803,19 +773,23 @@ const UpcomingView = ({
             </PanelCard>
 
             <PanelCard>
-              <PanelHeader
-                title={
-                  <>
-                    RICO<span className="text-[#e8b64c]">·</span>STAKE
-                  </>
-                }
-                subtitle="Old staking → new · opens soon"
-                tag={`${positions.length} POS`}
-                accent="Original rates and lock dates kept"
-                chips={<PanelChip tone="green">Keep rate</PanelChip>}
-              />
+              <div className="px-4 pt-5 pb-4 sm:px-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className="!font-mono text-[15px] font-bold tracking-tight text-white">
+                    Move your staked RICO
+                  </h2>
+                  <span className="!font-mono text-[11px] text-[#e8b64c]">Opens soon</span>
+                </div>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-[#8b8f98]">
+                  Your positions will carry across to the new staking contract keeping their original rate and
+                  unlock date.
+                </p>
+              </div>
               <PanelBand>
-                <PanelHeading left="Old positions" right={`${locked} locked`} tone="muted" />
+                <div className="mb-3 flex items-baseline justify-between">
+                  <MicroLabel>Your old positions</MicroLabel>
+                  <span className="!font-mono text-[11px] text-[#8b8f98]">{locked} still locked</span>
+                </div>
                 {holdings?.loading ? (
                   <p className="py-6 text-center text-[13px] text-[#8b8f98]">Reading your positions…</p>
                 ) : positions.length === 0 ? (
@@ -823,7 +797,7 @@ const UpcomingView = ({
                     No active positions on the old staking contract.
                   </p>
                 ) : (
-                  <div className="grid grid-cols-2 gap-2">
+                  <ul className="space-y-px">
                     {positions.map((p) => (
                       <LegacyPositionTile
                         key={p.index}
@@ -834,7 +808,7 @@ const UpcomingView = ({
                         onUnstake={() => undefined}
                       />
                     ))}
-                  </div>
+                  </ul>
                 )}
                 <p className="mt-3 text-[12px] leading-relaxed text-[#8b8f98]">
                   When migration opens: snapshot your positions, unstake them from the old contract, then migrate.
