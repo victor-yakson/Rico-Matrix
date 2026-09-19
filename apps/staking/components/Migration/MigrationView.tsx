@@ -538,7 +538,26 @@ const StakeCard = ({
               busy: pending === "snapshot",
               hint: "if you staked more",
             },
-            right: { label: "Migrate", disabled: true, hint: "unstake all first" },
+            // The contract accepts a migration once the wallet holds at least
+            // minimumLegacyReturn (snapshot less the 20% penalty ceiling) —
+            // not only when every position is closed. Gate on that, so a user
+            // who already has enough back is not blocked by a leftover
+            // position the contract would not object to.
+            right: status.canMigrateStake
+              ? {
+                  label: "Migrate",
+                  onClick: () => onMigrateStake(status.legacyBalance),
+                  disabled: !stakeOpen || wrongChain || busy || !approvedForStake,
+                  busy: pending === "migrate-stake",
+                  hint: approvedForStake
+                    ? `${formatRicoCompact(status.legacyBalance)} RICO`
+                    : "approve first",
+                }
+              : {
+                  label: "Migrate",
+                  disabled: true,
+                  hint: `need ${formatRicoCompact(status.stakeShortfall)} more`,
+                },
           }
         : step === "migrate"
           ? {
@@ -643,6 +662,20 @@ const StakeCard = ({
             );
           })}
         </ol>
+
+        {step === "unstake" && status.stakeShortfall > zero && (
+          <div className="mt-3">
+            <PanelNotice tone="gold">
+              <b>Unstake before you can migrate.</b> Migration needs at least{" "}
+              <span className="font-mono">{formatRicoAmount(status.stakeMinimumReturn)} RICO</span> back in your
+              wallet — your {formatRicoAmount(status.legacyStakeTotal)} snapshot less the 20% early-exit penalty the
+              old contract can charge. You hold{" "}
+              <span className="font-mono">{formatRicoAmount(status.legacyBalance)}</span>, so{" "}
+              <span className="font-mono">{formatRicoAmount(status.stakeShortfall)} RICO</span> still has to come out
+              of the positions below.
+            </PanelNotice>
+          </div>
+        )}
 
         {step === "snapshot" && (
           <div className="mt-3">

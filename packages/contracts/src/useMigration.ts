@@ -104,6 +104,17 @@ export type MigrationStatus = {
   compensationEnabled: boolean;
   /** Legacy RICO the staking migrator may pull — gates its Approve step. */
   stakeAllowance: bigint;
+  /**
+   * The least legacy RICO `migrate` will accept, from the contract's own
+   * minimumLegacyReturn(cap): the snapshot total less the largest early-exit
+   * penalty the old contract could charge (20%). The wallet must hold at
+   * least this much, which is why positions have to be unstaked first.
+   */
+  stakeMinimumReturn: bigint;
+  /** How much more legacy RICO the wallet needs before `migrate` succeeds. */
+  stakeShortfall: bigint;
+  /** The stake migration would go through right now. */
+  canMigrateStake: boolean;
 
   /**
    * Which step the user is on. Drives both the staking app's stepper and the
@@ -150,6 +161,9 @@ const EMPTY: Omit<MigrationStatus, "refetch" | "isLoading"> = {
   compensationPool: ZERO,
   compensationEnabled: false,
   stakeAllowance: ZERO,
+  stakeMinimumReturn: ZERO,
+  stakeShortfall: ZERO,
+  canMigrateStake: false,
   stakeStep: "none",
   hasWorkToDo: false,
 };
@@ -326,6 +340,12 @@ export const useMigrationStatus = (): MigrationStatus => {
     // only ever be pushed further out, so an announced close is the only way
     // to bring the effective end date forward — and taking the minimum means
     // the UI never promises more time than the contract would allow.
+    // Mirrors StakingMigrator.minimumLegacyReturn: cap less the 20% ceiling
+    // (MAX_COMPENSATION_BPS). Below this, `migrate` reverts with
+    // InsufficientLegacyReturned however many positions are still open.
+    const stakeMinimumReturn =
+      legacyStakeTotal > ZERO ? legacyStakeTotal - (legacyStakeTotal * BigInt(2000)) / BigInt(10000) : ZERO;
+
     const contractDeadline = Number(deadlineRaw ?? ZERO);
     const closesEarly =
       MIGRATION_CLOSES_AT > 0 && (contractDeadline === 0 || MIGRATION_CLOSES_AT < contractDeadline);
@@ -369,6 +389,17 @@ export const useMigrationStatus = (): MigrationStatus => {
       compensationEnabled: Boolean(at<boolean>(7)),
       startedAt: Number(at<bigint>(9) ?? ZERO),
       stakeAllowance: at<bigint>(10) ?? ZERO,
+      stakeMinimumReturn,
+      stakeShortfall:
+        legacyBalance >= stakeMinimumReturn ? ZERO : stakeMinimumReturn - legacyBalance,
+      canMigrateStake:
+        IS_STAKE_MIGRATION_LIVE &&
+        snapshotTaken &&
+        !stakeMigrated &&
+        !stakeMigrationPaused &&
+        stakeMinimumReturn > ZERO &&
+        legacyBalance >= stakeMinimumReturn &&
+        effectiveSecondsLeft > 0,
       stakeStep,
       hasWorkToDo:
         isOpen && (hasTokensToMigrate || (stakeStep !== "none" && stakeStep !== "done")),
