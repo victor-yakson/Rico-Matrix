@@ -84,6 +84,25 @@ const isDeployed = (address: string) => /^0x[a-fA-F0-9]{40}$/.test(address);
 export const IS_MIGRATION_LIVE =
   isDeployed(TOKEN_MIGRATOR_ADDRESS) && isDeployed(RICO_TOKEN_V2_ADDRESS);
 
+/**
+ * The date migration is announced to close, as unix seconds — set from
+ * NEXT_PUBLIC_MIGRATION_CLOSES_AT (an ISO date, e.g. "2026-10-01T00:00:00Z",
+ * or a raw unix timestamp).
+ *
+ * This is an operational close, enforced by pausing the migrator, not by the
+ * contract's own deadline. `useMigrationStatus` counts down to whichever of
+ * the two comes **first**, so the UI can never advertise a longer window than
+ * the contract would honour — only a shorter one, which is the safe
+ * direction. Leave unset to follow the contract deadline alone.
+ */
+export const MIGRATION_CLOSES_AT = (() => {
+  const raw = process.env.NEXT_PUBLIC_MIGRATION_CLOSES_AT?.trim();
+  if (!raw) return 0;
+  const asNumber = Number(raw);
+  const ms = Number.isFinite(asNumber) && asNumber > 0 ? asNumber * 1000 : Date.parse(raw);
+  return Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 1000) : 0;
+})();
+
 /// The staking migrator needs the token migrator too — it routes the swap
 /// through it — so both must be set before the stake path is offered.
 export const IS_STAKE_MIGRATION_LIVE =

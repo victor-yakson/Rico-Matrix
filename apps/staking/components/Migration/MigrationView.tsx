@@ -163,6 +163,42 @@ const Shell = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
+/**
+ * Days / hours / minutes / seconds to the close. Driven by the page's
+ * one-second clock, so it ticks without a timer of its own. Renders dashes
+ * until the clock is ready, since server render has no time.
+ */
+const Countdown = ({ secondsLeft, live }: { secondsLeft: number; live: boolean }) => {
+  const s = Math.max(0, Math.floor(secondsLeft));
+  const parts = [
+    { value: Math.floor(s / DAY_SECONDS), label: "days" },
+    { value: Math.floor((s % DAY_SECONDS) / 3600), label: "hrs" },
+    { value: Math.floor((s % 3600) / 60), label: "min" },
+    { value: s % 60, label: "sec" },
+  ];
+
+  return (
+    <div className="mt-3 grid grid-cols-4 gap-2">
+      {parts.map((p) => (
+        <div
+          key={p.label}
+          className="rounded-xl border border-white/[0.07] bg-[#0b0c0f] px-2 py-2 text-center"
+        >
+          <div
+            className={cx(
+              "!font-mono text-[20px] font-bold leading-none tabular-nums",
+              live ? "text-[#e8b64c]" : "text-white/35",
+            )}
+          >
+            {live ? String(p.value).padStart(2, "0") : "--"}
+          </div>
+          <div className="mt-1 !font-mono text-[10px] uppercase tracking-[0.12em] text-[#8b8f98]">{p.label}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 // ===================================================================
 //                            TOKEN SWAP
 // ===================================================================
@@ -247,13 +283,14 @@ const SwapCard = ({
       <PanelBand>
         <div className="flex items-baseline justify-between text-[12.5px]">
           <span className="text-[#8b8f98]">
-            {open ? "Swap window closes" : "Window closed"} {formatDate(status.deadline)}
+            {open ? "Migration closes" : "Migration closed"} {formatDateTime(status.deadline)}
           </span>
-          <span className={cx("!font-mono", open ? "text-[#e8b64c]" : "text-[#ef6b6b]")}>
-            {open ? formatSpan(windowLeft) + " left" : "ended"}
-          </span>
+          {!open && <span className="!font-mono text-[#ef6b6b]">ended</span>}
         </div>
-        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
+
+        <Countdown secondsLeft={windowLeft} live={open && now > 0} />
+
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
           <div
             className={cx("h-full rounded-full transition-[width] duration-500", open ? "bg-[#e8b64c]" : "bg-[#ef6b6b]")}
             style={{ width: `${Math.max(2, Math.min(100, elapsed * 100))}%` }}
@@ -339,7 +376,10 @@ const SwapCard = ({
         <PanelRow label="New token" value={short(RICO_TOKEN_V2_ADDRESS)} />
         <PanelRow label="Rate" value="1 old RICO → 1 RICO MATRIX" />
         {status.startedAt > 0 && <PanelRow label="Window opened" value={formatDateTime(status.startedAt)} />}
-        <PanelRow label="Window closes" value={formatDateTime(status.deadline)} />
+        <PanelRow label="Migration closes" value={formatDateTime(status.deadline)} />
+        {status.closesEarly && (
+          <PanelRow label="Closing method" value="Migrator paused on the closing date" />
+        )}
         <PanelRow label="Allowance" value={`${formatRicoAmount(status.legacyAllowance)} RICO`} />
         <PanelRow label="Already migrated" value={`${formatRicoAmount(status.alreadyMigrated)} RICO`} />
         <PanelRow label="Swap reserve" value={`${formatRicoAmount(status.reserve)} RICO`} />

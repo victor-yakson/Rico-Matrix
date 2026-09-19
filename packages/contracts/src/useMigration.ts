@@ -7,6 +7,7 @@ import { useAccount, usePublicClient, useReadContracts, useWriteContract } from 
 import {
   IS_MIGRATION_LIVE,
   IS_STAKE_MIGRATION_LIVE,
+  MIGRATION_CLOSES_AT,
   RICO_STAKING_CONTRACT_ADDRESS,
   RICO_STAKING_V2_ADDRESS,
   STAKING_MIGRATOR_ADDRESS,
@@ -49,8 +50,17 @@ export type MigrationStatus = {
   isOpen: boolean;
   /** Unix seconds the migration window opened. */
   startedAt: number;
+  /**
+   * When migration actually closes for users: the earlier of the contract's
+   * own deadline and the announced close date (MIGRATION_CLOSES_AT). Drives
+   * every countdown and open/closed state in the UI.
+   */
   deadline: number;
   secondsLeft: number;
+  /** The migrator's raw on-chain deadline, whether or not it is the binding one. */
+  contractDeadline: number;
+  /** True when the announced close lands before the contract's deadline. */
+  closesEarly: boolean;
 
   /** Token swap. */
   legacyBalance: bigint;
@@ -116,6 +126,8 @@ const EMPTY: Omit<MigrationStatus, "refetch" | "isLoading"> = {
   startedAt: 0,
   deadline: 0,
   secondsLeft: 0,
+  contractDeadline: 0,
+  closesEarly: false,
   legacyBalance: ZERO,
   legacyAllowance: ZERO,
   newTokenBalance: ZERO,
@@ -310,6 +322,19 @@ export const useMigrationStatus = (): MigrationStatus => {
     const stakeMigrationPaused = Boolean(at<boolean>(13));
     const reserveCoversUser = hasTokensToMigrate && reserve >= amountIfAll;
 
+    // The binding close is whichever comes first. The contract's deadline can
+    // only ever be pushed further out, so an announced close is the only way
+    // to bring the effective end date forward — and taking the minimum means
+    // the UI never promises more time than the contract would allow.
+    const contractDeadline = Number(deadlineRaw ?? ZERO);
+    const closesEarly =
+      MIGRATION_CLOSES_AT > 0 && (contractDeadline === 0 || MIGRATION_CLOSES_AT < contractDeadline);
+    const effectiveDeadline = closesEarly ? MIGRATION_CLOSES_AT : contractDeadline;
+    const nowForClock = Math.floor(Date.now() / 1000);
+    const effectiveSecondsLeft = closesEarly
+      ? Math.max(0, MIGRATION_CLOSES_AT - nowForClock)
+      : secondsLeft;
+
     return wrap({
       reserve,
       reserveCoversUser,
@@ -317,10 +342,16 @@ export const useMigrationStatus = (): MigrationStatus => {
       migrationPaused,
       stakeMigrationPaused,
       canMigrateTokens:
-        isOpen && !migrationPaused && hasTokensToMigrate && reserveCoversUser,
-      isOpen,
-      deadline: Number(deadlineRaw ?? ZERO),
-      secondsLeft,
+        isOpen &&
+        !migrationPaused &&
+        hasTokensToMigrate &&
+        reserveCoversUser &&
+        effectiveSecondsLeft > 0,
+      isOpen: isOpen && effectiveSecondsLeft > 0,
+      deadline: effectiveDeadline,
+      contractDeadline,
+      closesEarly,
+      secondsLeft: effectiveSecondsLeft,
       legacyBalance,
       legacyAllowance,
       newTokenBalance,
