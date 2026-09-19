@@ -240,6 +240,11 @@ const SwapCard = ({
 
   const nothing = !status.hasTokensToMigrate;
 
+  // Nothing in the wallet, but RICO still sitting in the old staking contract.
+  // Without saying so, the swap card reads as broken mid-flow: the balance
+  // only lands here once those positions are unstaked.
+  const stillStaked = nothing && status.legacyPositions.length > 0;
+
   // The migrator pays out of a pre-funded reserve rather than minting, so an
   // open window does not mean a swap will go through. Surface the shortfall
   // instead of letting the user spend gas discovering InsufficientReserve.
@@ -305,11 +310,22 @@ const SwapCard = ({
 
       <PanelBand>
         {nothing ? (
-          <PanelNotice tone="green">
-            {status.alreadyMigrated > zero
-              ? `Done — you migrated ${formatRicoAmount(status.alreadyMigrated)} RICO. Nothing left in this wallet.`
-              : "This wallet holds no legacy RICO."}
-          </PanelNotice>
+          stillStaked ? (
+            <PanelNotice tone="gold">
+              <b>Your RICO is still staked.</b> {status.legacyPositions.length}{" "}
+              {status.legacyPositions.length === 1 ? "position is" : "positions are"} still open on the old staking
+              contract. Unstake {status.legacyPositions.length === 1 ? "it" : "them"} in the stake panel and the RICO
+              lands in this wallet, ready to swap here.
+              {status.alreadyMigrated > zero &&
+                ` You have already swapped ${formatRicoAmount(status.alreadyMigrated)} RICO.`}
+            </PanelNotice>
+          ) : (
+            <PanelNotice tone="green">
+              {status.alreadyMigrated > zero
+                ? `Done — you migrated ${formatRicoAmount(status.alreadyMigrated)} RICO. Nothing left in this wallet.`
+                : "This wallet holds no legacy RICO."}
+            </PanelNotice>
+          )
         ) : (
           <>
             <div className="mb-2 flex items-center justify-between">
@@ -395,7 +411,7 @@ const SwapCard = ({
           onClick: () => onApproveTokens(status.legacyBalance),
           disabled: nothing || !open || wrongChain || !needsApproval || busy,
           busy: pending === "approve-token",
-          hint: nothing ? "nothing to swap" : needsApproval ? "step 1" : "✓",
+          hint: stillStaked ? "unstake first" : nothing ? "nothing to swap" : needsApproval ? "step 1" : "✓",
         }}
         right={{
           label: "Migrate",
@@ -413,7 +429,9 @@ const SwapCard = ({
             status.migrationPaused ||
             target > status.reserve,
           busy: pending === "migrate-token",
-          hint: nothing
+          hint: stillStaked
+            ? "after you unstake"
+            : nothing
             ? undefined
             : status.migrationPaused
               ? "paused"
