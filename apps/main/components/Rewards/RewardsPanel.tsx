@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { formatUnits } from "viem";
+import { STAKING_APP_URL } from "@rico-matrix/contracts";
+import { StakePromptModal } from "@rico-matrix/ui";
 
 import { useRicoRewards } from "../../hooks/useRicoRewards";
 import { RewardsView } from "./RewardsView";
@@ -43,11 +45,22 @@ export const RewardsPanel = () => {
       : null;
 
   return (
-    <RewardsView
-      {...rewards}
-      backfill={backfill}
-      onSync={() => void rewards.syncMyRewards()}
-      onClaim={() => void rewards.claimRewards()}
-    />
+    <>
+      <RewardsView
+        {...rewards}
+        backfill={backfill}
+        onSync={() => void rewards.syncMyRewards()}
+        onClaim={() => void rewards.claimRewards()}
+      />
+      {/* Offered once a claim confirms. The tokens are already in the wallet,
+          so this is an invitation, not a step the user has to clear. */}
+      <StakePromptModal
+        open={rewards.justClaimed !== null}
+        onClose={rewards.dismissClaimPrompt}
+        claimed={rewards.justClaimed ?? ""}
+        ctaHref={STAKING_APP_URL}
+        ctaExternal
+      />
+    </>
   );
 };

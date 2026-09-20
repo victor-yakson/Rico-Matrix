@@ -3,6 +3,7 @@ export * from "./ConnectWallet";
 export * from "./StatTile";
 export * from "./ProgressBar";
 export * from "./MigrationModal";
+export * from "./StakePromptModal";
 export * from "./LoadingSpinner";
 export * from "./useCountUp";
 export * from "./panel";

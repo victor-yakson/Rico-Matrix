@@ -89,18 +89,27 @@ export const IS_MIGRATION_LIVE =
  * NEXT_PUBLIC_MIGRATION_CLOSES_AT (an ISO date, e.g. "2026-10-01T00:00:00Z",
  * or a raw unix timestamp).
  *
- * This is an operational close, enforced by pausing the migrator, not by the
- * contract's own deadline. `useMigrationStatus` counts down to whichever of
- * the two comes **first**, so the UI can never advertise a longer window than
- * the contract would honour — only a shorter one, which is the safe
- * direction. Leave unset to follow the contract deadline alone.
+ * Defaults to 1 October 2026. This is an operational close, enforced by
+ * pausing the migrator, not by the contract's own deadline: that deadline was
+ * extended with values scaled by 1e18 and now sits at ~1.2e31, and
+ * `extendDeadline` only moves forward, so it can never be corrected. Without a
+ * date here the UI would count down to the year 380,000,000,000,000,000,000,000.
+ *
+ * Hardcoded rather than env-only so the date cannot go missing in a deployment
+ * that forgets the variable. `useMigrationStatus` counts down to whichever of
+ * this and the contract deadline comes **first**, so the UI can never
+ * advertise a longer window than the contract would honour — only a shorter
+ * one, which is the safe direction. Set the variable to "0" to follow the
+ * contract deadline alone.
  */
 export const MIGRATION_CLOSES_AT = (() => {
+  const fallback = Math.floor(Date.parse("2026-10-01T00:00:00Z") / 1000);
   const raw = process.env.NEXT_PUBLIC_MIGRATION_CLOSES_AT?.trim();
-  if (!raw) return 0;
+  if (raw === "0") return 0;
+  if (!raw) return fallback;
   const asNumber = Number(raw);
   const ms = Number.isFinite(asNumber) && asNumber > 0 ? asNumber * 1000 : Date.parse(raw);
-  return Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 1000) : 0;
+  return Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 1000) : fallback;
 })();
 
 /// The staking migrator needs the token migrator too — it routes the swap

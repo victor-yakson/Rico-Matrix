@@ -97,6 +97,11 @@ export const useRicoRewards = () => {
   const { writeContractAsync } = useWriteContract();
   /** Toast id of the write in flight ("reward-sync", "reward-claim", …). */
   const [pendingAction, setPendingAction] = useState<string | null>(null);
+  /**
+   * Formatted amount from the claim that just confirmed, or null. Drives the
+   * "stake what you claimed" prompt; cleared when the user dismisses it.
+   */
+  const [justClaimed, setJustClaimed] = useState<string | null>(null);
   const loading = pendingAction !== null;
 
   const isHubChain = chainId === HUB_CHAIN_ID;
@@ -265,13 +270,16 @@ export const useRicoRewards = () => {
     [engine, run, writeContractAsync],
   );
 
-  const claimRewards = useCallback(
-    () =>
-      run("reward-claim", "Claiming your $RICO...", "$RICO claimed.", () =>
-        writeContractAsync({ ...engine, functionName: "claim" }),
-      ),
-    [engine, run, writeContractAsync],
-  );
+  const claimRewards = useCallback(async () => {
+    // Captured before the write: once it confirms, claimableNowRico reads 0,
+    // so the prompt would have nothing left to name.
+    const claiming = breakdown.claimableNowRico;
+    const hash = await run("reward-claim", "Claiming your $RICO...", "$RICO claimed.", () =>
+      writeContractAsync({ ...engine, functionName: "claim" }),
+    );
+    if (hash) setJustClaimed(claiming);
+    return hash;
+  }, [breakdown.claimableNowRico, engine, run, writeContractAsync]);
 
   /**
    * Sync and claim back to back. Two transactions rather than one, because
@@ -359,6 +367,9 @@ export const useRicoRewards = () => {
     poolShortfallRico,
     hasBackfillRoot,
     hasClaimedBackfill,
+
+    justClaimed,
+    dismissClaimPrompt: () => setJustClaimed(null),
 
     syncMyRewards,
     claimRewards,
