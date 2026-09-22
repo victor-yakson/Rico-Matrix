@@ -16,9 +16,9 @@ export default function RootLoading() {
           />
         </div>
         <p className="loading-kicker">Loading RicoMatrix</p>
-        <h1 className="loading-title">Read • Earn • Own</h1>
+        <h1 className="loading-title">Own • Resell • Earn</h1>
         <p className="loading-subtitle">
-          Preparing your library, chapters, and on-chain data.
+          Preparing your franchise, Chapter Licenses, and on-chain data.
         </p>
 
         <div className="loading-bar">

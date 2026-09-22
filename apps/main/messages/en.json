@@ -1,16 +1,16 @@
 {
   "LandingPage": {
     "heroTyping": {
-      "prefix": "Build real skills in",
-      "suffix": "and earn on-chain.",
+      "prefix": "Own a decentralized software franchise in",
+      "suffix": "with on-chain settlement.",
       "words": [
         "AI",
         "Marketing",
         "Publishing"
       ]
     },
-    "title": "Learn. Publish. Earn. On-Chain.",
-    "subtitle": "Chapter-based learning with RICO token rewards and royalties. Buy chapters on BNB Smart Chain, Ethereum, Base, or Polygon and your access syncs across all supported networks.",
+    "title": "Own. Resell. Earn. On-Chain.",
+    "subtitle": "Rico Matrix is a Decentralized Software Franchise Protocol. Buy Chapter Licenses on BNB Smart Chain, Ethereum, Base, or Polygon and your franchise access syncs across all supported settlement networks.",
     "activateLevel": "Connect Wallet",
     "joinTelegram": "Join Telegram",
     "nav": {
@@ -24,10 +24,10 @@
       "staking": "Staking"
     },
     "matrixOverview": {
-      "title": "X3 + X6 Library Matrix",
-      "subtitle": "Chapters are books you own • Levels unlock lessons and resale rights",
-      "blockchain": "Multi-chain chapter sync",
-      "note": "12 chapters per track · each new chapter costs 2× more and pays approximately 2× more.",
+      "title": "X3 + X6 Franchise Engines",
+      "subtitle": "Chapter Licenses unlock permanent software reseller rights",
+      "blockchain": "Multi-chain franchise sync",
+      "note": "12 Chapter Licenses per track · each new license costs 2× more and expands earning capacity.",
       "chapters": {
         "chapter1": "Chapter 1",
         "chapter4": "Chapter 4",
@@ -45,7 +45,7 @@
         "whales": "Whales"
       },
       "footer": {
-        "royalty": "Royalty pool: 30% shared with the reading community plus platform fee.",
+        "royalty": "Global Royalty Vault: 30% of chapter volume shared by royalty points.",
         "farming": "RICO rewards: 1:1 coins on purchases, upgrades & unilevel."
       }
     },
@@ -53,43 +53,43 @@
       "launching": "NOW ENROLLING",
       "time": "Rico Quant Bot launches Friday, July 17, 2026 at 11:00 PM WAT",
       "badges": {
-        "decentralized": "On-chain ownership of chapters",
+        "decentralized": "On-chain Chapter License ownership",
         "omnichain": "Buy on BSC, ETH, Base, or Polygon",
-        "earnings": "X3 direct + X6 spillover earnings",
-        "royalty": "Royalty community pool & unilevel"
+        "earnings": "X3 Direct + X6 Collaborative engines",
+        "royalty": "30% Global Royalty Vault & 70% unilevel"
       },
-      "recommendation": "Suggested start: Chapter 9 for global spillovers",
-      "partners": "Bring 3 ready readers to activate your engine from day one.",
+      "recommendation": "Suggested start: Chapter 9 for stronger franchise positioning",
+      "partners": "Bring 3 ready partners to activate your engine from day one.",
       "countdown": {
         "label": "Enrollment Open",
         "days": "Days",
         "hours": "Hours",
         "mins": "Mins",
         "secs": "Secs",
-        "note": "Connect your wallet on BNB Smart Chain, Ethereum, Base, or Polygon to purchase chapters. Your chapter access syncs across all supported chains."
+        "note": "Connect your wallet on BNB Smart Chain, Ethereum, Base, or Polygon to purchase Chapter Licenses. Your franchise access syncs across all supported chains."
       }
     },
     "media": {
       "kicker": "Platform Walkthrough",
-      "title": "See what the Rico Matrix platform is all about.",
-      "subtitle": "Watch the short platform walkthrough to understand the chapter system, publishing path, rewards flow, and the reader experience before you get started.",
+      "title": "See how the Rico Matrix software franchise protocol works.",
+      "subtitle": "Watch the short walkthrough to understand Chapter Licenses, reseller rights, reward flow, and wallet-native franchise access before you get started.",
       "items": {
-        "book": "See how chapters, access, and earnings connect in one flow",
-        "dashboard": "Understand how authors, readers, and rewards fit together",
-        "mobile": "Preview the experience across wallet, library, and mobile reading"
+        "book": "See how Chapter Licenses, access, and earnings connect in one flow",
+        "dashboard": "Understand how franchise owners, partners, and rewards fit together",
+        "mobile": "Preview the experience across wallet, dashboard, and franchise access"
       }
     },
     "worldMap": {
-      "kicker": "Global Library",
-      "title": "A book marketplace with readers in every region.",
-      "subtitle": "RICO MATRIX operates as a borderless education economy with on-chain chapter ownership, transparent royalty flows, and multi-chain continuity for chapter purchases.",
+      "kicker": "Global Franchise Protocol",
+      "title": "A software franchise network with wallet-native access in every region.",
+      "subtitle": "RICO MATRIX operates as a borderless franchise economy with on-chain Chapter License ownership, transparent royalty flows, and multi-chain continuity for chapter purchases.",
       "stats": {
-        "readers": "Active readers",
+        "readers": "Active franchise users",
         "readersNote": "Unique visitors recorded",
         "visits": "Total visits",
         "visitsNote": "Total recorded visits",
         "countries": "Countries reached",
-        "countriesNote": "Unique countries with readers",
+        "countriesNote": "Unique countries with users",
         "leadingCountry": "Leading country",
         "leadingCountryNote": "unique visitors"
       },
@@ -99,43 +99,43 @@
     },
     "visuals": {
       "x3": {
-        "kicker": "X3 BOOK MATRIX",
+        "kicker": "X3 DIRECT FRANCHISE",
         "title": "ONE LINE • 3 PLACES",
-        "subtitle": "DIRECT CHAPTER SALES",
-        "note": "The X3 matrix is your direct book sales engine. Each of your three placements pays you immediately when filled."
+        "subtitle": "DIRECT LICENSE DISTRIBUTION",
+        "note": "The X3 Direct engine is your three-position franchise sales engine. Positions 1 and 2 route payouts directly to wallet, while position 3 triggers recycle."
       },
       "x6": {
-        "kicker": "X6 LIBRARY MATRIX",
+        "kicker": "X6 COLLABORATIVE FRANCHISE",
         "title": "TWO LINES • 2 + 4 PLACES",
-        "note": "The X6 matrix grows through spillovers from your team and the wider community, creating passive earning potential as the library expands."
+        "note": "The X6 Collaborative engine grows through team placement, spillover, and recycle logic as the franchise network expands."
       }
     },
     "whyJoin": {
-      "kicker": "Why readers are joining",
-      "title": "Multiple income streams from one learning marketplace.",
-      "subtitle": "RICO MATRIX blends book sales, education access, unilevel commissions, royalty dividends, intellectual property ownership, and RICO rewards — now with chapter purchases on BSC, Ethereum, Base, and Polygon that sync across the platform.",
+      "kicker": "Why franchise owners are joining",
+      "title": "Four revenue engines from one software franchise protocol.",
+      "subtitle": "RICO MATRIX blends Chapter License reseller rights, software utility, unilevel commissions, royalty dividends, and RICO rewards - now with chapter purchases on BSC, Ethereum, Base, and Polygon that sync across the platform.",
       "features": {
         "spillovers": {
           "kicker": "Spillovers",
           "title": "Earn from global X6 activity",
-          "description": "The X6 matrix is built for team and community spillovers. Upline, downline, and crossline activity can fill your matrix slots, giving you earning potential beyond direct sales."
+          "description": "The X6 Collaborative engine is built for team and community spillovers. Upline, downline, and crossline activity can fill your franchise positions, giving you earning potential beyond direct sales."
         },
         "ip": {
-          "kicker": "Intellectual property",
-          "title": "Every level unlocks a real chapter",
-          "description": "Each level is a book chapter in the RICO Library. When you buy a chapter, you unlock the content and own the resale rights forever."
+          "kicker": "Franchise ownership",
+          "title": "Every chapter unlocks reseller rights",
+          "description": "Each Chapter License gives you permanent, wallet-authenticated access to software utility and reseller rights inside the Rico Matrix franchise protocol."
         },
         "royalty": {
           "kicker": "Royalties & unilevel",
-          "title": "Royalty pool + 12-level unilevel",
-          "description": "Every purchase feeds royalties and referral pools. 70% of each chapter price flows instantly to 12 uplines, while the global 30% royalty pool rewards the community over time plus platform fee."
+          "title": "30% royalty vault + 70% unilevel",
+          "description": "Every purchase feeds the protocol engines. 70% of chapter volume flows through the 12-level unilevel, while 30% enters the Global Royalty Vault and is shared by royalty points."
         }
       }
     },
     "howItWorks": {
       "kicker": "How it works",
-      "title": "Three steps to start learning and earning.",
-      "subtitle": "RICO MATRIX is a self-executing library contract with multi-chain chapter access. Buy on BNB Smart Chain, Ethereum, Base, or Polygon, and the platform syncs your chapter continuity across all supported chains.",
+      "title": "Three steps to start your software franchise.",
+      "subtitle": "RICO MATRIX is a self-executing franchise contract with multi-chain Chapter License access. Buy on BNB Smart Chain, Ethereum, Base, or Polygon, and the platform syncs your franchise continuity across all supported chains.",
       "steps": {
         "step1": {
           "index": "1",
@@ -144,29 +144,29 @@
         },
         "step2": {
           "index": "2",
-          "title": "Purchase Chapter 1 in X3 & X6",
-          "description": "With the chapter payment token on your selected chain, you unlock Chapter 1 access and enter RICO X3 and RICO X6 simultaneously. X3 is your direct sales engine (3 slots), while X6 is your spillover engine (2+4 slots). Your chapter access syncs across all supported chains."
+          "title": "Purchase Chapter 1 License in X3 & X6",
+          "description": "With the supported payment token on your selected chain, you unlock Chapter 1 franchise access and enter RICO X3 and RICO X6 simultaneously. X3 is your Direct engine, while X6 is your Collaborative spillover engine. Your chapter access syncs across all supported chains."
         },
         "step3": {
           "index": "3",
-          "title": "Upgrade your library and scale earnings",
-          "description": "Chapters 2–12 are each 2× the previous price and 2× the earning potential. You can buy a single chapter or batch-buy continuous chapters on any supported chain, while sync keeps your library continuity aligned across the platform."
+          "title": "Upgrade your franchise and scale earnings",
+          "description": "Chapters 2-12 are each 2× the previous price and 2× the earning potential. You can buy a single chapter or batch-buy continuous Chapter Licenses on any supported chain, while sync keeps your franchise continuity aligned across the platform."
         }
       }
     },
     "tutorials": {
       "kicker": "Get Started",
       "title": "Learn how to register and use RICO MATRIX",
-      "subtitle": "Short, step-by-step video guides — from joining the matrix to activating and batch-buying chapters.",
+      "subtitle": "Short, step-by-step video guides - from activating your franchise account to buying and batch-buying Chapter Licenses.",
       "watchLabel": "Watch on YouTube",
       "videos": [
         {
-          "title": "Join the Matrix",
-          "description": "How to connect your wallet and register to activate your first chapter access."
+          "title": "Join the Franchise Protocol",
+          "description": "How to connect your wallet and register to activate your first Chapter License."
         },
         {
           "title": "Activate a Single Chapter",
-          "description": "How to purchase and activate a single chapter in the X3 or X6 matrix track to unlock the next earning level."
+          "description": "How to purchase and activate a single Chapter License in the X3 or X6 franchise track to unlock the next earning level."
         },
         {
           "title": "Batch-Buy Chapters",
@@ -177,7 +177,7 @@
     "videos": {
       "kicker": "Learning Guides",
       "title": "Watch these 3 quick guides before you enroll.",
-      "subtitle": "Wallet setup, USDT funding, and how the RICO Library Matrix works.",
+      "subtitle": "Wallet setup, USDT funding, and how the RICO Software Franchise Protocol works.",
       "tutorials": {
         "tutorial1": {
           "title": "1. Create a SafePal wallet for library access",
@@ -188,8 +188,8 @@
           "description": "Learn how to use Bybit P2P to safely convert your local currency into USDT BEP-20."
         },
         "tutorial3": {
-          "title": "3. How the RICO Library Matrix works",
-          "description": "Overview of X3 & X6, royalty pool, unilevel and RICO rewards so you understand the full engine."
+          "title": "3. How the RICO Software Franchise works",
+          "description": "Overview of X3 Direct, X6 Collaborative, 70% unilevel, 30% Royalty Vault, and RICO rewards so you understand the full engine."
         }
       }
     },
@@ -199,14 +199,14 @@
       "subtitle": "RICO MATRIX integrates with widely used Web3 tooling and now supports chapter purchases across BNB Smart Chain, Ethereum, Base, and Polygon."
     },
     "unilevel": {
-      "kicker": "12-Level Reader Ladder",
-      "title": "Share 70% of every chapter sold across a 12-level unilevel.",
-      "subtitle": "Every chapter purchase instantly rewards your referral tree through the smart contract."
+      "kicker": "12-Level Franchise Ladder",
+      "title": "Share 70% of every Chapter License across a 12-level unilevel.",
+      "subtitle": "Every Chapter License purchase instantly rewards qualified uplines through the smart contract."
     },
     "levels": {
-      "kicker": "12 Chapters • X3 & X6",
-      "subtitle": "Both X3 and X6 have 12 identical chapters. Each new chapter costs 2× more than the previous one and pays approximately 2× more in matrix profits when filled and recycled.",
-      "note": "Good to know: Chapters never expire. Auto-recycle re-opens them when filled so you can keep earning. If you don't upgrade, you may lose potential earnings to an upline who already owns the next chapter.",
+      "kicker": "12 Chapter Licenses • X3 & X6",
+      "subtitle": "Both X3 and X6 have 12 identical Chapter Licenses. Each new chapter costs 2× more than the previous one and expands earning capacity when filled and recycled.",
+      "note": "Good to know: Chapter Licenses never expire. Auto-recycle re-opens them when filled so you can keep earning. If you do not upgrade, future payouts on that completed tier can pass to a qualified upline who already owns the next chapter.",
       "chapters": {
         "level1": "Level 1",
         "level2": "Level 2",
@@ -236,22 +236,22 @@
         "level12": "$10,240"
       },
       "descriptions": {
-        "level1": "Entry chapter — start your library.",
+        "level1": "Entry license - start your franchise.",
         "level2": "Double your earning capacity.",
-        "level3": "Growing readership, growing royalties.",
+        "level3": "Growing franchise reach, growing royalties.",
         "level4": "More spillovers, larger cycles.",
         "level5": "Serious builders zone.",
         "level6": "Core community leadership.",
         "level7": "Long-term royalty leverage.",
         "level8": "Momentum and duplication.",
-        "level9": "Global spillover hotspot — strongly recommended.",
+        "level9": "Global franchise spillover hotspot - strongly recommended.",
         "level10": "Scaling deep unilevel earnings.",
         "level11": "Leadership & whales.",
-        "level12": "Flagship chapter — top of the library."
+        "level12": "Flagship license - top of the franchise ladder."
       }
     },
     "whyDifferent": {
-      "kicker": "Why the RICO Library Matrix is different",
+      "kicker": "Why the RICO Software Franchise is different",
       "features": {
         "decentralized": {
           "tag": "Decentralized",
@@ -260,17 +260,17 @@
         },
         "dualTrack": {
           "tag": "Dual-track engine",
-          "title": "X3 for direct sales, X6 for spillovers",
-          "description": "X3 rewards your personal chapter sales, while X6 is built for global and team spillovers from the whole community."
+          "title": "X3 Direct and X6 Collaborative engines",
+          "description": "X3 rewards direct Chapter License distribution, while X6 is built for collaborative team placement, spillovers, and recycle logic."
         },
         "royalties": {
           "tag": "Royalties",
           "title": "Royalty-based passive income",
-          "description": "A global pool shares long-term royalties with both active and inactive members based on chapter activity."
+          "description": "The Global Royalty Vault shares long-term royalties by weighted royalty points from chapter activity."
         },
         "unilevel": {
           "tag": "Unilevel",
-          "title": "12-level reader referral program",
+          "title": "12-level franchise referral program",
           "description": "70% of every chapter price is instantly distributed across 12 uplines through the smart contract."
         },
         "coin": {
@@ -281,13 +281,13 @@
         "ip": {
           "tag": "Chapters as IP",
           "title": "Education with real utility",
-          "description": "Each level unlocks educational content so you're not just earning — you're also building long-term knowledge."
+          "description": "Each Chapter License unlocks real software, education, and reseller utility, so you are not just earning - you are building long-term franchise value."
         }
       }
     },
     "coinAirdrop": {
-      "kicker": "Reader Rewards Airdrop",
-      "description": "Earn free RICO coins directly to your wallet based on chapter purchases, upgrades and referral activity inside the RICO MATRIX system."
+      "kicker": "Franchise Rewards Airdrop",
+      "description": "Earn free RICO coins directly to your wallet based on Chapter License purchases, upgrades, and referral activity inside the RICO MATRIX system."
     },
     "faq": {
       "kicker": "FAQ",
@@ -295,23 +295,23 @@
       "questions": [
         {
           "question": "Is RICO MATRIX really decentralized?",
-          "answer": "Yes. RICO MATRIX runs as a self-executing smart contract on the BNB Smart Chain. All key rules — registrations, matrix placements, unilevel payouts, royalties and RICO rewards — are encoded on-chain. Once deployed, no admin can change the logic or pause your earnings."
+          "answer": "Yes. RICO MATRIX runs as a self-executing smart contract protocol with BNB Smart Chain as the canonical hub. All key rules - registrations, franchise placements, unilevel payouts, royalties, and RICO rewards - are encoded on-chain."
         },
         {
-          "question": "How do I earn in the book marketplace?",
-          "answer": "You earn from multiple streams: X3 matrix (direct chapter sales), X6 matrix (spillovers from team and global activity), the 12-level unilevel program, royalty pools funded by every chapter, and RICO rewards on purchases, upgrades and referrals."
+          "question": "How do I earn in the software franchise protocol?",
+          "answer": "You earn from multiple streams: X3 Direct franchise distribution, X6 Collaborative spillovers, the 12-level unilevel program, the 30% Global Royalty Vault funded by chapter volume, and RICO rewards on purchases, upgrades, and referrals."
         },
         {
           "question": "Do I need referrals to earn?",
-          "answer": "Referrals speed everything up, but they are not the only way to earn. The X6 spillover system can fill slots from upline and global activity. For strong results, we suggest you bring at least three active readers and help them move up chapters with you."
+          "answer": "Referrals speed everything up, but they are not the only way to earn. The X6 Collaborative engine can fill positions from upline and global activity. For strong results, bring at least three active partners and help them move up the Chapter License ladder with you."
         },
         {
           "question": "Why is Chapter 9 recommended at launch?",
-          "answer": "At launch, most leaders target mid–high chapters to position for global spillovers and unilevel volume. Starting at Chapter 9 (or higher) places you in the core flow of matrix and royalty activity instead of staying at the very bottom."
+          "answer": "At launch, most leaders target mid-high chapters to position for global spillovers and unilevel volume. Starting at Chapter 9 or higher places you in the core flow of franchise and royalty activity instead of staying at the very bottom."
         },
         {
           "question": "Is this financial or investment advice?",
-          "answer": "No. RICO MATRIX is a decentralized smart contract library system with coded rewards. Participation is entirely at your own risk. Always do your own research and never spend funds you cannot afford to lose."
+          "answer": "No. RICO MATRIX is a decentralized software franchise protocol with coded rewards. Participation is entirely at your own risk. Always do your own research and never spend funds you cannot afford to lose."
         },
         {
           "question": "What is the $RICO token?",
@@ -319,7 +319,7 @@
         },
         {
           "question": "How does the tiered access model work?",
-          "answer": "Each track (X3 and X6) has 12 chapters. Every chapter costs roughly double the one before it and unlocks new earning potential. Chapter 5 unlocks premium AI and marketing skill training. Unlocking a chapter is permanent — you own that content and its resale rights for good."
+          "answer": "Each track (X3 and X6) has 12 Chapter Licenses. Every chapter costs roughly double the one before it and unlocks new earning potential. Chapter 5 unlocks premium AI and marketing skill training. Unlocking a chapter is permanent - you own that access and its reseller rights for good."
         }
       ]
     },
@@ -330,8 +330,8 @@
     },
     "cta": {
       "kicker": "Begin Your Journey",
-      "title": "Ready to open your first chapter?",
-      "description": "Get your wallet ready on BNB Smart Chain, Ethereum, Base, or Polygon, start at Chapter 1 — or position higher at Chapter 9 and above — and bring at least three serious readers. Chapter purchases sync across all supported chains.",
+      "title": "Ready to activate your first Chapter License?",
+      "description": "Get your wallet ready on BNB Smart Chain, Ethereum, Base, or Polygon, start at Chapter 1 - or position higher at Chapter 9 and above - and bring at least three serious partners. Chapter purchases sync across all supported chains.",
       "disclaimer": "Reminder: This is not investment advice. Always do your own research before interacting with any smart contract or DeFi system."
     },
     "footer": {
@@ -345,8 +345,8 @@
       }
     },
     "Common": {
-      "watchVideo": "Re-watch the RICO Library Matrix overview.",
-      "watchDescription": "After watching the three tutorials above, this is where serious readers usually decide which chapter to start from."
+      "watchVideo": "Re-watch the RICO Software Franchise overview.",
+      "watchDescription": "After watching the three tutorials above, this is where serious partners usually decide which Chapter License to start from."
     },
     "heroBadge": "Premium Web3 Learning Ecosystem",
     "exploreEcosystem": "Explore Ecosystem",
@@ -371,8 +371,8 @@
     },
     "ecosystem": {
       "kicker": "Ecosystem Overview",
-      "title": "Everything inside the Rico Matrix platform",
-      "subtitle": "More than a chapter marketplace, Rico Matrix is a learn-to-earn platform built around synced chapter access across BSC, Ethereum, Base, and Polygon, plus community royalties.",
+      "title": "Everything inside the Rico Matrix software franchise",
+      "subtitle": "More than a chapter marketplace, Rico Matrix is a software franchise protocol built around synced Chapter License access across BSC, Ethereum, Base, and Polygon, plus the Global Royalty Vault.",
       "cards": {
         "skills": {
           "kicker": "Skills Hub",
@@ -397,7 +397,7 @@
         "staking": {
           "kicker": "Staking Vault",
           "title": "Stake for passive growth",
-          "description": "Holders can stake and earn extra returns, adding another passive layer to the Rico Matrix experience."
+          "description": "Holders can stake and earn extra returns, adding another passive layer to the Rico Matrix franchise experience."
         },
         "royalty": {
           "kicker": "Royalty Layer",
@@ -431,7 +431,7 @@
     "skills": {
       "kicker": "Skills Section",
       "title": "Build real-world skills beyond the platform",
-      "subtitle": "Rico Matrix is not only about rewards. It also helps users build practical skills through premium marketing and AI training unlocked from Chapter 5 upward.",
+      "subtitle": "Rico Matrix is not only about rewards. It also gives franchise users practical skills through premium marketing and AI training unlocked from Chapter 5 upward.",
       "points": [
         "Marketing foundations",
         "AI tools for productivity",
@@ -442,13 +442,13 @@
       "sideCard": {
         "kicker": "Premium Access",
         "title": "Learn with a platform that rewards action",
-        "description": "The skill section is designed to make the landing page feel like a real product ecosystem, not just a matrix entry point."
+        "description": "The skill section supports the franchise story with real product utility, not just a position entry point."
       }
     },
     "libraryFeature": {
       "kicker": "Library Publishing",
-      "title": "Turn readers into authors inside the Rico Library",
-      "subtitle": "From Chapter 3 upward, members can publish and list their books inside the ecosystem, giving the platform real creator utility.",
+      "title": "Turn franchise users into authors inside the Rico Library",
+      "subtitle": "From Chapter 3 upward, members can publish and list their books inside the ecosystem, adding creator utility to the franchise protocol.",
       "points": [
         "Publish books inside the library",
         "List titles for ecosystem visibility",
@@ -460,9 +460,9 @@
     "tokenUtility": {
       "kicker": "Token Utility",
       "title": "One token layer for rewards, airdrops, and staking",
-      "subtitle": "The platform token connects chapter purchases, reward distribution, claimable airdrops, and staking participation.",
+      "subtitle": "The platform token connects Chapter License purchases, reward distribution, claimable airdrops, and staking participation.",
       "cards": [
-        "Earned on chapter purchases",
+        "Earned on Chapter License purchases",
         "Distributed through reward activity",
         "Claimable through royalty-based airdrops",
         "Used for staking and passive growth"
@@ -475,7 +475,7 @@
       "steps": [
         {
           "title": "Buy chapters",
-          "description": "Users activate chapters and grow their position inside the platform."
+          "description": "Users activate Chapter Licenses and grow their franchise position inside the platform."
         },
         {
           "title": "Build royalty share",
@@ -559,7 +559,7 @@
       "royalty": "Royalty",
       "profile": "Profile",
       "documentation": "Docs",
-      "matrix": "Matrix",
+      "matrix": "Franchise",
       "whitepaper": "Whitepaper",
       "voting": "Voting",
       "rewards": "Rewards",
@@ -617,14 +617,14 @@
     "profile": {
       "title": "Profile",
       "status": {
-        "active": "Active Reader",
+        "active": "Active Franchise Owner",
         "inactive": "Not Registered"
       },
       "wallet": {
         "title": "Your Wallet",
         "copy": "Copy address"
       },
-      "readerId": "Reader ID",
+      "readerId": "Franchise ID",
       "referrer": "Referrer",
       "none": "None",
       "partners": {
@@ -665,11 +665,11 @@
       },
       "notRegistered": {
         "title": "Not Registered Yet",
-        "message": "Join the RICOMATRIX library to start earning from both tracks and farm RICO tokens!",
+        "message": "Join the RICOMATRIX software franchise to start earning from both tracks and farm RICO tokens!",
         "features": [
           "Farm 1:1 RICO tokens with all USDT activity",
-          "Earn USDT from matrix system",
-          "Participate in royalty pool"
+          "Earn USDT from franchise engines",
+          "Participate in the Global Royalty Vault"
         ]
       },
       "lastUpdated": "Profile data updates in real-time"
@@ -684,8 +684,8 @@
       },
       "trackPerformance": {
         "title": "Track Performance",
-        "x3": "X3 Matrix",
-        "x6": "X6 Matrix",
+        "x3": "X3 Direct",
+        "x6": "X6 Collaborative",
         "earnings": "Earnings:",
         "cycles": "Cycles:",
         "chapters": "Chapters:"
@@ -722,7 +722,7 @@
             "icon": "📚"
           },
           {
-            "name": "Matrix Cycles",
+            "name": "Franchise Cycles",
             "description": "Total reinvestment cycles",
             "icon": "🔄"
           },
@@ -753,8 +753,8 @@
       "title": "Global Network",
       "subtitle": "Live on-chain overview of the library economy",
       "live": "Live data",
-      "readers": "Total readers",
-      "readersNote": "Total unique readers on the contract",
+      "readers": "Total franchise users",
+      "readersNote": "Total unique users on the contract",
       "transactions": "Chapters purchased",
       "transactionsNote": "Total ChapterPurchased events",
       "volume": "USDT volume",
@@ -849,7 +849,7 @@
       },
       "share": {
         "button": "Share on Twitter",
-        "twitterText": "Join me on RicoMatrix - Read real book chapters and earn rewards on blockchain! 🚀📚 Use my referral link: {link}\n\n#RicoMatrix #Blockchain #EarnWhileYouRead"
+        "twitterText": "Join me on RicoMatrix - activate a software franchise Chapter License and earn rewards on-chain. Use my referral link: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise"
       },
       "stats": {
         "title": "Referral Benefits",
@@ -859,32 +859,32 @@
     },
     "Registration": {
       "header": {
-        "title": "Join the RicoMatrix Library (Chapter 1 Access)",
-        "subtitle": "Join RicoMatrix • Onboarding",
+        "title": "Join the RicoMatrix Franchise (Chapter 1 License)",
+        "subtitle": "Join RicoMatrix • Franchise Onboarding",
         "stepIndicator": "Step {stepIndex} of 2",
         "allowanceLabel": "Allowance: {allowance} {token}",
         "registeredBadge": "Registered ✓"
       },
       "benefits": {
-        "title": "What you unlock with Chapter 1",
-        "subtitle": "A one-time on-chain registration that positions you in both X3 & X6.",
-        "matrixBadge": "X3 + X6 Matrix",
+        "title": "What you unlock with Chapter 1 License",
+        "subtitle": "A one-time on-chain activation that positions you in both X3 Direct and X6 Collaborative engines.",
+        "matrixBadge": "X3 + X6 Franchise",
         "items": [
           {
-            "title": "Dual-track matrix entry",
-            "description": "Instant placement in both X3 and X6 matrices for Chapter 1."
+            "title": "Dual-track franchise entry",
+            "description": "Instant placement in both X3 Direct and X6 Collaborative engines for Chapter 1."
           },
           {
-            "title": "Global matrix position",
-            "description": "Eligible for spillovers and team activity as the library grows."
+            "title": "Global franchise position",
+            "description": "Eligible for spillovers and team activity as the franchise network grows."
           },
           {
             "title": "Referral earning rights",
-            "description": "Share your link and earn from every Chapter 1 activation."
+            "description": "Share your link and earn from every Chapter 1 License activation."
           },
           {
             "title": "Royalty pool access",
-            "description": "Participate in on-chain royalties powered by real book chapters."
+            "description": "Participate in the 30% Global Royalty Vault powered by Chapter License volume."
           }
         ]
       },
@@ -895,7 +895,7 @@
       },
       "disclaimer": {
         "title": "I understand and accept the Financial Disclaimer",
-        "description": "By checking this box, you confirm that you understand the risks involved in cryptocurrency investments and matrix participation. Past performance does not guarantee future results.",
+        "description": "By checking this box, you confirm that you understand the risks involved in cryptocurrency, smart contracts, and franchise protocol participation. Past performance does not guarantee future results.",
         "readDisclaimer": "Read full Disclaimer"
       },
       "referral": {
@@ -953,7 +953,7 @@
       "progress": {
         "step1": "1. Approve {token}",
         "step2": "2. Register Wallet",
-        "note": "All actions happen directly on BSC via your wallet. RicoMatrix cannot move your funds without your transaction approval.",
+        "note": "All actions happen directly on-chain via your wallet. RicoMatrix cannot move your funds without your transaction approval.",
         "confirming": "Confirming your registration on-chain..."
       },
       "modals": {
@@ -967,7 +967,7 @@
             },
             "serviceDescription": {
               "title": "2. Service Description",
-              "content": "RicoMatrix is a decentralized application built on blockchain technology that enables users to participate in matrix-based referral programs through chapter purchases. The platform operates on the Binance Smart Chain (BSC)."
+              "content": "RicoMatrix is a Decentralized Software Franchise Protocol built on blockchain technology. Users activate Chapter Licenses for software utility, reseller rights, and smart-contract-defined reward participation across supported settlement networks."
             },
             "userResponsibilities": {
               "title": "3. User Responsibilities",
@@ -980,18 +980,18 @@
               ]
             },
             "matrixRules": {
-              "title": "4. Matrix Participation Rules",
+              "title": "4. Franchise Participation Rules",
               "items": [
-                "Matrix positions are non-transferable",
+                "Franchise positions are controlled by smart contract rules",
                 "Referral earnings are calculated based on smart contract logic",
-                "Matrix cycling follows predefined smart contract rules",
-                "Unlocking chapters requires payment in USDT",
-                "Royalty distributions follow contract-specified percentages"
+                "Cycle and recycle behavior follows predefined smart contract rules",
+                "Unlocking Chapter Licenses requires payment in supported tokens",
+                "Royalty distributions follow contract-specified percentages and points"
               ]
             },
             "intellectualProperty": {
               "title": "5. Intellectual Property",
-              "content": "All content, including PDF materials, matrix structures, and platform design, are the intellectual property of RicoMatrix. You may not reproduce, distribute, or create derivative works without permission."
+              "content": "All content, including PDF materials, franchise structures, software access, and platform design, are the intellectual property of RicoMatrix. You may not reproduce, distribute, or create derivative works without permission."
             },
             "termination": {
               "title": "6. Termination",
@@ -1012,7 +1012,7 @@
           "subtitle": "Important information before you proceed",
           "warning": {
             "title": "WARNING: HIGH FINANCIAL RISK",
-            "content": "Participation in matrix programs involves significant financial risk. You could lose some or all of your investment."
+            "content": "Participation in cryptocurrency and smart-contract franchise protocols involves significant financial risk. You could lose some or all of your funds."
           },
           "sections": {
             "noAdvice": {
@@ -1024,25 +1024,25 @@
               "content": "Cryptocurrencies, including USDT, are highly volatile. Market fluctuations can significantly affect the value of your investments. Past performance is not indicative of future results."
             },
             "matrixRisks": {
-              "title": "3. Matrix Program Risks",
+              "title": "3. Franchise Protocol Risks",
               "items": [
-                "Matrix programs depend on new participants joining",
+                "Franchise protocol outcomes can depend on new participants joining",
                 "Earnings are not guaranteed and may fluctuate",
-                "You may not recover your initial investment",
+                "You may not recover your initial purchase cost",
                 "Market saturation can affect earning potential",
                 "Smart contract risks exist (despite audits)"
               ]
             },
             "regulatory": {
               "title": "4. Regulatory Considerations",
-              "content": "Cryptocurrency regulations vary by jurisdiction. You are responsible for understanding and complying with all applicable laws in your country of residence. Some jurisdictions may restrict or prohibit participation in matrix programs."
+              "content": "Cryptocurrency regulations vary by jurisdiction. You are responsible for understanding and complying with all applicable laws in your country of residence. Some jurisdictions may restrict or prohibit participation in smart-contract reward protocols."
             },
             "investmentWarning": {
               "title": "5. Investment Warning",
               "items": [
                 "Only invest what you can afford to lose completely",
                 "Diversify your investments across different assets",
-                "Matrix participation should not be your primary investment strategy",
+                "Franchise protocol participation should not be your primary investment strategy",
                 "Consider this a high-risk, speculative investment",
                 "Be prepared for the possibility of total loss"
               ]
@@ -1071,12 +1071,12 @@
       "loading": {
         "subtitle": "Rico Library",
         "title": "🔥📚✨ RICOMATRIX",
-        "description": "READ • EARN • OWN — Real book chapters on-chain with matrix & royalty rewards."
+        "description": "OWN • RESELL • EARN - Software franchise Chapter Licenses on-chain with royalty rewards."
       },
       "header": {
         "subtitle": "Dashboard",
         "title": "🔥📚✨ RICOMATRIX",
-        "description": "READ • EARN • OWN — Manage your matrix positions, unlock chapters, and monitor royalty earnings in one place.",
+        "description": "OWN • RESELL • EARN - Manage your franchise positions, unlock Chapter Licenses, and monitor royalty earnings in one place.",
         "ricoAnnouncement": "Earn RICO tokens 1:1 with all USDT activity!",
         "telegram": "Join our Telegram for updates",
         "featureCarousel": {
@@ -1132,7 +1132,7 @@
       "quickLinks": {
         "viewChapters": {
           "title": "View Chapters",
-          "description": "Explore all available book chapters and upgrade levels as you grow.",
+          "description": "Explore all available Chapter Licenses and upgrade levels as you grow.",
           "button": "Browse Chapters"
         },
         "skillLab": {
@@ -1151,15 +1151,15 @@
           "button": "View RICO Stats"
         },
         "viewMatrix": {
-          "title": "View Matrix",
-          "description": "Open the full matrix workspace and inspect all chapter placements.",
-          "button": "Open Matrix"
+          "title": "View Franchise",
+          "description": "Open the full franchise workspace and inspect all chapter placements.",
+          "button": "Open Franchise"
         }
       },
       "globalSummary": {
         "title": "🌍 Global Network Summary",
         "stats": {
-          "totalReaders": "Total Readers",
+          "totalReaders": "Total Franchise Users",
           "chaptersPurchased": "Chapters Purchased",
           "usdtDistributed": "USDT Distributed",
           "royaltyPool": "Royalty Pool",
@@ -1179,7 +1179,7 @@
       "blockedChapter": {
         "kicker": "Earnings blocked",
         "title": "Your current chapter is blocked",
-        "description": "Upgrade to the next chapter to continue earning from your matrix positions.",
+        "description": "Upgrade to the next chapter to continue earning from your franchise positions.",
         "action": "Upgrade chapter now",
         "item": "{track} Chapter {chapter} blocked"
       }
@@ -1193,7 +1193,7 @@
         "items": [
           "Get 50% of your referral's first chapter purchase.",
           "Earn 20% from their entire downline through unilevel bonuses.",
-          "Build your matrix network faster with smart spillovers.",
+          "Build your franchise network faster with smart spillovers.",
           "Increase your global royalty pool share over time."
         ]
       },
@@ -1208,8 +1208,8 @@
         "label": "Share on Social Media",
         "twitter": "Twitter",
         "telegram": "Telegram",
-        "twitterText": "Join me on RicoMatrix - Read real book chapters and earn rewards on blockchain! 🚀📚\n\nUse my referral link: {link}\n\n#RicoMatrix #Blockchain #EarnWhileYouRead",
-        "telegramText": "Join me on RicoMatrix - Read real book chapters and earn rewards on blockchain! 🚀📚\n\nUse my referral link: {link}"
+        "twitterText": "Join me on RicoMatrix - activate a software franchise Chapter License and earn rewards on-chain.\n\nUse my referral link: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise",
+        "telegramText": "Join me on RicoMatrix - activate a software franchise Chapter License and earn rewards on-chain.\n\nUse my referral link: {link}"
       },
       "stats": {
         "title": "Referral Highlights",
@@ -1256,31 +1256,31 @@
   "Matrix": {
     "MatrixPage": {
       "connect": {
-        "accessLabel": "Matrix Access",
-        "title": "Connect to View Matrix",
-        "description": "Connect your wallet to visualize your X3 & X6 matrix networks and monitor how your structure is growing in real time."
+        "accessLabel": "Franchise Access",
+        "title": "Connect to View Franchise",
+        "description": "Connect your wallet to visualize your X3 Direct and X6 Collaborative franchise networks and monitor how your structure is growing in real time."
       },
       "header": {
-        "networksLabel": "Matrix Networks",
-        "title": "X3 & X6 Matrix Overview",
-        "description": "Track your network growth, reinvest cycles, and earnings across both matrix tracks in one unified view.",
+        "networksLabel": "Franchise Networks",
+        "title": "X3 & X6 Franchise Overview",
+        "description": "Track your network growth, recycle cycles, and earnings across both franchise tracks in one unified view.",
         "focusTitle": "Focused Level Access",
-        "focusDescription": "You opened the matrix workspace directly from a chapter. The view is already positioned on the selected track and level."
+        "focusDescription": "You opened the franchise workspace directly from a chapter. The view is already positioned on the selected track and level."
       },
       "trackSelection": {
-        "x3Track": "X3 Matrix Track",
-        "x6Track": "X6 Matrix Track"
+        "x3Track": "X3 Direct Track",
+        "x6Track": "X6 Collaborative Track"
       }
     },
     "MatrixStats": {
       "stats": {
         "x3Earnings": {
           "name": "X3 Total Earnings",
-          "description": "Earnings from X3 Matrix"
+          "description": "Earnings from X3 Direct"
         },
         "x6Earnings": {
           "name": "X6 Total Earnings",
-          "description": "Earnings from X6 Matrix"
+          "description": "Earnings from X6 Collaborative"
         },
         "x3Cycles": {
           "name": "X3 Cycles",
@@ -1293,28 +1293,28 @@
       }
     },
     "track1": {
-      "title": "🌐 X3 Matrix Network",
-      "description": "Track your 1×3 matrix positions with direct referrals and auto-reinvestment.",
+      "title": "🌐 X3 Direct Franchise Network",
+      "description": "Track your 1×3 direct franchise positions with referrals and auto-recycle.",
       "connect": {
         "title": "Connect Wallet",
-        "description": "Please connect your wallet to view your X3 matrix."
+        "description": "Please connect your wallet to view your X3 Direct franchise engine."
       },
       "chapter": "Chapter {chapter}",
       "loading": {
-        "default": "Loading X3 Matrix data...",
-        "retry": "Loading X3 Matrix data (retry {count}/3)...",
+        "default": "Loading X3 Direct data...",
+        "retry": "Loading X3 Direct data (retry {count}/3)...",
         "slow": "Taking longer than usual..."
       },
       "error": {
-        "title": "Matrix Data Unavailable",
-        "description": "The matrix visualization features are currently unavailable. You can still purchase chapters and earn rewards.",
-        "stats": "Your X3 Matrix Stats",
+        "title": "Franchise Data Unavailable",
+        "description": "The franchise visualization features are currently unavailable. You can still purchase Chapter Licenses and earn rewards.",
+        "stats": "Your X3 Direct Stats",
         "refresh": "Retry Loading",
         "dashboard": "Return to Dashboard"
       },
       "notRegistered": {
-        "title": "Not a Reader Yet",
-        "description": "Join the library to start building your X3 matrix network and earn from 1×3 matrix structure.",
+        "title": "Not a Franchise Owner Yet",
+        "description": "Join the franchise protocol to start building your X3 Direct network and earn from the 1×3 structure.",
         "button": "Go to Dashboard to Register"
       },
       "header": {
@@ -1331,11 +1331,11 @@
         "activeBadge": "Active"
       },
       "matrixVisualization": {
-        "title": "X3 Matrix — Chapter {chapter}",
+        "title": "X3 Direct - Chapter {chapter}",
         "refresh": "Refresh",
         "referrer": {
           "title": "Your Referrer",
-          "description": "The reader who referred you to this chapter",
+          "description": "The partner who referred you to this chapter",
           "none": "No direct referrer"
         },
         "directReferrals": {
@@ -1352,25 +1352,25 @@
           "reinvestCycles": "Reinvest Cycles",
           "cycles": "cycles",
           "progress": {
-            "label": "Matrix Progress",
+            "label": "Franchise Progress",
             "percentage": "{percentage}%"
           }
         }
       },
       "matrixRules": {
-        "title": "X3 Matrix Rules",
+        "title": "X3 Direct Rules",
         "items": [
-          "<strong>3 positions</strong> total (1×3 matrix structure)",
+          "<strong>3 positions</strong> total (1×3 direct franchise structure)",
           "<strong>Direct referrals:</strong> 3 positions you need to fill",
           "<strong>Simple structure:</strong> No spillover or second line",
-          "<strong>Auto-reinvest</strong> when all 3 positions are filled",
+          "<strong>Auto-recycle</strong> when all 3 positions are filled",
           "<strong>Direct earnings</strong> from your referrals",
           "Earnings from referrals and reinvestments"
         ],
         "currentStats": {
           "title": "Current Chapter Stats",
           "totalReferrals": "Total Referrals:",
-          "matrixCompletion": "Matrix Completion:",
+          "matrixCompletion": "Franchise Completion:",
           "progress": "Progress",
           "positions": "{current}/3 positions"
         }
@@ -1379,7 +1379,7 @@
         "title": "Chapter {chapter} Earnings Snapshot",
         "totalEarnings": {
           "label": "Total X3 Earnings:",
-          "description": "Lifetime earnings from all X3 matrix chapters"
+          "description": "Lifetime earnings from all X3 Direct chapters"
         },
         "currentChapterCycles": {
           "label": "Current Chapter Cycles:",
@@ -1390,14 +1390,14 @@
           "description": "Total reinvestments across all X3 chapters"
         },
         "matrixStatus": {
-          "title": "Matrix Status",
+          "title": "Franchise Status",
           "blocked": "Blocked",
           "readyToCycle": "Ready to Cycle",
           "building": "Building",
           "descriptions": {
-            "blocked": "Unlock the next chapter to unblock this matrix",
+            "blocked": "Unlock the next chapter to unblock this franchise position",
             "readyToCycle": "All 3 positions filled! Next placement will trigger reinvestment",
-            "building": "Place more referrals to complete the matrix"
+            "building": "Place more referrals to complete the structure"
           }
         }
       },
@@ -1414,7 +1414,7 @@
       },
       "noData": {
         "title": "Data Not Available for Chapter {chapter}",
-        "description": "No matrix data found for this chapter.",
+        "description": "No franchise data found for this chapter.",
         "retryChapter": "Retry This Chapter",
         "reloadAll": "Reload All Chapters"
       },
@@ -1438,34 +1438,34 @@
       }
     },
     "Track2": {
-      "title": "🌐 X6 Matrix Network",
-      "description": "Track your 2×3 matrix positions with first line and second line referrals.",
+      "title": "🌐 X6 Collaborative Franchise Network",
+      "description": "Track your 2×3 collaborative franchise positions with first line and second line referrals.",
       "refresh": "Refresh Data",
       "autoRefresh": "Auto-refreshes every 30s",
       "chapter": "Chapter {chapter}",
       "connectWallet": {
         "title": "Connect Wallet",
-        "description": "Please connect your wallet to view your X6 matrix."
+        "description": "Please connect your wallet to view your X6 Collaborative franchise engine."
       },
       "loading": {
-        "loading": "Loading X6 Matrix data...",
-        "retrying": "Loading X6 Matrix data (retry {retryCount}/3)...",
+        "loading": "Loading X6 Collaborative data...",
+        "retrying": "Loading X6 Collaborative data (retry {retryCount}/3)...",
         "takingLonger": "Taking longer than usual..."
       },
       "error": {
-        "title": "Matrix Data Unavailable",
-        "description": "The matrix visualization features are currently unavailable. You can still purchase chapters and earn rewards.",
-        "statsTitle": "Your X6 Matrix Stats",
+        "title": "Franchise Data Unavailable",
+        "description": "The franchise visualization features are currently unavailable. You can still purchase Chapter Licenses and earn rewards.",
+        "statsTitle": "Your X6 Collaborative Stats",
         "retry": "Retry Loading",
         "return": "Return to Dashboard",
-        "failed": "Failed to load matrix data. Please try again later.",
+        "failed": "Failed to load franchise data. Please try again later.",
         "retrySingle": "Retry This Chapter",
         "reloadAll": "Reload All Chapters",
-        "afterRetries": "Unable to load matrix data after multiple attempts"
+        "afterRetries": "Unable to load franchise data after multiple attempts"
       },
       "notRegistered": {
-        "title": "Not a Reader Yet",
-        "description": "Join the library to start building your X6 matrix network and earn from 2×3 matrix structure.",
+        "title": "Not a Franchise Owner Yet",
+        "description": "Join the franchise protocol to start building your X6 Collaborative network and earn from the 2×3 structure.",
         "register": "Go to Dashboard to Register"
       },
       "chapterSelector": {
@@ -1478,11 +1478,11 @@
         "activeBadge": "Active"
       },
       "matrixVisualization": {
-        "title": "X6 Matrix — Chapter {chapter}",
+        "title": "X6 Collaborative - Chapter {chapter}",
         "refresh": "Refresh",
         "yourReferrer": {
           "title": "Your Referrer",
-          "description": "The reader who referred you to this chapter",
+          "description": "The partner who referred you to this chapter",
           "none": "No direct referrer"
         },
         "firstLine": {
@@ -1505,17 +1505,17 @@
           "reinvestCycles": "Reinvest Cycles",
           "cycles": "cycles",
           "closedPart": "Closed Part",
-          "closedDescription": "Fully cycled sub-matrix"
+          "closedDescription": "Fully cycled franchise segment"
         }
       },
       "matrixInfo": {
         "rules": {
-          "title": "X6 Matrix Rules",
-          "positions": "6 positions total (2×3 matrix structure)",
+          "title": "X6 Collaborative Rules",
+          "positions": "6 positions total (2×3 collaborative structure)",
           "firstLine": "First line: 2 direct referrals you place",
-          "secondLine": "Second line: 4 spillovers from referrer's matrix",
+          "secondLine": "Second line: 4 spillovers from referrer's structure",
           "autoReinvest": "Auto-reinvest when all 6 positions are filled",
-          "closedPart": "Closed part indicates fully cycled sub-matrix",
+          "closedPart": "Closed part indicates a fully cycled franchise segment",
           "earnings": "Earnings from both lines and reinvestments"
         },
         "stats": {
@@ -1523,26 +1523,26 @@
           "totalReferrals": "Total Referrals:",
           "firstLine": "First Line:",
           "secondLine": "Second Line:",
-          "matrixProgress": "Matrix Progress",
+          "matrixProgress": "Franchise Progress",
           "progress": "{percent}%"
         },
         "earnings": {
           "title": "Chapter {chapter} Earnings Snapshot",
           "totalEarnings": "Total X6 Earnings:",
-          "totalDescription": "Lifetime earnings from all X6 matrix chapters",
+          "totalDescription": "Lifetime earnings from all X6 Collaborative chapters",
           "currentCycles": "Current Chapter Cycles:",
           "currentDescription": "Reinvestment cycles for Chapter {chapter}",
           "totalCycles": "Total X6 Cycles:",
           "totalCyclesDescription": "Total reinvestments across all X6 chapters"
         },
         "status": {
-          "title": "Matrix Status",
+          "title": "Franchise Status",
           "blocked": "Blocked",
           "ready": "Ready to Cycle",
           "building": "Building",
-          "blockedDesc": "Unlock the next chapter to unblock this matrix",
+          "blockedDesc": "Unlock the next chapter to unblock this franchise position",
           "readyDesc": "All 6 positions filled! Next placement will trigger reinvestment",
-          "buildingDesc": "Place more referrals to complete the matrix"
+          "buildingDesc": "Place more referrals to complete the structure"
         },
         "quickActions": {
           "title": "Quick Actions",
@@ -1557,7 +1557,7 @@
       },
       "dataNotAvailable": {
         "title": "Data Not Available for Chapter {chapter}",
-        "description": "No matrix data found for this chapter."
+        "description": "No franchise data found for this chapter."
       },
       "levelOverview": {
         "title": "Level Tree Overview",
@@ -1632,13 +1632,13 @@
     "registration": {
       "label": "Registration Required",
       "title": "Complete Registration First",
-      "description": "You need to register in the RicoMatrix before you can access chapters.",
+      "description": "You need to activate your RicoMatrix franchise account before you can access Chapter Licenses.",
       "button": "Go to Dashboard"
     },
     "header": {
-      "label": "RicoMatrix • Chapters",
-      "title": "Matrix Chapters",
-      "description": "Unlock and progress through the matrix chapters to maximize your earnings."
+      "label": "RicoMatrix • Chapter Licenses",
+      "title": "Franchise Chapter Licenses",
+      "description": "Unlock and progress through the franchise chapter ladder to maximize your earnings."
     },
     "skills": {
       "kicker": "Skill Lab",
@@ -1664,8 +1664,8 @@
     "ChapterCard": {
       "track": {
         "label": "Track",
-        "x3": "X3 Matrix",
-        "x6": "X6 Matrix"
+        "x3": "X3 Direct",
+        "x6": "X6 Collaborative"
       },
       "chapter": {
         "label": "Chapter"
@@ -1696,21 +1696,21 @@
         "approve": "Approve USDT",
         "unlock": "Unlock Chapter",
         "requiresPrevious": "Complete Previous Chapter",
-        "viewMatrix": "Open Matrix View",
+        "viewMatrix": "Open Franchise View",
         "viewChapterData": "View Chapter Data"
       },
       "pdfContent": {
         "title": "Chapter Content",
         "available": "Available",
-        "description": "Read the PDF content for this chapter in our secure viewer.",
-        "button": "Read Chapter PDF"
+        "description": "View the protected content connected to this Chapter License in our secure viewer.",
+        "button": "Open Chapter Content"
       },
       "pdfViewer": {
-        "subtitle": "Track {trackNumber} • Secure PDF Viewer • Reading only",
+        "subtitle": "Track {trackNumber} • Secure Content Viewer",
         "noDownload": "No Download",
         "secureMessage": "Secure PDF Viewer • Downloading is discouraged • Right-click disabled",
         "iframeTitle": "Chapter {chapter} - {title}",
-        "protectedMessage": "Protected content - Reading only",
+        "protectedMessage": "Protected franchise content",
         "zoomIn": "Zoom In",
         "zoomOut": "Zoom Out",
         "closeButton": "Close Viewer",
@@ -1734,8 +1734,8 @@
         "warning": "You need USDT to purchase chapters. Make sure you have sufficient balance."
       },
       "tracks": {
-        "x3": "X3 Matrix Track",
-        "x6": "X6 Matrix Track"
+        "x3": "X3 Direct Track",
+        "x6": "X6 Collaborative Track"
       },
       "transactionStatus": {
         "approving": "Approving USDT...",
@@ -1752,12 +1752,12 @@
     "connect": {
       "accessLabel": "Profile Access",
       "title": "Connect to View Profile",
-      "description": "Connect your wallet to view your profile, matrix progress, and referral earnings."
+      "description": "Connect your wallet to view your profile, franchise progress, and referral earnings."
     },
     "header": {
       "label": "Your Profile",
       "title": "Account Overview",
-      "description": "Track your chapters, earnings, status, and referral network inside the Ricomatrix ecosystem."
+      "description": "Track your Chapter Licenses, earnings, status, and referral network inside the Ricomatrix ecosystem."
     }
   },
   "Documentation": {
@@ -1822,7 +1822,7 @@
     },
     "summary": {
       "keyPoints": "Key Points",
-      "point1": "Decentralized matrix system",
+      "point1": "Decentralized software franchise protocol",
       "point2": "Automated referral rewards",
       "point3": "Smart contract security",
       "point4": "Transparent tokenomics",
@@ -2433,7 +2433,7 @@
     "items": {
       "dashboard": {
         "label": "Dashboard",
-        "description": "Track account performance, earnings, and reader activity.",
+        "description": "Track account performance, earnings, and franchise activity.",
         "badge": "Overview"
       },
       "library": {
@@ -2447,8 +2447,8 @@
         "badge": "Token"
       },
       "chapters": {
-        "label": "Chapters",
-        "description": "Unlock matrix levels and access secure chapter reading.",
+        "label": "Chapter Licenses",
+        "description": "Unlock franchise levels and access protected chapter content.",
         "badge": "Access"
       },
       "skills": {
@@ -2467,9 +2467,9 @@
         "badge": "Docs"
       },
       "matrix": {
-        "label": "Matrix",
-        "description": "Inspect chapter-by-chapter 3x and 6x matrix positioning, referrals, and blocked levels.",
-        "badge": "Matrix"
+        "label": "Franchise",
+        "description": "Inspect chapter-by-chapter X3 Direct and X6 Collaborative positioning, referrals, and blocked levels.",
+        "badge": "Franchise"
       }
     },
     "open": "Open",

@@ -112,7 +112,7 @@ export const Header = ({
                   RicoMatrix
                 </p>
                 <p className="text-sm text-slate-200/90">
-                  Read. Earn. Own.
+                  Own. Resell. Earn.
                 </p>
               </div>
             </Link>
