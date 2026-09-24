@@ -115,6 +115,17 @@ export type MigrationStatus = {
   stakeShortfall: bigint;
   /** The stake migration would go through right now. */
   canMigrateStake: boolean;
+  /**
+   * Legacy RICO that must stay in the wallet for a stake migration already in
+   * progress. Once a snapshot is taken, `migrate` needs at least
+   * stakeMinimumReturn back — and the token swap draws on the same balance.
+   * Swapping it away leaves the stake migration permanently unfinishable:
+   * the positions are already unstaked, so the original rate and lock date
+   * are lost for good.
+   */
+  reservedForStake: bigint;
+  /** Legacy RICO free to swap after that reservation. */
+  swappableBalance: bigint;
 
   /**
    * Which step the user is on. Drives both the staking app's stepper and the
@@ -164,6 +175,8 @@ const EMPTY: Omit<MigrationStatus, "refetch" | "isLoading"> = {
   stakeMinimumReturn: ZERO,
   stakeShortfall: ZERO,
   canMigrateStake: false,
+  reservedForStake: ZERO,
+  swappableBalance: ZERO,
   stakeStep: "none",
   hasWorkToDo: false,
 };
@@ -346,6 +359,14 @@ export const useMigrationStatus = (): MigrationStatus => {
     const stakeMinimumReturn =
       legacyStakeTotal > ZERO ? legacyStakeTotal - (legacyStakeTotal * BigInt(2000)) / BigInt(10000) : ZERO;
 
+    // Only while a snapshot is open and unmigrated is anything reserved.
+    const stakeInProgress = IS_STAKE_MIGRATION_LIVE && snapshotTaken && !stakeMigrated;
+    const reservedForStake = stakeInProgress
+      ? legacyBalance < stakeMinimumReturn
+        ? legacyBalance
+        : stakeMinimumReturn
+      : ZERO;
+
     const contractDeadline = Number(deadlineRaw ?? ZERO);
     const closesEarly =
       MIGRATION_CLOSES_AT > 0 && (contractDeadline === 0 || MIGRATION_CLOSES_AT < contractDeadline);
@@ -390,6 +411,11 @@ export const useMigrationStatus = (): MigrationStatus => {
       startedAt: Number(at<bigint>(9) ?? ZERO),
       stakeAllowance: at<bigint>(10) ?? ZERO,
       stakeMinimumReturn,
+      // Hold back what an in-progress stake migration still needs, so the
+      // token swap cannot quietly spend it.
+      reservedForStake: reservedForStake,
+      swappableBalance:
+        legacyBalance > reservedForStake ? legacyBalance - reservedForStake : ZERO,
       stakeShortfall:
         legacyBalance >= stakeMinimumReturn ? ZERO : stakeMinimumReturn - legacyBalance,
       canMigrateStake:

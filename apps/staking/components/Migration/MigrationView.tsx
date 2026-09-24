@@ -68,6 +68,65 @@ type Tab = "swap" | "stake";
 
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
+
+/**
+ * The one thing to do next, in order of what actually blocks progress.
+ *
+ * The flow spans two cards and up to five transactions, and users read it as
+ * broken whenever a button is disabled for a reason stated somewhere else on
+ * the page. This says the next move in one line, at the top, always.
+ */
+const nextStep = (
+  status: Omit<MigrationStatus, "refetch">,
+  open: boolean,
+  wrongChain: boolean,
+): { title: string; body: string; tone: "gold" | "green" | "red" } | null => {
+  if (wrongChain) {
+    return { tone: "red", title: "Switch to BNB Smart Chain", body: "Your wallet is on another network." };
+  }
+  if (!open) {
+    return { tone: "red", title: "Migration has closed", body: "Legacy RICO can no longer be swapped here." };
+  }
+  if (status.migrationPaused) {
+    return { tone: "red", title: "Migration is paused", body: "Swaps are temporarily stopped. Nothing is at risk." };
+  }
+
+  const step = status.stakeStep;
+
+  if (step === "snapshot") {
+    return {
+      tone: "gold",
+      title: "Start with Snapshot",
+      body: "It records your positions' rates and dates. Unstaking before this loses them.",
+    };
+  }
+  if (step === "unstake") {
+    return {
+      tone: "gold",
+      title: "Unstake your positions",
+      body: `Withdraw them from the old contract so the RICO returns to your wallet. You need ${formatRicoAmount(
+        status.stakeShortfall,
+      )} RICO more.`,
+    };
+  }
+  if (step === "migrate") {
+    return {
+      tone: "gold",
+      title: "Reopen your stake",
+      body: "Approve, then Migrate. Your positions reopen with their original rate and unlock date.",
+    };
+  }
+  if (status.hasTokensToMigrate) {
+    return status.reserveEmpty
+      ? { tone: "red", title: "Waiting on the swap reserve", body: "Migration is open but not yet funded. Your RICO stays in your wallet." }
+      : { tone: "gold", title: "Swap your RICO", body: "Approve once, then Migrate. One for one into the new token." };
+  }
+  if (status.alreadyMigrated > BigInt(0) || step === "done") {
+    return { tone: "green", title: "You are all moved across", body: "Nothing left to do in this wallet." };
+  }
+  return null;
+};
+
 /**
  * The migration page. Presentational, so it can
  * be driven by live contract state or by fixtures (app/dev/migrate-preview).
@@ -113,9 +172,14 @@ export const MigrationView = (props: MigrationViewProps) => {
         />
       </div>
 
-      {wrongChain && (
-        <PanelNotice tone="red">Switch your wallet to BNB Smart Chain to migrate.</PanelNotice>
-      )}
+      {(() => {
+        const next = nextStep(status, open, wrongChain);
+        return next ? (
+          <PanelNotice tone={next.tone}>
+            <b>{next.title}.</b> {next.body}
+          </PanelNotice>
+        ) : null;
+      })()}
       {!open && (
         <PanelNotice tone="red">
           The migration window has closed. Legacy RICO can no longer be swapped here.
@@ -227,8 +291,12 @@ const SwapCard = ({
 
   const zero = BigInt(0);
   const typed = input.trim().length > 0;
-  const valid = amount !== null && amount > zero && amount <= status.legacyBalance;
-  const target = typed ? (valid ? amount! : zero) : status.legacyBalance;
+  // Anything a pending stake migration still needs is off-limits here: the
+  // two legs share one balance, and spending it on the swap would leave the
+  // stake migration unfinishable with its positions already unstaked.
+  const spendable = status.swappableBalance;
+  const valid = amount !== null && amount > zero && amount <= spendable;
+  const target = typed ? (valid ? amount! : zero) : spendable;
   const migrateAll = !typed || target === status.legacyBalance;
   const needsApproval = target > zero && status.legacyAllowance < target;
   const busy = pending !== null;
@@ -270,12 +338,14 @@ const SwapCard = ({
         </div>
 
         <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          {/* The swappable figure, not the wallet total: anything reserved for
+              a stake migration is not on offer here. */}
           <span className="!font-mono text-[30px] font-bold leading-none tabular-nums text-white">
-            {formatRicoCompact(status.legacyBalance)}
+            {formatRicoCompact(spendable)}
           </span>
           <span className="text-[13px] text-[#8b8f98]">old RICO becomes</span>
           <span className="!font-mono text-[30px] font-bold leading-none tabular-nums text-[#4fd1a1]">
-            {formatRicoCompact(status.amountIfAll)}
+            {formatRicoCompact(spendable)}
           </span>
           <span className="!font-mono text-[13px] font-bold text-[#4fd1a1]/80">RICO MATRIX</span>
         </div>
@@ -331,7 +401,7 @@ const SwapCard = ({
             <div className="mb-2 flex items-center justify-between">
               <MicroLabel>Amount</MicroLabel>
               <span className="font-mono text-[11px] text-[#8b8f98]">
-                Max <span className="text-white/85">{formatRicoAmount(status.legacyBalance)}</span>
+                Max <span className="text-white/85">{formatRicoAmount(spendable)}</span>
               </span>
             </div>
             <div
@@ -350,7 +420,7 @@ const SwapCard = ({
               <span className="font-mono text-[12px] font-bold text-[#8b8f98]">RICO</span>
               <button
                 type="button"
-                onClick={() => setInput(formatUnits(status.legacyBalance, 18))}
+                onClick={() => setInput(formatUnits(spendable, 18))}
                 className="rounded-md bg-[#2b2415] px-2 py-1 !font-mono text-[11px] font-bold text-[#e8b64c]"
               >
                 MAX
@@ -358,7 +428,7 @@ const SwapCard = ({
             </div>
             {typed && !valid && (
               <p className="mt-2 font-mono text-[11.5px] text-[#ef6b6b]">
-                Enter an amount up to {formatRicoAmount(status.legacyBalance)} RICO.
+                Enter an amount up to {formatRicoAmount(spendable)} RICO.
               </p>
             )}
 
@@ -384,6 +454,15 @@ const SwapCard = ({
           </>
         )}
 
+        {status.reservedForStake > zero && (
+          <div className="mt-4">
+            <PanelNotice tone="gold">
+              <b>{formatRicoAmount(status.reservedForStake)} RICO is held for your stake migration.</b> Both steps
+              draw on the same balance, so swapping it here would leave your staked positions unable to move — and
+              they are already unstaked. Finish the stake migration first; anything left over can be swapped after.
+            </PanelNotice>
+          </div>
+        )}
         {reserveNotice && <div className="mt-4"><PanelNotice tone="red">{reserveNotice}</PanelNotice></div>}
       </PanelBand>
 
