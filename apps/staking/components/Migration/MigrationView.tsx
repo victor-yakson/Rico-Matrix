@@ -505,7 +505,9 @@ const StakeCard = ({
     {
       title: "2 · Unstake",
       done: "Tokens released",
-      now: lockedCount ? `${lockedCount} still locked — penalty applies` : "Withdraw each position",
+      now: lockedCount && !covered
+        ? `${lockedCount} still locked — penalty applies`
+        : "Withdraw each position",
       next: "Withdraw from old contract",
     },
     {
@@ -668,8 +670,8 @@ const StakeCard = ({
             <PanelNotice tone="gold">
               <b>Unstake before you can migrate.</b> Migration needs at least{" "}
               <span className="font-mono">{formatRicoAmount(status.stakeMinimumReturn)} RICO</span> back in your
-              wallet — your {formatRicoAmount(status.legacyStakeTotal)} snapshot less the 20% early-exit penalty the
-              old contract can charge. You hold{" "}
+              wallet — your {formatRicoAmount(status.legacyStakeTotal)} snapshot less the early-exit charge the
+              old contract applies{covered ? ", which is refunded when you migrate" : ""}. You hold{" "}
               <span className="font-mono">{formatRicoAmount(status.legacyBalance)}</span>, so{" "}
               <span className="font-mono">{formatRicoAmount(status.stakeShortfall)} RICO</span> still has to come out
               of the positions below.
@@ -699,6 +701,7 @@ const StakeCard = ({
                 position={p}
                 now={now}
                 canUnstake={step === "unstake" && open && !wrongChain && !busy}
+                covered={covered}
                 busy={pending === `unstake-${p.index}`}
                 onUnstake={() => onUnstakeLegacy(p.index)}
               />
@@ -714,7 +717,7 @@ const StakeCard = ({
         <PanelRow
           label="Early-exit penalty"
           value={
-            <span className={covered ? "text-[#4fd1a1]" : undefined}>
+            <span className={covered ? "text-[#4fd1a1]" : "text-[#ef6b6b]"}>
               {covered ? "Covered for you" : "Not covered"}
             </span>
           }
@@ -750,12 +753,15 @@ const LegacyPositionTile = ({
   canUnstake,
   busy,
   onUnstake,
+  covered = false,
 }: {
   position: LegacyStakePosition;
   now: number;
   canUnstake: boolean;
   busy: boolean;
   onUnstake: () => void;
+  /** The compensation pool refunds the legacy early-exit charge on migrate. */
+  covered?: boolean;
 }) => {
   const locked = now > 0 ? now < p.endsAt : p.locked;
   return (
@@ -766,7 +772,7 @@ const LegacyPositionTile = ({
         </div>
         <div className="mt-0.5 text-[11.5px] text-[#8b8f98]">
           {planLabel(p.duration)} at {formatApy(p.apyBps)} ·{" "}
-          {locked ? `unlocks ${formatMonth(p.endsAt)}` : "unlocked, no penalty"}
+          {locked ? `unlocks ${formatMonth(p.endsAt)}` : "unlocked"}
         </div>
       </div>
       {canUnstake ? (
@@ -781,7 +787,7 @@ const LegacyPositionTile = ({
               : "border-[#e8b64c]/30 text-[#e8b64c] hover:bg-[#e8b64c]/10",
           )}
         >
-          {busy ? "…" : locked ? "Unstake −20%" : "Unstake"}
+          {busy ? "…" : locked && !covered ? "Unstake −20%" : "Unstake"}
         </button>
       ) : (
         <span
