@@ -220,6 +220,65 @@ export const useMigrationStatus = (): MigrationStatus => {
   } as const;
 
   const enabled = IS_MIGRATION_LIVE && Boolean(address);
+  const client = usePublicClient({ chainId: HUB_CHAIN_ID });
+
+  /**
+   * Live legacy positions, scanned index by index.
+   *
+   * `previewLegacyPositions` compacts the list to active positions only and
+   * carries no index, so the array offset is NOT the legacy index once a user
+   * has closed anything. Unstaking by offset then targets the wrong slot and
+   * reverts with "Stake inactive" — and every later position becomes
+   * unreachable. `unstake(index)` needs the real one, so read it here.
+   */
+  const [scanned, setScanned] = useState<{ owner: string; list: LegacyStakePosition[] } | null>(null);
+  const [scanTick, setScanTick] = useState(0);
+
+  useEffect(() => {
+    if (!enabled || !client || !address) return;
+    let cancelled = false;
+
+    (async () => {
+      const found: LegacyStakePosition[] = [];
+      const nowSeconds = Math.floor(Date.now() / 1000);
+      let misses = 0;
+
+      for (let index = 0; index < 24 && misses < 3; index += 1) {
+        try {
+          const raw = (await client.readContract({
+            address: RICO_STAKING_CONTRACT_ADDRESS,
+            abi: RICO_STAKING_ABI,
+            functionName: "userStakes",
+            args: [address, BigInt(index)],
+          })) as readonly [bigint, bigint, bigint, bigint, bigint, bigint, boolean];
+
+          misses = 0;
+          const [amount, startTime, duration, apyPercent, , , isActive] = raw;
+          if (!isActive || amount === ZERO) continue;
+
+          const start = Number(startTime);
+          const term = Number(duration);
+          found.push({
+            index, // the legacy index, which is what `unstake` takes
+            amount,
+            startTime: start,
+            duration: term,
+            apyBps: Number(apyPercent) * 100,
+            endsAt: start + term,
+            locked: nowSeconds < start + term,
+          });
+        } catch {
+          misses += 1;
+        }
+      }
+
+      if (!cancelled) setScanned({ owner: address, list: found });
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [address, client, enabled, scanTick]);
 
   const { data, refetch, isLoading } = useReadContracts({
     contracts: enabled
@@ -270,11 +329,16 @@ export const useMigrationStatus = (): MigrationStatus => {
   });
 
   return useMemo(() => {
+    const refetchAll = async () => {
+      setScanTick((n) => n + 1);
+      return refetch();
+    };
+
     const wrap = (extra: Partial<MigrationStatus>) => ({
       ...EMPTY,
       live: IS_MIGRATION_LIVE,
       stakeLive: IS_STAKE_MIGRATION_LIVE,
-      refetch,
+      refetch: refetchAll,
       isLoading,
       ...extra,
     });
@@ -302,22 +366,26 @@ export const useMigrationStatus = (): MigrationStatus => {
     const snapshot = at<SnapshotTuple>(5);
 
     const nowSeconds = Math.floor(Date.now() / 1000);
-    const legacyPositions: LegacyStakePosition[] = (legacyPreview?.[0] ?? []).map(
-      (p, index) => {
-        const startTime = Number(p.startTime);
-        const duration = Number(p.duration);
-        const endsAt = startTime + duration;
-        return {
-          index,
-          amount: p.amount,
-          startTime,
-          duration,
-          apyBps: Number(p.apyBps),
-          endsAt,
-          locked: nowSeconds < endsAt,
-        };
-      },
-    );
+
+    // The scan carries real legacy indices; the preview only has offsets, so
+    // it is a stand-in for totals until the scan lands — never for unstaking.
+    const legacyPositions: LegacyStakePosition[] =
+      scanned && address && scanned.owner === address
+        ? scanned.list
+        : (legacyPreview?.[0] ?? []).map((p, offset) => {
+            const startTime = Number(p.startTime);
+            const duration = Number(p.duration);
+            const endsAt = startTime + duration;
+            return {
+              index: offset,
+              amount: p.amount,
+              startTime,
+              duration,
+              apyBps: Number(p.apyBps),
+              endsAt,
+              locked: nowSeconds < endsAt,
+            };
+          });
 
     const snapshotTaken = Boolean(snapshot?.[0]);
     const stakeMigrated = Boolean(snapshot?.[1]);
@@ -430,7 +498,7 @@ export const useMigrationStatus = (): MigrationStatus => {
       hasWorkToDo:
         isOpen && (hasTokensToMigrate || (stakeStep !== "none" && stakeStep !== "done")),
     });
-  }, [data, enabled, isLoading, refetch]);
+  }, [address, data, enabled, isLoading, refetch, scanned]);
 };
 
 /**
