@@ -115,6 +115,12 @@ export type MigrationStatus = {
   stakeShortfall: bigint;
   /** The stake migration would go through right now. */
   canMigrateStake: boolean;
+  /** Principal closed on the legacy contract since the snapshot. */
+  stakeClosedSoFar: bigint;
+  /** What `stakeMinimumReturn` is worth once the charge is grossed back up. */
+  stakeWouldCredit: bigint;
+  /** The compensation pool can cover the whole charge. */
+  stakePoolCovers: boolean;
   /**
    * Legacy RICO that must stay in the wallet for a stake migration already in
    * progress. Once a snapshot is taken, `migrate` needs at least
@@ -175,6 +181,9 @@ const EMPTY: Omit<MigrationStatus, "refetch" | "isLoading"> = {
   stakeMinimumReturn: ZERO,
   stakeShortfall: ZERO,
   canMigrateStake: false,
+  stakeClosedSoFar: ZERO,
+  stakeWouldCredit: ZERO,
+  stakePoolCovers: false,
   reservedForStake: ZERO,
   swappableBalance: ZERO,
   stakeStep: "none",
@@ -323,6 +332,9 @@ export const useMigrationStatus = (): MigrationStatus => {
           { ...tokenMigrator, functionName: "reserve" },
           { ...tokenMigrator, functionName: "paused" },
           { ...stakingMigrator, functionName: "paused" },
+          // V2 reports the whole stake-migration position in one call, so the
+          // UI no longer reconstructs the floor arithmetic itself.
+          { ...stakingMigrator, functionName: "status", args: [address!] },
         ]
       : [],
     query: { enabled, refetchInterval: 30_000 },
@@ -421,11 +433,17 @@ export const useMigrationStatus = (): MigrationStatus => {
     // only ever be pushed further out, so an announced close is the only way
     // to bring the effective end date forward — and taking the minimum means
     // the UI never promises more time than the contract would allow.
-    // Mirrors StakingMigrator.minimumLegacyReturn: cap less the 20% ceiling
-    // (MAX_COMPENSATION_BPS). Below this, `migrate` reverts with
-    // InsufficientLegacyReturned however many positions are still open.
-    const stakeMinimumReturn =
-      legacyStakeTotal > ZERO ? legacyStakeTotal - (legacyStakeTotal * BigInt(2000)) / BigInt(10000) : ZERO;
+    // V2 reports this directly rather than the UI deriving it. The previous
+    // version forced a local copy of the floor maths, and that copy assumed
+    // the wrong penalty — reading it from the contract removes the chance of
+    // the two disagreeing again.
+    const stakeStatus = at<readonly [boolean, boolean, bigint, bigint, bigint, bigint, boolean]>(14);
+    const closedSoFar = stakeStatus?.[3] ?? ZERO;
+    /// Legacy RICO to bring for the migration to go through.
+    const stakeMinimumReturn = stakeStatus?.[4] ?? ZERO;
+    /// What it will be worth once the charge is grossed back up.
+    const stakeWouldCredit = stakeStatus?.[5] ?? ZERO;
+    const stakePoolCovers = stakeStatus?.[6] ?? false;
 
     // Only while a snapshot is open and unmigrated is anything reserved.
     const stakeInProgress = IS_STAKE_MIGRATION_LIVE && snapshotTaken && !stakeMigrated;

@@ -747,10 +747,12 @@ const StakeCard = ({
         {step === "unstake" && status.stakeShortfall > zero && (
           <div className="mt-3">
             <PanelNotice tone="gold">
-              <b>Unstake before you can migrate.</b> Migration needs at least{" "}
-              <span className="font-mono">{formatRicoAmount(status.stakeMinimumReturn)} RICO</span> back in your
-              wallet — your {formatRicoAmount(status.legacyStakeTotal)} snapshot less the early-exit charge the
-              old contract applies{covered ? ", which is refunded when you migrate" : ""}. You hold{" "}
+              <b>Unstake before you can migrate.</b> Bring{" "}
+              <span className="font-mono">{formatRicoAmount(status.stakeMinimumReturn)} RICO</span> back to this
+              wallet and it reopens as{" "}
+              <span className="font-mono text-[#4fd1a1]">{formatRicoAmount(status.stakeWouldCredit)} RICO</span>{" "}
+              staked — the old contract's early-exit charge is added back
+              {status.stakePoolCovers ? " in full" : " as far as the pool reaches"}. You hold{" "}
               <span className="font-mono">{formatRicoAmount(status.legacyBalance)}</span>, so{" "}
               <span className="font-mono">{formatRicoAmount(status.stakeShortfall)} RICO</span> still has to come out
               of the positions below.
@@ -793,11 +795,19 @@ const StakeCard = ({
         <MicroLabel className="mb-3">What carries across</MicroLabel>
         <PanelRow label="Your rate" value="Unchanged (30d 5% · 180d 35% · 365d 110%)" />
         <PanelRow label="Your unlock date" value="Unchanged" />
+        {status.stakeWouldCredit > zero && (
+          <PanelRow
+            label="Reopens as"
+            value={
+              <span className="text-[#4fd1a1]">{formatRicoAmount(status.stakeWouldCredit)} RICO</span>
+            }
+          />
+        )}
         <PanelRow
           label="Early-exit penalty"
           value={
             <span className={covered ? "text-[#4fd1a1]" : "text-[#ef6b6b]"}>
-              {covered ? "Covered for you" : "Not covered"}
+              {status.stakePoolCovers ? "Added back in full" : covered ? "Partly covered" : "Not covered"}
             </span>
           }
         />
