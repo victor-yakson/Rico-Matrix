@@ -16,6 +16,7 @@
     "nav": {
       "howItWorks": "How it works",
       "videos": "Videos",
+      "franchiseDeck": "Franchise Deck",
       "levels": "Chapters",
       "faq": "FAQ",
       "ecosystem": "Ecosystem",
@@ -46,7 +47,7 @@
       },
       "footer": {
         "royalty": "Global Royalty Vault: 30% of chapter volume shared by royalty points.",
-        "farming": "RICO rewards: 1:1 coins on purchases, upgrades & unilevel."
+        "farming": "RICO rewards: $1 = 5 free RICO on purchases, upgrades & unilevel."
       }
     },
     "launchInfo": {
@@ -276,7 +277,7 @@
         "coin": {
           "tag": "RICO rewards",
           "title": "Free RICO coin rewards",
-          "description": "1:1 RICO drops on every purchase, upgrade and unilevel payout build real on-chain token circulation."
+          "description": "$1 = 5 free RICO on every purchase, upgrade and unilevel payout builds real on-chain token circulation."
         },
         "ip": {
           "tag": "Chapters as IP",
@@ -287,7 +288,7 @@
     },
     "coinAirdrop": {
       "kicker": "Franchise Rewards Airdrop",
-      "description": "Earn free RICO coins directly to your wallet based on Chapter License purchases, upgrades, and referral activity inside the RICO MATRIX system."
+      "description": "Earn 5 free RICO for every $1 of qualifying Chapter License purchases, upgrades, and referral activity inside the RICO franchise protocol."
     },
     "faq": {
       "kicker": "FAQ",
@@ -366,6 +367,38 @@
         {
           "value": "5+",
           "label": "Chapter level to unlock skill training"
+        }
+      ]
+    },
+    "franchiseDeck": {
+      "kicker": "Franchise Deck",
+      "title": "See the Rico Matrix franchise model from the source deck",
+      "subtitle": "The landing page now surfaces the visual framework directly: protocol overview, supported settlement networks, license ladder, royalty vault, and secure onboarding.",
+      "items": [
+        {
+          "badge": "Protocol",
+          "title": "Decentralized Software Franchise",
+          "description": "Rico Matrix positions Chapter Licenses as software franchise access with on-chain ownership and settlement."
+        },
+        {
+          "badge": "Networks",
+          "title": "Five-chain settlement reach",
+          "description": "The franchise experience is presented across BSC, Base, Polygon, Ethereum, and Robinhood."
+        },
+        {
+          "badge": "Licenses",
+          "title": "12-stage license ladder",
+          "description": "Chapter Licenses scale from starter entry to higher franchise tiers with expanding earning capacity."
+        },
+        {
+          "badge": "Royalty",
+          "title": "Global Royalty Vault",
+          "description": "Royalty participation is displayed as part of the long-term franchise reward layer."
+        },
+        {
+          "badge": "Security",
+          "title": "High-security onboarding",
+          "description": "The deck highlights wallet-based onboarding, smart-contract settlement, and member protection."
         }
       ]
     },
@@ -643,7 +676,7 @@
         },
         "progress": "Distribution Progress",
         "info": {
-          "ratio": "🔄 1 RICO = 5 USDT spent/earned",
+          "ratio": "🔄 $1 spent/earned = 5 free RICO",
           "pending": "⏳ Pending RICO sent automatically"
         }
       },
@@ -667,7 +700,7 @@
         "title": "Not Registered Yet",
         "message": "Join the RICOMATRIX software franchise to start earning from both tracks and farm RICO tokens!",
         "features": [
-          "Farm 1:1 RICO tokens with all USDT activity",
+          "Farm 5 free RICO for every $1 of qualifying activity",
           "Earn USDT from franchise engines",
           "Participate in the Global Royalty Vault"
         ]
@@ -703,7 +736,7 @@
           "totalEarned": "Total Earned",
           "received": "Received",
           "pending": "Pending",
-          "note": "📈 You farm 1 RICO for every 5 USDT spent/earned. Pending RICO is sent automatically when available."
+          "note": "📈 You farm 5 free RICO for every $1 spent/earned. Pending RICO is sent automatically when available."
         },
         "metrics": [
           {
@@ -1121,7 +1154,7 @@
           "willBeSent": "Will be sent automatically",
           "distributionProgress": "Distribution Progress"
         },
-        "note": "📈 RICO Farming:You earn 1 RICO for every 1 USDT spent on chapters, plus 1 RICO for every 1 USDT earned in upline rewards. RICO is sent automatically when available in the contract.",
+        "note": "📈 RICO Farming: You earn 5 free RICO for every $1 spent on chapters, plus 5 free RICO for every $1 earned in upline rewards. RICO is sent automatically when available in the contract.",
         "globalStats": {
           "title": "Global RICO Distribution",
           "totalShouldFarm": "Total Should Farm",
@@ -2511,7 +2544,7 @@
         },
         {
           "label": "Rate",
-          "value": "$1 = 33 RICO"
+          "value": "$1 = 5 free RICO"
         }
       ],
       "highlights": [

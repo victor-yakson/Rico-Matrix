@@ -286,10 +286,47 @@ export default function RicoMatrixLandingPage() {
 
   const navLinks = useMemo(
     () => [
+      { id: "franchise-visuals", label: t("nav.franchiseDeck") },
       { id: "ecosystem", label: t("nav.ecosystem") },
       { id: "skills", label: t("nav.skills") },
       { id: "levels", label: t("nav.levels") },
       { id: "faq", label: t("nav.faq") },
+    ],
+    [t]
+  );
+
+  const franchiseSlides = useMemo(
+    () => [
+      {
+        src: "/franchise/protocol-overview-03.png",
+        title: t("franchiseDeck.items.0.title"),
+        description: t("franchiseDeck.items.0.description"),
+        badge: t("franchiseDeck.items.0.badge"),
+      },
+      {
+        src: "/franchise/networks-05.png",
+        title: t("franchiseDeck.items.1.title"),
+        description: t("franchiseDeck.items.1.description"),
+        badge: t("franchiseDeck.items.1.badge"),
+      },
+      {
+        src: "/franchise/license-ladder-12.png",
+        title: t("franchiseDeck.items.2.title"),
+        description: t("franchiseDeck.items.2.description"),
+        badge: t("franchiseDeck.items.2.badge"),
+      },
+      {
+        src: "/franchise/royalty-vault-19.png",
+        title: t("franchiseDeck.items.3.title"),
+        description: t("franchiseDeck.items.3.description"),
+        badge: t("franchiseDeck.items.3.badge"),
+      },
+      {
+        src: "/franchise/onboarding-20.png",
+        title: t("franchiseDeck.items.4.title"),
+        description: t("franchiseDeck.items.4.description"),
+        badge: t("franchiseDeck.items.4.badge"),
+      },
     ],
     [t]
   );
@@ -663,6 +700,31 @@ export default function RicoMatrixLandingPage() {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        </motion.section>
+
+        <motion.section id="franchise-visuals" className={`${styles.section} ${styles.sectionTight}`} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={revealMotion}>
+          <div className={styles.container}>
+            <SectionHeading kicker={t("franchiseDeck.kicker")} title={t("franchiseDeck.title")} subtitle={t("franchiseDeck.subtitle")} />
+            <div className={styles.franchiseDeckGrid}>
+              {franchiseSlides.map((slide, index) => (
+                <article key={slide.src} className={`${styles.franchiseDeckCard} ${index === 0 ? styles.franchiseDeckCardFeatured : ""}`}>
+                  <div className={styles.franchiseDeckImageWrap}>
+                    <img
+                      src={slide.src}
+                      alt={slide.title}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      className={styles.franchiseDeckImage}
+                    />
+                  </div>
+                  <div className={styles.franchiseDeckMeta}>
+                    <span className={styles.franchiseDeckBadge}>{slide.badge}</span>
+                    <h3>{slide.title}</h3>
+                    <p>{slide.description}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </motion.section>

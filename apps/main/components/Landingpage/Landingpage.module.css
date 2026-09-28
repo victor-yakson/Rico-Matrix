@@ -1066,6 +1066,85 @@ margin-top: 1.2rem;
   box-shadow: 0 0 18px rgba(241, 210, 133, 0.35);
 }
 
+.franchiseDeckGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.franchiseDeckCard {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  border: 1px solid rgba(241, 210, 133, 0.14);
+  border-radius: 24px;
+  background: rgba(8, 11, 18, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 42px rgba(0, 0, 0, 0.28);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.franchiseDeckCard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(241, 210, 133, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 54px rgba(0, 0, 0, 0.34);
+}
+
+.franchiseDeckCardFeatured {
+  grid-row: span 2;
+}
+
+.franchiseDeckImageWrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #05070d;
+}
+
+.franchiseDeckCardFeatured .franchiseDeckImageWrap {
+  aspect-ratio: 16 / 10;
+}
+
+.franchiseDeckImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.franchiseDeckMeta {
+  padding: 1.1rem;
+}
+
+.franchiseDeckMeta h3 {
+  margin: 0.65rem 0 0.45rem;
+  color: white;
+  font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+  line-height: 1.25;
+}
+
+.franchiseDeckMeta p {
+  margin: 0;
+  color: var(--rm-text-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.franchiseDeckBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 210, 133, 0.24);
+  color: var(--rm-gold);
+  background: rgba(241, 210, 133, 0.08);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .sectionHead {
   max-width: 760px;
   margin: 0 auto 1.8rem;
@@ -2071,6 +2150,15 @@ margin-top: 1.2rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .franchiseDeckGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .franchiseDeckCardFeatured {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
   .stakingColumns,
   .utilityRibbon,
   .airdropTrack,
@@ -2149,6 +2237,7 @@ margin-top: 1.2rem;
   .heroChipRow,
   .counterBar,
   .featureGrid,
+  .franchiseDeckGrid,
   .utilityRibbon,
   .pricingGrid,
   .stepsTrack,
@@ -2209,5 +2298,14 @@ margin-top: 1.2rem;
 
   .engineLaunchStatGrid {
     grid-template-columns: 1fr;
+  }
+
+  .franchiseDeckCardFeatured {
+    grid-column: auto;
+  }
+
+  .franchiseDeckCard,
+  .franchiseDeckImageWrap {
+    border-radius: 20px;
   }
 }

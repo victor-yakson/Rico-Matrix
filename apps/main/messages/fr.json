@@ -643,7 +643,7 @@
         },
         "progress": "Progression de Distribution",
         "info": {
-          "ratio": "🔄 1 RICO = 5 USDT dépensé/gagné",
+          "ratio": "🔄 1 $ dépensé/gagné = 5 RICO gratuits",
           "pending": "⏳ RICO en attente envoyé automatiquement"
         }
       },
@@ -703,7 +703,7 @@
           "totalEarned": "Total Gagné",
           "received": "Reçu",
           "pending": "En Attente",
-          "note": "📈 Vous farmez 1 RICO pour chaque 1 USDT dépensé/gagné. Les RICO en attente sont envoyés automatiquement quand disponibles."
+          "note": "📈 Vous farmez 5 RICO gratuits pour chaque 1 $ dépensé/gagné. Les RICO en attente sont envoyés automatiquement quand disponibles."
         },
         "metrics": [
           {
@@ -1122,7 +1122,7 @@
           "willBeSent": "Sera envoyé automatiquement",
           "distributionProgress": "Progression de Distribution"
         },
-        "note": "Farming RICO  Vous gagnez 1 RICO pour chaque 1 USDT dépensé sur des chapitres, plus 1 RICO pour chaque 1 USDT gagné dans les récompenses de upline. Le RICO est envoyé automatiquement quand disponible dans le contrat.",
+        "note": "Farming RICO  Vous gagnez 5 RICO gratuits pour chaque 1 $ dépensé sur des chapitres, plus 5 RICO gratuits pour chaque 1 $ gagné dans les récompenses de upline. Le RICO est envoyé automatiquement quand disponible dans le contrat.",
         "globalStats": {
           "title": "Distribution RICO Globale",
           "totalShouldFarm": "Total à Farmer",
@@ -2487,7 +2487,7 @@
         },
         {
           "label": "Taux",
-          "value": "1 $ = 33 RICO"
+          "value": "1 $ = 5 RICO gratuits"
         }
       ],
       "highlights": [
