@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
 
 const MAIN_APP_URL =
-  process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://ricomatrix.com";
+  process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://matrix.ricomatrix.com";
 const STAKING_APP_URL =
   process.env.NEXT_PUBLIC_STAKING_APP_URL || "https://stake.ricomatrix.com";
 

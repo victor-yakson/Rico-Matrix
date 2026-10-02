@@ -9,7 +9,7 @@ import { RICO_TOKEN_V2_ADDRESS } from '@rico-matrix/contracts';
 const WHITEPAPER_URL = 'https://rico-token.gitbook.io/rico';
 const BSCSCAN_URL = `https://bscscan.com/token/${RICO_TOKEN_V2_ADDRESS}`;
 const MAIN_APP_URL =
-  process.env.NEXT_PUBLIC_MAIN_APP_URL || 'https://ricomatrix.com';
+  process.env.NEXT_PUBLIC_MAIN_APP_URL || 'https://matrix.ricomatrix.com';
 const STAKING_APP_URL =
   process.env.NEXT_PUBLIC_STAKING_APP_URL || 'https://stake.ricomatrix.com';
 

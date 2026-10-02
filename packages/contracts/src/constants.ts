@@ -130,10 +130,20 @@ export const IS_REWARD_V2_LIVE = isDeployed(RICO_REWARD_ENGINE_V2_ADDRESS);
 /// Where the migration UI actually lives. The migrators are configured in the
 /// staking app, so every "Migrate" call to action across the apps points here.
 export const STAKING_APP_URL =
-  process.env.NEXT_PUBLIC_STAKING_APP_URL || "https://staking.ricomatrix.com";
+  process.env.NEXT_PUBLIC_STAKING_APP_URL || "https://stake.ricomatrix.com";
 
+/**
+ * The main app, which is NOT the apex domain: ricomatrix.com (and www) serve
+ * a separate landing site where every app route 404s. Cross-app links built
+ * from the apex therefore break — "Cashback and Game of Thrones rewards live
+ * on the main app" sent users to ricomatrix.com/rewards, which does not
+ * exist.
+ *
+ * These defaults are the production hosts, not placeholders, so a deployment
+ * that forgets the variable still links somewhere real.
+ */
 export const MAIN_APP_URL =
-  process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://ricomatrix.com";
+  process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://matrix.ricomatrix.com";
 
 /// The $RICO token info site — split out of apps/staking's old /token route
 /// into its own app so token info isn't coupled to the staking deploy.
