@@ -24,6 +24,7 @@ import {
 import {
   RICO_TOKEN_V2_ADDRESS,
   TOKEN_CONTRACT_ADDRESS,
+  type ChapterGate,
   type LegacyHoldings,
   type LegacyStakePosition,
   type MigrationStatus,
@@ -62,6 +63,12 @@ export type MigrationViewProps = {
   onMigrateStake: (amount: bigint) => void;
   /** What will carry across, read before the migrators are deployed. */
   upcoming?: LegacyHoldings;
+  /**
+   * Chapter requirement. Migration is withheld until the reader unlocks a
+   * further chapter on either track. UI-only — the contracts know nothing
+   * about chapters — so it shapes the journey rather than enforcing it.
+   */
+  gate?: ChapterGate;
 };
 
 type Tab = "swap" | "stake";
@@ -158,6 +165,12 @@ export const MigrationView = (props: MigrationViewProps) => {
 
   const stakeCount = status.stakeStep === "none" || status.stakeStep === "done" ? 0 : status.legacyPositions.length || 1;
 
+  // Held back before the first step rather than at the last: a user who
+  // unstakes and only then discovers they cannot migrate has taken the
+  // legacy exit charge for nothing.
+  const gate = props.gate;
+  const gated = Boolean(gate?.active && !gate.passed && !gate.loading);
+
   return (
     <Shell>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
@@ -171,6 +184,22 @@ export const MigrationView = (props: MigrationViewProps) => {
           sub={status.deadline ? `ends ${formatDate(status.deadline)}` : undefined}
         />
       </div>
+
+      {gated && gate && (
+        <PanelNotice tone="gold">
+          <b>Unlock your next chapter to migrate.</b> You are on{" "}
+          <span className="font-mono">X3 chapter {gate.current[0]}</span> and{" "}
+          <span className="font-mono">X6 chapter {gate.current[1]}</span>. Move up to{" "}
+          <span className="font-mono text-[#e8b64c]">
+            {gate.nextX3 !== null ? `X3 chapter ${gate.nextX3}` : "the next X6 chapter"}
+          </span>
+          {gate.nextX3 !== null && gate.nextX6 !== null ? " or " : ""}
+          {gate.nextX6 !== null && gate.nextX3 !== null ? (
+            <span className="font-mono text-[#e8b64c]">X6 chapter {gate.nextX6}</span>
+          ) : null}{" "}
+          on the main app, then come back — migration opens straight away.
+        </PanelNotice>
+      )}
 
       {(() => {
         const next = nextStep(status, open, wrongChain);
@@ -207,10 +236,10 @@ export const MigrationView = (props: MigrationViewProps) => {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
         <div className={cx("min-w-0", tab !== "swap" && "hidden lg:block")}>
-          <SwapCard {...props} now={now} open={open} windowLeft={windowLeft} />
+          <SwapCard {...props} now={now} open={open && !gated} windowLeft={windowLeft} />
         </div>
         <div className={cx("min-w-0", tab !== "stake" && "hidden lg:block")}>
-          <StakeCard {...props} now={now} open={open} />
+          <StakeCard {...props} now={now} open={open && !gated} />
         </div>
       </div>
     </Shell>

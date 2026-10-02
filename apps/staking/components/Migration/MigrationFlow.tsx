@@ -3,7 +3,12 @@
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { useAccount, useChainId, usePublicClient } from "wagmi";
-import { useLegacyHoldings, useMigrationActions, useMigrationStatus } from "@rico-matrix/contracts";
+import {
+  useChapterGate,
+  useLegacyHoldings,
+  useMigrationActions,
+  useMigrationStatus,
+} from "@rico-matrix/contracts";
 
 import { MigrationView, type MigrationActionKey } from "./MigrationView";
 
@@ -23,6 +28,8 @@ export const MigrationFlow = () => {
   // Only read directly while the migrators are not deployed.
   const upcoming = useLegacyHoldings(!status.live);
   const [pending, setPending] = useState<MigrationActionKey | null>(null);
+  // Must have advanced a chapter since the cutoff to migrate.
+  const gate = useChapterGate();
 
   /**
    * One wrapper for every write: guards the chain, waits for the receipt,
@@ -66,6 +73,7 @@ export const MigrationFlow = () => {
 
   return (
     <MigrationView
+      gate={gate}
       status={status}
       upcoming={upcoming}
       connected={isConnected}
