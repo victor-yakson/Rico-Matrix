@@ -36,14 +36,14 @@ export const MigrationFlow = () => {
    * refetches, and turns a custom-error revert into something readable.
    */
   const run = useCallback(
-    async (key: MigrationActionKey, label: string, call: () => Promise<`0x${string}`>) => {
+    async (key: MigrationActionKey, label: string, call: () => Promise<`0x${string}`>): Promise<boolean> => {
       if (chainId !== HUB_CHAIN_ID) {
         toast.error("Switch your wallet to BNB Smart Chain to migrate.");
-        return;
+        return false;
       }
       if (!publicClient) {
         toast.error("BSC client unavailable. Reconnect your wallet.");
-        return;
+        return false;
       }
 
       setPending(key);
@@ -58,17 +58,56 @@ export const MigrationFlow = () => {
 
         toast.success(`${label.replace(/…$/, "")} confirmed.`, { id });
         await status.refetch();
+        return true;
       } catch (error) {
         const short = (error as { shortMessage?: string })?.shortMessage;
         toast.error(short || (error instanceof Error ? error.message : "Transaction failed."), {
           id,
           duration: 8_000,
         });
+        return false;
       } finally {
         setPending(null);
       }
     },
     [chainId, publicClient, status],
+  );
+
+  /**
+   * Approve and migrate as a single action.
+   *
+   * ERC-20 needs the allowance first, but that is our problem, not the
+   * user's — two buttons where only one is ever live reads as broken, and
+   * people were stopping after the approval thinking they had migrated.
+   * The approval is skipped when the allowance already covers the amount.
+   */
+  const migrateTokens = useCallback(
+    async (amount: bigint, all: boolean) => {
+      if (status.legacyAllowance < amount) {
+        const approved = await run("approve-token", "Approving the migrator…", () =>
+          actions.approveTokenMigrator(amount),
+        );
+        if (!approved) return;
+      }
+      await run("migrate-token", "Migrating your RICO…", () =>
+        all ? actions.migrateAllTokens() : actions.migrateTokens(amount),
+      );
+    },
+    [actions, run, status.legacyAllowance],
+  );
+
+  /** Same for the stake leg. */
+  const migrateStake = useCallback(
+    async (amount: bigint) => {
+      if (status.stakeAllowance < amount) {
+        const approved = await run("approve-stake", "Approving the stake migrator…", () =>
+          actions.approveStakingMigrator(amount),
+        );
+        if (!approved) return;
+      }
+      await run("migrate-stake", "Migrating your stake…", () => actions.migrateStakes(amount));
+    },
+    [actions, run, status.stakeAllowance],
   );
 
   return (
@@ -79,24 +118,12 @@ export const MigrationFlow = () => {
       connected={isConnected}
       wrongChain={chainId !== HUB_CHAIN_ID}
       pending={pending}
-      onApproveTokens={(amount) =>
-        void run("approve-token", "Approving the migrator…", () => actions.approveTokenMigrator(amount))
-      }
-      onMigrateTokens={(amount, all) =>
-        void run("migrate-token", "Migrating your RICO…", () =>
-          all ? actions.migrateAllTokens() : actions.migrateTokens(amount),
-        )
-      }
+      onMigrateTokens={(amount, all) => void migrateTokens(amount, all)}
       onSnapshot={() => void run("snapshot", "Snapshotting your positions…", actions.snapshotStakes)}
       onUnstakeLegacy={(index) =>
         void run(`unstake-${index}`, `Unstaking position #${index + 1}…`, () => actions.unstakeLegacy(index))
       }
-      onApproveStake={(amount) =>
-        void run("approve-stake", "Approving the stake migrator…", () => actions.approveStakingMigrator(amount))
-      }
-      onMigrateStake={(amount) =>
-        void run("migrate-stake", "Migrating your stake…", () => actions.migrateStakes(amount))
-      }
+      onMigrateStake={(amount) => void migrateStake(amount)}
     />
   );
 };

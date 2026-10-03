@@ -131,6 +131,19 @@ export const SplitActions = ({
   </div>
 );
 
+/**
+ * One full-width action, for a flow that should read as a single step.
+ *
+ * Splitting "approve" from "the thing you came to do" exposes an ERC-20
+ * detail as a user decision: only one half is ever live, and people stop
+ * after the approval believing they are finished.
+ */
+export const PrimaryAction = (props: SplitActionProps) => (
+  <div className="border-t border-white/[0.06]">
+    <ActionButton {...props} primary />
+  </div>
+);
+
 export type SplitActionProps = {
   label: ReactNode;
   onClick?: () => void;

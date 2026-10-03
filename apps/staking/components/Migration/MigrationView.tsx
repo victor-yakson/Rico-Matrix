@@ -14,6 +14,7 @@ import {
   PanelTabs,
   PanelTarget,
   PanelTile,
+  PrimaryAction,
   SplitActions,
   StackIcon,
   SwapIcon,
@@ -55,11 +56,9 @@ export type MigrationViewProps = {
   connected: boolean;
   wrongChain: boolean;
   pending: MigrationActionKey | null;
-  onApproveTokens: (amount: bigint) => void;
   onMigrateTokens: (amount: bigint, all: boolean) => void;
   onSnapshot: () => void;
   onUnstakeLegacy: (index: number) => void;
-  onApproveStake: (amount: bigint) => void;
   onMigrateStake: (amount: bigint) => void;
   /** What will carry across, read before the migrators are deployed. */
   upcoming?: LegacyHoldings;
@@ -120,13 +119,13 @@ const nextStep = (
     return {
       tone: "gold",
       title: "Reopen your stake",
-      body: "Approve, then Migrate. Your positions reopen with their original rate and unlock date.",
+      body: "One tap reopens your positions with their original rate and unlock date.",
     };
   }
   if (status.hasTokensToMigrate) {
     return status.reserveEmpty
       ? { tone: "red", title: "Waiting on the swap reserve", body: "Migration is open but not yet funded. Your RICO stays in your wallet." }
-      : { tone: "gold", title: "Swap your RICO", body: "Approve once, then Migrate. One for one into the new token." };
+      : { tone: "gold", title: "Swap your RICO", body: "One tap swaps it one for one into the new token." };
   }
   if (status.alreadyMigrated > BigInt(0) || step === "done") {
     return { tone: "green", title: "You are all moved across", body: "Nothing left to do in this wallet." };
@@ -300,7 +299,6 @@ const SwapCard = ({
   status,
   wrongChain,
   pending,
-  onApproveTokens,
   onMigrateTokens,
   now,
   open,
@@ -513,40 +511,37 @@ const SwapCard = ({
         </p>
       </PanelDetails>
 
-      <SplitActions
-        left={{
-          label: needsApproval || nothing ? "Approve" : "Approved",
-          onClick: () => onApproveTokens(status.legacyBalance),
-          disabled: nothing || !open || wrongChain || !needsApproval || busy,
-          busy: pending === "approve-token",
-          hint: stillStaked ? "unstake first" : nothing ? "nothing to swap" : needsApproval ? "step 1" : "✓",
-        }}
-        right={{
-          label: "Migrate",
-          onClick: () => onMigrateTokens(target, migrateAll),
-          // `target` is what actually gets swapped, so gate on the reserve
-          // covering that rather than the wallet's whole balance — a user with
-          // more legacy RICO than the reserve can still migrate part of it.
-          disabled:
-            nothing ||
-            !open ||
-            wrongChain ||
-            needsApproval ||
-            (typed && !valid) ||
-            busy ||
-            status.migrationPaused ||
-            target > status.reserve,
-          busy: pending === "migrate-token",
-          hint: stillStaked
-            ? "after you unstake"
+      <PrimaryAction
+        label={needsApproval ? "Approve & Migrate" : "Migrate"}
+        onClick={() => onMigrateTokens(target, migrateAll)}
+        // `target` is what actually gets swapped, so gate on the reserve
+        // covering that rather than the wallet's whole balance — a user with
+        // more legacy RICO than the reserve can still migrate part of it.
+        disabled={
+          nothing ||
+          !open ||
+          wrongChain ||
+          (typed && !valid) ||
+          busy ||
+          status.migrationPaused ||
+          target > status.reserve
+        }
+        busy={pending === "approve-token" || pending === "migrate-token"}
+        hint={
+          stillStaked
+            ? "unstake first"
             : nothing
-            ? undefined
-            : status.migrationPaused
-              ? "paused"
-              : target > status.reserve
-                ? "reserve too low"
-                : `${migrateAll ? "all · " : ""}${formatRicoCompact(target)} RICO`,
-        }}
+              ? "nothing to swap"
+              : status.migrationPaused
+                ? "paused"
+                : target > status.reserve
+                  ? "reserve too low"
+                  : pending === "approve-token"
+                    ? "approving…"
+                    : needsApproval
+                      ? `${formatRicoCompact(target)} RICO · two confirmations`
+                      : `${migrateAll ? "all · " : ""}${formatRicoCompact(target)} RICO`
+        }
       />
     </PanelCard>
   );
@@ -564,7 +559,6 @@ const StakeCard = ({
   pending,
   onSnapshot,
   onUnstakeLegacy,
-  onApproveStake,
   onMigrateStake,
   now,
   open,
@@ -671,19 +665,24 @@ const StakeCard = ({
           }
         : step === "migrate"
           ? {
+              // Approval is handled inside the migrate action, so this reads
+              // as the single step it is from the user's side.
               left: {
-                label: approvedForStake ? "Approved" : "Approve",
-                onClick: () => onApproveStake(status.legacyBalance),
-                disabled: !stakeOpen || wrongChain || busy || approvedForStake,
-                busy: pending === "approve-stake",
-                hint: approvedForStake ? "✓" : "step 3a",
+                label: approvedForStake ? "Migrate" : "Approve & Migrate",
+                onClick: () => onMigrateStake(status.legacyBalance),
+                disabled: !stakeOpen || wrongChain || busy,
+                busy: pending === "approve-stake" || pending === "migrate-stake",
+                hint:
+                  pending === "approve-stake"
+                    ? "approving…"
+                    : approvedForStake
+                      ? `${formatRicoCompact(status.legacyBalance)} RICO`
+                      : `${formatRicoCompact(status.legacyBalance)} RICO · two confirmations`,
               },
               right: {
-                label: "Migrate",
-                onClick: () => onMigrateStake(status.legacyBalance),
-                disabled: !stakeOpen || wrongChain || busy || !approvedForStake,
-                busy: pending === "migrate-stake",
-                hint: `${formatRicoCompact(status.legacyBalance)} RICO`,
+                label: "Reopens as",
+                disabled: true,
+                hint: `${formatRicoCompact(status.stakeWouldCredit)} RICO staked`,
               },
             }
           : {
