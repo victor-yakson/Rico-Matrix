@@ -89,7 +89,8 @@ export const IS_MIGRATION_LIVE =
  * NEXT_PUBLIC_MIGRATION_CLOSES_AT (an ISO date, e.g. "2026-10-01T00:00:00Z",
  * or a raw unix timestamp).
  *
- * Defaults to 1 November 2026. This is an operational close, enforced by
+ * Defaults to the end of 31 October 2026. This is an operational close,
+ * enforced by
  * pausing the migrator, not by the contract's own deadline: that deadline was
  * extended with values scaled by 1e18 and now sits at ~1.2e31, and
  * `extendDeadline` only moves forward, so it can never be corrected. Without a
@@ -103,7 +104,7 @@ export const IS_MIGRATION_LIVE =
  * contract deadline alone.
  */
 export const MIGRATION_CLOSES_AT = (() => {
-  const fallback = Math.floor(Date.parse("2026-11-01T00:00:00Z") / 1000);
+  const fallback = Math.floor(Date.parse("2026-10-31T23:59:59Z") / 1000);
   const raw = process.env.NEXT_PUBLIC_MIGRATION_CLOSES_AT?.trim();
   if (raw === "0") return 0;
   if (!raw) return fallback;
