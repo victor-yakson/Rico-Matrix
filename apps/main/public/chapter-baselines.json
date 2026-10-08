@@ -1,8 +1,8 @@
 {
   "hub": "0xDc5fBd4841dfd658BC408108CF64a78907e0B454",
-  "block": 125261042,
-  "cutoffId": 1274,
-  "readers": 1273,
+  "block": 125000754,
+  "cutoffId": 1252,
+  "readers": 1251,
   "note": "x3/x6 chapter high-water marks at the cutoff. Migration requires at least one of the two to have increased since.",
   "chapters": {
     "0x88190d61cf527b228a05fbb00654cb1984052785": [
@@ -1579,7 +1579,7 @@
     ],
     "0x951528740a5cc5f738e1478d7f45fc3a6f9c3e67": [
       8,
-      8
+      7
     ],
     "0xf04c33704a58654b953bae63d111b378363b1efc": [
       8,
@@ -3642,7 +3642,7 @@
       7
     ],
     "0xfe6f8fc6e83b71e72b03d4c7115c69417ebd6be0": [
-      5,
+      4,
       1
     ],
     "0x2d3bf2bea92c91963a3037dfa5ee5d2fa90faf1b": [
@@ -3698,7 +3698,7 @@
       3
     ],
     "0x292c1fdc2ec43d9e69cbfcdcdeaf7120157a81ed": [
-      4,
+      3,
       3
     ],
     "0x00ec191cccf40d22ea422ce42237ff84f99acf31": [
@@ -4226,7 +4226,7 @@
       5
     ],
     "0x0a502f677193b39f8a2adf552e594153e5042301": [
-      4,
+      3,
       1
     ],
     "0xa436ff1c8afd92ac4ab97503548b2e688e7f551a": [
@@ -4978,11 +4978,11 @@
       3
     ],
     "0xa3a924407f7569760e1229303df723579981108e": [
-      3,
+      1,
       1
     ],
     "0xa79eea0d31d75ac003e90417995a6befb66d1d88": [
-      3,
+      1,
       1
     ],
     "0x21703ac273079b9947a8297018492b38d0e2b26e": [
@@ -5008,94 +5008,6 @@
     "0x2d3efee27dac5e61401c57b88e98f47e2f30977d": [
       5,
       5
-    ],
-    "0xc5807c94c1adfc35646004eb17d1c5a594a966d8": [
-      1,
-      1
-    ],
-    "0xa0c8228829366943ff202d222f2199bc3e01e020": [
-      1,
-      1
-    ],
-    "0xaf45b2c060d833341348f92c75c871235f562140": [
-      1,
-      1
-    ],
-    "0xca5973c439d6956f22a6355c2e1d0987a928d456": [
-      2,
-      2
-    ],
-    "0xedad2a7f80df69f93c4c8f07f74a3a6e3a64b3dd": [
-      1,
-      1
-    ],
-    "0x29484b10222eafbeb1ff4907d357f74518ccee6e": [
-      1,
-      1
-    ],
-    "0x12b93148f23c19ae63a72c684c7bb71629220e86": [
-      1,
-      1
-    ],
-    "0xb1f8b1a31cdf9c777a37b291e4258f9559ae82b0": [
-      3,
-      1
-    ],
-    "0x10a7f8214aa4b013e6eb6e1593bdb8c974054660": [
-      4,
-      1
-    ],
-    "0x1865a92b20872d670c511645d1e96f660230bf68": [
-      3,
-      1
-    ],
-    "0xbb1129cac291c756044a9382b4d7e43d26f6c3d5": [
-      3,
-      1
-    ],
-    "0x3228a646103c73d474b08486a0232181b4c657b6": [
-      3,
-      1
-    ],
-    "0x7515faeb72bea199f99caf275c47852fbcf0cb74": [
-      3,
-      1
-    ],
-    "0x50e30f72df695a52545da32e80f9b31e3f1c91d7": [
-      3,
-      1
-    ],
-    "0xe24bae601a1acd265e28f7bd6b4a620e2d509483": [
-      3,
-      1
-    ],
-    "0xf41d48fff1d3b9ad90434fa4afe7bdb99032dcfc": [
-      3,
-      1
-    ],
-    "0x1cf1f4f08539c1ee7de1f6c6e97445fad00fd0f9": [
-      3,
-      1
-    ],
-    "0x34b93a49fb0e8d3a669f94e27dfb9088e16f2cc1": [
-      1,
-      1
-    ],
-    "0xc9eb0fd9b44ec507a1c7a5b548f54a2a3232f4c3": [
-      1,
-      1
-    ],
-    "0xc884d8fb6da9f27ee399707349d3a860b4fabb9b": [
-      1,
-      1
-    ],
-    "0x8926b68f35e15cf14b984fa881fadcf28b480a4e": [
-      1,
-      1
-    ],
-    "0x1297fa09a27867b60d030705d0ccebc98226c861": [
-      3,
-      1
     ]
   }
 }
