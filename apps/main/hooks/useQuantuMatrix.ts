@@ -40,6 +40,13 @@ export const ROYALTY_CLAIMS_DISABLED = true;
 // the buttons are disabled and the purchase functions refuse to send a
 // transaction. Flip to false to reopen them.
 export const REGISTRATION_UPGRADE_DISABLED = true;
+
+// Claiming RICO tokens is switched off everywhere: the dashboard claim, the
+// legacy claim, the giveaway claim and the rewards-page claim. Pending
+// balances still display; only the claim transactions are blocked.
+export const RICO_CLAIM_DISABLED = true;
+export const RICO_CLAIM_DISABLED_MESSAGE =
+  "RICO claims are temporarily disabled.";
 export const REGISTRATION_UPGRADE_DISABLED_MESSAGE =
   "Registration and upgrades are temporarily disabled.";
 const ROYALTY_CLAIMS_DISABLED_MESSAGE =
@@ -2394,6 +2401,15 @@ export const useQuantuMatrix = () => {
     async (amount?: string) => {
       const toastId = "claim-legacy-rico";
 
+      if (RICO_CLAIM_DISABLED) {
+        toast.error("Claim Disabled", {
+          id: toastId,
+          description: RICO_CLAIM_DISABLED_MESSAGE,
+          duration: 5000,
+        });
+        return;
+      }
+
       try {
         const available = amount ? Number(amount) : toUsdtNumber(ricoPending);
         if (available <= 0) {
@@ -2504,6 +2520,15 @@ export const useQuantuMatrix = () => {
   const claimRico = useCallback(
     async (amount?: string) => {
       const toastId = "claim-rico";
+
+      if (RICO_CLAIM_DISABLED) {
+        toast.error("Claim Disabled", {
+          id: toastId,
+          description: RICO_CLAIM_DISABLED_MESSAGE,
+          duration: 5000,
+        });
+        return;
+      }
 
       try {
         setLoading(true);

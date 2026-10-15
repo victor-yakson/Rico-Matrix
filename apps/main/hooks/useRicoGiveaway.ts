@@ -8,6 +8,7 @@ import {
 import { useCallback, useMemo, useState } from "react";
 import { formatUnits } from "viem";
 import { toast } from "sonner";
+import { RICO_CLAIM_DISABLED, RICO_CLAIM_DISABLED_MESSAGE } from "./useQuantuMatrix";
 import {
   RICO_GIVEAWAY_ENGINE_ADDRESS,
 } from "@rico-matrix/contracts";
@@ -148,7 +149,7 @@ export const useRicoGiveaway = () => {
   );
 
   const claimableValue = parseFloat(userBreakdown.totalClaimableRico) || 0;
-  const canClaim = claimableValue > 0;
+  const canClaim = claimableValue > 0 && !RICO_CLAIM_DISABLED;
 
   const refetchAll = useCallback(async () => {
     await Promise.all([refetchGlobal(), refetchUser()]);
@@ -241,6 +242,15 @@ export const useRicoGiveaway = () => {
 
   const claimRicoReward = useCallback(async () => {
     const toastId = "giveaway-claim";
+
+    if (RICO_CLAIM_DISABLED) {
+      toast.error("Claim Disabled", {
+        id: toastId,
+        description: RICO_CLAIM_DISABLED_MESSAGE,
+        duration: 5000,
+      });
+      return;
+    }
 
     try {
       if (!address) {

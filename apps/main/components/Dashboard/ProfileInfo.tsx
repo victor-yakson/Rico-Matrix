@@ -4,6 +4,7 @@ import { useAccount } from 'wagmi';
 import { formatUnits } from 'viem';
 import { useTranslations } from 'next-intl';
 import { ProgressBar } from '@rico-matrix/ui';
+import { RICO_CLAIM_DISABLED } from '../../hooks/useQuantuMatrix';
 
 interface ProfileInfoProps {
   userData: any;
@@ -51,7 +52,7 @@ const ProfileInfo = ({
   const ricoReceived = userData?.ricoSent || '0';
   const ricoPending = userData?.ricoPending || '0';
   const hasRICOData = parseFloat(ricoTotal) > 0 || parseFloat(ricoPending) > 0;
-  const canClaimRico = parseFloat(ricoPending) > 0;
+  const canClaimRico = parseFloat(ricoPending) > 0 && !RICO_CLAIM_DISABLED;
 
   // Calculate distribution percentage
   const ricoDistributionPercentage = parseFloat(ricoTotal) > 0 
@@ -191,7 +192,7 @@ const ProfileInfo = ({
                         : 'bg-slate-900/60 text-slate-500 border border-slate-700/50 cursor-not-allowed'
                     }`}
                   >
-                    {isClaimingRico ? t('rico.claiming') : t('rico.claim')}
+                    {RICO_CLAIM_DISABLED ? 'Claim disabled' : isClaimingRico ? t('rico.claiming') : t('rico.claim')}
                   </button>
                 )}
               </div>

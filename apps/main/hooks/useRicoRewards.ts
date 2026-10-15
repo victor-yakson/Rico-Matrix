@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { formatUnits } from "viem";
 import { toast } from "sonner";
+import { RICO_CLAIM_DISABLED, RICO_CLAIM_DISABLED_MESSAGE } from "./useQuantuMatrix";
 import {
   useAccount,
   useChainId,
@@ -187,7 +188,11 @@ export const useRicoRewards = () => {
   );
 
   const hasUnsyncedVolume = (breakdownRaw?.unsyncedUSD ?? ZERO) > ZERO;
-  const canClaim = (breakdownRaw?.claimableNowRico ?? ZERO) > ZERO;
+  // Boolean() keeps the type `boolean` — assignment narrowing would otherwise
+  // fold it to the literal `false` while the claim switch is on.
+  const canClaim = Boolean(
+    (breakdownRaw?.claimableNowRico ?? ZERO) > ZERO && !RICO_CLAIM_DISABLED,
+  );
 
   /** The pool cannot cover everything owed. Surfaced, not hidden. */
   const isPoolUnderfunded = Boolean(underfundedRaw?.[0]);
@@ -271,6 +276,10 @@ export const useRicoRewards = () => {
   );
 
   const claimRewards = useCallback(async () => {
+    if (RICO_CLAIM_DISABLED) {
+      toast.error(RICO_CLAIM_DISABLED_MESSAGE);
+      return null;
+    }
     // Captured before the write: once it confirms, claimableNowRico reads 0,
     // so the prompt would have nothing left to name.
     const claiming = breakdown.claimableNowRico;
@@ -287,6 +296,10 @@ export const useRicoRewards = () => {
    * would rather the user see each step confirm.
    */
   const syncAndClaim = useCallback(async () => {
+    if (RICO_CLAIM_DISABLED) {
+      toast.error(RICO_CLAIM_DISABLED_MESSAGE);
+      return null;
+    }
     if (hasUnsyncedVolume) {
       const synced = await syncMyRewards();
       if (!synced) return null;
