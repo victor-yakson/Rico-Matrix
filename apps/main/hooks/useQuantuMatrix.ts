@@ -35,6 +35,13 @@ const MIN_ROYALTY_USDT = 0.5;
 // and the three claim functions refuse to send a transaction. Flip to false
 // to restore the on-chain values and claiming.
 export const ROYALTY_CLAIMS_DISABLED = true;
+
+// Registration (joining the library) and chapter upgrades are switched off:
+// the buttons are disabled and the purchase functions refuse to send a
+// transaction. Flip to false to reopen them.
+export const REGISTRATION_UPGRADE_DISABLED = true;
+export const REGISTRATION_UPGRADE_DISABLED_MESSAGE =
+  "Registration and upgrades are temporarily disabled.";
 const ROYALTY_CLAIMS_DISABLED_MESSAGE =
   "Royalty claims are temporarily disabled.";
 const PAYMENT_TOKEN_MAX_ALLOWANCE = "21000";
@@ -1570,6 +1577,9 @@ export const useQuantuMatrix = () => {
       const toastId = "join-library";
 
       try {
+        if (REGISTRATION_UPGRADE_DISABLED) {
+          throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
+        }
         setLoading(true);
 
         if (!publicClient) {
@@ -1779,6 +1789,9 @@ export const useQuantuMatrix = () => {
       const toastId = "buy-chapter";
 
       try {
+        if (REGISTRATION_UPGRADE_DISABLED) {
+          throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
+        }
         setLoading(true);
 
         if (!publicClient) {
@@ -1961,6 +1974,9 @@ export const useQuantuMatrix = () => {
       const toastId = "buy-chapter-batch";
 
       try {
+        if (REGISTRATION_UPGRADE_DISABLED) {
+          throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
+        }
         setLoading(true);
 
         if (!publicClient) {

@@ -4,6 +4,8 @@ import {
   useQuantuMatrix,
   notifyTelegramContractAlert,
   notifyGiveawayActivity,
+  REGISTRATION_UPGRADE_DISABLED,
+  REGISTRATION_UPGRADE_DISABLED_MESSAGE,
 } from "../../hooks/useQuantuMatrix";
 import { ChapterCard } from "./ChapterCard";
 import {
@@ -567,6 +569,18 @@ export const ChapterGrid = () => {
   };
 
   const getPurchaseState = (track: number, chapter: number) => {
+    const state = getBasePurchaseState(track, chapter);
+    if (REGISTRATION_UPGRADE_DISABLED && state.canAct) {
+      return {
+        canAct: false,
+        statusOverride: REGISTRATION_UPGRADE_DISABLED_MESSAGE,
+        actionLabel: "Disabled",
+      };
+    }
+    return state;
+  };
+
+  const getBasePurchaseState = (track: number, chapter: number) => {
     const unlocked = track === 1
       ? resolvedUnlockedState.track1Unlocked
       : resolvedUnlockedState.track2Unlocked;
@@ -616,6 +630,9 @@ export const ChapterGrid = () => {
     label?: { track: number; chapter: number },
   ) => {
     const toastId = `chapter-approval-${target}`;
+    if (REGISTRATION_UPGRADE_DISABLED) {
+      throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
+    }
     if (!publicClient || !resolvedPaymentToken) {
       throw new Error("Wallet client not available. Please connect your wallet.");
     }
@@ -799,6 +816,9 @@ export const ChapterGrid = () => {
 
   const executePurchase = async (track: number, startChapter: number, endChapter: number) => {
     const toastId = `chapter-purchase-${track}-${startChapter}-${endChapter}`;
+    if (REGISTRATION_UPGRADE_DISABLED) {
+      throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
+    }
     if (!publicClient || !resolvedPaymentToken || !walletClient) {
       throw new Error("Wallet client not available. Please connect your wallet.");
     }
@@ -1259,10 +1279,12 @@ export const ChapterGrid = () => {
         <button
           type="button"
           onClick={batchNeedsApproval ? () => approveForTarget(formatUnits(batchCost, 18), resolvedRoute === "hub" && paymentMode === "permit2" ? "permit2" : "contract") : handleBatchBuy}
-          disabled={batchDisabled || allChaptersUnlocked}
+          disabled={batchDisabled || allChaptersUnlocked || REGISTRATION_UPGRADE_DISABLED}
           className="mt-3 w-full rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 py-3 text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isBatchBuying
+          {REGISTRATION_UPGRADE_DISABLED
+            ? "Upgrades disabled"
+            : isBatchBuying
             ? "Processing..."
             : allChaptersUnlocked
               ? "All chapters unlocked"

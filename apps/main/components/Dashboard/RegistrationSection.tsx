@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuantuMatrix } from "../../hooks/useQuantuMatrix";
+import { useQuantuMatrix, REGISTRATION_UPGRADE_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useState, useMemo, useEffect } from "react";
 import { useReadContract, useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
@@ -321,6 +321,7 @@ export const RegistrationSection = ({
   };
 
   const handleApprove = async () => {
+    if (REGISTRATION_UPGRADE_DISABLED) return;
     if (!canProceed || isProcessing || userData?.exists) return;
 
     try {
@@ -339,6 +340,7 @@ export const RegistrationSection = ({
   };
 
   const handleRegister = async () => {
+    if (REGISTRATION_UPGRADE_DISABLED) return;
     // If user is already registered, don't proceed
     if (userData?.exists) {
       setError(t("error.alreadyRegistered"));
@@ -1045,8 +1047,18 @@ export const RegistrationSection = ({
                 </div>
               ) : (
                 <div className="space-y-3">
+                  {REGISTRATION_UPGRADE_DISABLED && (
+                    <button
+                      type="button"
+                      disabled
+                      className="w-full py-3 px-4 rounded-xl font-semibold text-sm md:text-base bg-slate-800 text-slate-500 cursor-not-allowed"
+                    >
+                      Registration disabled
+                    </button>
+                  )}
+
                   {/* Approve button */}
-                  {!hasSufficientAllowance && (
+                  {!REGISTRATION_UPGRADE_DISABLED && !hasSufficientAllowance && (
                     <button
                       type="button"
                       onClick={handleApprove}
@@ -1069,7 +1081,7 @@ export const RegistrationSection = ({
                   )}
 
                   {/* Register button */}
-                  {hasSufficientAllowance && (
+                  {!REGISTRATION_UPGRADE_DISABLED && hasSufficientAllowance && (
                     <button
                       type="button"
                       onClick={handleRegister}
