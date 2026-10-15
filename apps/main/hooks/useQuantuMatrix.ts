@@ -30,6 +30,13 @@ import {
 } from "@rico-matrix/contracts";
 
 const MIN_ROYALTY_USDT = 0.5;
+
+// Royalty claims are switched off: every available-royalty balance reads 0
+// and the three claim functions refuse to send a transaction. Flip to false
+// to restore the on-chain values and claiming.
+export const ROYALTY_CLAIMS_DISABLED = true;
+const ROYALTY_CLAIMS_DISABLED_MESSAGE =
+  "Royalty claims are temporarily disabled.";
 const PAYMENT_TOKEN_MAX_ALLOWANCE = "21000";
 const WALLET_CONFIRM_TIMEOUT_MS = 45000;
 const BROADCAST_SYNC_USD_VALUE = 7;
@@ -620,16 +627,21 @@ export const useQuantuMatrix = () => {
   const v2ClaimableTuple = migrationReadsList[
     legacyV2Configured ? 2 : 1
   ]?.result as readonly [bigint, bigint, bigint] | undefined;
-  const legacyClaimable = v2ClaimableTuple?.[0] ?? "0";
-  const royaltyV2 = v2ClaimableTuple?.[1] ?? "0";
+  const legacyClaimable = ROYALTY_CLAIMS_DISABLED
+    ? "0"
+    : (v2ClaimableTuple?.[0] ?? "0");
+  const royaltyV2 = ROYALTY_CLAIMS_DISABLED
+    ? "0"
+    : (v2ClaimableTuple?.[1] ?? "0");
   const migrationRicoPending = v2ClaimableTuple?.[2] ?? "0";
   const ricoPending = migrationRicoPending;
   // V3 royalty pending in RoyaltyVault (from getReaderFullSummary), not the
   // V2 legacy amount — claimRoyalty below checks this to gate the V3 claim.
-  const royaltyAvailable =
-    (readerSummary as any)?.royaltyAvailableUSD ??
-    (readerSummary as any)?.[9] ??
-    "0";
+  const royaltyAvailable = ROYALTY_CLAIMS_DISABLED
+    ? "0"
+    : ((readerSummary as any)?.royaltyAvailableUSD ??
+      (readerSummary as any)?.[9] ??
+      "0");
 
   const refetchReaderTotals = () => refetchUserReads();
   const refetchReaderSummary = () => refetchUserReads();
@@ -1303,9 +1315,9 @@ export const useQuantuMatrix = () => {
         track2TotalCycles: toNumber(reader.track2TotalCycles ?? reader[8], 0),
         track1Unlocked,
         track2Unlocked,
-        royaltyAvailable: formatUnitsSafe(
-          reader.royaltyAvailableUSD ?? reader[9],
-        ),
+        royaltyAvailable: ROYALTY_CLAIMS_DISABLED
+          ? "0"
+          : formatUnitsSafe(reader.royaltyAvailableUSD ?? reader[9]),
         royaltiesClaimed: formatUnitsSafe(royaltyClaimed),
         royaltyPercent: Math.round(toNumber(royaltyPercentBps, 0) / 100),
         ricoShouldHave: formatUnitsSafe(shouldHave),
@@ -2243,6 +2255,15 @@ export const useQuantuMatrix = () => {
     async (amount?: string) => {
       const toastId = "claim-legacy-royalty";
 
+      if (ROYALTY_CLAIMS_DISABLED) {
+        toast.error("Claim Disabled", {
+          id: toastId,
+          description: ROYALTY_CLAIMS_DISABLED_MESSAGE,
+          duration: 5000,
+        });
+        return;
+      }
+
       try {
         const availableAmount = amount
           ? Number(amount)
@@ -2558,6 +2579,15 @@ export const useQuantuMatrix = () => {
   const claimRoyaltyV2 = useCallback(async () => {
     const toastId = "claim-royalty-v2";
 
+    if (ROYALTY_CLAIMS_DISABLED) {
+      toast.error("Claim Disabled", {
+        id: toastId,
+        description: ROYALTY_CLAIMS_DISABLED_MESSAGE,
+        duration: 5000,
+      });
+      return;
+    }
+
     try {
       const available = toUsdtNumber(royaltyV2);
       if (available <= 0) {
@@ -2662,6 +2692,15 @@ export const useQuantuMatrix = () => {
   // no claim function; see RoyaltyVault.sol).
   const claimRoyalty = useCallback(async () => {
     const toastId = "claim-royalty";
+
+    if (ROYALTY_CLAIMS_DISABLED) {
+      toast.error("Claim Disabled", {
+        id: toastId,
+        description: ROYALTY_CLAIMS_DISABLED_MESSAGE,
+        duration: 5000,
+      });
+      return;
+    }
 
     try {
       const available = toUsdtNumber(royaltyAvailable);

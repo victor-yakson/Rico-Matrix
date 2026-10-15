@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuantuMatrix } from "../../hooks/useQuantuMatrix";
+import { useQuantuMatrix, ROYALTY_CLAIMS_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useState, useEffect } from "react";
 import { useWaitForTransactionReceipt } from "wagmi";
 import { useTranslations } from "next-intl";
@@ -508,13 +508,13 @@ export const RoyaltyPool = () => {
               </svg>
             </div>
             <h4 className="text-lg font-semibold text-slate-300 mb-2">
-              {t("claims.none.title")}
+              {t(ROYALTY_CLAIMS_DISABLED ? "claims.disabled.title" : "claims.none.title")}
             </h4>
             <p className="text-sm text-slate-400 mb-4">
-              {t("claims.none.description")}
+              {t(ROYALTY_CLAIMS_DISABLED ? "claims.disabled.description" : "claims.none.description")}
             </p>
             <div className="text-xs text-slate-500 max-w-md mx-auto">
-              {t("claims.none.hint")}
+              {t(ROYALTY_CLAIMS_DISABLED ? "claims.disabled.hint" : "claims.none.hint")}
             </div>
           </div>
         )}

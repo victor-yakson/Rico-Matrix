@@ -1982,6 +1982,11 @@
         "title": "No Royalty Available",
         "description": "You don't have any royalty available to claim at the moment",
         "hint": "Royalty is earned from every purchase in the system. Make purchases to start earning!"
+      },
+      "disabled": {
+        "title": "Royalty Claims Disabled",
+        "description": "Royalty claiming is temporarily switched off and available balances show 0 for everyone.",
+        "hint": "Nothing has been lost. Check back for an announcement when claiming reopens."
       }
     },
     "info": {

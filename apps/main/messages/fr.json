@@ -1925,6 +1925,11 @@
         "title": "Aucune Redevance Disponible",
         "description": "Vous n'avez aucune redevance disponible à réclamer pour le moment",
         "hint": "Les redevances sont gagnées à partir  chaque achat dans le système. Effectuez des achats pour commencer à gagner!"
+      },
+      "disabled": {
+        "title": "Réclamations de redevances désactivées",
+        "description": "La réclamation des redevances est temporairement désactivée et les soldes disponibles affichent 0 pour tout le monde.",
+        "hint": "Rien n'a été perdu. Revenez consulter l'annonce lors de la réouverture des réclamations."
       }
     },
     "info": {

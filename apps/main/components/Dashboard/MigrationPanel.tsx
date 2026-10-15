@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { useAccount, useChainId, useReadContract } from "wagmi";
 import { formatUnits } from "viem";
-import { useQuantuMatrix } from "@/hooks/useQuantuMatrix";
+import { useQuantuMatrix, ROYALTY_CLAIMS_DISABLED } from "@/hooks/useQuantuMatrix";
 import {
   CONTRACT_ABI,
   LEGACY_V2_CONTRACT_ADDRESS,
@@ -96,9 +96,12 @@ const MigrationPanel: React.FC<MigrationPanelProps> = ({
     },
   });
 
-  const [legacyClaimable, v2Royalty, ricoPending] =
+  const [rawLegacyClaimable, rawV2Royalty, ricoPending] =
     (claimables as readonly [bigint, bigint, bigint] | undefined) ||
     [BigInt(0), BigInt(0), BigInt(0)];
+  // Royalty claims are disabled: legacy/V2 royalty balances read 0 here too.
+  const legacyClaimable = ROYALTY_CLAIMS_DISABLED ? BigInt(0) : rawLegacyClaimable;
+  const v2Royalty = ROYALTY_CLAIMS_DISABLED ? BigInt(0) : rawV2Royalty;
 
   const hasUnclaimedBalances =
     legacyClaimable > BigInt(0) ||
