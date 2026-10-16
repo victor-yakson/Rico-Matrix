@@ -4,6 +4,7 @@ import { useQuantuMatrix, REGISTRATION_UPGRADE_DISABLED } from "../../hooks/useQ
 import { useState, useMemo, useEffect } from "react";
 import { useReadContract, useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
+import { FRANCHISE_ROOT_LICENSE_ADDRESS } from "@rico-matrix/contracts";
 
 interface RegistrationSectionProps {
   referralAddress: string | null;
@@ -14,7 +15,8 @@ interface RegistrationSectionProps {
   };
 }
 
-const FALLBACK_REFERRER = "0xd7e5a3c00b7871f57aeff293f1844db466260f4f";
+// License #1 on the franchise hub; always registered.
+const FALLBACK_REFERRER = FRANCHISE_ROOT_LICENSE_ADDRESS;
 const REFERRAL_STORAGE_KEY = "quantumatrix_referral_address";
 
 type PaymentTokenOption = {
@@ -168,7 +170,7 @@ export const RegistrationSection = ({
     {
       address: dashboardContractConfig.address,
       abi: dashboardContractConfig.abi,
-      functionName: "readers",
+      functionName: "licenses",
       args:
         effectiveReferralAddress && !userData?.exists
           ? [effectiveReferralAddress as `0x${string}`]

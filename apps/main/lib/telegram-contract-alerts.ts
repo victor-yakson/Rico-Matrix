@@ -20,6 +20,9 @@ import {
   RICO_MATRIX_HUB_ABI,
   RICO_MATRIX_SPOKE_ABI,
   ROYALTY_VAULT_ABI,
+  FRANCHISE_HUB_ABI,
+  FRANCHISE_ROYALTY_VAULT_ABI,
+  FRANCHISE_ROYALTY_VAULT_ADDRESS,
 } from "@rico-matrix/contracts";
 
 export type MatrixAlertAction =
@@ -28,6 +31,8 @@ export type MatrixAlertAction =
   | "royalty-claim";
 
 type SupportedFunctionName =
+  | "registerComputerLicense"
+  | "buySoftwarePackageBatch"
   | "joinLibraryHub"
   | "joinLibraryHubWithPermit2"
   | "joinLibrarySpoke"
@@ -53,7 +58,11 @@ type ReaderSummary = {
 const DEFAULT_CHANNEL = "@ricomatrixdapp";
 const USDT_DECIMALS = 18;
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
+// The franchise ABIs go first: the franchise RoyaltyVault's RoyaltyClaimed has
+// the same signature as the old vault's, and the first match names the fields.
 const TELEGRAM_CONTRACT_ABI = [
+  ...FRANCHISE_HUB_ABI,
+  ...FRANCHISE_ROYALTY_VAULT_ABI,
   ...RICO_MATRIX_HUB_ABI,
   ...RICO_MATRIX_SPOKE_ABI,
   ...CONTRACT_ABI,
@@ -222,8 +231,8 @@ function getTrackLabel(track: number) {
 
 function getCurrentChapterLabel(summary: ReaderSummary) {
   return summary.royaltiesClaimedV3 > BigInt(0)
-    ? "Active v3 reader"
-    : "Reader account";
+    ? "Active license holder"
+    : "Computer License";
 }
 
 function getTransactionUrl(chain: AlertChainConfig, hash: Hex) {
@@ -234,6 +243,8 @@ function isSupportedFunctionName(
   functionName: string,
 ): functionName is SupportedFunctionName {
   return (
+    functionName === "registerComputerLicense" ||
+    functionName === "buySoftwarePackageBatch" ||
     functionName === "joinLibraryHub" ||
     functionName === "joinLibraryHubWithPermit2" ||
     functionName === "joinLibrarySpoke" ||
@@ -253,7 +264,8 @@ function isExpectedContractTarget(to: Hex, chain: AlertChainConfig) {
     target === LEGACY_V2_CONTRACT_ADDRESS.toLowerCase() ||
     // The current royalty claim (claimRoyalty) goes to the RoyaltyVault on
     // BSC, never the Hub matrix contract — see RoyaltyVault.sol.
-    (chain.id === 56 && target === BSC_ROYALTY_VAULT_ADDRESS.toLowerCase())
+    (chain.id === 56 && target === BSC_ROYALTY_VAULT_ADDRESS.toLowerCase()) ||
+    (chain.id === 56 && target === FRANCHISE_ROYALTY_VAULT_ADDRESS.toLowerCase())
   );
 }
 
@@ -321,6 +333,30 @@ async function readReaderSummary(
   reader: Hex,
 ) {
   try {
+    if (chain.id === 56) {
+      // Franchise hub: licenses() has no royalty fields; those live in the vault.
+      const [license, account] = await Promise.all([
+        publicClient.readContract({
+          address: chain.matrix,
+          abi: FRANCHISE_HUB_ABI,
+          functionName: "licenses",
+          args: [reader],
+        }),
+        publicClient.readContract({
+          address: FRANCHISE_ROYALTY_VAULT_ADDRESS,
+          abi: FRANCHISE_ROYALTY_VAULT_ABI,
+          functionName: "accounts",
+          args: [reader],
+        }),
+      ]);
+      return {
+        referrer: license[1],
+        royaltyPoints: account[0],
+        royaltyDebt: account[1],
+        royaltiesClaimedV3: account[3],
+      };
+    }
+
     const summaryResult = (await publicClient.readContract({
       address: chain.matrix,
       abi: RICO_MATRIX_HUB_ABI,
@@ -349,6 +385,14 @@ async function readChapterPrice(
   chain: AlertChainConfig,
   chapter: number,
 ) {
+  if (chain.id === 56) {
+    return (await publicClient.readContract({
+      address: chain.matrix,
+      abi: FRANCHISE_HUB_ABI,
+      functionName: "packagePrice",
+      args: [chapter],
+    })) as bigint;
+  }
   return (await publicClient.readContract({
     address: chain.matrix,
     abi: RICO_MATRIX_HUB_ABI,
@@ -376,12 +420,17 @@ export async function getVerifiedRegistrationInfo(
     await getVerifiedTransaction(hash, chain);
 
   if (
+    functionName !== "registerComputerLicense" &&
     functionName !== "joinLibraryHub" &&
     functionName !== "joinLibraryHubWithPermit2" &&
     functionName !== "joinLibrarySpoke"
   ) {
-    throw new Error("Transaction is not a library registration.");
+    throw new Error("Transaction is not a license registration.");
   }
+  const licensed = decodeMatchingEvent<{
+    licenseHolder: Hex;
+    referrerLicense: Hex;
+  }>("ComputerLicenseRegistered", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
   const joined = decodeMatchingEvent<{
     user: Hex;
@@ -394,17 +443,23 @@ export async function getVerifiedRegistrationInfo(
     totalUSD: bigint;
   }>("OrderSubmitted", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
-  const referrerArg = args[1] as Hex | undefined;
-  const user = joined?.user || spokeOrder?.user || tx.from;
+  // registerComputerLicense(referrer, token); the old joins put the token first.
+  const referrerArg = (
+    functionName === "registerComputerLicense" ? args[0] : args[1]
+  ) as Hex | undefined;
+  const user = licensed?.licenseHolder || joined?.user || spokeOrder?.user || tx.from;
   const referrer =
+    licensed?.referrerLicense ||
     joined?.referrer ||
     spokeOrder?.referrer ||
     referrerArg ||
     ("0x0000000000000000000000000000000000000000" as Hex);
+  // A franchise registration pays package 1 on both tracks.
   const amountUSD =
     joined?.totalUSD ||
     spokeOrder?.totalUSD ||
-    (await readChapterPrice(publicClient, chain, 1));
+    (await readChapterPrice(publicClient, chain, 1)) *
+      (licensed ? BigInt(2) : BigInt(1));
 
   return { user, referrer, amountUSD, chainId: chain.id };
 }
@@ -424,12 +479,17 @@ export async function getVerifiedChapterPurchaseInfo(
   const { tx, receipt, functionName } = await getVerifiedTransaction(hash, chain);
 
   if (
+    functionName !== "buySoftwarePackageBatch" &&
     functionName !== "buyChapterBatchHub" &&
     functionName !== "buyChapterBatchHubWithPermit2" &&
     functionName !== "buyChapterSpoke"
   ) {
-    throw new Error("Transaction is not a chapter purchase.");
+    throw new Error("Transaction is not a package purchase.");
   }
+  const packagePurchased = decodeMatchingEvent<{
+    licenseHolder: Hex;
+    totalUSD: bigint;
+  }>("SoftwarePackagePurchased", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
   const chapterPurchased = decodeMatchingEvent<{
     user: Hex;
@@ -440,8 +500,13 @@ export async function getVerifiedChapterPurchaseInfo(
     totalUSD: bigint;
   }>("OrderSubmitted", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
-  const user = chapterPurchased?.user || spokeOrder?.user || tx.from;
-  const amountUSD = chapterPurchased?.totalUSD || spokeOrder?.totalUSD || BigInt(0);
+  const user =
+    packagePurchased?.licenseHolder || chapterPurchased?.user || spokeOrder?.user || tx.from;
+  const amountUSD =
+    packagePurchased?.totalUSD ||
+    chapterPurchased?.totalUSD ||
+    spokeOrder?.totalUSD ||
+    BigInt(0);
 
   return { user, amountUSD, chainId: chain.id };
 }
@@ -454,12 +519,17 @@ async function buildRegistrationAlert(
     await getVerifiedTransaction(hash, chain);
 
   if (
+    functionName !== "registerComputerLicense" &&
     functionName !== "joinLibraryHub" &&
     functionName !== "joinLibraryHubWithPermit2" &&
     functionName !== "joinLibrarySpoke"
   ) {
-    throw new Error("Transaction is not a library registration.");
+    throw new Error("Transaction is not a license registration.");
   }
+  const licensed = decodeMatchingEvent<{
+    licenseHolder: Hex;
+    referrerLicense: Hex;
+  }>("ComputerLicenseRegistered", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
   const joined = decodeMatchingEvent<{
     user: Hex;
@@ -472,9 +542,12 @@ async function buildRegistrationAlert(
     totalUSD: bigint;
   }>("OrderSubmitted", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
-  const referrerArg = args[1] as Hex | undefined;
-  const reader = joined?.user || spokeOrder?.user || tx.from;
+  const referrerArg = (
+    functionName === "registerComputerLicense" ? args[0] : args[1]
+  ) as Hex | undefined;
+  const reader = licensed?.licenseHolder || joined?.user || spokeOrder?.user || tx.from;
   const referrer =
+    licensed?.referrerLicense ||
     joined?.referrer ||
     spokeOrder?.referrer ||
     referrerArg ||
@@ -486,15 +559,16 @@ async function buildRegistrationAlert(
   const amountPaid =
     joined?.totalUSD ||
     spokeOrder?.totalUSD ||
-    (await readChapterPrice(publicClient, chain, 1));
+    (await readChapterPrice(publicClient, chain, 1)) *
+      (licensed ? BigInt(2) : BigInt(1));
 
   const message = [
-    "🥳 <b>NEW MEMBER JOINED THE MATRIX!</b>",
+    "🥳 <b>NEW COMPUTER LICENSE REGISTERED!</b>",
     "",
     `🌐 <b>Network:</b> ${escapeHtml(chain.name)}`,
     `👤 <b>User:</b> <code>${escapeHtml(shortAddress(reader))}</code>`,
     `🧬 <b>Sponsor:</b> <code>${escapeHtml(shortAddress(referrer))}</code>`,
-    "🏆 <b>Starting Chapter:</b> Chapter 1",
+    "🏆 <b>Starting Package:</b> Package 1",
     `💳 <b>Amount Paid:</b> ${escapeHtml(formatUsdt(amountPaid))} USD`,
     `🔗 <b>Tx Hash:</b> <a href="${escapeHtml(getTransactionUrl(chain, hash))}">View Transaction</a>`,
     "",
@@ -514,12 +588,17 @@ async function buildChapterUpgradeAlert(
   const { tx, receipt, functionName, args } = await getVerifiedTransaction(hash, chain);
 
   if (
+    functionName !== "buySoftwarePackageBatch" &&
     functionName !== "buyChapterBatchHub" &&
     functionName !== "buyChapterBatchHubWithPermit2" &&
     functionName !== "buyChapterSpoke"
   ) {
-    throw new Error("Transaction is not a chapter purchase.");
+    throw new Error("Transaction is not a package purchase.");
   }
+  const packagePurchased = decodeMatchingEvent<{
+    licenseHolder: Hex;
+    totalUSD: bigint;
+  }>("SoftwarePackagePurchased", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
   const track = Number(args[1] as number | bigint);
   const chapter = Number(args[2] as number | bigint);
@@ -537,20 +616,25 @@ async function buildChapterUpgradeAlert(
     totalUSD: bigint;
   }>("OrderSubmitted", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
-  const reader = chapterPurchased?.user || spokeOrder?.user || tx.from;
-  const contractValue = chapterPurchased?.totalUSD || spokeOrder?.totalUSD || BigInt(0);
+  const reader =
+    packagePurchased?.licenseHolder || chapterPurchased?.user || spokeOrder?.user || tx.from;
+  const contractValue =
+    packagePurchased?.totalUSD ||
+    chapterPurchased?.totalUSD ||
+    spokeOrder?.totalUSD ||
+    BigInt(0);
   const trackLabel = getTrackLabel(track);
   const chapterLabel = isBatch
-    ? `Chapters ${chapter}-${endChapter}`
-    : `Chapter ${chapter}`;
+    ? `Packages ${chapter}-${endChapter}`
+    : `Package ${chapter}`;
   const tierLabel = isBatch
     ? `${getTierLabel(chapter)} to ${getTierLabel(endChapter)}`
     : getTierLabel(chapter);
 
   const message = [
     isBatch
-      ? "🚀 <b>BATCH CHAPTER PURCHASE UNLOCKED!</b>"
-      : "🚀 <b>CHAPTER UPGRADE UNLOCKED!</b>",
+      ? "🚀 <b>SOFTWARE PACKAGES UNLOCKED!</b>"
+      : "🚀 <b>SOFTWARE PACKAGE UNLOCKED!</b>",
     "",
     `🌐 <b>Network:</b> ${escapeHtml(chain.name)}`,
     `👤 <b>User:</b> <code>${escapeHtml(shortAddress(reader))}</code>`,
@@ -560,7 +644,7 @@ async function buildChapterUpgradeAlert(
     `💰 <b>Contract Value:</b> ${escapeHtml(formatUsdt(contractValue))} USD`,
     `🔗 <b>Tx Hash:</b> <a href="${escapeHtml(getTransactionUrl(chain, hash))}">View Transaction</a>`,
     "",
-    "🔮 Leveling up the matrix engine. Higher chapters, higher rewards! 🔥",
+    "🔮 Leveling up the franchise. Higher packages, higher rewards! 🔥",
   ].join("\n");
 
   return {
@@ -589,14 +673,15 @@ async function buildRoyaltyClaimAlert(
     amount: bigint;
   }>("RoyaltyClaimed", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
   const vaultClaim = decodeMatchingEvent<{
-    user: Hex;
-    token: Hex;
+    licenseHolder?: Hex;
+    user?: Hex;
     amountUSD: bigint;
   }>("RoyaltyClaimed", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
 
   const reader =
     legacyClaim?.reader ||
     legacyStyleClaim?.reader ||
+    vaultClaim?.licenseHolder ||
     vaultClaim?.user ||
     tx.from;
   const amount =
@@ -617,7 +702,7 @@ async function buildRoyaltyClaimAlert(
     `🌐 <b>Network:</b> ${escapeHtml(chain.name)}`,
     `👤 <b>Claimant:</b> <code>${escapeHtml(shortAddress(reader))}</code>`,
     `👑 <b>Claim Type:</b> ${escapeHtml(claimLabel)}`,
-    `📚 <b>Chapter Access:</b> ${escapeHtml(getCurrentChapterLabel(summary))}`,
+    `📚 <b>License:</b> ${escapeHtml(getCurrentChapterLabel(summary))}`,
     `📊 <b>Royalty Points:</b> ${escapeHtml(summary.royaltyPoints.toString())}`,
     `💵 <b>Amount Claimed:</b> ${escapeHtml(formatUsdt(amount))} USD`,
     `🔗 <b>Tx Hash:</b> <a href="${escapeHtml(getTransactionUrl(chain, hash))}">View Transaction</a>`,

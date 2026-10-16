@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 // Internal-only routes: server endpoints, not content — no crawler needs these.
-const DISALLOWED_PATHS = ["/api/"];
+const DISALLOWED_PATHS = ["/api/", "/admin"];
 
 // Explicit entries for the crawlers that power live AI search/chat answers,
 // so a blanket "*" rule (or a security tool's default crawler blocklist)

@@ -9,6 +9,7 @@ export default createGateMiddleware({
     "/profile",
     "/skills",
     "/documentation",
+    "/admin",
   ],
 });
 

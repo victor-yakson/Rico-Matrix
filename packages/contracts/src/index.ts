@@ -5,3 +5,5 @@ export * from "./upgradeAbi";
 export * from "./readerSummary";
 export * from "./useMigration";
 export * from "./useChapterGate";
+export * from "./franchiseAbi";
+export * from "./franchise";

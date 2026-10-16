@@ -6,7 +6,7 @@ import {
   useWaitForTransactionReceipt,
   usePublicClient,
   useChainId,
-  useWalletClient,
+  useSwitchChain,
 } from "wagmi";
 import { quantuMatrixContract } from "@rico-matrix/contracts";
 import { useState, useCallback, useEffect, useMemo } from "react";
@@ -24,9 +24,12 @@ import {
   getRicoTokenAddress,
 } from "@rico-matrix/contracts";
 import {
-  RICO_MATRIX_HUB_ABI,
-  RICO_MATRIX_SPOKE_ABI,
-  ROYALTY_VAULT_ABI,
+  FRANCHISE_CHAIN_ID,
+  FRANCHISE_HUB_ABI,
+  FRANCHISE_ROOT_LICENSE_ADDRESS,
+  franchiseHubContract,
+  franchiseRoyaltyVaultContract,
+  franchiseFarmingVaultContract,
 } from "@rico-matrix/contracts";
 
 const MIN_ROYALTY_USDT = 0.5;
@@ -34,26 +37,62 @@ const MIN_ROYALTY_USDT = 0.5;
 // Royalty claims are switched off: every available-royalty balance reads 0
 // and the three claim functions refuse to send a transaction. Flip to false
 // to restore the on-chain values and claiming.
-export const ROYALTY_CLAIMS_DISABLED = true;
+export const ROYALTY_CLAIMS_DISABLED = false;
 
 // Registration (joining the library) and chapter upgrades are switched off:
 // the buttons are disabled and the purchase functions refuse to send a
 // transaction. Flip to false to reopen them.
-export const REGISTRATION_UPGRADE_DISABLED = true;
+export const REGISTRATION_UPGRADE_DISABLED = false;
 
 // Claiming RICO tokens is switched off everywhere: the dashboard claim, the
 // legacy claim, the giveaway claim and the rewards-page claim. Pending
 // balances still display; only the claim transactions are blocked.
-export const RICO_CLAIM_DISABLED = true;
+export const RICO_CLAIM_DISABLED = false;
 export const RICO_CLAIM_DISABLED_MESSAGE =
   "RICO claims are temporarily disabled.";
 export const REGISTRATION_UPGRADE_DISABLED_MESSAGE =
   "Registration and upgrades are temporarily disabled.";
 const ROYALTY_CLAIMS_DISABLED_MESSAGE =
   "Royalty claims are temporarily disabled.";
+const WRONG_CHAIN_MESSAGE =
+  "Switch your wallet to BNB Smart Chain. Licenses and packages are only sold on BSC.";
 const PAYMENT_TOKEN_MAX_ALLOWANCE = "21000";
 const WALLET_CONFIRM_TIMEOUT_MS = 45000;
-const BROADCAST_SYNC_USD_VALUE = 7;
+
+// Maps the franchise contracts' custom errors to messages for people.
+const FRANCHISE_ERROR_MESSAGES: Array<[string, string]> = [
+  ["LicenseAlreadyRegistered", "This wallet already holds a Computer License."],
+  ["ReferrerLicenseNotRegistered", "The referrer does not hold a Computer License."],
+  ["LicenseNotRegistered", "Register a Computer License before buying packages."],
+  ["PaymentTokenNotSupported", "That payment token is not accepted."],
+  ["ProtocolClosed", "Registration is paused by the operator."],
+  ["ProtocolPaused", "Package sales are paused by the operator."],
+  ["TierOutOfSequence", "Buy the next package tier in sequence first."],
+  ["PackageAlreadyActive", "That package is already active on your license."],
+  ["InvalidPackageTier", "Choose a valid continuous package range."],
+  ["PackagePriceNotSet", "That package tier is not on sale yet."],
+  ["SafeTransferFromFailed", "Payment failed. Check your balance and approval."],
+  ["NoRoyaltyAvailable", "No royalty is available to claim."],
+  ["InsufficientVaultLiquidity", "The royalty vault cannot cover this claim right now."],
+  ["PayoutTokenNotAllowed", "That payout token is not enabled."],
+  ["FarmingRewardsPaused", "RICO farming claims are paused by the operator."],
+  ["NoRewardsAvailable", "No RICO is available to claim."],
+  ["InsufficientRewardReserve", "The farming vault does not hold enough RICO yet."],
+];
+
+const franchiseErrorMessage = (error: any): string | null => {
+  const detail = [
+    error?.shortMessage,
+    error?.cause?.data?.errorName,
+    error?.cause?.shortMessage,
+    error?.details,
+    error?.message,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const match = FRANCHISE_ERROR_MESSAGES.find(([name]) => detail.includes(name));
+  return match ? match[1] : null;
+};
 const PERMIT2_ADDRESS = "0x000000000022D473030F116dDEE9F6B43aC78BA3" as const;
 
 const withWalletConfirmTimeout = async <T,>(request: Promise<T>): Promise<T> => {
@@ -120,11 +159,6 @@ const toBigIntValue = (value: any): bigint => {
     }
   }
   return BigInt(0);
-};
-
-const toDecimalString = (value: number) => {
-  if (!Number.isFinite(value) || value <= 0) return "0";
-  return value.toFixed(18).replace(/\.?0+$/, "");
 };
 
 const toUsdtNumber = (value: any): number => {
@@ -278,18 +312,29 @@ export const notifyGiveawayActivity = async (
 
 export const useQuantuMatrix = () => {
   const { address, isConnected } = useAccount();
-  const chainId = useChainId();
+  // The franchise suite lives on BSC only, so reads always target chain 56
+  // and writes switch the wallet there first. `walletChainId` is only used
+  // to tell the user they are on the wrong network.
+  const walletChainId = useChainId();
+  const chainId = FRANCHISE_CHAIN_ID;
   const { writeContractAsync } = useWriteContract();
-  const publicClient = usePublicClient();
-  const hubPublicClient = usePublicClient({ chainId: 56 });
-  const { data: walletClient } = useWalletClient();
+  const { switchChainAsync } = useSwitchChain();
+  const publicClient = usePublicClient({ chainId: FRANCHISE_CHAIN_ID });
+  const hubPublicClient = publicClient;
   const [loading, setLoading] = useState(false);
   const [dataRefreshing, setDataRefreshing] = useState(false);
-  const [nativeUsdPrice, setNativeUsdPrice] = useState<number | null>(null);
-  const [nativePriceLoading, setNativePriceLoading] = useState(false);
   const rewardTokenAddress = getRicoTokenAddress(chainId);
   const activeChain = useMemo(() => getRicoChainConfig(chainId), [chainId]);
-  const isHubChain = activeChain.contractMode === "hub";
+  const isHubChain = walletChainId === FRANCHISE_CHAIN_ID;
+
+  const ensureBsc = useCallback(async () => {
+    if (walletChainId === FRANCHISE_CHAIN_ID) return;
+    try {
+      await switchChainAsync({ chainId: FRANCHISE_CHAIN_ID });
+    } catch {
+      throw new Error(WRONG_CHAIN_MESSAGE);
+    }
+  }, [switchChainAsync, walletChainId]);
   const [selectedPaymentTokenAddress, setSelectedPaymentTokenAddress] =
     useState<`0x${string}` | null>(null);
   const defaultPaymentToken = useMemo(
@@ -329,89 +374,15 @@ export const useQuantuMatrix = () => {
       ) || defaultRoyaltyPayoutToken,
     [royaltyPayoutTokens, defaultRoyaltyPayoutToken, selectedRoyaltyPayoutTokenAddress],
   );
-  const broadcastNativeFeeDisplay = useMemo(() => {
-    if (!nativeUsdPrice) return "";
-    return toDecimalString(BROADCAST_SYNC_USD_VALUE / nativeUsdPrice);
-  }, [nativeUsdPrice]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const fetchNativePrice = async () => {
-      try {
-        setNativePriceLoading(true);
-        const response = await fetch(
-          `/api/native-price?chainId=${activeChain.id}`,
-          { cache: "no-store" },
-        );
-
-        if (!response.ok) {
-          throw new Error(`Native price request failed (${response.status})`);
-        }
-
-        const payload = await response.json();
-        const price = Number(payload?.priceUsd);
-
-        if (!cancelled) {
-          setNativeUsdPrice(Number.isFinite(price) && price > 0 ? price : null);
-        }
-      } catch (error) {
-        console.error("Failed to fetch native token price:", error);
-        if (!cancelled) {
-          setNativeUsdPrice(null);
-        }
-      } finally {
-        if (!cancelled) {
-          setNativePriceLoading(false);
-        }
-      }
-    };
-
-    void fetchNativePrice();
-    const interval = window.setInterval(fetchNativePrice, 60000);
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(interval);
-    };
-  }, [activeChain.id]);
 
   useEffect(() => {
     setSelectedPaymentTokenAddress(defaultPaymentToken.address);
   }, [defaultPaymentToken.address]);
 
-  const activeMatrixContract = useMemo(
-    () => ({
-      ...quantuMatrixContract,
-      address: activeChain.matrix,
-      abi: isHubChain ? RICO_MATRIX_HUB_ABI : RICO_MATRIX_SPOKE_ABI,
-    }),
-    [activeChain.matrix, isHubChain],
-  );
-  const hubMatrixContract = useMemo(
-    () => ({
-      address: RICO_CHAIN_CONFIG[56].matrix,
-      abi: RICO_MATRIX_HUB_ABI,
-    }),
-    [],
-  );
-  const royaltyVaultContract = useMemo(
-    () => ({
-      address: BSC_ROYALTY_VAULT_ADDRESS,
-      abi: ROYALTY_VAULT_ABI,
-    }),
-    [],
-  );
-  const syncTargetChains = useMemo(
-    () =>
-      (isHubChain ? Object.values(RICO_CHAIN_CONFIG) : [])
-        .filter((chain) => chain.id !== activeChain.id)
-        .map((chain) => ({
-          eid: chain.lzEid,
-          name: chain.name,
-        })),
-    [activeChain.id, isHubChain],
-  );
+  // Both names point at the franchise RoyaltyTradingHub; there is no spoke.
+  const activeMatrixContract = franchiseHubContract;
+  const hubMatrixContract = franchiseHubContract;
+  const royaltyVaultContract = franchiseRoyaltyVaultContract;
   const activeMigratorContract = useMemo(
     () => ({
       address: activeChain.migrator,
@@ -423,6 +394,7 @@ export const useQuantuMatrix = () => {
     () => ({
       address: activePaymentToken.address,
       abi: USDT_ABI,
+      chainId: FRANCHISE_CHAIN_ID,
     }),
     [activePaymentToken.address],
   );
@@ -437,119 +409,21 @@ export const useQuantuMatrix = () => {
     track1: Record<string, Record<number, any>>;
     track2: Record<string, Record<number, Track2Data>>;
   }>({ track1: {}, track2: {} });
-  const [chainActivity, setChainActivity] = useState<ChainActivity>({
-    track1Unlocked: 0,
-    track2Unlocked: 0,
-  });
+  // Spoke chains used to hold their own unlock state; the franchise hub is
+  // the only source now, so the chain-local figures are always zero.
+  const chainActivity: ChainActivity = { track1Unlocked: 0, track2Unlocked: 0 };
 
-  // Canonical user existence always comes from the BSC hub.
+  // Canonical license existence comes from the franchise hub on BSC.
   const { data: userReader, refetch: refetchUserExists } = useReadContract({
     ...hubMatrixContract,
-    chainId: 56,
-    functionName: "readers",
+    functionName: "licenses",
     args: address ? [address] : undefined,
     query: {
       enabled: !!address,
     },
   });
-  const { data: localSpokeReader } = useReadContract({
-    ...activeMatrixContract,
-    functionName: "localView",
-    args: !isHubChain && address ? [address] : undefined,
-    query: {
-      enabled: Boolean(!isHubChain && address),
-    },
-  });
   const userExists =
     toBigIntValue((userReader as any)?.id ?? (userReader as any)?.[0]) > BigInt(0);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadChainActivity = async () => {
-      if (!publicClient || !address || !userExists) {
-        setChainActivity({ track1Unlocked: 0, track2Unlocked: 0 });
-        return;
-      }
-
-      if (!isHubChain) {
-        const local = localSpokeReader as any;
-        setChainActivity({
-          track1Unlocked: toNumber(local?.t1Unlocked ?? local?.[1], 0),
-          track2Unlocked: toNumber(local?.t2Unlocked ?? local?.[2], 0),
-        });
-        return;
-      }
-
-      try {
-        const getEvents = async (eventName: string) =>
-          ((await (publicClient as any).getContractEvents({
-            ...activeMatrixContract,
-            eventName,
-            args: { user: address },
-            fromBlock: BigInt(0),
-            toBlock: "latest",
-          })) || []) as Array<{ args?: Record<string, unknown> }>;
-
-        const [joinedEvents, purchasedEvents, boostedEvents] =
-          await Promise.all([
-            getEvents("JoinedHub"),
-            getEvents("ChapterPurchasedHub"),
-            getEvents("UserBoostedHub"),
-          ]);
-
-        let track1Unlocked = joinedEvents.length > 0 ? 1 : 0;
-        let track2Unlocked = joinedEvents.length > 0 ? 1 : 0;
-
-        purchasedEvents.forEach((event) => {
-          const track = Number(event.args?.track || 0);
-          const endChapter = Number(
-            event.args?.endCh || event.args?.chapter || 0,
-          );
-
-          if (track === 1) {
-            track1Unlocked = Math.max(track1Unlocked, endChapter);
-          } else if (track === 2) {
-            track2Unlocked = Math.max(track2Unlocked, endChapter);
-          }
-        });
-
-        boostedEvents.forEach((event) => {
-          const track = Number(event.args?.track || 0);
-          const chapter = Number(event.args?.chapter || 0);
-
-          if (track === 1) {
-            track1Unlocked = Math.max(track1Unlocked, chapter);
-          } else if (track === 2) {
-            track2Unlocked = Math.max(track2Unlocked, chapter);
-          }
-        });
-
-        if (userExists) {
-          track1Unlocked = Math.max(track1Unlocked, 1);
-          track2Unlocked = Math.max(track2Unlocked, 1);
-        }
-
-        if (!cancelled) {
-          setChainActivity({ track1Unlocked, track2Unlocked });
-        }
-      } catch (error) {
-        console.error("Failed to load chain-local chapter activity:", error);
-        if (!cancelled) {
-          setChainActivity({
-            track1Unlocked: userExists ? 1 : 0,
-            track2Unlocked: userExists ? 1 : 0,
-          });
-        }
-      }
-    };
-
-    void loadChainActivity();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [activeMatrixContract, address, isHubChain, localSpokeReader, publicClient, userExists]);
 
   const legacyV2Configured = Boolean(LEGACY_V2_CONTRACT_ADDRESS);
 
@@ -569,8 +443,7 @@ export const useQuantuMatrix = () => {
       ? [
           {
             ...hubMatrixContract,
-            chainId: 56,
-            functionName: "getReaderFullSummary",
+            functionName: "getLicenseFullSummary",
             args: [address],
           } as any,
         ]
@@ -647,10 +520,11 @@ export const useQuantuMatrix = () => {
   const royaltyV2 = ROYALTY_CLAIMS_DISABLED
     ? "0"
     : (v2ClaimableTuple?.[1] ?? "0");
-  const migrationRicoPending = v2ClaimableTuple?.[2] ?? "0";
-  const ricoPending = migrationRicoPending;
-  // V3 royalty pending in RoyaltyVault (from getReaderFullSummary), not the
-  // V2 legacy amount — claimRoyalty below checks this to gate the V3 claim.
+  // RICO pending in the franchise farming vault (getLicenseFullSummary).
+  const ricoPending =
+    (readerSummary as any)?.ricoPending ?? (readerSummary as any)?.[14] ?? "0";
+  // Royalty pending in the franchise RoyaltyVault (from getLicenseFullSummary),
+  // not the V2 legacy amount — claimRoyalty below checks this to gate the claim.
   const royaltyAvailable = ROYALTY_CLAIMS_DISABLED
     ? "0"
     : ((readerSummary as any)?.royaltyAvailableUSD ??
@@ -687,7 +561,7 @@ export const useQuantuMatrix = () => {
       ? [
           ...Array.from({ length: 12 }, (_, index) => ({
             ...activeMatrixContract,
-            functionName: "chapterPrice",
+            functionName: "packagePrice",
             args: [index + 1],
           })),
           {
@@ -712,27 +586,20 @@ export const useQuantuMatrix = () => {
     .map((item) => item?.result);
   const selectedPaymentTokenSupported = preRegistrationList[12]?.result !== false;
 
-  const globalContracts = (
-    isHubChain
-      ? [
-          {
-            ...hubMatrixContract,
-            chainId: 56,
-            functionName: "lastReaderId",
-          } as any,
-          {
-            ...hubMatrixContract,
-            chainId: 56,
-            functionName: "getTopEarners",
-          } as any,
-          {
-            ...hubMatrixContract,
-            chainId: 56,
-            functionName: "getTopReferrers",
-          } as any,
-        ]
-      : []
-  ) as readonly ContractFunctionParameters[];
+  const globalContracts = [
+    {
+      ...hubMatrixContract,
+      functionName: "lastLicenseId",
+    } as any,
+    {
+      ...hubMatrixContract,
+      functionName: "getTopEarners",
+    } as any,
+    {
+      ...hubMatrixContract,
+      functionName: "getTopAffiliates",
+    } as any,
+  ] as readonly ContractFunctionParameters[];
 
   const { data: globalReads, refetch: refetchGlobalReads } = useReadContracts({
     contracts: globalContracts,
@@ -748,9 +615,10 @@ export const useQuantuMatrix = () => {
   const globalStats = globalReadsList[0]?.result;
   const globalSummary = globalReadsList[0]?.result;
   const globalRicoFarming = undefined;
+  // License #1 is the root, registered at deploy; everyone after it counts.
   const rawLastReaderId = toBigIntValue(getGlobalResult(0));
   const totalReaders =
-    rawLastReaderId > BigInt(2) ? (rawLastReaderId - BigInt(2)).toString() : "0";
+    rawLastReaderId > BigInt(1) ? (rawLastReaderId - BigInt(1)).toString() : "0";
   const topEarnersRaw = globalReadsList[1]?.result as
     | readonly [readonly string[], readonly bigint[]]
     | undefined;
@@ -1491,6 +1359,8 @@ export const useQuantuMatrix = () => {
           );
         }
 
+        await ensureBsc();
+
         const approvalAmount = PAYMENT_TOKEN_MAX_ALLOWANCE;
         const amountInWei = parseUnits(
           approvalAmount,
@@ -1554,6 +1424,8 @@ export const useQuantuMatrix = () => {
         } else if (error?.message?.includes("Wallet client not available")) {
           errorMessage =
             "Wallet not connected. Please connect your wallet first.";
+        } else if (error?.message === WRONG_CHAIN_MESSAGE) {
+          errorMessage = WRONG_CHAIN_MESSAGE;
         }
 
         toast.error("Approval Failed", {
@@ -1572,13 +1444,14 @@ export const useQuantuMatrix = () => {
       activeMatrixContract,
       activePaymentToken.address,
       activePaymentToken.symbol,
+      ensureBsc,
       publicClient,
       refetchAllData,
       writeContractAsync,
     ]
   );
 
-  // Join library function
+  // Register a Computer License (unlocks package 1 on both tracks)
   const joinLibrary = useCallback(
     async (referrer: string) => {
       const toastId = "join-library";
@@ -1595,61 +1468,45 @@ export const useQuantuMatrix = () => {
           );
         }
 
-        toast.info("Joining RICOMATRIX...", {
+        await ensureBsc();
+
+        if (selectedPaymentTokenSupported === false) {
+          throw new Error(
+            `${activePaymentToken.symbol} is not accepted for registration.`
+          );
+        }
+
+        // Referral links from the old contracts can name wallets that hold no
+        // franchise license yet; the hub would revert, so fall back to the root.
+        let referrerLicense = FRANCHISE_ROOT_LICENSE_ADDRESS;
+        if (/^0x[0-9a-fA-F]{40}$/.test(referrer)) {
+          const [referrerId] = (await publicClient.readContract({
+            ...activeMatrixContract,
+            functionName: "licenses",
+            args: [referrer as `0x${string}`],
+          })) as readonly [bigint, `0x${string}`, bigint];
+          if (referrerId > BigInt(0)) {
+            referrerLicense = referrer as `0x${string}`;
+          }
+        }
+
+        toast.info("Registering your Computer License...", {
           id: toastId,
           description: "Please confirm the transaction in your wallet.",
           duration: 10000,
         });
 
-        if (selectedPaymentTokenSupported === false) {
-          throw new Error(
-            `${activePaymentToken.symbol} is not supported for registration on ${activeChain.name}.`
-          );
-        }
-
-        const hash = isHubChain
-          ? await withWalletConfirmTimeout(
-              writeContractAsync({
-                ...activeMatrixContract,
-                functionName: "joinLibraryHub",
-                args: [activePaymentToken.address, referrer as `0x${string}`],
-              }),
-            )
-          : await (async () => {
-              const estimate = (await publicClient.readContract({
-                ...activeMatrixContract,
-                functionName: "estimateJoinCost",
-                args: [activePaymentToken.address],
-              })) as readonly [
-                bigint,
-                bigint,
-                bigint,
-                bigint,
-                bigint,
-                number,
-                `0x${string}`,
-              ];
-
-              return withWalletConfirmTimeout(
-                writeContractAsync({
-                  ...activeMatrixContract,
-                  functionName: "joinLibrarySpoke",
-                  args: [
-                    activePaymentToken.address,
-                    referrer as `0x${string}`,
-                    estimate[2],
-                  ],
-                  value: estimate[4],
-                }),
-              );
-            })();
+        const hash = await withWalletConfirmTimeout(
+          writeContractAsync({
+            ...activeMatrixContract,
+            functionName: "registerComputerLicense",
+            args: [referrerLicense, activePaymentToken.address],
+          }),
+        );
 
         toast.loading("Registration Submitted!", {
           id: toastId,
-          description: `Welcome to RICOMATRIX! Transaction: ${hash.slice(
-            0,
-            10
-          )}...${hash.slice(-8)}`,
+          description: `Transaction: ${hash.slice(0, 10)}...${hash.slice(-8)}`,
         });
 
         const receipt = await publicClient.waitForTransactionReceipt({
@@ -1660,7 +1517,8 @@ export const useQuantuMatrix = () => {
         if (receipt.status === "success") {
           toast.success("Registration Successful!", {
             id: toastId,
-            description: "You have successfully joined RICOMATRIX!",
+            description:
+              "Your Computer License is active and Package 1 is unlocked on both tracks.",
             duration: 5000,
           });
 
@@ -1676,20 +1534,18 @@ export const useQuantuMatrix = () => {
 
         return hash;
       } catch (error: any) {
-        console.error("Error joining library:", error);
+        console.error("Error registering license:", error);
 
-        let errorMessage = "Failed to join library";
+        let errorMessage =
+          franchiseErrorMessage(error) || "Failed to register your license";
         if (error?.message?.includes("rejected") || error?.code === 4001) {
           errorMessage = "Transaction was rejected in your wallet";
-        } else if (error?.message?.includes("insufficient")) {
-          errorMessage = `Insufficient ${activePaymentToken.symbol} balance or allowance`;
-        } else if (error?.message?.includes("ReaderExists")) {
-          errorMessage = "You are already registered";
-        } else if (
-          error?.message?.includes("TokenNotSupported") ||
-          error?.message?.includes("not supported")
-        ) {
-          errorMessage = `${activePaymentToken.symbol} is not supported for registration on ${activeChain.name}.`;
+        } else if (error?.message === WRONG_CHAIN_MESSAGE) {
+          errorMessage = WRONG_CHAIN_MESSAGE;
+        } else if (error?.message?.includes(REGISTRATION_UPGRADE_DISABLED_MESSAGE)) {
+          errorMessage = REGISTRATION_UPGRADE_DISABLED_MESSAGE;
+        } else if (error?.message?.includes("not accepted")) {
+          errorMessage = error.message;
         } else if (error?.message?.includes("on-chain")) {
           errorMessage = "Transaction failed on-chain";
         } else if (error?.message?.includes("Wallet client not available")) {
@@ -1710,12 +1566,10 @@ export const useQuantuMatrix = () => {
     },
     [
       activeChain.id,
-      activeChain.name,
       activeMatrixContract,
       activePaymentToken.address,
       activePaymentToken.symbol,
-      address,
-      isHubChain,
+      ensureBsc,
       publicClient,
       refetchAllData,
       selectedPaymentTokenSupported,
@@ -1723,77 +1577,16 @@ export const useQuantuMatrix = () => {
     ]
   );
 
-  const syncUserToSupportedChains = useCallback(
-    async (toastId: string) => {
-      if (!publicClient) {
-        throw new Error(
-          "Wallet client not available. Please connect your wallet.",
-        );
-      }
-
-      if (!isHubChain) {
-        return [];
-      }
-
-      const syncHashes: `0x${string}`[] = [];
-
-      for (const target of syncTargetChains) {
-        toast.info("Preparing Cross-chain Sync...", {
-          id: toastId,
-          description: `Calculating live sync gas for ${target.name}.`,
-          duration: 10000,
-        });
-
-        const nativeFee = (await publicClient.readContract({
-          ...activeMatrixContract,
-          functionName: "quoteSyncFee",
-          args: [target.eid],
-        })) as bigint;
-
-        toast.info("Confirm Cross-chain Sync...", {
-          id: toastId,
-          description: `Confirm sync to ${target.name} in your wallet.`,
-          duration: 10000,
-        });
-
-        const syncHash = await withWalletConfirmTimeout(
-          writeContractAsync({
-            ...activeMatrixContract,
-            functionName: "syncUserToSpoke",
-            args: [target.eid],
-            value: nativeFee,
-          }),
-        );
-
-        syncHashes.push(syncHash);
-
-        toast.loading("Cross-chain Sync Submitted", {
-          id: toastId,
-          description: `Syncing to ${target.name}. Transaction: ${syncHash.slice(
-            0,
-            10,
-          )}...${syncHash.slice(-8)}`,
-        });
-
-        const receipt = await publicClient.waitForTransactionReceipt({
-          hash: syncHash,
-          confirmations: 1,
-        });
-
-        if (receipt.status !== "success") {
-          throw new Error(`Cross-chain sync to ${target.name} failed on-chain`);
-        }
-      }
-
-      return syncHashes;
-    },
-    [activeMatrixContract, isHubChain, publicClient, syncTargetChains, writeContractAsync],
-  );
-
-  // Buy chapter function
-  const buyChapter = useCallback(
-    async (track: number, chapter: number, broadcastAcrossChains = false) => {
-      const toastId = "buy-chapter";
+  // Buy a continuous range of software packages on one track. The single
+  // package purchase is the same call with start === end.
+  const buyChapterBatch = useCallback(
+    async (
+      track: number,
+      startChapter: number,
+      endChapter: number,
+      _broadcastAcrossChains = false,
+    ) => {
+      const toastId = "buy-chapter-batch";
 
       try {
         if (REGISTRATION_UPGRADE_DISABLED) {
@@ -1809,70 +1602,40 @@ export const useQuantuMatrix = () => {
         if (!address) {
           throw new Error("Wallet address not available. Please reconnect your wallet.");
         }
+        if (endChapter < startChapter) {
+          throw new Error("Invalid package range");
+        }
+
+        await ensureBsc();
 
         const trackName = track === 1 ? "Track 1 (X3)" : "Track 2 (X6)";
+        const rangeLabel =
+          startChapter === endChapter
+            ? `Package ${startChapter}`
+            : `Packages ${startChapter}-${endChapter}`;
 
-        toast.info("Purchasing Chapter...", {
+        toast.info("Purchasing Software Packages...", {
           id: toastId,
-          description: broadcastAcrossChains
-            ? `Buying Chapter ${chapter} of ${trackName}. Cross-chain sync will be requested after purchase confirmation.`
-            : `Buying Chapter ${chapter} of ${trackName} on this chain only. Please confirm in wallet.`,
+          description: `Buying ${rangeLabel} of ${trackName}. Please confirm in your wallet.`,
           duration: 10000,
         });
 
-        const hash = isHubChain
-          ? await (async () => {
-              if (!walletClient) {
-                throw new Error(
-                  "Wallet client not available. Please reconnect your wallet and try again.",
-                );
-              }
+        // Simulate first so a revert surfaces as a readable error before the
+        // wallet opens.
+        const { request } = await publicClient.simulateContract({
+          ...activeMatrixContract,
+          account: address,
+          functionName: "buySoftwarePackageBatch",
+          args: [activePaymentToken.address, track, startChapter, endChapter],
+        });
 
-              const { request } = await publicClient.simulateContract({
-                ...activeMatrixContract,
-                account: address,
-                functionName: "buyChapterBatchHub",
-                args: [activePaymentToken.address, track, chapter, chapter],
-              });
+        const hash = await withWalletConfirmTimeout(
+          writeContractAsync(request as any),
+        );
 
-              return withWalletConfirmTimeout(
-                walletClient.writeContract(request as ContractFunctionParameters),
-              );
-            })()
-          : await (async () => {
-              const estimate = (await publicClient.readContract({
-                ...activeMatrixContract,
-                functionName: "estimateChapterBuyCost",
-                args: [activePaymentToken.address, chapter, chapter],
-              })) as readonly [
-                bigint,
-                bigint,
-                bigint,
-                bigint,
-                bigint,
-                number,
-                `0x${string}`,
-              ];
-
-              return withWalletConfirmTimeout(
-                writeContractAsync({
-                  ...activeMatrixContract,
-                  functionName: "buyChapterSpoke",
-                  args: [
-                    activePaymentToken.address,
-                    track,
-                    chapter,
-                    chapter,
-                    estimate[2],
-                  ],
-                  value: estimate[4],
-                }),
-              );
-            })();
-
-        toast.loading("Transaction Submitted", {
+        toast.loading("Purchase Submitted", {
           id: toastId,
-          description: `Chapter ${chapter} purchase in progress. Transaction: ${hash.slice(
+          description: `${rangeLabel} purchase in progress. Transaction: ${hash.slice(
             0,
             10
           )}...${hash.slice(-8)}`,
@@ -1884,9 +1647,9 @@ export const useQuantuMatrix = () => {
         });
 
         if (receipt.status === "success") {
-          toast.success("Chapter Purchase Successful!", {
+          toast.success("Purchase Successful!", {
             id: toastId,
-            description: `Successfully purchased Chapter ${chapter} of ${trackName}!`,
+            description: `${rangeLabel} of ${trackName} unlocked.`,
             duration: 5000,
           });
 
@@ -1894,27 +1657,6 @@ export const useQuantuMatrix = () => {
 
           if (address) {
             clearMatrixCache(address);
-          }
-
-          if (broadcastAcrossChains && isHubChain) {
-            try {
-              const syncHashes = await syncUserToSupportedChains(toastId);
-
-              toast.success("Cross-chain Sync Complete!", {
-                id: toastId,
-                description: `Chapter ${chapter} synced across ${syncHashes.length} supported chains.`,
-                duration: 5000,
-              });
-            } catch (syncError: any) {
-              console.error("Error syncing chapter purchase:", syncError);
-              toast.error("Sync Failed", {
-                id: toastId,
-                description:
-                  syncError?.message ||
-                  "The chapter purchase succeeded, but cross-chain sync did not complete.",
-                duration: 8000,
-              });
-            }
           }
 
           setTimeout(() => {
@@ -1926,17 +1668,18 @@ export const useQuantuMatrix = () => {
 
         return hash;
       } catch (error: any) {
-        console.error("Error buying chapter:", error);
+        console.error("Error buying software packages:", error);
 
-        let errorMessage = "Failed to purchase chapter";
+        let errorMessage =
+          franchiseErrorMessage(error) || "Failed to purchase software packages";
         if (error?.message?.includes("rejected") || error?.code === 4001) {
           errorMessage = "Transaction was rejected in your wallet";
-        } else if (error?.message?.includes("insufficient")) {
-          errorMessage = `Insufficient ${activePaymentToken.symbol} balance or allowance`;
-        } else if (error?.message?.includes("PreviousChapterRequired")) {
-          errorMessage = "You need to unlock the previous chapter first";
-        } else if (error?.message?.includes("ChapterAlreadyUnlocked")) {
-          errorMessage = "This chapter is already unlocked";
+        } else if (error?.message === WRONG_CHAIN_MESSAGE) {
+          errorMessage = WRONG_CHAIN_MESSAGE;
+        } else if (error?.message?.includes(REGISTRATION_UPGRADE_DISABLED_MESSAGE)) {
+          errorMessage = REGISTRATION_UPGRADE_DISABLED_MESSAGE;
+        } else if (error?.message?.includes("Invalid package range")) {
+          errorMessage = "Choose a valid continuous package range.";
         } else if (error?.message?.includes("on-chain")) {
           errorMessage = "Transaction failed on-chain";
         } else if (error?.message?.includes("Wallet client not available")) {
@@ -1956,213 +1699,22 @@ export const useQuantuMatrix = () => {
       }
     },
     [
-      writeContractAsync,
-      activeChain.id,
       activePaymentToken.address,
-      activePaymentToken.symbol,
       activeMatrixContract,
+      activeChain.id,
       address,
       clearMatrixCache,
-      isHubChain,
+      ensureBsc,
       publicClient,
       refetchAllData,
-      syncUserToSupportedChains,
-      walletClient,
+      writeContractAsync,
     ]
   );
 
-  const buyChapterBatch = useCallback(
-    async (
-      track: number,
-      startChapter: number,
-      endChapter: number,
-      broadcastAcrossChains = false,
-    ) => {
-      const toastId = "buy-chapter-batch";
-
-      try {
-        if (REGISTRATION_UPGRADE_DISABLED) {
-          throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
-        }
-        setLoading(true);
-
-        if (!publicClient) {
-          throw new Error(
-            "Wallet client not available. Please connect your wallet."
-          );
-        }
-        if (!address) {
-          throw new Error("Wallet address not available. Please reconnect your wallet.");
-        }
-
-        if (endChapter < startChapter) {
-          throw new Error("Invalid chapter range");
-        }
-
-        const trackName = track === 1 ? "Track 1 (X3)" : "Track 2 (X6)";
-
-        toast.info("Purchasing Chapters...", {
-          id: toastId,
-          description: broadcastAcrossChains
-            ? `Buying Chapters ${startChapter}-${endChapter} of ${trackName}. Cross-chain sync will be requested after purchase confirmation.`
-            : `Buying Chapters ${startChapter}-${endChapter} of ${trackName} on this chain only. Please confirm in wallet.`,
-          duration: 10000,
-        });
-
-        const hash = isHubChain
-          ? await (async () => {
-              if (!walletClient) {
-                throw new Error(
-                  "Wallet client not available. Please reconnect your wallet and try again.",
-                );
-              }
-
-              const { request } = await publicClient.simulateContract({
-                ...activeMatrixContract,
-                account: address,
-                functionName: "buyChapterBatchHub",
-                args: [
-                  activePaymentToken.address,
-                  track,
-                  startChapter,
-                  endChapter,
-                ],
-              });
-
-              return withWalletConfirmTimeout(
-                walletClient.writeContract(request as ContractFunctionParameters),
-              );
-            })()
-          : await (async () => {
-              const estimate = (await publicClient.readContract({
-                ...activeMatrixContract,
-                functionName: "estimateChapterBuyCost",
-                args: [activePaymentToken.address, startChapter, endChapter],
-              })) as readonly [
-                bigint,
-                bigint,
-                bigint,
-                bigint,
-                bigint,
-                number,
-                `0x${string}`,
-              ];
-
-              return withWalletConfirmTimeout(
-                writeContractAsync({
-                  ...activeMatrixContract,
-                  functionName: "buyChapterSpoke",
-                  args: [
-                    activePaymentToken.address,
-                    track,
-                    startChapter,
-                    endChapter,
-                    estimate[2],
-                  ],
-                  value: estimate[4],
-                }),
-              );
-            })();
-
-        toast.loading("Batch Purchase Submitted", {
-          id: toastId,
-          description: `Chapters ${startChapter}-${endChapter} purchase in progress. Transaction: ${hash.slice(
-            0,
-            10
-          )}...${hash.slice(-8)}`,
-        });
-
-        const receipt = await publicClient.waitForTransactionReceipt({
-          hash,
-          confirmations: 1,
-        });
-
-        if (receipt.status === "success") {
-          toast.success("Batch Purchase Successful!", {
-            id: toastId,
-            description: `Successfully purchased Chapters ${startChapter}-${endChapter} of ${trackName}!`,
-            duration: 5000,
-          });
-
-          void notifyTelegramContractAlert("chapter-upgrade", hash, activeChain.id);
-
-          if (address) {
-            clearMatrixCache(address);
-          }
-
-          if (broadcastAcrossChains && isHubChain) {
-            try {
-              const syncHashes = await syncUserToSupportedChains(toastId);
-
-              toast.success("Cross-chain Sync Complete!", {
-                id: toastId,
-                description: `Chapters ${startChapter}-${endChapter} synced across ${syncHashes.length} supported chains.`,
-                duration: 5000,
-              });
-            } catch (syncError: any) {
-              console.error("Error syncing batch chapter purchase:", syncError);
-              toast.error("Sync Failed", {
-                id: toastId,
-                description:
-                  syncError?.message ||
-                  "The chapter purchase succeeded, but cross-chain sync did not complete.",
-                duration: 8000,
-              });
-            }
-          }
-
-          setTimeout(() => {
-            refetchAllData();
-          }, 2000);
-        } else {
-          throw new Error("Transaction failed on-chain");
-        }
-
-        return hash;
-      } catch (error: any) {
-        console.error("Error buying chapter batch:", error);
-
-        let errorMessage = "Failed to purchase chapter batch";
-        if (error?.message?.includes("rejected") || error?.code === 4001) {
-          errorMessage = "Transaction was rejected in your wallet";
-        } else if (error?.message?.includes("insufficient")) {
-          errorMessage = `Insufficient ${activePaymentToken.symbol} balance or allowance`;
-        } else if (error?.message?.includes("PreviousChapterRequired")) {
-          errorMessage = "You need to unlock earlier chapters first";
-        } else if (error?.message?.includes("InvalidBatch")) {
-          errorMessage = "Invalid chapter batch";
-        } else if (error?.message?.includes("on-chain")) {
-          errorMessage = "Transaction failed on-chain";
-        } else if (error?.message?.includes("Wallet client not available")) {
-          errorMessage =
-            "Wallet not connected. Please connect your wallet first.";
-        }
-
-        toast.error("Batch Purchase Failed", {
-          id: toastId,
-          description: errorMessage,
-          duration: 7000,
-        });
-
-        throw error;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [
-      activePaymentToken.symbol,
-      activePaymentToken.address,
-      activeMatrixContract,
-      activeChain.id,
-      address,
-      clearMatrixCache,
-      isHubChain,
-      publicClient,
-      refetchAllData,
-      syncUserToSupportedChains,
-      walletClient,
-      writeContractAsync,
-    ]
+  const buyChapter = useCallback(
+    (track: number, chapter: number, broadcastAcrossChains = false) =>
+      buyChapterBatch(track, chapter, chapter, broadcastAcrossChains),
+    [buyChapterBatch],
   );
 
   // Dashboard access uses the v2-to-v3 migrator contract.
@@ -2539,6 +2091,8 @@ export const useQuantuMatrix = () => {
           );
         }
 
+        await ensureBsc();
+
         const claimAmount = amount ? parseUnits(amount, 18) : BigInt(0);
 
         toast.info("Claiming RICO...", {
@@ -2550,7 +2104,7 @@ export const useQuantuMatrix = () => {
         });
 
         const hash = await writeContractAsync({
-          ...activeMatrixContract,
+          ...franchiseFarmingVaultContract,
           functionName: "claimRico",
           args: [claimAmount],
         });
@@ -2584,7 +2138,8 @@ export const useQuantuMatrix = () => {
       } catch (error: any) {
         console.error("Error claiming RICO:", error);
 
-        let errorMessage = "Failed to claim RICO tokens";
+        let errorMessage =
+          franchiseErrorMessage(error) || "Failed to claim RICO tokens";
         if (error?.message?.includes("rejected") || error?.code === 4001) {
           errorMessage = "Transaction was rejected in your wallet";
         } else if (error?.message?.includes("NoRicoToClaim")) {
@@ -2608,7 +2163,7 @@ export const useQuantuMatrix = () => {
       }
     },
     [
-      activeMatrixContract,
+      ensureBsc,
       publicClient,
       refetchRicoFarming,
       refetchUserData,
@@ -2761,11 +2316,7 @@ export const useQuantuMatrix = () => {
           "BSC client not available. Please reconnect your wallet."
         );
       }
-      if (!isHubChain) {
-        throw new Error(
-          "Royalty claims must be submitted from BNB Smart Chain. Please switch your wallet to BSC first."
-        );
-      }
+      await ensureBsc();
       if (!address) {
         throw new Error(
           "Wallet address not available. Please reconnect your wallet."
@@ -2896,7 +2447,7 @@ export const useQuantuMatrix = () => {
         error?.message ||
         "";
 
-      let errorMessage = "Failed to claim royalty";
+      let errorMessage = franchiseErrorMessage(error) || "Failed to claim royalty";
       if (rawDetail.includes("rejected") || error?.code === 4001) {
         errorMessage = "Transaction was rejected in your wallet";
       } else if (rawDetail.includes("NoRoyalty")) {
@@ -2918,7 +2469,7 @@ export const useQuantuMatrix = () => {
       } else if (rawDetail.includes("Wallet client not available")) {
         errorMessage =
           "Wallet not connected. Please connect your wallet first.";
-      } else if (rawDetail) {
+      } else if (rawDetail && !franchiseErrorMessage(error)) {
         errorMessage = `Failed to claim royalty: ${rawDetail.slice(0, 180)}`;
       }
 
@@ -2936,7 +2487,7 @@ export const useQuantuMatrix = () => {
     address,
     royaltyVaultContract,
     hubPublicClient,
-    isHubChain,
+    ensureBsc,
     refetchAllData,
     refetchUserData,
     royaltyAvailable,
@@ -2977,7 +2528,11 @@ export const useQuantuMatrix = () => {
     contractConfig: activeMatrixContract,
     dashboardContractConfig: hubMatrixContract,
     isHubChain,
-    dataScopeLabel: isHubChain ? "Hub" : `${activeChain.name} spoke + BSC hub data`,
+    dataScopeLabel: isHubChain
+      ? "BNB Smart Chain"
+      : "BNB Smart Chain (switch your wallet to BSC to transact)",
+    walletChainId,
+    ensureBsc,
 
     // Data
     userData,
@@ -3006,9 +2561,6 @@ export const useQuantuMatrix = () => {
     paymentTokenSymbol: activePaymentToken.symbol,
     paymentTokenDecimals: activePaymentToken.decimals,
     paymentTokenMaxAllowance: PAYMENT_TOKEN_MAX_ALLOWANCE,
-    broadcastNativeFeeDisplay,
-    broadcastNativeFeeUsd: BROADCAST_SYNC_USD_VALUE,
-    nativePriceLoading,
     paymentTokenSupported: selectedPaymentTokenSupported,
     paymentTokens: activeChain.paymentTokens,
     selectedPaymentTokenAddress: activePaymentToken.address,
