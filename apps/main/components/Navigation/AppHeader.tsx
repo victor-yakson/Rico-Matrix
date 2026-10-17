@@ -49,12 +49,6 @@ export const Header = () => {
       icon: "🎁",
     },
     {
-      name: t("navigation.migrate"),
-      href: "/migrate",
-      current: pathname === "/migrate",
-      icon: "⇄",
-    },
-    {
       name: t("navigation.documentation"),
       href: "/documentation",
       current: pathname === "/documentation",

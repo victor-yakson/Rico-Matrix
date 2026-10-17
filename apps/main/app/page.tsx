@@ -447,13 +447,6 @@ export default function Dashboard() {
                   : t("header.description")}
             </p>
 
-            {/* Show Migration Status for migrated users */}
-            {/* {dashboardState === "dashboard" && userData?.migrationData && (
-                <div className="mt-6 max-w-2xl mx-auto">
-                  <MigrationStatus />
-                </div>
-              )} */}
-
             {/* RICO Token Announcement - only show on dashboard */}
             {dashboardState === "dashboard" &&
               globalRicoFarming?.[0] &&

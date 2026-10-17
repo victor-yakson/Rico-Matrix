@@ -19,11 +19,8 @@ const COPY = {
     title: "You're In! 👑",
     body: (
       <>
-        Your account is live — and you may already qualify for the{" "}
-        <span className="font-semibold text-yellow-300">$RICO Giveaway</span>{" "}
-        and a shot at the{" "}
-        <span className="font-semibold text-amber-300">Game of Thrones</span>{" "}
-        crown. Check your eligibility now.
+        Your account is live — and your activity now earns{" "}
+        <span className="font-semibold text-yellow-300">$RICO cashback</span>. Check your rewards now.
       </>
     ),
   },
@@ -33,10 +30,8 @@ const COPY = {
     body: (
       <>
         The{" "}
-        <span className="font-semibold text-yellow-300">$RICO Giveaway</span>{" "}
-        and{" "}
-        <span className="font-semibold text-amber-300">Game of Thrones</span>{" "}
-        crown system just launched — your account may already qualify.
+        <span className="font-semibold text-yellow-300">$RICO cashback</span>{" "}
+        program just launched — your account may already qualify.
       </>
     ),
   },

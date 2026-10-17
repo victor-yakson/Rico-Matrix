@@ -250,7 +250,6 @@ export const ChapterGrid = () => {
     usdtAllowance,
     usdtBalance,
     paymentTokenSymbol,
-    paymentTokenMaxAllowance,
     paymentTokens,
     selectedPaymentTokenAddress,
     setSelectedPaymentTokenAddress,
@@ -484,8 +483,9 @@ export const ChapterGrid = () => {
     };
   };
 
+  /** Approves exactly `costUsd18` (18-decimal USD), the cost of the purchase being made. */
   const approveForTarget = async (
-    amount: string,
+    costUsd18: bigint,
     label?: { track: number; chapter: number },
   ) => {
     const toastId = "package-approval";
@@ -498,7 +498,10 @@ export const ChapterGrid = () => {
 
     await ensureBsc();
     const spender = contractConfig.address as `0x${string}`;
-    const approvalAmount = paymentTokenMaxAllowance || "21000";
+    if (costUsd18 <= BigInt(0)) {
+      throw new Error("Nothing to approve: the package price is not loaded yet.");
+    }
+    const approvalAmount = formatUnits(costUsd18, 18);
     const amountInUnits = parseUnits(approvalAmount, resolvedPaymentToken.decimals);
 
     try {
@@ -507,7 +510,7 @@ export const ChapterGrid = () => {
       }
       toast.loading("Open your wallet to approve", {
         id: toastId,
-        description: `Approve ${resolvedPaymentToken.symbol} for license and package purchases.`,
+        description: `Approve ${approvalAmount} ${resolvedPaymentToken.symbol} for this purchase.`,
       });
       const hash = await withWalletConfirmTimeout(
         writeContractAsync({
@@ -586,7 +589,8 @@ export const ChapterGrid = () => {
     chapter: number,
   ) => {
     try {
-      await approveForTarget(amount, { track, chapter });
+      // ChapterCard passes the tier price in 18-decimal units
+      await approveForTarget(toBigIntSafe(amount), { track, chapter });
     } catch (error: any) {
       console.error("Approval failed:", error);
     }
@@ -803,7 +807,7 @@ export const ChapterGrid = () => {
 
         <button
           type="button"
-          onClick={batchNeedsApproval ? () => approveForTarget(formatUnits(batchCost, 18)) : handleBatchBuy}
+          onClick={batchNeedsApproval ? () => approveForTarget(batchCost) : handleBatchBuy}
           disabled={batchDisabled || allChaptersUnlocked || REGISTRATION_UPGRADE_DISABLED}
           className="mt-3 w-full rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 py-3 text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
@@ -814,7 +818,7 @@ export const ChapterGrid = () => {
             : allChaptersUnlocked
               ? "All packages unlocked"
             : batchNeedsApproval
-              ? `Approve ${paymentTokenMaxAllowance || "21000"} ${paymentTokenSymbol || "USDT"}`
+              ? `Approve ${formatUnits(batchCost, 18)} ${paymentTokenSymbol || "USDT"}`
               : `Buy ${batchStart}-${batchEnd}`}
         </button>
 

@@ -56,7 +56,6 @@ const ROYALTY_CLAIMS_DISABLED_MESSAGE =
   "Royalty claims are temporarily disabled.";
 const WRONG_CHAIN_MESSAGE =
   "Switch your wallet to BNB Smart Chain. Licenses and packages are only sold on BSC.";
-const PAYMENT_TOKEN_MAX_ALLOWANCE = "21000";
 const WALLET_CONFIRM_TIMEOUT_MS = 45000;
 
 // Maps the franchise contracts' custom errors to messages for people.
@@ -160,6 +159,13 @@ const toBigIntValue = (value: any): bigint => {
   }
   return BigInt(0);
 };
+
+/** Protocol wallets hidden from Top Earners: V3 root (#1457), V2 root (#1458), new root (#1). */
+const HIDDEN_FROM_TOP_EARNERS = new Set([
+  "0x88190d61cf527b228a05fbb00654cb1984052785",
+  "0xf2a8728b61f7a924fe7c2a208dc94bccfc369cfc",
+  "0x268e01c3e70aa43aea2b9879b6137ca9d5a63405",
+]);
 
 const toUsdtNumber = (value: any): number => {
   if (value === null || value === undefined) return 0;
@@ -625,11 +631,14 @@ export const useQuantuMatrix = () => {
   const topReferrersRaw = globalReadsList[2]?.result as
     | readonly [readonly string[], readonly bigint[]]
     | undefined;
+  // Protocol-owned root wallets are not real earners; keep them off the leaderboard.
   const topEarners = topEarnersRaw
-    ? [
-        [...topEarnersRaw[0]],
-        topEarnersRaw[1].map((item) => item.toString()),
-      ]
+    ? (() => {
+        const keep = topEarnersRaw[0]
+          .map((addr, i) => ({ addr, amount: topEarnersRaw[1][i] }))
+          .filter(({ addr }) => !HIDDEN_FROM_TOP_EARNERS.has(addr.toLowerCase()));
+        return [keep.map(({ addr }) => addr), keep.map(({ amount }) => amount.toString())];
+      })()
     : undefined;
   const topReferrers = topReferrersRaw
     ? [
@@ -1347,7 +1356,7 @@ export const useQuantuMatrix = () => {
 
   // Approve USDT function
   const approveUsdt = useCallback(
-    async (_amount: string) => {
+    async (amount: string) => {
       const toastId = "approve-usdt";
 
       try {
@@ -1361,7 +1370,11 @@ export const useQuantuMatrix = () => {
 
         await ensureBsc();
 
-        const approvalAmount = PAYMENT_TOKEN_MAX_ALLOWANCE;
+        // Approve exactly what this action costs, never a blanket allowance.
+        const approvalAmount = amount;
+        if (!(parseFloat(approvalAmount) > 0)) {
+          throw new Error("Nothing to approve: the cost is not loaded yet.");
+        }
         const amountInWei = parseUnits(
           approvalAmount,
           activePaymentToken.decimals,
@@ -2560,7 +2573,6 @@ export const useQuantuMatrix = () => {
     paymentTokenAddress: activePaymentToken.address,
     paymentTokenSymbol: activePaymentToken.symbol,
     paymentTokenDecimals: activePaymentToken.decimals,
-    paymentTokenMaxAllowance: PAYMENT_TOKEN_MAX_ALLOWANCE,
     paymentTokenSupported: selectedPaymentTokenSupported,
     paymentTokens: activeChain.paymentTokens,
     selectedPaymentTokenAddress: activePaymentToken.address,

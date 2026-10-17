@@ -8,7 +8,6 @@ import { NextIntlClientProvider } from "next-intl";
 import VisitTracker from "@/components/Common/VisitTracker";
 import WalletCookieSync from "@/components/Common/WalletCookieSync";
 import NetworkShowcase from "@/components/Common/NetworkShowcase";
-import { MigrationNotice } from "../components/Migration/MigrationNotice";
 
 const SITE_URL = "https://ricomatrix.com";
 const SITE_DESCRIPTION =
@@ -119,9 +118,6 @@ export default async function RootLayout({
               <VisitTracker />
               <WalletCookieSync />
               <NetworkShowcase />
-              {/* App-wide: the migration deadline is hard, so the notice must
-                  reach users landing on any route, not just the dashboard. */}
-              <MigrationNotice />
               <PageTransition>{children}</PageTransition>
             </Web3Provider>
           </NextIntlClientProvider>

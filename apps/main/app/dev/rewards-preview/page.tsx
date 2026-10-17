@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { notFound } from "next/navigation";
 import { toast } from "sonner";
 
@@ -9,7 +9,6 @@ import { StakePromptModal } from "@rico-matrix/ui";
 import { STAKING_APP_URL } from "@rico-matrix/contracts";
 
 import { RewardsView, type RewardsViewProps } from "../../../components/Rewards/RewardsView";
-import type { ThroneRecord } from "../../../hooks/useRicoRewards";
 
 /**
  * Development-only preview of the rewards page with fixture data.
@@ -18,24 +17,10 @@ import type { ThroneRecord } from "../../../hooks/useRicoRewards";
 const ME = "0x2f6a8b9c1d4e7f0a3b6c9d2e5f8a1b4c7d0e3f6a" as `0x${string}`;
 const previewOnly = () => toast.info("Preview only — no transaction sent.");
 
-const LEADERS: ThroneRecord[] = Array.from({ length: 23 }, (_, i) => ({
-  winner: (i % 5 === 2 ? ME : `0x${(i * 7919 + 4051).toString(16).padStart(40, "a")}`) as `0x${string}`,
-  milestoneUSD: String(1_000 + (i % 6) * 1_000),
-  rewardRico: "5000",
-  timestamp: 1_786_000_000 + i * 86_400 * 3,
-}));
-
 export default function RewardsPreviewPage() {
   const [scenario, setScenario] = useState<"active" | "fresh" | "short">("active");
   const [showStakePrompt, setShowStakePrompt] = useState(false);
 
-  const fetchThroneRecords = useCallback(
-    async (offset: number, limit: number) => ({
-      records: LEADERS.slice(offset, offset + limit),
-      total: LEADERS.length,
-    }),
-    [],
-  );
 
   if (process.env.NODE_ENV === "production") notFound();
 
@@ -46,9 +31,6 @@ export default function RewardsPreviewPage() {
     isHubChain: true,
     pendingAction: null,
     cashbackPercent: 20,
-    firstMilestoneUSD: "1000",
-    milestoneStepUSD: "1000",
-    throneRewardRico: "5000",
     globalStats: {
       active: true,
       activatedAt: 1_786_000_000,
@@ -79,7 +61,6 @@ export default function RewardsPreviewPage() {
     poolShortfallRico: "249500",
     hasBackfillRoot: true,
     hasClaimedBackfill: false,
-    fetchThroneRecords,
     backfill: fresh ? null : { volumeUSD: "1250", onClaim: previewOnly },
     onSync: previewOnly,
     onClaim: previewOnly,
