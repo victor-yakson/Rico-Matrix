@@ -682,7 +682,7 @@ export default function RicoMatrixLandingPage() {
             <div className={styles.videoPanel}>
               <div className={styles.videoFrame}>
                 <iframe
-                  src="https://www.youtube.com/embed/yGyamkoQEBc?si=v8yKJz8yN8cIlZ3a"
+                  src="https://www.youtube.com/embed/ZhBtH28m3es"
                   title={t("media.title")}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
