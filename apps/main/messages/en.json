@@ -10,7 +10,7 @@
       ]
     },
     "title": "Own. Resell. Earn. On-Chain.",
-    "subtitle": "Rico Matrix is a Decentralized Software Franchise Protocol. Buy Chapter Licenses on BNB Smart Chain, Ethereum, Base, or Polygon and your franchise access syncs across all supported settlement networks.",
+    "subtitle": "Rico Matrix is a Decentralized Software Franchise Protocol on BNB Smart Chain. Buy Chapter Licenses with USDT and every purchase is split on-chain between your referral network, the Global Royalty Vault and the team bonus.",
     "activateLevel": "Connect Wallet",
     "joinTelegram": "Join Telegram",
     "nav": {
@@ -46,8 +46,8 @@
         "whales": "Whales"
       },
       "footer": {
-        "royalty": "Global Royalty Vault: 30% of chapter volume shared by royalty points.",
-        "farming": "RICO rewards: $1 = 5 free RICO on purchases, upgrades & unilevel."
+        "royalty": "Global Royalty Vault: 20% of every purchase, shared by royalty points.",
+        "farming": "RICO rewards: $1 spent = 5 free RICO, claimable from your dashboard."
       }
     },
     "launchInfo": {
@@ -55,9 +55,9 @@
       "time": "Rico Quant Bot launches Friday, July 17, 2026 at 11:00 PM WAT",
       "badges": {
         "decentralized": "On-chain Chapter License ownership",
-        "omnichain": "Buy on BSC, ETH, Base, or Polygon",
+        "omnichain": "Pay in USDT on BNB Smart Chain",
         "earnings": "X3 Direct + X6 Collaborative engines",
-        "royalty": "30% Global Royalty Vault & 70% unilevel"
+        "royalty": "20% Royalty Vault • 61% referral plan • 4% team bonus"
       },
       "recommendation": "Suggested start: Chapter 9 for stronger franchise positioning",
       "partners": "Bring 3 ready partners to activate your engine from day one.",
@@ -67,7 +67,7 @@
         "hours": "Hours",
         "mins": "Mins",
         "secs": "Secs",
-        "note": "Connect your wallet on BNB Smart Chain, Ethereum, Base, or Polygon to purchase Chapter Licenses. Your franchise access syncs across all supported chains."
+        "note": "Connect your wallet on BNB Smart Chain and pay in USDT to purchase Chapter Licenses."
       }
     },
     "media": {
@@ -83,7 +83,7 @@
     "worldMap": {
       "kicker": "Global Franchise Protocol",
       "title": "A software franchise network with wallet-native access in every region.",
-      "subtitle": "RICO MATRIX operates as a borderless franchise economy with on-chain Chapter License ownership, transparent royalty flows, and multi-chain continuity for chapter purchases.",
+      "subtitle": "RICO MATRIX operates as a borderless franchise economy with on-chain Chapter License ownership and transparent royalty flows, settled in USDT on BNB Smart Chain.",
       "stats": {
         "readers": "Active franchise users",
         "readersNote": "Unique visitors recorded",
@@ -103,23 +103,23 @@
         "kicker": "X3 DIRECT FRANCHISE",
         "title": "ONE LINE • 3 PLACES",
         "subtitle": "DIRECT LICENSE DISTRIBUTION",
-        "note": "The X3 Direct engine is your three-position franchise sales engine. Positions 1 and 2 route payouts directly to wallet, while position 3 triggers recycle."
+        "note": "The X3 Direct track places your referrals in three positions; the third fills the cycle and recycles it. Payouts come from the 12-level referral plan."
       },
       "x6": {
         "kicker": "X6 COLLABORATIVE FRANCHISE",
         "title": "TWO LINES • 2 + 4 PLACES",
-        "note": "The X6 Collaborative engine grows through team placement, spillover, and recycle logic as the franchise network expands."
+        "note": "The X6 Collaborative track places your team across two lines with spillover and recycles when full. Payouts come from the 12-level referral plan."
       }
     },
     "whyJoin": {
       "kicker": "Why franchise owners are joining",
       "title": "Four revenue engines from one software franchise protocol.",
-      "subtitle": "RICO MATRIX blends Chapter License reseller rights, software utility, unilevel commissions, royalty dividends, and RICO rewards - now with chapter purchases on BSC, Ethereum, Base, and Polygon that sync across the platform.",
+      "subtitle": "RICO MATRIX blends Chapter License reseller rights, software utility, a 12-level referral plan, royalty dividends, team bonus ranks and RICO rewards, all on BNB Smart Chain.",
       "features": {
         "spillovers": {
           "kicker": "Spillovers",
-          "title": "Earn from global X6 activity",
-          "description": "The X6 Collaborative engine is built for team and community spillovers. Upline, downline, and crossline activity can fill your franchise positions, giving you earning potential beyond direct sales."
+          "title": "Grow with your team",
+          "description": "Every package your team buys pays up to 12 qualified uplines and adds team points toward bonus ranks. Uplines who don't own that package are skipped, so the share moves to the next qualified one."
         },
         "ip": {
           "kicker": "Franchise ownership",
@@ -128,25 +128,25 @@
         },
         "royalty": {
           "kicker": "Royalties & unilevel",
-          "title": "30% royalty vault + 70% unilevel",
-          "description": "Every purchase feeds the protocol engines. 70% of chapter volume flows through the 12-level unilevel, while 30% enters the Global Royalty Vault and is shared by royalty points."
+          "title": "20% royalty vault + 61% referral plan",
+          "description": "Every purchase is split on-chain: 50% to your first qualified upline, 11% across levels 2–12, 20% to the Global Royalty Vault shared by royalty points, 4% to team bonus and marketing, and 15% to operations."
         }
       }
     },
     "howItWorks": {
       "kicker": "How it works",
       "title": "Three steps to start your software franchise.",
-      "subtitle": "RICO MATRIX is a self-executing franchise contract with multi-chain Chapter License access. Buy on BNB Smart Chain, Ethereum, Base, or Polygon, and the platform syncs your franchise continuity across all supported chains.",
+      "subtitle": "RICO MATRIX is a self-executing franchise contract on BNB Smart Chain. Pay in USDT and the contract splits every purchase instantly.",
       "steps": {
         "step1": {
           "index": "1",
           "title": "Connect on any supported chain",
-          "description": "Use Trust Wallet, SafePal, MetaMask, TokenPocket, OKX, or any compatible wallet on BNB Smart Chain, Ethereum, Base, or Polygon. Keep enough native gas on the chain you choose and the supported payment token for your chapter."
+          "description": "Use Trust Wallet, SafePal, MetaMask, TokenPocket, OKX, or any compatible wallet on BNB Smart Chain. Keep a little BNB for gas and USDT (BEP-20) for your chapters."
         },
         "step2": {
           "index": "2",
           "title": "Purchase Chapter 1 License in X3 & X6",
-          "description": "With the supported payment token on your selected chain, you unlock Chapter 1 franchise access and enter RICO X3 and RICO X6 simultaneously. X3 is your Direct engine, while X6 is your Collaborative spillover engine. Your chapter access syncs across all supported chains."
+          "description": "Register for $5 in USDT to unlock Chapter 1 on both tracks ($2.50 each) and enter RICO X3 and RICO X6 at the same time. From there, buy the next chapters one at a time or in a batch."
         },
         "step3": {
           "index": "3",
@@ -190,24 +190,24 @@
         },
         "tutorial3": {
           "title": "3. How the RICO Software Franchise works",
-          "description": "Overview of X3 Direct, X6 Collaborative, 70% unilevel, 30% Royalty Vault, and RICO rewards so you understand the full engine."
+          "description": "Overview of X3 Direct, X6 Collaborative, the 12-level referral plan, the 20% Royalty Vault, team bonus ranks and RICO rewards."
         }
       }
     },
     "partners": {
       "kicker": "Strategic partners",
       "title": "Trusted by leading Web3 infrastructure.",
-      "subtitle": "RICO MATRIX integrates with widely used Web3 tooling and now supports chapter purchases across BNB Smart Chain, Ethereum, Base, and Polygon."
+      "subtitle": "RICO MATRIX integrates with widely used Web3 tooling and settles every purchase in USDT on BNB Smart Chain."
     },
     "unilevel": {
       "kicker": "12-Level Franchise Ladder",
-      "title": "Share 70% of every Chapter License across a 12-level unilevel.",
-      "subtitle": "Every Chapter License purchase instantly rewards qualified uplines through the smart contract."
+      "title": "Share 61% of every Chapter License across a 12-level referral plan.",
+      "subtitle": "50% goes to the first qualified upline and 11% across levels 2–12 (4%, 2%, 1%, then 0.5% each). An upline qualifies by owning the same package on the same track."
     },
     "levels": {
       "kicker": "12 Chapter Licenses • X3 & X6",
       "subtitle": "Both X3 and X6 have 12 identical Chapter Licenses. Each new chapter costs 2× more than the previous one and expands earning capacity when filled and recycled.",
-      "note": "Good to know: Chapter Licenses never expire. Auto-recycle re-opens them when filled so you can keep earning. If you do not upgrade, future payouts on that completed tier can pass to a qualified upline who already owns the next chapter.",
+      "note": "Good to know: Chapter Licenses never expire. To earn from a package your team buys, you must own that same package on that track; otherwise that payout skips you and goes to the next qualified upline.",
       "chapters": {
         "level1": "Level 1",
         "level2": "Level 2",
@@ -223,18 +223,18 @@
         "level12": "Level 12"
       },
       "prices": {
-        "level1": "$5",
-        "level2": "$10",
-        "level3": "$20",
-        "level4": "$40",
-        "level5": "$80",
-        "level6": "$160",
-        "level7": "$320",
-        "level8": "$640",
-        "level9": "$1,280",
-        "level10": "$2,560",
-        "level11": "$5,120",
-        "level12": "$10,240"
+        "level1": "$2.50",
+        "level2": "$5",
+        "level3": "$10",
+        "level4": "$20",
+        "level5": "$40",
+        "level6": "$80",
+        "level7": "$160",
+        "level8": "$320",
+        "level9": "$640",
+        "level10": "$1,280",
+        "level11": "$2,560",
+        "level12": "$5,120"
       },
       "descriptions": {
         "level1": "Entry license - start your franchise.",
@@ -262,7 +262,7 @@
         "dualTrack": {
           "tag": "Dual-track engine",
           "title": "X3 Direct and X6 Collaborative engines",
-          "description": "X3 rewards direct Chapter License distribution, while X6 is built for collaborative team placement, spillovers, and recycle logic."
+          "description": "X3 places direct referrals and X6 places your team with spillover; both track recycles, while payouts come from the 12-level referral plan."
         },
         "royalties": {
           "tag": "Royalties",
@@ -272,12 +272,12 @@
         "unilevel": {
           "tag": "Unilevel",
           "title": "12-level franchise referral program",
-          "description": "70% of every chapter price is instantly distributed across 12 uplines through the smart contract."
+          "description": "61% of every chapter price is paid instantly to up to 12 qualified uplines: 50% to the first, 11% across the rest."
         },
         "coin": {
           "tag": "RICO rewards",
           "title": "Free RICO coin rewards",
-          "description": "$1 = 5 free RICO on every purchase, upgrade and unilevel payout builds real on-chain token circulation."
+          "description": "$1 spent = 5 free RICO on every purchase, claimable from your dashboard."
         },
         "ip": {
           "tag": "Chapters as IP",
@@ -296,15 +296,15 @@
       "questions": [
         {
           "question": "Is RICO MATRIX really decentralized?",
-          "answer": "Yes. RICO MATRIX runs as a self-executing smart contract protocol with BNB Smart Chain as the canonical hub. All key rules - registrations, franchise placements, unilevel payouts, royalties, and RICO rewards - are encoded on-chain."
+          "answer": "Yes. RICO MATRIX runs as a self-executing smart contract protocol on BNB Smart Chain. Registrations, placements, referral payouts, royalties and RICO rewards are encoded on-chain."
         },
         {
           "question": "How do I earn in the software franchise protocol?",
-          "answer": "You earn from multiple streams: X3 Direct franchise distribution, X6 Collaborative spillovers, the 12-level unilevel program, the 30% Global Royalty Vault funded by chapter volume, and RICO rewards on purchases, upgrades, and referrals."
+          "answer": "You earn from the 12-level referral plan (50% from your direct referrals' purchases, 11% across levels 2–12), the 20% Global Royalty Vault, team bonus ranks reached with balanced team volume, and RICO rewards on everything you spend."
         },
         {
           "question": "Do I need referrals to earn?",
-          "answer": "Referrals speed everything up, but they are not the only way to earn. The X6 Collaborative engine can fill positions from upline and global activity. For strong results, bring at least three active partners and help them move up the Chapter License ladder with you."
+          "answer": "Referral payouts come from your network, so building a team is how you earn. Team bonus ranks need volume spread across at least three direct legs. Own the packages your team buys so their payouts reach you."
         },
         {
           "question": "Why is Chapter 9 recommended at launch?",
@@ -316,11 +316,11 @@
         },
         {
           "question": "What is the $RICO token?",
-          "answer": "$RICO is RICO MATRIX's native reward token. It is farmed automatically whenever you buy chapters, upgrade your access, or earn referral and unilevel commissions — you never need to buy it separately to take part in the rewards system."
+          "answer": "$RICO is RICO MATRIX's native reward token. You earn 5 RICO for every $1 you spend on packages, and claim it from your dashboard. You never need to buy it separately."
         },
         {
           "question": "How does the tiered access model work?",
-          "answer": "Each track (X3 and X6) has 12 Chapter Licenses. Every chapter costs roughly double the one before it and unlocks new earning potential. Chapter 5 unlocks premium AI and marketing skill training. Unlocking a chapter is permanent - you own that access and its reseller rights for good."
+          "answer": "Each track (X3 and X6) has 12 Chapter Licenses, starting at $2.50 and doubling each chapter up to $5,120. Registration ($5) unlocks Chapter 1 on both tracks. Chapter 5 unlocks premium AI and marketing training. Unlocking a chapter is permanent."
         }
       ]
     },
@@ -332,7 +332,7 @@
     "cta": {
       "kicker": "Begin Your Journey",
       "title": "Ready to activate your first Chapter License?",
-      "description": "Get your wallet ready on BNB Smart Chain, Ethereum, Base, or Polygon, start at Chapter 1 - or position higher at Chapter 9 and above - and bring at least three serious partners. Chapter purchases sync across all supported chains.",
+      "description": "Get your wallet ready on BNB Smart Chain with USDT, register for $5 to unlock Chapter 1 on both tracks, and bring at least three serious partners.",
       "disclaimer": "Reminder: This is not investment advice. Always do your own research before interacting with any smart contract or DeFi system."
     },
     "footer": {
@@ -383,7 +383,7 @@
         {
           "badge": "Networks",
           "title": "Five-chain settlement reach",
-          "description": "The franchise experience is presented across BSC, Base, Polygon, Ethereum, and Robinhood."
+          "description": "The franchise runs on BNB Smart Chain, with every purchase settled in USDT."
         },
         {
           "badge": "Licenses",
@@ -405,7 +405,7 @@
     "ecosystem": {
       "kicker": "Ecosystem Overview",
       "title": "Everything inside the Rico Matrix software franchise",
-      "subtitle": "More than a chapter marketplace, Rico Matrix is a software franchise protocol built around synced Chapter License access across BSC, Ethereum, Base, and Polygon, plus the Global Royalty Vault.",
+      "subtitle": "More than a chapter marketplace, Rico Matrix is a software franchise protocol on BNB Smart Chain, with a Global Royalty Vault and team bonus ranks.",
       "cards": {
         "skills": {
           "kicker": "Skills Hub",
@@ -447,7 +447,7 @@
         {
           "step": "1",
           "title": "Chapter 1–2: Start your entry journey",
-          "description": "Join the ecosystem, activate synced chapter ownership, and begin your learning and reward journey inside the X3 and X6 system."
+          "description": "Join the ecosystem, activate your Chapter License and begin your learning and reward journey inside the X3 and X6 tracks."
         },
         {
           "step": "5",
@@ -595,8 +595,8 @@
       "matrix": "Franchise",
       "whitepaper": "Whitepaper",
       "voting": "Voting",
-      "rewards": "Rewards",
-      "migrate": "Migrate"
+      "migrate": "Migrate",
+      "teamBonus": "Team Bonus"
     },
     "socials": {
       "followUs": "Follow Us",
@@ -676,8 +676,8 @@
         },
         "progress": "Distribution Progress",
         "info": {
-          "ratio": "🔄 $1 spent/earned = 5 free RICO",
-          "pending": "⏳ Pending RICO sent automatically"
+          "ratio": "🔄 $1 spent = 5 free RICO",
+          "pending": "⏳ Pending RICO: press Claim to receive it"
         }
       },
       "royalty": {
@@ -736,7 +736,7 @@
           "totalEarned": "Total Earned",
           "received": "Received",
           "pending": "Pending",
-          "note": "📈 You farm 5 free RICO for every $1 spent/earned. Pending RICO is sent automatically when available."
+          "note": "📈 You farm 5 free RICO for every $1 you spend. Claim pending RICO from your dashboard."
         },
         "metrics": [
           {
@@ -867,10 +867,10 @@
     "referral": {
       "title": "Referral Program",
       "benefits": {
-        "title": "Earn 70% Referral Bonus",
+        "title": "Earn up to 61% Referral Commissions",
         "items": [
-          "Get 50% of your referral's first chapter purchase.",
-          "Earn 20% from their entire downline through unilevel bonuses."
+          "Get 50% of every package your direct referrals buy.",
+          "Earn 11% more across levels 2–12 of your downline (4%, 2%, 1%, then 0.5% each)."
         ]
       },
       "link": {
@@ -917,7 +917,7 @@
           },
           {
             "title": "Royalty pool access",
-            "description": "Participate in the 30% Global Royalty Vault powered by Chapter License volume."
+            "description": "Participate in the Global Royalty Vault, funded by 20% of every purchase."
           }
         ]
       },
@@ -948,7 +948,7 @@
         "invalid": "Invalid referral",
         "validBadge": "Valid referral",
         "requiredWarning": "A referral address is required to complete registration",
-        "inputHelp": "Enter a valid Ethereum address",
+        "inputHelp": "Enter a valid BNB Smart Chain address",
         "warning": "The address {address} is not registered in V1 or V2.",
         "warningNote": "Please ensure the referral address exists in either V1 or V2 system.",
         "checkingBadge": "Checking...",
@@ -975,7 +975,7 @@
       },
       "error": {
         "invalidReferral": "The referral address does not exist in V1 or V2.",
-        "invalidAddress": "Invalid Ethereum address format",
+        "invalidAddress": "Invalid wallet address format",
         "selfReferral": "You cannot refer yourself",
         "referralRequired": "Referral address is required to register",
         "alreadyRegistered": "You are already registered",
@@ -1149,12 +1149,12 @@
           "totalEarned": "Total Earned",
           "fromPurchases": "From all chapter purchases",
           "alreadyReceived": "Already Received",
-          "autoSent": "Automatically sent to wallet",
+          "autoSent": "Claimed to your wallet",
           "pending": "Pending",
-          "willBeSent": "Will be sent automatically",
+          "willBeSent": "Ready to claim",
           "distributionProgress": "Distribution Progress"
         },
-        "note": "📈 RICO Farming: You earn 5 free RICO for every $1 spent on chapters, plus 5 free RICO for every $1 earned in upline rewards. RICO is sent automatically when available in the contract.",
+        "note": "📈 RICO Farming: you earn 5 free RICO for every $1 you spend on packages. Press Claim to send pending RICO to your wallet.",
         "globalStats": {
           "title": "Global RICO Distribution",
           "totalShouldFarm": "Total Should Farm",
@@ -1222,12 +1222,12 @@
     "referral": {
       "title": "Referral Program",
       "benefits": {
-        "title": "Earn 70% Referral Bonus",
+        "title": "Earn up to 61% Referral Commissions",
         "items": [
-          "Get 50% of your referral's first chapter purchase.",
-          "Earn 20% from their entire downline through unilevel bonuses.",
-          "Build your franchise network faster with smart spillovers.",
-          "Increase your global royalty pool share over time."
+          "Get 50% of every package your direct referrals buy.",
+          "Earn 11% more across levels 2–12 of your downline (4%, 2%, 1%, then 0.5% each).",
+          "Own the packages your team buys so their payouts reach you.",
+          "Grow your royalty points and team bonus rank over time."
         ]
       },
       "link": {
@@ -1393,12 +1393,12 @@
       "matrixRules": {
         "title": "X3 Direct Rules",
         "items": [
-          "<strong>3 positions</strong> total (1×3 direct franchise structure)",
-          "<strong>Direct referrals:</strong> 3 positions you need to fill",
-          "<strong>Simple structure:</strong> No spillover or second line",
+          "<strong>3 positions</strong> total (1×3 direct structure)",
+          "<strong>Direct referrals:</strong> fill your 3 positions",
+          "<strong>Simple structure:</strong> no spillover or second line",
           "<strong>Auto-recycle</strong> when all 3 positions are filled",
-          "<strong>Direct earnings</strong> from your referrals",
-          "Earnings from referrals and reinvestments"
+          "<strong>Payouts</strong> come from the 12-level referral plan",
+          "Cycles are tracked per chapter"
         ],
         "currentStats": {
           "title": "Current Chapter Stats",
@@ -1549,7 +1549,7 @@
           "secondLine": "Second line: 4 spillovers from referrer's structure",
           "autoReinvest": "Auto-reinvest when all 6 positions are filled",
           "closedPart": "Closed part indicates a fully cycled franchise segment",
-          "earnings": "Earnings from both lines and reinvestments"
+          "earnings": "Payouts come from the 12-level referral plan"
         },
         "stats": {
           "title": "Current Chapter Stats",

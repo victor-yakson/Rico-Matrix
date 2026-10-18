@@ -5,7 +5,7 @@ export default createGateMiddleware({
   protectedPrefixes: [
     "/chapters",
     "/royalty",
-    "/rewards",
+    "/team-bonus",
     "/profile",
     "/skills",
     "/documentation",

@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 
-const NETWORKS = ["Ethereum", "Polygon", "Base", "BSC"];
+// The franchise (v2.2) runs on BNB Smart Chain only and settles in USDT.
+const NETWORKS = ["BNB Smart Chain", "USDT (BEP-20)"];
 
 export default function NetworkShowcase() {
   const t = useTranslations("GlobalNetworks");

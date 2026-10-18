@@ -1,37 +1,37 @@
 # RicoMatrix
 
-> RicoMatrix is a Learn-to-Earn Web3 platform where users buy on-chain access to book chapters, unlock publishing and skills-training rights as they progress, and earn through a royalty pool, a 12-level referral program, $RICO token rewards, and RICO staking. It runs as a decentralized smart contract system deployed on BNB Smart Chain (primary/hub), with synced access across Ethereum, Base, and Polygon. Tagline: "Learn. Publish. Earn. On-Chain."
+> RicoMatrix is a Learn-to-Earn Web3 platform where users buy on-chain access to book chapters, unlock publishing and skills-training rights as they progress, and earn through a royalty pool, a 12-level referral program, $RICO token rewards, and RICO staking. It runs as a decentralized smart contract system on BNB Smart Chain, settled in USDT. Tagline: "Learn. Publish. Earn. On-Chain."
 
 ## What RicoMatrix Is
 
 - A chapter-based "Learn-to-Earn" library: each chapter is a real book/course unit you unlock permanently on-chain, with resale rights, not a subscription.
-- Fully decentralized: registrations, matrix placements, unilevel payouts, royalties, and $RICO rewards are encoded in smart contracts. Once deployed, no admin can change the logic or pause a user's earnings.
-- Multi-chain: chapter purchases and account access work on BNB Smart Chain (the hub), Ethereum, Base, and Polygon, and stay in sync across all of them.
+- On-chain: registrations, placements, referral payouts, royalties, and $RICO rewards are encoded in smart contracts.
+- Single chain: everything runs on BNB Smart Chain and is paid in USDT (BEP-20).
 - Not financial or investment advice. Participation is at the user's own risk.
 
 ## The Learn-to-Earn System (X3 and X6 Tracks)
 
 - Two parallel earning tracks, each with 12 chapters: **X3** and **X6**.
-- **X3**: a direct book-sales engine. Each of a user's three placements pays them immediately when filled (one line, three seats per chapter level).
-- **X6**: grows through spillovers from a user's team and the wider community (two lines, 2 then 4 seats per chapter level).
-- Every chapter level costs roughly double the previous level, and pays out roughly double in return.
-- Chapter prices (both tracks): Chapter 1 = $5, Chapter 2 = $10, Chapter 3 = $20, Chapter 4 = $40, Chapter 5 = $80, Chapter 6 = $160, Chapter 7 = $320, Chapter 8 = $640, Chapter 9 = $1,280 (recommended entry point for new leaders — positions them in the core flow of matrix and royalty activity), Chapter 10 = $2,560, Chapter 11 = $5,120, Chapter 12 = $10,240.
+- **X3**: direct placement — three positions per chapter; the third fills the cycle and recycles it.
+- **X6**: team placement with spillover — two lines (2 then 4 positions) per chapter, recycling when full.
+- Placements track structure and cycles; payouts come from the referral plan below.
+- Chapter prices (per track): Chapter 1 = $2.50, Chapter 2 = $5, Chapter 3 = $10, Chapter 4 = $20, Chapter 5 = $40, Chapter 6 = $80, Chapter 7 = $160, Chapter 8 = $320, Chapter 9 = $640, Chapter 10 = $1,280, Chapter 11 = $2,560, Chapter 12 = $5,120. Registration costs $5 and unlocks Chapter 1 on both tracks.
 - Unlocking a chapter is permanent: the buyer owns that chapter's content and its resale rights for good — chapters never expire and auto-recycle (re-fill) when a placement is completed.
 - Chapter 3+ unlocks the ability to publish and list original books inside the Rico Library.
 - Chapter 5+ unlocks premium AI and marketing skills training.
 
 ## Royalty and Referral System
 
-- 70% of every chapter purchase price is distributed instantly through a 12-level unilevel referral program to the buyer's upline.
-- 30% of every chapter purchase price (plus a platform fee) funds a global royalty pool, shared with the active reading community over time based on royalty-share position.
-- Referrals are not required to earn — the X6 spillover system can fill a user's slots from upline and global platform activity — but bringing active readers accelerates results.
+- Every purchase is split on-chain: 50% to the first qualified upline, 11% across levels 2–12 (4%, 2%, 1%, then 0.5% each), 20% to the global royalty vault, 4% to team bonus and marketing, 15% to operations.
+- An upline qualifies for a payout by owning the same package on the same track; unqualified uplines are skipped and unused shares go to the root license.
+- The royalty vault is shared by royalty points (1 point per $1 of royalty contributed) and claimed in USDT.
+- Team bonus ranks are reached with team volume spread across at least three direct legs; approved ranks are settled by the team as cash or a physical reward.
 
 ## $RICO Token
 
 - $RICO is RicoMatrix's native reward token.
-- It is farmed automatically through platform activity — buying chapters, upgrading access, and earning referral/unilevel commissions — not bought separately to participate in rewards.
+- Users earn 5 RICO for every $1 they spend on packages and claim it from the dashboard; it is not bought separately to participate in rewards.
 - $RICO can be staked for fixed terms: 30 days (5% APY), 180 days (35% APY), or 365 days (110% APY). Larger stake sizes (15,000 and 70,000 RICO) unlock additional bonus rewards.
-- A separate, time-limited $RICO Giveaway ("Game of Thrones") campaign layers in promotional cashback and referral bonuses plus milestone crown rewards for qualifying accounts, on top of the base reward system.
 
 ## Rico Quant Bot
 
@@ -40,10 +40,7 @@
 
 ## Supported Networks
 
-- BNB Smart Chain (hub — canonical account and royalty data lives here)
-- Ethereum
-- Base
-- Polygon
+- BNB Smart Chain (payments in USDT, BEP-20)
 
 ## Links
 

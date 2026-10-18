@@ -3,7 +3,6 @@
 import {
   useQuantuMatrix,
   notifyTelegramContractAlert,
-  notifyGiveawayActivity,
   REGISTRATION_UPGRADE_DISABLED,
   REGISTRATION_UPGRADE_DISABLED_MESSAGE,
 } from "../../hooks/useQuantuMatrix";
@@ -24,7 +23,6 @@ import {
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { RewardCelebrationModal } from "../Giveaway/RewardCelebrationModal";
 
 type MatrixChapterState = {
   blocked?: boolean;
@@ -293,7 +291,6 @@ export const ChapterGrid = () => {
   const [track1States, setTrack1States] = useState<Record<number, "active" | "blocked">>({});
   const [track2States, setTrack2States] = useState<Record<number, "active" | "blocked">>({});
   const [feeBreakdown, setFeeBreakdown] = useState<FeeBreakdown | null>(null);
-  const [showRewardCelebration, setShowRewardCelebration] = useState(false);
   const t = useTranslations("ChaptersPage.ChapterGrid");
   const effectiveReferralAddress = useMemo(() => {
     if (typeof window === "undefined") {
@@ -565,14 +562,10 @@ export const ChapterGrid = () => {
       if (startChapter !== 1 || endChapter !== 1) {
         throw new Error("Register your Computer License before buying later packages.");
       }
-      const hash = await joinLibrary(effectiveReferralAddress);
-      setShowRewardCelebration(true);
-      return hash;
+      return joinLibrary(effectiveReferralAddress);
     }
 
-    const hash = await buyChapterBatch(track, startChapter, endChapter);
-    void notifyGiveawayActivity("chapter-upgrade", hash, activeChain.id);
-    return hash;
+    return buyChapterBatch(track, startChapter, endChapter);
   };
 
   const handleBuyChapter = async (track: number, chapter: number) => {
@@ -918,11 +911,6 @@ export const ChapterGrid = () => {
           </div>
         </div>
       )}
-
-      <RewardCelebrationModal
-        open={showRewardCelebration}
-        onClose={() => setShowRewardCelebration(false)}
-      />
     </div>
   );
 };

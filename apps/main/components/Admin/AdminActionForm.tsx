@@ -57,6 +57,9 @@ const parseField = (field: AdminField, raw: unknown): unknown => {
       if (!/^\d+(\.\d+)?$/.test(text)) throw new Error(`${field.label}: enter an amount like 5 or 0.25`);
       return parseUnits(text, field.decimals ?? 18);
     }
+    case "text":
+      if (!text) throw new Error(`${field.label}: required`);
+      return text;
     default:
       throw new Error(`${field.label}: unsupported field`);
   }

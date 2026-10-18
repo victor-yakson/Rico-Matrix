@@ -39,6 +39,7 @@ export type FieldKind =
   | "amount"
   | "seed"
   | "seedBatch"
+  | "text"
   | "fixed";
 
 export type AdminField = {
@@ -164,7 +165,7 @@ export const SEED_FIELDS: AdminField[] = [
   { name: "t2CyclesHistorical", label: "Track 2 cycles", kind: "uint", defaultValue: "0" },
   { name: "royaltyClaimedHistoricalUSD", label: "Royalty already claimed (USD)", kind: "amount", defaultValue: "0" },
   { name: "royaltyPercentV2", label: "Old royalty percent (reference)", kind: "uint", defaultValue: "0" },
-  { name: "ricoHistoricalUSD", label: "RICO already received", kind: "amount", defaultValue: "0", help: "Display only; never claimable again." },
+  { name: "ricoHistoricalUSD", label: "RICO still owed", kind: "amount", defaultValue: "0", help: "Unpaid RICO from the old system; becomes claimable in the new farming vault." },
   { name: "t1UnlockedPackages", label: "Track 1 highest package", kind: "uint", small: true, defaultValue: "1" },
   { name: "t2UnlockedPackages", label: "Track 2 highest package", kind: "uint", small: true, defaultValue: "1" },
 ];
@@ -194,9 +195,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       { label: "USDT accepted", contract: hub, fn: "isSupportedPaymentToken", args: [BSC_USDT], format: "bool" },
       { label: "USDC accepted", contract: hub, fn: "isSupportedPaymentToken", args: [BSC_USDC], format: "bool" },
       { label: "Undistributed USDT in hub", contract: usdt, fn: "balanceOf", args: [FRANCHISE_HUB_ADDRESS], format: "usd" },
-      { label: "Operations wallet 1 (7%)", contract: hub, fn: "operationsWallet1", format: "address" },
-      { label: "Operations wallet 2 (4%)", contract: hub, fn: "operationsWallet2", format: "address" },
-      { label: "Operations wallet 3 (4%)", contract: hub, fn: "operationsWallet3", format: "address" },
+      { label: "Migration finalized", contract: hub, fn: "migrationFinalized", format: "bool" },
       { label: "Royalty vault", contract: hub, fn: "royaltyVault", format: "address" },
       { label: "Farming vault", contract: hub, fn: "farmingVault", format: "address" },
       { label: "Career vault", contract: hub, fn: "careerVault", format: "address" },
@@ -214,7 +213,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         fn: "setPackagePrice",
         title: "Set package price",
         description:
-          "Price for one track. Registration costs package 1 on both tracks (2 × the package 1 price). A new tier must be the next one after the current highest.",
+          "Price for one track. Registration costs package 1 on both tracks (2 × the package 1 price). Each change may move a price by at most 20% (between $1 and $1,000,000).",
         fields: [
           { name: "tier", label: "Package tier", kind: "uint", small: true, placeholder: "1" },
           { name: "priceUSD", label: "Price (USD)", kind: "amount", placeholder: "5" },
@@ -248,16 +247,64 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         ],
       },
       {
-        fn: "withdrawUndistributed",
-        title: "Withdraw undistributed funds",
+        fn: "requestWithdrawal",
+        title: "Request a withdrawal (24h timelock)",
         description:
-          "Recovers split remainders the hub could not forward (unpaid generations, paused career share, dust).",
+          "Starts a 24-hour timelock to move tokens out of the hub. Execute it after 24 hours, or cancel. Spill already goes to the root automatically, so the hub normally holds nothing.",
         danger: true,
         fields: [
           { name: "token", label: "Token", kind: "address", defaultValue: BSC_USDT },
           { name: "to", label: "Send to", kind: "address" },
           { name: "amount", label: "Amount", kind: "amount", help: "BSC USDT and USDC use 18 decimals." },
         ],
+      },
+      {
+        fn: "executeWithdrawal",
+        title: "Execute the pending withdrawal",
+        description: "Sends the requested withdrawal once its 24-hour timelock has passed.",
+        danger: true,
+        fields: [],
+      },
+      {
+        fn: "cancelWithdrawal",
+        title: "Cancel the pending withdrawal",
+        description: "Discards the requested withdrawal.",
+        fields: [],
+      },
+      {
+        fn: "setOperationsFees",
+        title: "Set operations fee split",
+        description: "Basis points for the three ops wallets. Must add up to 1500 (15%).",
+        fields: [
+          { name: "ops1Bps", label: "Ops wallet 1 (bps)", kind: "uint", small: true, placeholder: "700" },
+          { name: "ops2Bps", label: "Ops wallet 2 (bps)", kind: "uint", small: true, placeholder: "400" },
+          { name: "ops3Bps", label: "Ops wallet 3 (bps)", kind: "uint", small: true, placeholder: "400" },
+        ],
+      },
+      {
+        fn: "addPackageTier",
+        title: "Add the next package tier",
+        description: "Adds tier N+1 at about double the current top tier's price (within 20%). The root license gets it automatically.",
+        fields: [{ name: "priceUSD", label: "Price (USD)", kind: "amount" }],
+      },
+      {
+        fn: "emergencyUnpause",
+        title: "Emergency reopen",
+        description: "Reopens registration and purchases once a closure has lasted 24 hours.",
+        fields: [],
+      },
+      {
+        fn: "finalizeMigration",
+        title: "Finalize migration",
+        description: "Permanently stops migration seeding and migrator changes. Run once every license is migrated and verified.",
+        danger: true,
+        fields: [],
+      },
+      {
+        fn: "cancelOwnershipTransfer",
+        title: "Cancel ownership transfer",
+        description: "Clears a pending owner before they accept.",
+        fields: [],
       },
       {
         fn: "boostLicenseSingle",
@@ -315,25 +362,27 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       { label: "Hub", contract: royalty, fn: "hubContract", format: "address" },
       { label: "Royalty pot", contract: royalty, fn: "royaltyPot", format: "usd" },
       { label: "USDT held", contract: usdt, fn: "balanceOf", args: [FRANCHISE_ROYALTY_VAULT_ADDRESS], format: "usd" },
-      { label: "Total royalty points", contract: royalty, fn: "totalRoyaltyPoints", format: "raw" },
+      { label: "Total royalty points ($1 = 1 point)", contract: royalty, fn: "totalRoyaltyPoints", format: "usd" },
       { label: "Max claim per transaction", contract: royalty, fn: "maxRoyaltyClaimPerTx", format: "usd" },
       { label: "USDT payouts enabled", contract: royalty, fn: "isPayoutToken", args: [BSC_USDT], format: "bool" },
       { label: "USDC payouts enabled", contract: royalty, fn: "isPayoutToken", args: [BSC_USDC], format: "bool" },
     ],
     actions: [
       {
-        fn: "setPayoutToken",
-        title: "Enable or disable a payout token",
-        description: "Tokens license holders may receive royalty in.",
+        fn: "emergencyWithdraw",
+        title: "Emergency withdraw",
+        description: "Moves tokens out of the vault, but never the USDT owed to royalty holders (the pot).",
+        danger: true,
         fields: [
-          { name: "token", label: "Token", kind: "address", defaultValue: BSC_USDC },
-          { name: "allowed", label: "Allowed", kind: "bool", defaultValue: "true" },
+          { name: "token", label: "Token", kind: "address" },
+          { name: "to", label: "To", kind: "address" },
+          { name: "amount", label: "Amount", kind: "amount" },
         ],
       },
       {
         fn: "setMaxRoyaltyClaimPerTx",
         title: "Set max claim per transaction",
-        description: "Larger balances stay claimable in later transactions.",
+        description: "Larger balances stay claimable in later transactions. Max $50,000.",
         fields: [{ name: "newLimit", label: "Limit (USD)", kind: "amount" }],
       },
       setHubAction,
@@ -361,7 +410,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         fn: "setRicoRate",
         title: "Set RICO rate",
-        description: "RICO accrued per $1 spent, × 100. 500 = 5 RICO per $1.",
+        description: "RICO accrued per $1 spent, × 100. 500 = 5 RICO per $1. Max 1000 (10 RICO per $1).",
         fields: [{ name: "newRateBps", label: "Rate (RICO per $1 × 100)", kind: "uint", placeholder: "500" }],
       },
       {
@@ -373,8 +422,19 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         fn: "setMaxClaimPerTx",
         title: "Set max claim per transaction",
-        description: "In RICO.",
+        description: "In RICO. Max 50,000.",
         fields: [{ name: "newLimit", label: "Limit (RICO)", kind: "amount" }],
+      },
+      {
+        fn: "emergencyRescue",
+        title: "Emergency rescue",
+        description: "Moves tokens out of the vault, but never the RICO still owed to users (accrued minus claimed).",
+        danger: true,
+        fields: [
+          { name: "token", label: "Token", kind: "address" },
+          { name: "to", label: "To", kind: "address" },
+          { name: "amount", label: "Amount", kind: "amount" },
+        ],
       },
       setHubAction,
       ...ownershipActions("owner"),
@@ -382,71 +442,104 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   },
   {
     id: "career",
-    title: "Career Bonus Vault",
+    title: "Team Bonus (Career) Vault",
     contract: career,
     ownerFn: "owner",
     pendingFn: "pendingOwner",
     summary:
-      "Tracks 12-generation team volume and pays milestone rewards (USDT cash or physical rewards).",
+      "4% of every sale, split 50/50 into the team bonus pool and the marketing pool. Users apply for a rank on /team-bonus; approve or reject here. Approval only records the rank — rewards are settled offline (withdraw from the pools to fund them).",
     status: [
       { label: "Owner", contract: career, fn: "owner", format: "address" },
       { label: "Pending owner", contract: career, fn: "pendingOwner", format: "address" },
       { label: "Hub", contract: career, fn: "hubContract", format: "address" },
+      { label: "Team bonus pool", contract: career, fn: "teamBonusPool", format: "usd" },
+      { label: "Marketing pool", contract: career, fn: "marketingPool", format: "usd" },
       { label: "USDT held", contract: usdt, fn: "balanceOf", args: [FRANCHISE_CAREER_VAULT_ADDRESS], format: "usd" },
-      { label: "Career bonus share", contract: career, fn: "careerBonusBps", format: "bps" },
+      { label: "RICO held", contract: rico, fn: "balanceOf", args: [FRANCHISE_CAREER_VAULT_ADDRESS], format: "rico" },
+      { label: "RICO reserved for pending claims", contract: career, fn: "pendingRicoReserve", format: "rico" },
+      { label: "Career share of sales", contract: career, fn: "careerBonusBps", format: "bps" },
+      { label: "Ranks configured", contract: career, fn: "maxRankId", format: "raw" },
       { label: "Paused", contract: career, fn: "careerPaused", format: "bool" },
-      { label: "Starter threshold", contract: career, fn: "tier1Threshold", format: "usd" },
-      { label: "Bronze threshold", contract: career, fn: "tier2Threshold", format: "usd" },
-      { label: "Silver threshold", contract: career, fn: "tier3Threshold", format: "usd" },
-      { label: "Gold threshold", contract: career, fn: "tier4Threshold", format: "usd" },
-      { label: "Starter cash", contract: career, fn: "tier1CashEquivalent", format: "usd" },
-      { label: "Bronze cash", contract: career, fn: "tier2CashEquivalent", format: "usd" },
-      { label: "Silver cash", contract: career, fn: "tier3CashEquivalent", format: "usd" },
-      { label: "Gold cash", contract: career, fn: "tier4CashEquivalent", format: "usd" },
     ],
     actions: [
       {
+        fn: "approveMilestoneClaim",
+        title: "Approve a rank claim",
+        description:
+          "Records the rank as approved. Nothing is transferred: settle the cash or physical reward offline.",
+        fields: [
+          { name: "user", label: "User wallet", kind: "address" },
+          { name: "rankId", label: "Rank", kind: "uint", small: true, placeholder: "1" },
+        ],
+      },
+      {
+        fn: "rejectMilestoneClaim",
+        title: "Reject a rank claim",
+        description: "Releases the reserved RICO. The user may apply again later.",
+        fields: [
+          { name: "user", label: "User wallet", kind: "address" },
+          { name: "rankId", label: "Rank", kind: "uint", small: true, placeholder: "1" },
+          { name: "reason", label: "Reason (stored on-chain)", kind: "text", placeholder: "Legs not balanced" },
+        ],
+      },
+      {
+        fn: "withdrawTeamBonusFunds",
+        title: "Withdraw from the team bonus pool",
+        description: "Use this to fund rewards you settle offline.",
+        danger: true,
+        fields: [
+          { name: "to", label: "To", kind: "address" },
+          { name: "amountUSD", label: "Amount (USD)", kind: "amount" },
+        ],
+      },
+      {
+        fn: "withdrawMarketingFunds",
+        title: "Withdraw from the marketing pool",
+        description: "Sends USDT from the marketing pool.",
+        fields: [
+          { name: "to", label: "To", kind: "address" },
+          { name: "amountUSD", label: "Amount (USD)", kind: "amount" },
+        ],
+      },
+      {
+        fn: "configureRankTier",
+        title: "Add or edit a rank",
+        description: "Target team points (1 USD = 1 point) and the USDT + RICO reward. Using a new rank id adds a rank.",
+        fields: [
+          { name: "_rankId", label: "Rank id", kind: "uint", small: true, placeholder: "1" },
+          { name: "_targetPoints", label: "Target points (USD)", kind: "amount", placeholder: "15000" },
+          { name: "_usdtReward", label: "USDT reward", kind: "amount", placeholder: "50" },
+          { name: "_ricoReward", label: "RICO reward", kind: "amount", placeholder: "1000" },
+          { name: "_active", label: "Active", kind: "bool", defaultValue: "true" },
+        ],
+      },
+      {
         fn: "setCareerPaused",
-        title: "Pause or resume career bonus",
-        description: "While paused the hub keeps the career share for later withdrawal.",
+        title: "Pause or resume the team bonus",
+        description: "While paused, new volume is not counted, applications are closed and the hub sends the career share to the root.",
         fields: [{ name: "_paused", label: "Paused", kind: "bool", defaultValue: "false" }],
       },
       {
+        fn: "emergencyUnpause",
+        title: "Emergency unpause",
+        description: "Available once a pause has lasted 7 days.",
+        fields: [],
+      },
+      {
         fn: "setCareerBonusBps",
-        title: "Set career bonus share",
-        description: "Share of every sale, in basis points. 500 = 5%. Max 1000 (10%).",
-        fields: [{ name: "_bps", label: "Basis points", kind: "uint", small: true, placeholder: "500" }],
+        title: "Set career share of sales",
+        description: "Basis points, 1-400 (max 4%).",
+        fields: [{ name: "_bps", label: "Basis points", kind: "uint", small: true, placeholder: "400" }],
       },
       {
-        fn: "setMilestoneThresholds",
-        title: "Set milestone thresholds",
-        description: "Cumulative team volume needed for each milestone.",
-        fields: [
-          { name: "_t1", label: "Starter (USD)", kind: "amount", placeholder: "20000" },
-          { name: "_t2", label: "Bronze (USD)", kind: "amount", placeholder: "100000" },
-          { name: "_t3", label: "Silver (USD)", kind: "amount", placeholder: "500000" },
-          { name: "_t4", label: "Gold (USD)", kind: "amount", placeholder: "1000000" },
-        ],
-      },
-      {
-        fn: "setCashEquivalents",
-        title: "Set cash alternatives",
-        description: "USDT paid instead of the physical reward.",
-        fields: [
-          { name: "_t1", label: "Starter (USD)", kind: "amount", placeholder: "100" },
-          { name: "_t2", label: "Bronze (USD)", kind: "amount", placeholder: "1500" },
-          { name: "_t3", label: "Silver (USD)", kind: "amount", placeholder: "15000" },
-          { name: "_t4", label: "Gold (USD)", kind: "amount", placeholder: "35000" },
-        ],
-      },
-      {
-        fn: "executePhysicalRewardSettlement",
-        title: "Pay out from the vault",
-        description: "Sends USDT from the vault, e.g. to settle a physical reward purchase.",
+        fn: "emergencyWithdraw",
+        title: "Emergency withdraw",
+        description: "Moves tokens out of the vault, but never the USDT owed to the two pools or RICO reserved for pending claims.",
         danger: true,
         fields: [
-          { name: "recipient", label: "Recipient", kind: "address" },
-          { name: "amountUSD", label: "Amount (USD)", kind: "amount" },
+          { name: "token", label: "Token", kind: "address" },
+          { name: "to", label: "To", kind: "address" },
+          { name: "amount", label: "Amount", kind: "amount" },
         ],
       },
       setHubAction,
@@ -482,8 +575,15 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         fn: "seedBatchDirect",
         title: "Seed many licenses",
         description:
-          "A JSON array; each item has licenseHolder plus the snapshot fields. Amounts are in plain USD / RICO, not wei.",
+          "A JSON array of at most 20 items; each has licenseHolder plus the snapshot fields. Amounts are in plain USD / RICO, not wei.",
         fields: [{ name: "batch", label: "Batch JSON", kind: "seedBatch" }],
+      },
+      {
+        fn: "finalizeMigration",
+        title: "Finalize migration",
+        description: "Permanently stops seeding through this migrator.",
+        danger: true,
+        fields: [],
       },
       setHubAction,
       ...ownershipActions("admin"),
@@ -521,7 +621,7 @@ export const USDT_FUNDING_ACTIONS: AdminAction[] = [
   {
     fn: "transfer",
     title: "Send USDT to the career vault",
-    description: `Tops up milestone cash payouts. To ${FRANCHISE_CAREER_VAULT_ADDRESS}.`,
+    description: `Raw transfer: it does NOT add to the team bonus pool's accounting, so it is only recoverable via emergency withdraw. To ${FRANCHISE_CAREER_VAULT_ADDRESS}.`,
     fields: [
       { name: "to", label: "To", kind: "fixed", value: FRANCHISE_CAREER_VAULT_ADDRESS },
       { name: "value", label: "Amount (USDT)", kind: "amount" },

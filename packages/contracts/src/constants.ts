@@ -280,7 +280,7 @@ export const RICO_CHAIN_CONFIG = {
     // The franchise RoyaltyTradingHub replaces the V3 hub on BSC.
     matrix:
       (process.env.NEXT_PUBLIC_FRANCHISE_HUB_ADDRESS as `0x${string}`) ||
-      ("0x3E679740Bcbb8948bC76966FE5956fCE5dA64f7f" as `0x${string}`),
+      ("0x3E004D73e51848176e8dDBFC8666Ca54b9863B48" as `0x${string}`),
     migrator: RICO_MIGRATOR_ADDRESS,
     syncManager: BSC_OMNICHAIN_SYNC_MANAGER_ADDRESS,
     contractMode: "hub",

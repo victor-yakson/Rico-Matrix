@@ -8,6 +8,7 @@ import { Header } from "../../components/Navigation/AppHeader";
 import { AdminActionForm } from "../../components/Admin/AdminActionForm";
 import { AdminStatus } from "../../components/Admin/AdminStatus";
 import { CopyButton } from "../../components/Admin/CopyButton";
+import { PendingRankClaims } from "../../components/Admin/PendingRankClaims";
 import {
   ADMIN_SECTIONS,
   USDT_CONTRACT,
@@ -103,6 +104,11 @@ function SectionPanel({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
+        {section.id === "career" && (
+          <div className="lg:col-span-2">
+            <PendingRankClaims canAct={isOwner} />
+          </div>
+        )}
         {section.actions.map((action) => (
           <AdminActionForm
             key={`${section.id}-${action.fn}-${action.title}`}

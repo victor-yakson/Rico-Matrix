@@ -56,6 +56,8 @@ type ReaderSummary = {
 };
 
 const DEFAULT_CHANNEL = "@ricomatrixdapp";
+/** Chats that receive every alert in addition to TELEGRAM_ALERT_CHANNEL_ID. The bot must be an admin of each. */
+const EXTRA_ALERT_CHANNELS = ["@earnrico"];
 const USDT_DECIMALS = 18;
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
 // The franchise ABIs go first: the franchise RoyaltyVault's RoyaltyClaimed has
@@ -193,7 +195,10 @@ function getPublicClient(chain: AlertChainConfig) {
 function getTelegramConfig() {
   return {
     botToken: process.env.TELEGRAM_BOT_TOKEN || "",
-    channel: process.env.TELEGRAM_ALERT_CHANNEL_ID || DEFAULT_CHANNEL,
+    // TELEGRAM_ALERT_CHANNEL_IDS (comma-separated) replaces the whole list when set.
+    channels: process.env.TELEGRAM_ALERT_CHANNEL_IDS
+      ? process.env.TELEGRAM_ALERT_CHANNEL_IDS.split(",").map((c) => c.trim()).filter(Boolean)
+      : [...new Set([process.env.TELEGRAM_ALERT_CHANNEL_ID || DEFAULT_CHANNEL, ...EXTRA_ALERT_CHANNELS])],
   };
 }
 
@@ -312,7 +317,7 @@ function decodeMatchingEvent<TArgs extends Record<string, unknown>>(
       const decoded = decodeEventLog({
         abi: TELEGRAM_CONTRACT_ABI,
         data: log.data,
-        topics: log.topics as any,
+        topics: log.topics as [Hex, ...Hex[]],
         strict: false,
       });
 
@@ -325,6 +330,32 @@ function decodeMatchingEvent<TArgs extends Record<string, unknown>>(
   }
 
   return null;
+}
+
+/** Sum of every UnilevelRoyaltyPaid the hub emitted in this transaction: the level-1 referral plus
+ *  levels 2-12, including any unclaimed level share the hub routes to the root license. */
+function sumUnilevelCommissions(
+  chain: AlertChainConfig,
+  logs: Array<{ address: Hex; data: Hex; topics: readonly Hex[] }>,
+) {
+  let total = BigInt(0);
+  for (const log of logs) {
+    if (log.address.toLowerCase() !== chain.matrix.toLowerCase()) continue;
+    try {
+      const decoded = decodeEventLog({
+        abi: TELEGRAM_CONTRACT_ABI,
+        data: log.data,
+        topics: log.topics as any,
+        strict: false,
+      });
+      if (decoded.eventName === "UnilevelRoyaltyPaid") {
+        total += BigInt((decoded.args as unknown as { amountUSD: bigint }).amountUSD ?? 0);
+      }
+    } catch {
+      continue;
+    }
+  }
+  return total;
 }
 
 async function readReaderSummary(
@@ -401,116 +432,6 @@ async function readChapterPrice(
   })) as bigint;
 }
 
-export type VerifiedRegistrationInfo = {
-  user: Hex;
-  referrer: Hex;
-  amountUSD: bigint;
-  chainId: number;
-};
-
-// Shared with lib/giveaway-relay.ts: independently re-verifies a registration
-// tx on-chain (never trusts a client-supplied amount) so the relay can credit
-// the RicoGiveawayEngine with the real referrer/USD paid.
-export async function getVerifiedRegistrationInfo(
-  hash: Hex,
-  chainId: number,
-): Promise<VerifiedRegistrationInfo> {
-  const chain = getAlertChain(chainId);
-  const { publicClient, tx, receipt, functionName, args } =
-    await getVerifiedTransaction(hash, chain);
-
-  if (
-    functionName !== "registerComputerLicense" &&
-    functionName !== "joinLibraryHub" &&
-    functionName !== "joinLibraryHubWithPermit2" &&
-    functionName !== "joinLibrarySpoke"
-  ) {
-    throw new Error("Transaction is not a license registration.");
-  }
-  const licensed = decodeMatchingEvent<{
-    licenseHolder: Hex;
-    referrerLicense: Hex;
-  }>("ComputerLicenseRegistered", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
-
-  const joined = decodeMatchingEvent<{
-    user: Hex;
-    referrer: Hex;
-    totalUSD: bigint;
-  }>("JoinedHub", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
-  const spokeOrder = decodeMatchingEvent<{
-    user: Hex;
-    referrer: Hex;
-    totalUSD: bigint;
-  }>("OrderSubmitted", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
-
-  // registerComputerLicense(referrer, token); the old joins put the token first.
-  const referrerArg = (
-    functionName === "registerComputerLicense" ? args[0] : args[1]
-  ) as Hex | undefined;
-  const user = licensed?.licenseHolder || joined?.user || spokeOrder?.user || tx.from;
-  const referrer =
-    licensed?.referrerLicense ||
-    joined?.referrer ||
-    spokeOrder?.referrer ||
-    referrerArg ||
-    ("0x0000000000000000000000000000000000000000" as Hex);
-  // A franchise registration pays package 1 on both tracks.
-  const amountUSD =
-    joined?.totalUSD ||
-    spokeOrder?.totalUSD ||
-    (await readChapterPrice(publicClient, chain, 1)) *
-      (licensed ? BigInt(2) : BigInt(1));
-
-  return { user, referrer, amountUSD, chainId: chain.id };
-}
-
-export type VerifiedChapterPurchaseInfo = {
-  user: Hex;
-  amountUSD: bigint;
-  chainId: number;
-};
-
-// Shared with lib/giveaway-relay.ts — see getVerifiedRegistrationInfo above.
-export async function getVerifiedChapterPurchaseInfo(
-  hash: Hex,
-  chainId: number,
-): Promise<VerifiedChapterPurchaseInfo> {
-  const chain = getAlertChain(chainId);
-  const { tx, receipt, functionName } = await getVerifiedTransaction(hash, chain);
-
-  if (
-    functionName !== "buySoftwarePackageBatch" &&
-    functionName !== "buyChapterBatchHub" &&
-    functionName !== "buyChapterBatchHubWithPermit2" &&
-    functionName !== "buyChapterSpoke"
-  ) {
-    throw new Error("Transaction is not a package purchase.");
-  }
-  const packagePurchased = decodeMatchingEvent<{
-    licenseHolder: Hex;
-    totalUSD: bigint;
-  }>("SoftwarePackagePurchased", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
-
-  const chapterPurchased = decodeMatchingEvent<{
-    user: Hex;
-    totalUSD: bigint;
-  }>("ChapterPurchasedHub", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
-  const spokeOrder = decodeMatchingEvent<{
-    user: Hex;
-    totalUSD: bigint;
-  }>("OrderSubmitted", receipt.logs as Array<{ data: Hex; topics: readonly Hex[] }>);
-
-  const user =
-    packagePurchased?.licenseHolder || chapterPurchased?.user || spokeOrder?.user || tx.from;
-  const amountUSD =
-    packagePurchased?.totalUSD ||
-    chapterPurchased?.totalUSD ||
-    spokeOrder?.totalUSD ||
-    BigInt(0);
-
-  return { user, amountUSD, chainId: chain.id };
-}
-
 async function buildRegistrationAlert(
   hash: Hex,
   chain: AlertChainConfig,
@@ -561,6 +482,10 @@ async function buildRegistrationAlert(
     spokeOrder?.totalUSD ||
     (await readChapterPrice(publicClient, chain, 1)) *
       (licensed ? BigInt(2) : BigInt(1));
+  const referralCommissions = sumUnilevelCommissions(
+    chain,
+    receipt.logs as Array<{ address: Hex; data: Hex; topics: readonly Hex[] }>,
+  );
 
   const message = [
     "🥳 <b>NEW COMPUTER LICENSE REGISTERED!</b>",
@@ -569,10 +494,9 @@ async function buildRegistrationAlert(
     `👤 <b>User:</b> <code>${escapeHtml(shortAddress(reader))}</code>`,
     `🧬 <b>Sponsor:</b> <code>${escapeHtml(shortAddress(referrer))}</code>`,
     "🏆 <b>Starting Package:</b> Package 1",
-    `💳 <b>Amount Paid:</b> ${escapeHtml(formatUsdt(amountPaid))} USD`,
+    `💳 <b>Amount Paid:</b> ${escapeHtml(formatUsdt(amountPaid))} USDT`,
+    `🤝 <b>Total Referral Commissions:</b> ${escapeHtml(formatUsdt(referralCommissions))} USDT`,
     `🔗 <b>Tx Hash:</b> <a href="${escapeHtml(getTransactionUrl(chain, hash))}">View Transaction</a>`,
-    "",
-    "⚡️ Welcome to the Rico Ecosystem! The matrix is expanding. 🚀",
   ].join("\n");
 
   return {
@@ -623,6 +547,10 @@ async function buildChapterUpgradeAlert(
     chapterPurchased?.totalUSD ||
     spokeOrder?.totalUSD ||
     BigInt(0);
+  const referralCommissions = sumUnilevelCommissions(
+    chain,
+    receipt.logs as Array<{ address: Hex; data: Hex; topics: readonly Hex[] }>,
+  );
   const trackLabel = getTrackLabel(track);
   const chapterLabel = isBatch
     ? `Packages ${chapter}-${endChapter}`
@@ -641,7 +569,8 @@ async function buildChapterUpgradeAlert(
     `🧭 <b>Matrix Track:</b> ${escapeHtml(trackLabel)}`,
     `⬆️ <b>Upgraded To:</b> ${chapterLabel}`,
     `💎 <b>New Tier:</b> ${escapeHtml(tierLabel)}`,
-    `💰 <b>Contract Value:</b> ${escapeHtml(formatUsdt(contractValue))} USD`,
+    `💰 <b>Contract Value:</b> ${escapeHtml(formatUsdt(contractValue))} USDT`,
+    `🤝 <b>Total Referral Commissions:</b> ${escapeHtml(formatUsdt(referralCommissions))} USDT`,
     `🔗 <b>Tx Hash:</b> <a href="${escapeHtml(getTransactionUrl(chain, hash))}">View Transaction</a>`,
     "",
     "🔮 Leveling up the franchise. Higher packages, higher rewards! 🔥",
@@ -703,8 +632,7 @@ async function buildRoyaltyClaimAlert(
     `👤 <b>Claimant:</b> <code>${escapeHtml(shortAddress(reader))}</code>`,
     `👑 <b>Claim Type:</b> ${escapeHtml(claimLabel)}`,
     `📚 <b>License:</b> ${escapeHtml(getCurrentChapterLabel(summary))}`,
-    `📊 <b>Royalty Points:</b> ${escapeHtml(summary.royaltyPoints.toString())}`,
-    `💵 <b>Amount Claimed:</b> ${escapeHtml(formatUsdt(amount))} USD`,
+    `💵 <b>Amount Claimed:</b> ${escapeHtml(formatUsdt(amount))} USDT`,
     `🔗 <b>Tx Hash:</b> <a href="${escapeHtml(getTransactionUrl(chain, hash))}">View Transaction</a>`,
     "",
     "✨ Enjoy your royalty-powered passive income. Keep growing, keep earning! 👑",
@@ -736,7 +664,7 @@ async function buildAlert(
 }
 
 async function postTelegramMessage(message: string) {
-  const { botToken, channel } = getTelegramConfig();
+  const { botToken, channels } = getTelegramConfig();
 
   if (!botToken) {
     throw new Error(
@@ -744,27 +672,40 @@ async function postTelegramMessage(message: string) {
     );
   }
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${botToken}/sendMessage`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chat_id: channel,
-        text: `💎 <b>RICO Matrix Smart Contract Alerts</b>\n\n${message}\n\n🌐 <a href="https://ricomatrix.com">ricomatrix.com</a>`,
-        parse_mode: "HTML",
-        disable_web_page_preview: true,
-      }),
-    },
+  // Post to every chat independently so one chat rejecting the bot never blocks the others.
+  const results = await Promise.allSettled(
+    channels.map(async (channel) => {
+      const response = await fetch(
+        `https://api.telegram.org/bot${botToken}/sendMessage`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            chat_id: channel,
+            text: `${message}\n\n🌐 <a href="https://ricomatrix.com">ricomatrix.com</a>`,
+            parse_mode: "HTML",
+            disable_web_page_preview: true,
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        const body = await response.text();
+        throw new Error(`${channel} rejected the alert (${response.status}): ${body}`);
+      }
+    }),
   );
 
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(
-      `Telegram API rejected the alert (${response.status}): ${body}`,
-    );
+  const failures = results
+    .filter((r): r is PromiseRejectedResult => r.status === "rejected")
+    .map((r) => (r.reason instanceof Error ? r.reason.message : String(r.reason)));
+  if (failures.length === channels.length) {
+    throw new Error(`Telegram API rejected the alert: ${failures.join("; ")}`);
+  }
+  for (const failure of failures) {
+    console.error(`Telegram alert not delivered: ${failure}`);
   }
 }
 
@@ -772,11 +713,24 @@ export async function sendMatrixContractAlert(params: {
   action: MatrixAlertAction;
   txHash: Hex;
   chainId: number;
+  /** Build the message and return it without posting to Telegram. */
+  dryRun?: boolean;
 }) {
   const cache = getCache();
   cleanupCache(cache);
 
   const built = await buildAlert(params.action, params.txHash, params.chainId);
+
+  if (params.dryRun) {
+    return {
+      ok: true,
+      dryRun: true,
+      message: built.message,
+      action: params.action,
+      txHash: params.txHash,
+      chainId: params.chainId,
+    };
+  }
 
   if (cache.has(built.dedupeKey)) {
     return {

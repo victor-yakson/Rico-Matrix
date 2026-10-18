@@ -10,7 +10,7 @@
       ]
     },
     "title": "Apprenez, publiez, gagnez et stakez dans un seul écosystème éducatif Web3",
-    "subtitle": "Rico Matrix combine la propriété de chapitres, la formation en IA et en marketing, et les royalties communautaires. Achetez des chapitres sur BNB Smart Chain, Ethereum, Base ou Polygon : votre accès se synchronise sur tous les réseaux pris en charge.",
+    "subtitle": "Rico Matrix est un protocole de franchise logicielle décentralisé sur BNB Smart Chain. Achetez des licences de chapitre en USDT : chaque achat est réparti on-chain entre votre réseau de parrainage, le coffre mondial de royalties et le bonus d’équipe.",
     "activateLevel": "Connecter le portefeuille",
     "joinTelegram": "Rejoindre Telegram",
     "nav": {
@@ -45,8 +45,8 @@
         "whales": "Whales"
       },
       "footer": {
-        "royalty": "Pool de royalties : 30 % partagés avec la communauté de lecteurs, plus les frais de plateforme.",
-        "farming": "Récompenses RICO : pièces 1:1 sur les achats, les mises à niveau et l’unilevel."
+        "royalty": "Coffre mondial de royalties : 20 % de chaque achat, partagés selon les points de royalties.",
+        "farming": "Récompenses RICO : 1 $ dépensé = 5 RICO gratuits, à réclamer depuis votre tableau de bord."
       }
     },
     "launchInfo": {
@@ -54,9 +54,9 @@
       "time": "Rico Quant Bot sera lancé le vendredi 17 juillet 2026 à 23h00 WAT",
       "badges": {
         "decentralized": "Propriété on-chain des chapitres",
-        "omnichain": "Achetez sur BSC, ETH, Base ou Polygon",
+        "omnichain": "Payez en USDT sur BNB Smart Chain",
         "earnings": "Gains directs X3 + gains par débordement X6",
-        "royalty": "Pool communautaire de royalties & unilevel"
+        "royalty": "Royalties 20 % • Parrainage 61 % • Bonus d’équipe 4 %"
       },
       "recommendation": "Point de départ suggéré : Chapitre 9 pour les débordements mondiaux",
       "partners": "Amenez 3 lecteurs prêts à démarrer pour activer votre moteur dès le premier jour.",
@@ -66,7 +66,7 @@
         "hours": "Heures",
         "mins": "Min",
         "secs": "Sec",
-        "note": "Connectez votre portefeuille sur BNB Smart Chain, Ethereum, Base ou Polygon pour acheter des chapitres. Votre accès se synchronise sur toutes les chaînes prises en charge."
+        "note": "Connectez votre portefeuille sur BNB Smart Chain et payez en USDT pour acheter des licences de chapitre."
       }
     },
     "media": {
@@ -82,7 +82,7 @@
     "worldMap": {
       "kicker": "Bibliothèque mondiale",
       "title": "Une marketplace de livres avec des lecteurs dans chaque région.",
-      "subtitle": "RICO MATRIX fonctionne comme une économie éducative sans frontières avec une propriété on-chain des chapitres, des flux de royalties transparents et une continuité multi-chaînes pour les achats de chapitres.",
+      "subtitle": "RICO MATRIX fonctionne comme une économie de franchise sans frontières, avec une propriété on-chain des licences et des flux de royalties transparents, réglés en USDT sur BNB Smart Chain.",
       "stats": {
         "readers": "Lecteurs actifs",
         "readersNote": "Visiteurs uniques enregistrés",
@@ -102,23 +102,23 @@
         "kicker": "MATRICE LIVRE X3",
         "title": "UNE LIGNE • 3 PLACES",
         "subtitle": "VENTES DIRECTES DE CHAPITRES",
-        "note": "La matrice X3 est votre moteur de ventes directes de livres. Chacune de vos trois places vous paie immédiatement une fois remplie."
+        "note": "La piste X3 Direct place vos filleuls sur trois positions ; la troisième complète le cycle et le recycle. Les paiements proviennent du plan de parrainage sur 12 niveaux."
       },
       "x6": {
         "kicker": "MATRICE BIBLIOTHÈQUE X6",
         "title": "DEUX LIGNES • 2 + 4 PLACES",
-        "note": "La matrice X6 se développe grâce aux débordements de votre équipe et de la communauté élargie, créant un potentiel de revenus passifs à mesure que la bibliothèque s’agrandit."
+        "note": "La piste X6 Collaborative place votre équipe sur deux lignes avec débordement et se recycle une fois pleine. Les paiements proviennent du plan de parrainage sur 12 niveaux."
       }
     },
     "whyJoin": {
       "kicker": "Pourquoi les lecteurs rejoignent",
       "title": "Plusieurs sources de revenus à partir d’une seule marketplace d’apprentissage.",
-      "subtitle": "RICO MATRIX associe ventes de livres, accès à l’éducation, commissions unilevel, dividendes de royalties, propriété intellectuelle et récompenses RICO — avec désormais des achats de chapitres sur BSC, Ethereum, Base et Polygon qui se synchronisent sur la plateforme.",
+      "subtitle": "RICO MATRIX associe droits de revente des licences, utilité logicielle, plan de parrainage sur 12 niveaux, dividendes de royalties, rangs de bonus d’équipe et récompenses RICO, le tout sur BNB Smart Chain.",
       "features": {
         "spillovers": {
           "kicker": "Débordements",
-          "title": "Gagnez grâce à l’activité mondiale X6",
-          "description": "La matrice X6 est conçue pour les débordements d’équipe et de communauté. L’activité de l’upline, de la downline et de la crossline peut remplir les emplacements de votre matrice, vous offrant un potentiel de gains au-delà des ventes directes."
+          "title": "Grandissez avec votre équipe",
+          "description": "Chaque package acheté par votre équipe rémunère jusqu’à 12 uplines qualifiés et ajoute des points d’équipe pour les rangs de bonus. Les uplines qui ne possèdent pas ce package sont ignorés : la part passe au suivant qualifié."
         },
         "ip": {
           "kicker": "Propriété intellectuelle",
@@ -127,25 +127,25 @@
         },
         "royalty": {
           "kicker": "Royalties & unilevel",
-          "title": "Pool de royalties + unilevel sur 12 niveaux",
-          "description": "Chaque achat alimente les pools de royalties et de parrainage. 70 % du prix de chaque chapitre sont versés instantanément à 12 uplines, tandis que le pool mondial de royalties de 30 % récompense la communauté au fil du temps, plus les frais de plateforme."
+          "title": "Coffre de royalties 20 % + parrainage 61 %",
+          "description": "Chaque achat est réparti on-chain : 50 % au premier upline qualifié, 11 % sur les niveaux 2 à 12, 20 % au coffre mondial de royalties partagé selon les points, 4 % au bonus d’équipe et au marketing, et 15 % aux opérations."
         }
       }
     },
     "howItWorks": {
       "kicker": "Comment ça fonctionne",
       "title": "Trois étapes pour commencer à apprendre et à gagner.",
-      "subtitle": "RICO MATRIX est un contrat de bibliothèque auto-exécutable avec accès aux chapitres multi-chaînes. Achetez sur BNB Smart Chain, Ethereum, Base ou Polygon, et la plateforme synchronise votre continuité de chapitres sur toutes les chaînes prises en charge.",
+      "subtitle": "RICO MATRIX est un contrat de franchise auto-exécutable sur BNB Smart Chain. Payez en USDT et le contrat répartit chaque achat instantanément.",
       "steps": {
         "step1": {
           "index": "1",
           "title": "Connectez-vous sur une chaîne prise en charge",
-          "description": "Utilisez Trust Wallet, SafePal, MetaMask, TokenPocket, OKX ou tout autre portefeuille compatible sur BNB Smart Chain, Ethereum, Base ou Polygon. Gardez assez de gas natif sur la chaîne choisie et le token de paiement pris en charge pour votre chapitre."
+          "description": "Utilisez Trust Wallet, SafePal, MetaMask, TokenPocket, OKX ou tout autre portefeuille compatible sur BNB Smart Chain. Gardez un peu de BNB pour le gas et des USDT (BEP-20) pour vos chapitres."
         },
         "step2": {
           "index": "2",
           "title": "Achetez le Chapitre 1 en X3 & X6",
-          "description": "Avec le token de paiement du chapitre sur la chaîne choisie, vous débloquez l’accès au Chapitre 1 et entrez simultanément dans RICO X3 et RICO X6. X3 est votre moteur de ventes directes (3 places), tandis que X6 est votre moteur de débordement (2+4 places). Votre accès aux chapitres se synchronise sur toutes les chaînes prises en charge."
+          "description": "Inscrivez-vous pour 5 $ en USDT afin de débloquer le Chapitre 1 sur les deux pistes (2,50 $ chacune) et d’entrer à la fois dans RICO X3 et RICO X6. Achetez ensuite les chapitres suivants un par un ou par lot."
         },
         "step3": {
           "index": "3",
@@ -189,24 +189,24 @@
         },
         "tutorial3": {
           "title": "3. Comment fonctionne la matrice de bibliothèque RICO",
-          "description": "Vue d’ensemble de X3 & X6, du pool de royalties, de l’unilevel et des récompenses RICO afin que vous compreniez tout le moteur."
+          "description": "Vue d’ensemble de X3 Direct, X6 Collaborative, du plan de parrainage sur 12 niveaux, du coffre de royalties de 20 %, des rangs de bonus d’équipe et des récompenses RICO."
         }
       }
     },
     "partners": {
       "kicker": "Partenaires stratégiques",
       "title": "Adopté par les principales infrastructures Web3.",
-      "subtitle": "RICO MATRIX s’intègre aux outils Web3 les plus utilisés et prend désormais en charge les achats de chapitres sur BNB Smart Chain, Ethereum, Base et Polygon."
+      "subtitle": "RICO MATRIX s’intègre aux outils Web3 les plus utilisés et règle chaque achat en USDT sur BNB Smart Chain."
     },
     "unilevel": {
       "kicker": "Échelle de lecteurs sur 12 niveaux",
-      "title": "Partagez 70 % de chaque chapitre vendu sur un unilevel de 12 niveaux.",
-      "subtitle": "Chaque achat de chapitre récompense instantanément votre arbre de parrainage via le smart contract."
+      "title": "Partagez 61 % de chaque licence de chapitre sur un plan de parrainage de 12 niveaux.",
+      "subtitle": "50 % vont au premier upline qualifié et 11 % aux niveaux 2 à 12 (4 %, 2 %, 1 %, puis 0,5 % chacun). Un upline est qualifié s’il possède le même package sur la même piste."
     },
     "levels": {
       "kicker": "12 chapitres • X3 & X6",
       "subtitle": "X3 et X6 ont tous deux 12 chapitres identiques. Chaque nouveau chapitre coûte 2× plus que le précédent et rapporte environ 2× plus de profits matriciels lorsqu’il est rempli et recyclé.",
-      "note": "Bon à savoir : les chapitres n’expirent jamais. L’auto-recyclage les rouvre lorsqu’ils sont remplis afin que vous puissiez continuer à gagner. Si vous ne passez pas au niveau supérieur, vous pouvez perdre des gains potentiels au profit d’un upline qui possède déjà le chapitre suivant.",
+      "note": "Bon à savoir : les licences de chapitre n’expirent jamais. Pour gagner sur un package acheté par votre équipe, vous devez posséder ce même package sur cette piste ; sinon ce paiement vous ignore et va au prochain upline qualifié.",
       "chapters": {
         "level1": "Niveau 1",
         "level2": "Niveau 2",
@@ -222,18 +222,18 @@
         "level12": "Niveau 12"
       },
       "prices": {
-        "level1": "$5",
-        "level2": "$10",
-        "level3": "$20",
-        "level4": "$40",
-        "level5": "$80",
-        "level6": "$160",
-        "level7": "$320",
-        "level8": "$640",
-        "level9": "$1,280",
-        "level10": "$2,560",
-        "level11": "$5,120",
-        "level12": "$10,240"
+        "level1": "$2.50",
+        "level2": "$5",
+        "level3": "$10",
+        "level4": "$20",
+        "level5": "$40",
+        "level6": "$80",
+        "level7": "$160",
+        "level8": "$320",
+        "level9": "$640",
+        "level10": "$1,280",
+        "level11": "$2,560",
+        "level12": "$5,120"
       },
       "descriptions": {
         "level1": "Chapitre d’entrée — commencez votre bibliothèque.",
@@ -261,7 +261,7 @@
         "dualTrack": {
           "tag": "Moteur à double voie",
           "title": "X3 pour les ventes directes, X6 pour les débordements",
-          "description": "X3 récompense vos ventes personnelles de chapitres, tandis que X6 est conçu pour les débordements mondiaux et d’équipe de toute la communauté."
+          "description": "X3 place vos filleuls directs et X6 place votre équipe avec débordement ; les deux suivent les recyclages, tandis que les paiements proviennent du plan de parrainage sur 12 niveaux."
         },
         "royalties": {
           "tag": "Royalties",
@@ -271,12 +271,12 @@
         "unilevel": {
           "tag": "Unilevel",
           "title": "Programme de parrainage de lecteurs sur 12 niveaux",
-          "description": "70 % du prix de chaque chapitre sont instantanément distribués à 12 uplines via le smart contract."
+          "description": "61 % du prix de chaque chapitre sont versés instantanément à jusqu’à 12 uplines qualifiés : 50 % au premier, 11 % aux suivants."
         },
         "coin": {
           "tag": "Récompenses RICO",
           "title": "Récompenses gratuites en RICO",
-          "description": "Des distributions de RICO en ratio 1:1 sur chaque achat, mise à niveau et paiement unilevel créent une véritable circulation on-chain du token."
+          "description": "1 $ dépensé = 5 RICO gratuits sur chaque achat, à réclamer depuis votre tableau de bord."
         },
         "ip": {
           "tag": "Chapitres comme propriété intellectuelle",
@@ -295,15 +295,15 @@
       "questions": [
         {
           "question": "RICO MATRIX est-il vraiment décentralisé ?",
-          "answer": "Oui. RICO MATRIX fonctionne comme un smart contract auto-exécutable sur la BNB Smart Chain. Toutes les règles clés — inscriptions, placements dans la matrice, paiements unilevel, royalties et récompenses RICO — sont codées on-chain. Une fois déployé, aucun administrateur ne peut modifier la logique ni suspendre vos gains."
+          "answer": "Oui. RICO MATRIX fonctionne comme un protocole de smart contracts auto-exécutable sur BNB Smart Chain. Inscriptions, placements, paiements de parrainage, royalties et récompenses RICO sont codés on-chain."
         },
         {
           "question": "Comment puis-je gagner dans la marketplace de livres ?",
-          "answer": "Vous gagnez à partir de plusieurs sources : la matrice X3 (ventes directes de chapitres), la matrice X6 (débordements de l’équipe et de l’activité mondiale), le programme unilevel sur 12 niveaux, les pools de royalties alimentés par chaque chapitre, ainsi que les récompenses RICO sur les achats, les mises à niveau et les parrainages."
+          "answer": "Vous gagnez grâce au plan de parrainage sur 12 niveaux (50 % sur les achats de vos filleuls directs, 11 % sur les niveaux 2 à 12), au coffre mondial de royalties de 20 %, aux rangs de bonus d’équipe atteints avec un volume d’équipe équilibré, et aux récompenses RICO sur tout ce que vous dépensez."
         },
         {
           "question": "Ai-je besoin de filleuls pour gagner ?",
-          "answer": "Les filleuls accélèrent tout, mais ce n’est pas la seule façon de gagner. Le système de débordement X6 peut remplir des emplacements grâce à l’activité des uplines et de la communauté mondiale. Pour de solides résultats, nous vous suggérons d’amener au moins trois lecteurs actifs et de les aider à progresser avec vous dans les chapitres."
+          "answer": "Les paiements de parrainage proviennent de votre réseau : construire une équipe est la façon de gagner. Les rangs de bonus d’équipe exigent un volume réparti sur au moins trois jambes directes. Possédez les packages achetés par votre équipe pour que leurs paiements vous parviennent."
         },
         {
           "question": "Pourquoi le Chapitre 9 est-il recommandé au lancement ?",
@@ -315,11 +315,11 @@
         },
         {
           "question": "Qu'est-ce que le token $RICO ?",
-          "answer": "$RICO est le token de récompense natif de RICO MATRIX. Il est généré automatiquement lorsque vous achetez des chapitres, mettez à niveau votre accès, ou gagnez des commissions de parrainage et unilevel — vous n'avez jamais besoin de l'acheter séparément pour participer au système de récompenses."
+          "answer": "$RICO est le token de récompense natif de RICO MATRIX. Vous gagnez 5 RICO pour chaque 1 $ dépensé en packages et vous les réclamez depuis votre tableau de bord. Vous n’avez jamais besoin de l’acheter séparément."
         },
         {
           "question": "Comment fonctionne le modèle d'accès par paliers ?",
-          "answer": "Chaque piste (X3 et X6) comporte 12 chapitres. Chaque chapitre coûte environ le double du précédent et débloque un nouveau potentiel de gains. Le Chapitre 5 débloque une formation premium en IA et marketing. Le déblocage d'un chapitre est permanent — vous possédez ce contenu et ses droits de revente pour toujours."
+          "answer": "Chaque piste (X3 et X6) comporte 12 licences de chapitre, de 2,50 $ jusqu’à 5 120 $, le prix doublant à chaque chapitre. L’inscription (5 $) débloque le Chapitre 1 sur les deux pistes. Le Chapitre 5 débloque la formation premium en IA et marketing. Le déblocage d’un chapitre est permanent."
         }
       ]
     },
@@ -331,7 +331,7 @@
     "cta": {
       "kicker": "Commencez votre parcours",
       "title": "Prêt à ouvrir votre premier chapitre ?",
-      "description": "Préparez votre portefeuille sur BNB Smart Chain, Ethereum, Base ou Polygon, commencez au Chapitre 1 — ou positionnez-vous plus haut au Chapitre 9 et au-delà — et amenez au moins trois lecteurs sérieux. Les achats de chapitres se synchronisent sur toutes les chaînes prises en charge.",
+      "description": "Préparez votre portefeuille sur BNB Smart Chain avec des USDT, inscrivez-vous pour 5 $ afin de débloquer le Chapitre 1 sur les deux pistes, et amenez au moins trois partenaires sérieux.",
       "disclaimer": "Rappel : ceci ne constitue pas un conseil en investissement. Faites toujours vos propres recherches avant d’interagir avec un smart contract ou un système DeFi."
     },
     "footer": {
@@ -372,7 +372,7 @@
     "ecosystem": {
       "kicker": "Vue d’ensemble de l’écosystème",
       "title": "Tout ce qui se trouve dans la plateforme Rico Matrix",
-      "subtitle": "Plus qu’une marketplace de chapitres, Rico Matrix est une plateforme learn-to-earn construite autour d’un accès synchronisé aux chapitres sur BSC, Ethereum, Base et Polygon, ainsi que les royalties communautaires.",
+      "subtitle": "Plus qu’une marketplace de chapitres, Rico Matrix est un protocole de franchise logicielle sur BNB Smart Chain, avec un coffre mondial de royalties et des rangs de bonus d’équipe.",
       "cards": {
         "skills": {
           "kicker": "Centre de compétences",
@@ -414,7 +414,7 @@
         {
           "step": "1",
           "title": "Chapitre 1–2 : commencez votre parcours d’entrée",
-          "description": "Rejoignez l’écosystème, activez la propriété synchronisée des chapitres et commencez votre parcours d’apprentissage et de récompenses au sein du système X3 et X6."
+          "description": "Rejoignez l’écosystème, activez votre licence de chapitre et commencez votre parcours d’apprentissage et de récompenses dans les pistes X3 et X6."
         },
         {
           "step": "5",
@@ -562,8 +562,8 @@
       "matrix": "Matrix",
       "whitepaper": "Whitepaper",
       "voting": "Vote",
-      "rewards": "Récompenses",
-      "migrate": "Migration"
+      "migrate": "Migration",
+      "teamBonus": "Bonus d'équipe"
     },
     "socials": {
       "followUs": "Suivez-nous",
@@ -643,8 +643,8 @@
         },
         "progress": "Progression de Distribution",
         "info": {
-          "ratio": "🔄 1 $ dépensé/gagné = 5 RICO gratuits",
-          "pending": "⏳ RICO en attente envoyé automatiquement"
+          "ratio": "🔄 1 $ dépensé = 5 RICO gratuits",
+          "pending": "⏳ RICO en attente : appuyez sur Réclamer pour le recevoir"
         }
       },
       "royalty": {
@@ -703,7 +703,7 @@
           "totalEarned": "Total Gagné",
           "received": "Reçu",
           "pending": "En Attente",
-          "note": "📈 Vous farmez 5 RICO gratuits pour chaque 1 $ dépensé/gagné. Les RICO en attente sont envoyés automatiquement quand disponibles."
+          "note": "📈 Vous farmez 5 RICO gratuits pour chaque 1 $ dépensé. Réclamez vos RICO en attente depuis votre tableau de bord."
         },
         "metrics": [
           {
@@ -834,10 +834,10 @@
     "referral": {
       "title": "Programme de Parrainage",
       "benefits": {
-        "title": "Gagnez 70% de Bonus de Parrainage",
+        "title": "Gagnez jusqu’à 61 % de commissions de parrainage",
         "items": [
-          "Recevez 50% du premier achat de chapitre de votre parrainé.",
-          "Gagnez 20% de toute sa downline via les bonus unilevel."
+          "Recevez 50 % de chaque package acheté par vos filleuls directs.",
+          "Gagnez 11 % de plus sur les niveaux 2 à 12 de votre downline (4 %, 2 %, 1 %, puis 0,5 % chacun)."
         ]
       },
       "link": {
@@ -885,7 +885,7 @@
           },
           {
             "title": "Accès au pool de redevances",
-            "description": "Participez aux redevances sur la blockchain alimentées par de vrais chapitres de livres."
+            "description": "Participez au coffre mondial de royalties, alimenté par 20 % de chaque achat."
           }
         ]
       },
@@ -915,7 +915,7 @@
         "selfReferral": "Impossible de se parrainer soi-même",
         "invalid": "Parrainage invalide",
         "requiredWarning": "Une adresse de parrainage est requise pour compléter l'inscription",
-        "inputHelp": "Entrez une adresse Ethereum valide",
+        "inputHelp": "Entrez une adresse BNB Smart Chain valide",
         "warning": "L'adresse {address} n'est pas enregistrée dans V1 ou V2.",
         "warningNote": "Veuillez vérifier que l'adresse de parrainage existe dans le système V1 ou V2.",
         "checkingBadge": "Vérification...",
@@ -943,7 +943,7 @@
       },
       "error": {
         "invalidReferral": "L'adresse de parrainage n'existe pas dans V1 ou V2.",
-        "invalidAddress": "Format d'adresse Ethereum invalide",
+        "invalidAddress": "Format d'adresse de portefeuille invalide",
         "selfReferral": "Vous ne pouvez pas vous parrainer vous-même",
         "referralRequired": "L'adresse de parrainage est requise pour s'inscrire",
         "alreadyRegistered": "Vous êtes déjà inscrit",
@@ -1117,12 +1117,12 @@
           "totalEarned": "Total Gagné",
           "fromPurchases": "De tous les achats de chapitres",
           "alreadyReceived": "Déjà Reçu",
-          "autoSent": "Envoyé automatiquement au portefeuille",
+          "autoSent": "Réclamé dans votre portefeuille",
           "pending": "En Attente",
-          "willBeSent": "Sera envoyé automatiquement",
+          "willBeSent": "Prêt à réclamer",
           "distributionProgress": "Progression de Distribution"
         },
-        "note": "Farming RICO  Vous gagnez 5 RICO gratuits pour chaque 1 $ dépensé sur des chapitres, plus 5 RICO gratuits pour chaque 1 $ gagné dans les récompenses de upline. Le RICO est envoyé automatiquement quand disponible dans le contrat.",
+        "note": "📈 Farming RICO : vous gagnez 5 RICO gratuits pour chaque 1 $ dépensé en packages. Appuyez sur Réclamer pour envoyer les RICO en attente vers votre portefeuille.",
         "globalStats": {
           "title": "Distribution RICO Globale",
           "totalShouldFarm": "Total à Farmer",
@@ -1190,12 +1190,12 @@
     "referral": {
       "title": "Programme de Parrainage",
       "benefits": {
-        "title": "Gagnez 70% de Bonus de Parrainage",
+        "title": "Gagnez jusqu’à 61 % de commissions de parrainage",
         "items": [
-          "Recevez 50% du premier achat de chapitre de votre parrainé.",
-          "Gagnez 20% de toute sa downline via les bonus unilevel.",
-          "Accélérez votre réseau matriciel avec des spillovers intelligents.",
-          "Augmentez votre part du pool de redevances global au fil du temps."
+          "Recevez 50 % de chaque package acheté par vos filleuls directs.",
+          "Gagnez 11 % de plus sur les niveaux 2 à 12 de votre downline (4 %, 2 %, 1 %, puis 0,5 % chacun).",
+          "Possédez les packages achetés par votre équipe pour que leurs paiements vous parviennent.",
+          "Augmentez vos points de royalties et votre rang de bonus d’équipe au fil du temps."
         ]
       },
       "link": {
@@ -1361,12 +1361,12 @@
       "matrixRules": {
         "title": "Règles de la Matrice X3",
         "items": [
-          "<strong>3 positions</strong> au total (structure matricielle 1×3)",
-          "<strong>Parrainages directs :</strong> 3 positions à remplir",
-          "<strong>Structure simple :</strong> Pas de débordement ou deuxième ligne",
-          "<strong>Réinvestissement automatique</strong> quand les 3 positions sont remplies",
-          "<strong>Gains directs</strong> de vos parrainages",
-          "Gains des parrainages et des réinvestissements"
+          "<strong>3 positions</strong> au total (structure directe 1×3)",
+          "<strong>Parrainages directs :</strong> remplissent vos 3 positions",
+          "<strong>Structure simple :</strong> pas de débordement ni de deuxième ligne",
+          "<strong>Recyclage automatique</strong> quand les 3 positions sont remplies",
+          "<strong>Les paiements</strong> proviennent du plan de parrainage sur 12 niveaux",
+          "Les cycles sont suivis par chapitre"
         ],
         "currentStats": {
           "title": "Statistiques du Chapitre Actuel",
@@ -1517,7 +1517,7 @@
           "secondLine": "Deuxième ligne : 4 débordements de la matrice du parrain",
           "autoReinvest": "Réinvestissement automatique lorsque les 6 positions sont remplies",
           "closedPart": "La partie fermée indique une sous-matrice complètement cyclée",
-          "earnings": "Gains des deux lignes et des réinvestissements"
+          "earnings": "Les paiements proviennent du plan de parrainage sur 12 niveaux"
         },
         "stats": {
           "title": "Statistiques du chapitre actuel",

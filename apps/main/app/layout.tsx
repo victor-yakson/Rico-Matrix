@@ -11,7 +11,7 @@ import NetworkShowcase from "@/components/Common/NetworkShowcase";
 
 const SITE_URL = "https://ricomatrix.com";
 const SITE_DESCRIPTION =
-  "RicoMatrix is a Learn-to-Earn Web3 platform: buy chapter-based book access on-chain (BNB Smart Chain, Ethereum, Base, Polygon), earn $RICO rewards, royalties, and staking yield, and unlock publishing and skills training as you progress.";
+  "RicoMatrix is a Learn-to-Earn Web3 platform: buy chapter-based book access on-chain with USDT on BNB Smart Chain, earn referral commissions, royalties, team bonus ranks, $RICO rewards and staking yield, and unlock publishing and skills training as you progress.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -63,16 +63,16 @@ const softwareApplicationJsonLd = {
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "USD",
-    lowPrice: "5",
-    highPrice: "10240",
+    lowPrice: "2.5",
+    highPrice: "5120",
     offerCount: "12",
   },
   featureList: [
     "Chapter-based Learn-to-Earn book access (X3 and X6 tracks, 12 chapters each)",
-    "$RICO native reward token, farmed automatically on purchases, upgrades, and referrals",
-    "Royalty pool: 70% of each chapter price to a 12-level unilevel program, 30% to a global royalty pool",
+    "$RICO native reward token: 5 RICO per $1 spent, claimable from the dashboard",
+    "Every purchase split on-chain: 61% to a 12-level referral plan, 20% to a global royalty vault, 4% team bonus",
     "RICO staking with fixed-term plans (30/180/365 days)",
-    "Multi-chain access sync across BNB Smart Chain, Ethereum, Base, and Polygon",
+    "Runs on BNB Smart Chain, settled in USDT",
     "Rico Quant Bot — a connected crypto trading product at app.ricomatrix.com",
   ],
 };

@@ -28,6 +28,8 @@ import {
   FRANCHISE_HUB_ABI,
   FRANCHISE_ROOT_LICENSE_ADDRESS,
   franchiseHubContract,
+  franchiseLensContract,
+  IS_FRANCHISE_LENS_SET,
   franchiseRoyaltyVaultContract,
   franchiseFarmingVaultContract,
 } from "@rico-matrix/contracts";
@@ -44,8 +46,8 @@ export const ROYALTY_CLAIMS_DISABLED = false;
 // transaction. Flip to false to reopen them.
 export const REGISTRATION_UPGRADE_DISABLED = false;
 
-// Claiming RICO tokens is switched off everywhere: the dashboard claim, the
-// legacy claim, the giveaway claim and the rewards-page claim. Pending
+// Claiming RICO tokens is switched off everywhere: the dashboard claim and the
+// rewards-page claim. Pending
 // balances still display; only the claim transactions are blocked.
 export const RICO_CLAIM_DISABLED = false;
 export const RICO_CLAIM_DISABLED_MESSAGE =
@@ -167,6 +169,26 @@ const HIDDEN_FROM_TOP_EARNERS = new Set([
   "0x268e01c3e70aa43aea2b9879b6137ca9d5a63405",
 ]);
 
+const ZERO_ADDRESS_RE = /^0x0{40}$/i;
+
+/** v2.2 hub getTrack2Franchise -> (currentReferrer, firstLevel[], secondLevel[], closedPart, cycleCount). */
+const fromTrack2Franchise = (r: any): Track2Data => ({
+  currentReferrer: r?.[0] || "",
+  firstLineReferrals: Array.isArray(r?.[1]) ? [...r[1]] : [],
+  secondLineReferrals: Array.isArray(r?.[2]) ? [...r[2]] : [],
+  blocked: false,
+  reinvestCount: Number(r?.[4] ?? 0),
+  closedPart: r?.[3] && !ZERO_ADDRESS_RE.test(r[3]) ? r[3] : "",
+});
+
+/** v2.2 hub getTrack1Tree -> (currentReferrer, referrals[], cycleCount). */
+const fromTrack1Tree = (r: any) => ({
+  currentReferrer: r?.[0] || "",
+  referrals: Array.isArray(r?.[1]) ? ([...r[1]] as string[]) : [],
+  blocked: false,
+  reinvestCount: Number(r?.[2] ?? 0),
+});
+
 const toUsdtNumber = (value: any): number => {
   if (value === null || value === undefined) return 0;
   if (typeof value === "number") return value;
@@ -285,37 +307,6 @@ export const notifyTelegramContractAlert = async (
   }
 };
 
-export type GiveawayRelayAction = "registration" | "chapter-upgrade";
-
-export const notifyGiveawayActivity = async (
-  action: GiveawayRelayAction,
-  txHash: `0x${string}`,
-  chainId: number,
-) => {
-  try {
-    const response = await fetch("/api/giveaway/record-activity", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        action,
-        txHash,
-        chainId,
-      }),
-    });
-
-    if (!response.ok) {
-      const payload = await response.json().catch(() => null);
-      throw new Error(
-        payload?.error || `Giveaway relay request failed (${response.status}).`,
-      );
-    }
-  } catch (error) {
-    console.error(`Failed to record ${action} giveaway activity:`, error);
-  }
-};
-
 export const useQuantuMatrix = () => {
   const { address, isConnected } = useAccount();
   // The franchise suite lives on BSC only, so reads always target chain 56
@@ -343,6 +334,12 @@ export const useQuantuMatrix = () => {
   }, [switchChainAsync, walletChainId]);
   const [selectedPaymentTokenAddress, setSelectedPaymentTokenAddress] =
     useState<`0x${string}` | null>(null);
+  // The v2.2 hub accepts USDT only (registerPaymentToken(USDT) at deploy) and the royalty vault
+  // pays out in USDT only, so the franchise screens never offer another token.
+  const franchisePaymentTokens = useMemo(
+    () => activeChain.paymentTokens.filter((token) => token.symbol === "USDT"),
+    [activeChain.paymentTokens],
+  );
   const defaultPaymentToken = useMemo(
     () =>
       activeChain.paymentTokens.find(
@@ -355,14 +352,17 @@ export const useQuantuMatrix = () => {
   );
   const activePaymentToken = useMemo(
     () =>
-      activeChain.paymentTokens.find(
+      franchisePaymentTokens.find(
         (token) =>
           token.address.toLowerCase() ===
           selectedPaymentTokenAddress?.toLowerCase(),
       ) || defaultPaymentToken,
-    [activeChain.paymentTokens, defaultPaymentToken, selectedPaymentTokenAddress],
+    [franchisePaymentTokens, defaultPaymentToken, selectedPaymentTokenAddress],
   );
-  const royaltyPayoutTokens = RICO_CHAIN_CONFIG[56].paymentTokens;
+  const royaltyPayoutTokens = useMemo(
+    () => RICO_CHAIN_CONFIG[56].paymentTokens.filter((token) => token.symbol === "USDT"),
+    [],
+  );
   const [selectedRoyaltyPayoutTokenAddress, setSelectedRoyaltyPayoutTokenAddress] =
     useState<`0x${string}` | null>(null);
   const defaultRoyaltyPayoutToken = useMemo(
@@ -445,10 +445,11 @@ export const useQuantuMatrix = () => {
     });
 
   const userContracts = (
-    address && userExists
+    address && userExists && IS_FRANCHISE_LENS_SET
       ? [
           {
-            ...hubMatrixContract,
+            // v2.2: summaries live on RoyaltyLens, which reads the hub and vaults.
+            ...franchiseLensContract,
             functionName: "getLicenseFullSummary",
             args: [address],
           } as any,
@@ -647,14 +648,17 @@ export const useQuantuMatrix = () => {
       ]
     : undefined;
 
-  const chapterPricesRaw = safeBigInt(preRegistrationChapterPrices);
   const usdtAddress = activePaymentToken.address;
 
-  const chapterPrices = Array.isArray(chapterPricesRaw)
-    ? (chapterPricesRaw as readonly any[]).map((price) =>
-        price?.toString ? price.toString() : String(price)
-      )
-    : undefined;
+  // Memoized on the joined values so consumers (ChapterGrid's quote effect, the purchase callbacks)
+  // get a stable array; a fresh array every render made ChapterGrid's effect loop forever.
+  const chapterPricesKey = Array.isArray(preRegistrationChapterPrices)
+    ? (preRegistrationChapterPrices as readonly unknown[]).map((p) => (p == null ? "0" : String(p))).join(",")
+    : "";
+  const chapterPrices = useMemo(
+    () => (chapterPricesKey ? chapterPricesKey.split(",") : undefined),
+    [chapterPricesKey],
+  );
 
   const refetchGlobalStats = () => refetchGlobalReads();
   const refetchGlobalSummary = () => refetchGlobalReads();
@@ -814,7 +818,7 @@ export const useQuantuMatrix = () => {
             readerClient
               .readContract({
                 ...hubMatrixContract,
-                functionName: "getTrack2Info",
+                functionName: "getTrack2Franchise",
                 args: [userAddress as `0x${string}`, chapter],
               })
               .catch((error) => {
@@ -828,9 +832,9 @@ export const useQuantuMatrix = () => {
 
           // Process batch results
           batchResults.forEach((result, batchIndex) => {
-            const chapter = batch[i + batchIndex];
+            const chapter = batch[batchIndex];
             if (result) {
-              results[chapter] = processTrack2Data(result);
+              results[chapter] = fromTrack2Franchise(result);
             } else {
               results[chapter] = {
                 currentReferrer: "",
@@ -885,23 +889,10 @@ export const useQuantuMatrix = () => {
       try {
         const data = await readerClient.readContract({
           ...hubMatrixContract,
-          functionName: "getTrack2Info",
+          functionName: "getTrack2Franchise",
           args: [userAddress as `0x${string}`, chapter],
         });
-        const referrals = (await readerClient.readContract({
-          ...hubMatrixContract,
-          functionName: "getTrack2Referrals",
-          args: [userAddress as `0x${string}`, chapter],
-        }).catch(() => [[], []])) as [string[], string[]];
-
-        return {
-          currentReferrer: (data as any)?.[0] || "",
-          firstLineReferrals: Array.isArray(referrals[0]) ? referrals[0] : [],
-          secondLineReferrals: Array.isArray(referrals[1]) ? referrals[1] : [],
-          blocked: Boolean((data as any)?.[3]),
-          reinvestCount: toNumber((data as any)?.[4], 0),
-          closedPart: (data as any)?.[5] || "",
-        };
+        return fromTrack2Franchise(data);
       } catch (error) {
         console.error(`Error fetching Track2 chapter ${chapter}:`, error);
         return {
@@ -933,23 +924,12 @@ export const useQuantuMatrix = () => {
       try {
         const data = (await readerClient.readContract({
           ...hubMatrixContract,
-          functionName: "getTrack1Info",
+          functionName: "getTrack1Tree",
           args: [userAddress as `0x${string}`, chapter],
         })) as any;
 
-        if (data && Array.isArray(data) && data.length >= 4) {
-          const referrals = (await readerClient.readContract({
-            ...hubMatrixContract,
-            functionName: "getTrack1Referrals",
-            args: [userAddress as `0x${string}`, chapter],
-          }).catch(() => [])) as string[];
-
-          return {
-            currentReferrer: data[0] || "",
-            referrals: Array.isArray(referrals) ? referrals : [],
-            blocked: Boolean(data[2]),
-            reinvestCount: toNumber(data[3], 0),
-          };
+        if (data && Array.isArray(data) && data.length >= 3) {
+          return fromTrack1Tree(data);
         }
 
         return {
@@ -1000,7 +980,7 @@ export const useQuantuMatrix = () => {
             readerClient
               .readContract({
                 ...hubMatrixContract,
-                functionName: "getTrack1Info",
+                functionName: "getTrack1Tree",
                 args: [userAddress as `0x${string}`, chapter],
               })
               .catch((error) => {
@@ -1016,19 +996,9 @@ export const useQuantuMatrix = () => {
 
           for (let batchIndex = 0; batchIndex < batchResults.length; batchIndex += 1) {
             const result = batchResults[batchIndex];
-            const chapter = batch[i + batchIndex];
-            if (result && Array.isArray(result) && result.length >= 4) {
-              const referrals = (await readerClient.readContract({
-                ...hubMatrixContract,
-                functionName: "getTrack1Referrals",
-                args: [userAddress as `0x${string}`, chapter],
-              }).catch(() => [])) as string[];
-              results[chapter] = {
-                currentReferrer: result[0] || "",
-                referrals,
-                blocked: Boolean(result[2]),
-                reinvestCount: toNumber(result[3], 0),
-              };
+            const chapter = batch[batchIndex];
+            if (result && Array.isArray(result) && result.length >= 3) {
+              results[chapter] = fromTrack1Tree(result);
             } else {
               results[chapter] = {
                 currentReferrer: "",
@@ -1255,27 +1225,18 @@ export const useQuantuMatrix = () => {
     }
 
     try {
+      // Call the underlying (stable) wagmi refetches directly: the per-field aliases above are
+      // recreated every render, and depending on them made this callback change every render,
+      // which looped the profile page's refetch effect.
       const refetches: Promise<unknown>[] = [
         refetchUserExists(),
         refetchLegacyV2UserExists(),
-        refetchUsdtAllowance(),
-        refetchUsdtBalance(),
-        refetchMigrationStatus(),
-        refetchMigrationAndRoyaltyUI(),
-        refetchLegacyClaimable(),
-        refetchRoyaltyV2(),
-        refetchRoyaltyPercentV2(),
-        refetchRicoPending(),
+        refetchWalletReads(),
+        refetchMigrationReads(),
       ];
 
       if (userExists) {
-        refetches.push(
-          refetchReaderTotals(),
-          refetchReaderSummary(),
-          refetchRicoFarming(),
-          refetchRoyalty(),
-          refetchRoyaltyPercent()
-        );
+        refetches.push(refetchUserReads());
       }
 
       if (address) {
@@ -1297,19 +1258,9 @@ export const useQuantuMatrix = () => {
   }, [
     refetchUserExists,
     refetchLegacyV2UserExists,
-    refetchReaderTotals,
-    refetchReaderSummary,
-    refetchRicoFarming,
-    refetchRoyalty,
-    refetchRoyaltyPercent,
-    refetchUsdtAllowance,
-    refetchUsdtBalance,
-    refetchMigrationStatus,
-    refetchMigrationAndRoyaltyUI,
-    refetchLegacyClaimable,
-    refetchRoyaltyV2,
-    refetchRoyaltyPercentV2,
-    refetchRicoPending,
+    refetchWalletReads,
+    refetchMigrationReads,
+    refetchUserReads,
     userExists,
     address,
     clearMatrixCache,
@@ -1503,6 +1454,18 @@ export const useQuantuMatrix = () => {
           }
         }
 
+        // Price cap: the registration cost shown to the user (tier-1 price on both tracks). If the
+        // owner changes prices before this confirms, the hub reverts instead of charging more.
+        const tier1Price =
+          chapterPrices?.[0] && chapterPrices[0] !== "0"
+            ? BigInt(chapterPrices[0])
+            : ((await publicClient.readContract({
+                ...activeMatrixContract,
+                functionName: "packagePrice",
+                args: [1],
+              })) as bigint);
+        const maxRegistrationUsd = tier1Price * BigInt(2);
+
         toast.info("Registering your Computer License...", {
           id: toastId,
           description: "Please confirm the transaction in your wallet.",
@@ -1513,7 +1476,7 @@ export const useQuantuMatrix = () => {
           writeContractAsync({
             ...activeMatrixContract,
             functionName: "registerComputerLicense",
-            args: [referrerLicense, activePaymentToken.address],
+            args: [referrerLicense, activePaymentToken.address, maxRegistrationUsd],
           }),
         );
 
@@ -1536,7 +1499,6 @@ export const useQuantuMatrix = () => {
           });
 
           void notifyTelegramContractAlert("registration", hash, activeChain.id);
-          void notifyGiveawayActivity("registration", hash, activeChain.id);
 
           setTimeout(() => {
             refetchAllData();
@@ -1578,6 +1540,7 @@ export const useQuantuMatrix = () => {
       }
     },
     [
+      chapterPrices,
       activeChain.id,
       activeMatrixContract,
       activePaymentToken.address,
@@ -1633,13 +1596,28 @@ export const useQuantuMatrix = () => {
           duration: 10000,
         });
 
+        // Price cap: the total shown for this range. If prices change before this confirms, the hub
+        // reverts instead of charging more.
+        let maxTotalUsd = BigInt(0);
+        for (let tier = startChapter; tier <= endChapter; tier += 1) {
+          const cached = chapterPrices?.[tier - 1];
+          maxTotalUsd +=
+            cached && cached !== "0"
+              ? BigInt(cached)
+              : ((await publicClient.readContract({
+                  ...activeMatrixContract,
+                  functionName: "packagePrice",
+                  args: [tier],
+                })) as bigint);
+        }
+
         // Simulate first so a revert surfaces as a readable error before the
         // wallet opens.
         const { request } = await publicClient.simulateContract({
           ...activeMatrixContract,
           account: address,
           functionName: "buySoftwarePackageBatch",
-          args: [activePaymentToken.address, track, startChapter, endChapter],
+          args: [activePaymentToken.address, track, startChapter, endChapter, maxTotalUsd],
         });
 
         const hash = await withWalletConfirmTimeout(
@@ -1712,6 +1690,7 @@ export const useQuantuMatrix = () => {
       }
     },
     [
+      chapterPrices,
       activePaymentToken.address,
       activeMatrixContract,
       activeChain.id,
@@ -2336,7 +2315,7 @@ export const useQuantuMatrix = () => {
         );
       }
 
-      const bscPayoutTokens = RICO_CHAIN_CONFIG[56].paymentTokens;
+      const bscPayoutTokens = royaltyPayoutTokens;
       const preferredToken =
         bscPayoutTokens.find(
           (token) =>
@@ -2574,7 +2553,7 @@ export const useQuantuMatrix = () => {
     paymentTokenSymbol: activePaymentToken.symbol,
     paymentTokenDecimals: activePaymentToken.decimals,
     paymentTokenSupported: selectedPaymentTokenSupported,
-    paymentTokens: activeChain.paymentTokens,
+    paymentTokens: franchisePaymentTokens,
     selectedPaymentTokenAddress: activePaymentToken.address,
     setSelectedPaymentTokenAddress,
     activeChain,

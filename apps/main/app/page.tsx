@@ -1,6 +1,6 @@
 "use client";
 
-import { useAccount, useWaitForTransactionReceipt } from "wagmi";
+import { useAccount } from "wagmi";
 import { useQuantuMatrix } from "../hooks/useQuantuMatrix";
 import { Header } from "../components/Navigation/AppHeader";
 import ProfileInfo from "../components/Dashboard/ProfileInfo";
@@ -19,7 +19,6 @@ import { GlobalPanel } from "@/components/Dashboard/GlobalPanel";
 import SiteFooter from "@/components/Layout/SiteFooter";
 import { isRicoQuantEngineLive } from "@/lib/launchSchedule";
 import { motion } from "framer-motion";
-import { RewardCelebrationModal } from "../components/Giveaway/RewardCelebrationModal";
 
 const formatUnitsSafe = (value: unknown, decimals = 18): string => {
   try {
@@ -52,10 +51,6 @@ export default function Dashboard() {
     joinLibrary,
     buyChapter,
     claimRoyalty,
-    claimRoyaltyV2,
-    claimLegacyRoyalty,
-    claimLegacyPendingRico,
-    migrateSelf,
     claimRico,
     fetchTrack1Matrix,
     fetchTrack2Matrix,
@@ -64,25 +59,16 @@ export default function Dashboard() {
     refetchGlobalStats,
     refetchGlobalSummary,
     refetchGlobalRicoFarming,
-    migrationAndRoyaltyUI,
-    ricoPending,
     activeChain,
     isHubChain,
     dataScopeLabel,
   } = useQuantuMatrix();
-  const [currentTxHash, setCurrentTxHash] = useState<`0x${string}` | null>(
-    null,
-  );
   const [isClaimingRico, setIsClaimingRico] = useState(false);
   const [blockedChapters, setBlockedChapters] = useState<
     Array<{ track: "X3" | "X6"; chapter: number }>
   >([]);
   const [featureCarouselIndex, setFeatureCarouselIndex] = useState(0);
-  const [showRewardCelebration, setShowRewardCelebration] = useState(false);
-  const [celebrationVariant, setCelebrationVariant] = useState<"new" | "returning">("new");
   const [currentTime, setCurrentTime] = useState(() => Date.now());
-  const [isLegacyActionRunning, setIsLegacyActionRunning] = useState(false);
-  const [legacyActionChecked, setLegacyActionChecked] = useState(false);
   const searchParams = useSearchParams();
   const urlReferral = searchParams.get("ref");
 
@@ -137,38 +123,13 @@ export default function Dashboard() {
 
   const activeFeature = upcomingFeatures[featureCarouselIndex];
 
-  const { isLoading: isConfirming, isSuccess: isConfirmed } =
-    useWaitForTransactionReceipt({
-      hash: currentTxHash ?? undefined,
-      query: {
-        enabled: !!currentTxHash,
-      },
-    });
-
   // Check user status to determine what to show
   const getDashboardState = () => {
     if (!isConnected) return "landing";
 
-    const existsInV3 = userData?.exists || false;
-
-    const migrationStatus =
-      userData?.migrationStatus?.status ?? userData?.migrationData?.status ?? 0;
-    const legacyClaimable = parseFloat(
-      migrationAndRoyaltyUI?.legacyClaimable || "0",
-    );
-    const v2Claimable = parseFloat(migrationAndRoyaltyUI?.v2Claimable || "0");
-    const hasLegacyAccount =
-      migrationStatus === 1 || legacyClaimable > 0 || v2Claimable > 0;
-
-    if (!existsInV3) {
-      if (hasLegacyAccount) {
-        return "legacy";
-      } else {
-        return "register";
-      }
-    }
-
-    return "dashboard";
+    // Every pre-v2.2 account is seeded onto the new hub by the migration, so a wallet
+    // without a license is simply a new user.
+    return userData?.exists ? "dashboard" : "register";
   };
 
   const dashboardState = getDashboardState();
@@ -178,117 +139,6 @@ export default function Dashboard() {
   const handleRegistrationComplete = () => {
     refetchUserData();
     refetchAllData();
-    // Owned by the Dashboard component (not RegistrationSection) since
-    // dashboardState flips to "dashboard" as soon as the refetches above
-    // resolve, unmounting RegistrationSection — a modal living there would
-    // never survive long enough to be seen.
-    if (address && typeof window !== "undefined") {
-      window.localStorage.setItem(`rico_giveaway_promo_seen_${address}`, "1");
-    }
-    setCelebrationVariant("new");
-    setShowRewardCelebration(true);
-  };
-
-  // Existing (already-registered) accounts never went through the flow
-  // above, so give them a one-time nudge toward the new giveaway/rewards
-  // page the first time they connect — gated per wallet so it doesn't
-  // repeat on every visit.
-  useEffect(() => {
-    if (dashboardState !== "dashboard" || !address || typeof window === "undefined") {
-      return;
-    }
-
-    const seenKey = `rico_giveaway_promo_seen_${address}`;
-    if (window.localStorage.getItem(seenKey)) return;
-
-    window.localStorage.setItem(seenKey, "1");
-    setCelebrationVariant("returning");
-    setShowRewardCelebration(true);
-  }, [dashboardState, address]);
-
-  // Handle V2 royalty claim
-  const handleClaimRoyaltyV2 = async () => {
-    const v2Claimable = migrationAndRoyaltyUI?.v2Claimable || "0";
-    if (parseFloat(v2Claimable) === 0) return;
-
-    try {
-      const hash = await claimRoyaltyV2();
-      if (hash) {
-        setCurrentTxHash(hash);
-      }
-    } catch (error) {
-      console.error("Claim failed:", error);
-      setCurrentTxHash(null);
-    }
-  };
-
-  const handleLegacyDashboardContinue = async () => {
-    if (isLegacyActionRunning) return;
-
-    setLegacyActionChecked(false);
-    setIsLegacyActionRunning(true);
-
-    try {
-      const legacyClaimable = parseFloat(legacyClaimableAmount || "0");
-      const pendingLegacyRico = parseFloat(pendingRicoAmount || "0");
-
-      if (legacyClaimable > 0) {
-        const hash = await claimLegacyRoyalty();
-        if (hash) {
-          setCurrentTxHash(hash);
-        }
-      }
-
-      if (canClaimRoyaltyV2) {
-        const hash = await claimRoyaltyV2();
-        if (hash) {
-          setCurrentTxHash(hash);
-        }
-      }
-
-      if (pendingLegacyRico > 0) {
-        const hash = await claimLegacyPendingRico();
-        if (hash) {
-          setCurrentTxHash(hash);
-        }
-      }
-
-      const migrationHash = await migrateSelf();
-      if (migrationHash) {
-        setCurrentTxHash(migrationHash);
-      }
-
-      await refetchAllData({ showToast: false });
-      setLegacyActionChecked(true);
-    } catch (error) {
-      console.error("Legacy dashboard flow failed:", error);
-      setCurrentTxHash(null);
-    } finally {
-      setIsLegacyActionRunning(false);
-    }
-  };
-
-  const isProcessingRoyalty = loading || isConfirming || isLegacyActionRunning;
-
-  // Check if user can claim V2 royalty
-  const canClaimRoyaltyV2 =
-    migrationAndRoyaltyUI?.v2Claimable &&
-    parseFloat(migrationAndRoyaltyUI.v2Claimable) > 0;
-  const v2ClaimableAmount = migrationAndRoyaltyUI?.v2Claimable || "0.00";
-  const legacyClaimableAmount = migrationAndRoyaltyUI?.legacyClaimable || "0.00";
-  const pendingRicoAmount =
-    userData?.migrationData?.hasV1 ? ricoPending || "0.00" : "0.00";
-  const totalLegacyBlockerAmount =
-    parseFloat(legacyClaimableAmount || "0") +
-    parseFloat(v2ClaimableAmount || "0") +
-    parseFloat(pendingRicoAmount || "0");
-  const hasOutstandingLegacyBlocker = totalLegacyBlockerAmount > 0;
-
-  const royaltyAvailable = userData?.royaltyAvailable || "0.00";
-
-  // Helper function to render HTML
-  const renderHTML = (html: string) => {
-    return { __html: html };
   };
 
   useEffect(() => {
@@ -410,11 +260,6 @@ export default function Dashboard() {
   return (
     <>
       <Header />
-      <RewardCelebrationModal
-        open={showRewardCelebration}
-        onClose={() => setShowRewardCelebration(false)}
-        variant={celebrationVariant}
-      />
       {dataRefreshing && (
         <div className="fixed left-1/2 top-24 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-yellow-400/30 bg-slate-950/90 px-4 py-2 text-xs font-semibold text-yellow-100 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-yellow-300 border-t-transparent" />
@@ -426,23 +271,17 @@ export default function Dashboard() {
           {/* Header - Show for all states except landing */}
           <div className="mx-auto mb-8 max-w-4xl text-center md:mb-10 lg:mb-12">
             <p className="theme-kicker justify-center mb-3">
-              {dashboardState === "legacy"
-                ? "DASHBOARD ACCESS"
-                : dashboardState === "register"
+              {dashboardState === "register"
                   ? "WELCOME TO RICO MATRIX"
                   : t("header.subtitle")}
             </p>
             <h1 className="theme-title mb-3 text-3xl md:text-4xl">
-              {dashboardState === "legacy"
-                ? "Complete Account Access"
-                : dashboardState === "register"
+              {dashboardState === "register"
                   ? "Join RICO Matrix"
                   : t("header.title")}
             </h1>
             <p className="theme-copy max-w-2xl mx-auto text-sm md:text-base">
-              {dashboardState === "legacy"
-                ? "We found an earlier Rico Matrix account for this wallet. Continue below to unlock the latest dashboard access for this account."
-                : dashboardState === "register"
+              {dashboardState === "register"
                   ? "Start your journey with RICO Matrix and unlock earning opportunities"
                   : t("header.description")}
             </p>
@@ -517,46 +356,6 @@ export default function Dashboard() {
             )}
 
           </div>
-
-          {dashboardState === "legacy" && (
-            <div className="mb-8 md:mb-10 lg:mb-12">
-              <div className="theme-panel mx-auto max-w-2xl p-5 text-center sm:p-6">
-                <p className="theme-kicker justify-center">Dashboard access</p>
-                <h2 className="mt-3 text-2xl font-semibold text-slate-50">
-                  Continue to Dashboard
-                </h2>
-                <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">
-                  We will verify this wallet, clear any eligible legacy step automatically, and then refresh the latest dashboard state.
-                </p>
-                {hasOutstandingLegacyBlocker ? (
-                  <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
-                    This account still has an unresolved legacy requirement, so dashboard access is temporarily unavailable. Clear any remaining legacy claim or contact support before continuing.
-                  </div>
-                ) : null}
-                {legacyActionChecked ? (
-                  <div className="mt-4 rounded-2xl border border-cyan-400/20 bg-cyan-500/10 p-4 text-sm text-cyan-100">
-                    Account refreshed. You can continue to your dashboard.
-                  </div>
-                ) : null}
-                <div className="mt-5 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={handleLegacyDashboardContinue}
-                    disabled={isProcessingRoyalty}
-                    className="theme-button-primary justify-center px-5 py-3 text-sm"
-                  >
-                    {isProcessingRoyalty
-                      ? "Processing legacy account..."
-                      : hasOutstandingLegacyBlocker
-                        ? "Claim pending balances & continue"
-                        : canClaimRoyaltyV2
-                          ? "Process Royalty & Go to Dashboard"
-                          : "Go to Dashboard"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Show Registration Section if new user */}
           {dashboardState === "register" && (
@@ -651,46 +450,6 @@ export default function Dashboard() {
                       globalRicoFarming={globalRicoFarming}
                     />
 
-                    {/* V2 Royalty Claim Button */}
-                    {canClaimRoyaltyV2 && (
-                      <div className="mt-4">
-                        <button
-                          onClick={handleClaimRoyaltyV2}
-                          disabled={!canClaimRoyaltyV2 || isProcessingRoyalty}
-                          className={`flex w-full items-center justify-center rounded-xl px-6 py-3 text-base md:text-lg font-semibold transition-all
-                              ${
-                                canClaimRoyaltyV2 && !isProcessingRoyalty
-                                  ? "bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-200 text-black shadow-[0_0_22px_rgba(184,128,54,0.62)] hover:brightness-110 active:scale-[0.98]"
-                                  : "cursor-not-allowed border border-slate-700 bg-slate-900/80 text-slate-500"
-                              }
-                            `}
-                        >
-                          {isProcessingRoyalty
-                            ? t("royaltyClaim.processing")
-                            : `Claim V2 Royalty: ${parseFloat(
-                                v2ClaimableAmount,
-                              ).toFixed(2)} USDT`}
-                        </button>
-                        <p className="mt-2 text-[0.7rem] text-slate-500 text-center">
-                          {t("royaltyClaim.note")}
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Combined Total if both available */}
-                    {canClaimRoyaltyV2 && (
-                      <div className="mt-3 pt-3 border-t border-slate-800">
-                        <div className="flex justify-between items-center text-sm">
-                          <span className="text-slate-400">
-                            Total Available:
-                          </span>
-                          <span className="font-bold text-amber-300">
-                            {parseFloat(v2ClaimableAmount).toFixed(2)}{" "}
-                            USDT
-                          </span>
-                        </div>
-                      </div>
-                    )}
                   </div>
 
                   {/* RICO Farming Section */}

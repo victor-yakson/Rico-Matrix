@@ -43,10 +43,10 @@ export const Header = () => {
       icon: "◌",
     },
     {
-      name: t("navigation.rewards"),
-      href: "/rewards",
-      current: pathname === "/rewards",
-      icon: "🎁",
+      name: t("navigation.teamBonus"),
+      href: "/team-bonus",
+      current: pathname === "/team-bonus",
+      icon: "♛",
     },
     {
       name: t("navigation.documentation"),

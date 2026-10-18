@@ -58,10 +58,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Only production posts to the live Telegram group. Local and preview runs (e.g. against a
+    // forked chain) build the message and return it instead, unless explicitly enabled.
+    const dryRun =
+      process.env.NODE_ENV !== "production" && process.env.TELEGRAM_ALERTS_IN_DEV !== "1";
+
     const result = await sendMatrixContractAlert({
       action,
       txHash,
       chainId,
+      dryRun,
     });
 
     return NextResponse.json(result);
