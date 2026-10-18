@@ -21,12 +21,12 @@ import {
   USDT_ABI,
   BSC_ROYALTY_VAULT_ADDRESS,
   getRicoChainConfig,
-  getRicoTokenAddress,
 } from "@rico-matrix/contracts";
 import {
   FRANCHISE_CHAIN_ID,
   FRANCHISE_HUB_ABI,
   FRANCHISE_ROOT_LICENSE_ADDRESS,
+  FRANCHISE_RICO_TOKEN_ADDRESS,
   franchiseHubContract,
   franchiseLensContract,
   IS_FRANCHISE_LENS_SET,
@@ -320,7 +320,8 @@ export const useQuantuMatrix = () => {
   const hubPublicClient = publicClient;
   const [loading, setLoading] = useState(false);
   const [dataRefreshing, setDataRefreshing] = useState(false);
-  const rewardTokenAddress = getRicoTokenAddress(chainId);
+  // The franchise farming vault pays this RICO (not the older RICO MATRIX token the staking app uses).
+  const rewardTokenAddress = FRANCHISE_RICO_TOKEN_ADDRESS;
   const activeChain = useMemo(() => getRicoChainConfig(chainId), [chainId]);
   const isHubChain = walletChainId === FRANCHISE_CHAIN_ID;
 
