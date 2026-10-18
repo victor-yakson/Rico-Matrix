@@ -13,18 +13,20 @@ import { LIBRARY_ABI, LIBRARY_CONTRACT_ADDRESS } from "@rico-matrix/contracts";
  * We use getter functions or safe checks to prevent the Node.js process
  * from crashing if an environment variable is missing or malformed.
  */
-const rpcUrl = process.env.NEXT_PUBLIC_BSC_RPC_URL || "";
-if (!rpcUrl || rpcUrl === "YOUR_RPC_URL") {
-  // This will now show up clearly in your console logs
-  throw new Error("CRITICAL: RPC_URL is not configured in .env.local");
-}
+// Falls back to the public BSC endpoint instead of throwing: this module is imported by API routes,
+// and a throw at import time fails `next build` (page-data collection) in any environment that
+// lacks the variable, e.g. Vercel preview deployments.
+const PUBLIC_BSC_RPC = "https://bsc-dataseed.binance.org";
+const configuredRpc = process.env.BSC_RPC_URL || process.env.NEXT_PUBLIC_BSC_RPC_URL || "";
+const rpcUrl =
+  configuredRpc && configuredRpc !== "YOUR_RPC_URL" ? configuredRpc : PUBLIC_BSC_RPC;
 
 // Ensure the contract address is typed correctly
 const contractAddress =
   (process.env.CONTRACT_ADDRESS as Hex) || (LIBRARY_CONTRACT_ADDRESS as Hex);
 
-if (!rpcUrl) {
-  console.warn("⚠️ RPC_URL is not configured. Public client calls will fail.");
+if (rpcUrl === PUBLIC_BSC_RPC) {
+  console.warn("⚠️ BSC RPC URL is not configured; using the public BSC endpoint.");
 }
 
 /**
