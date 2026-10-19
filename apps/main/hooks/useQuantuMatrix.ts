@@ -13,6 +13,7 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import { formatUnits, parseUnits } from "viem";
 import type { ContractFunctionParameters } from "viem";
 import { toast } from "sonner";
+import { useLegacyStats, legacyPartners, legacyRicoWei } from "./useLegacyStats";
 import {
   CONTRACT_ABI,
   LEGACY_V2_CONTRACT_ADDRESS,
@@ -642,12 +643,46 @@ export const useQuantuMatrix = () => {
         return [keep.map(({ addr }) => addr), keep.map(({ amount }) => amount.toString())];
       })()
     : undefined;
-  const topReferrers = topReferrersRaw
-    ? [
-        [...topReferrersRaw[0]],
-        topReferrersRaw[1].map((item) => item.toString()),
-      ]
-    : undefined;
+  // Top referrers rank on the same combined count users see on their profile: the on-chain count
+  // plus the legacy counter offset. Candidates are the on-chain top 8 plus the legacy leaders.
+  const legacyStats = useLegacyStats();
+  const referrerCandidates = useMemo(() => {
+    const seen = new Set<string>();
+    const list: `0x${string}`[] = [];
+    for (const a of [...(topReferrersRaw?.[0] ?? []), ...legacyStats.leaders]) {
+      const k = a.toLowerCase();
+      if (/^0x0{40}$/.test(k) || seen.has(k) || HIDDEN_FROM_TOP_EARNERS.has(k)) continue;
+      seen.add(k);
+      list.push(a as `0x${string}`);
+    }
+    return list;
+  }, [topReferrersRaw, legacyStats.leaders]);
+  const { data: referrerCountReads } = useReadContracts({
+    contracts: referrerCandidates.map((a) => ({
+      ...franchiseHubContract,
+      functionName: "licenses",
+      args: [a],
+    })) as readonly ContractFunctionParameters[],
+    query: { enabled: referrerCandidates.length > 0, refetchInterval: 60_000 },
+  });
+  const topReferrers = useMemo(() => {
+    if (!topReferrersRaw && referrerCandidates.length === 0) return undefined;
+    const ranked = referrerCandidates
+      .map((addr, i) => {
+        const lic = referrerCountReads?.[i]?.result as readonly [bigint, string, bigint] | undefined;
+        const onChain =
+          lic?.[2] ??
+          (() => {
+            const j = topReferrersRaw?.[0].findIndex((x) => x.toLowerCase() === addr.toLowerCase()) ?? -1;
+            return j >= 0 ? BigInt(topReferrersRaw![1][j]) : BigInt(0);
+          })();
+        return { addr, count: onChain + BigInt(legacyPartners(legacyStats, addr)) };
+      })
+      .filter((r) => r.count > BigInt(0))
+      .sort((a, b) => (b.count > a.count ? 1 : b.count < a.count ? -1 : 0))
+      .slice(0, 8);
+    return [ranked.map((r) => r.addr as string), ranked.map((r) => r.count.toString())];
+  }, [topReferrersRaw, referrerCandidates, referrerCountReads, legacyStats]);
 
   const usdtAddress = activePaymentToken.address;
 
@@ -2499,8 +2534,25 @@ export const useQuantuMatrix = () => {
     hasV1: resolvedMigrationStatus.status === 1 || resolvedMigrationStatus.status === 2,
   };
 
+  const parsedUserData = parseUserDataFromMultipleSources();
+  // Merge pre-migration values the contracts could not carry (see useLegacyStats): one partner
+  // count, and RICO received on earlier versions added to "received" and "total".
+  const addRico = (value: string, extra: bigint) => {
+    if (extra === BigInt(0)) return value;
+    try {
+      return formatUnits(parseUnits(value || "0", 18) + extra, 18);
+    } catch {
+      return value;
+    }
+  };
+  const legacyRico = parsedUserData.exists ? legacyRicoWei(legacyStats, address) : BigInt(0);
   const userData: UserData = {
-    ...parseUserDataFromMultipleSources(),
+    ...parsedUserData,
+    partnersCount: parsedUserData.exists
+      ? (BigInt(parsedUserData.partnersCount || "0") + BigInt(legacyPartners(legacyStats, address))).toString()
+      : parsedUserData.partnersCount,
+    ricoShouldHave: addRico(parsedUserData.ricoShouldHave, legacyRico),
+    ricoSent: addRico(parsedUserData.ricoSent, legacyRico),
     migrationStatus: resolvedMigrationStatus,
     migrationData: resolvedMigrationData,
   };
