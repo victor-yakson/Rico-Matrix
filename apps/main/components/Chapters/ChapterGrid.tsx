@@ -845,6 +845,7 @@ export const ChapterGrid = () => {
                     userData?.exists && userData.track1Unlocked >= chapter
                   }
                   chapterState={track1States[chapter]}
+                  isNext={Boolean(userData?.exists) && chapter === resolvedUnlockedState.track1Unlocked + 1}
                   onPurchase={handleBuyChapter}
                   onApprove={(amount) => handleApproveUsdt(amount, 1, chapter)}
                   disabled={isProcessing || !purchaseState.canAct}
@@ -886,6 +887,7 @@ export const ChapterGrid = () => {
                     userData?.exists && userData.track2Unlocked >= chapter
                   }
                   chapterState={track2States[chapter]}
+                  isNext={Boolean(userData?.exists) && chapter === resolvedUnlockedState.track2Unlocked + 1}
                   onPurchase={handleBuyChapter}
                   onApprove={(amount) => handleApproveUsdt(amount, 2, chapter)}
                   disabled={isProcessing || !purchaseState.canAct}

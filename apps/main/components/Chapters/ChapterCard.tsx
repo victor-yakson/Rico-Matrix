@@ -33,6 +33,8 @@ interface ChapterCardProps {
   isApproving: boolean;
   actionLabel?: string;
   statusOverride?: string;
+  /** The next package to buy on THIS track (its own unlocked level + 1). */
+  isNext?: boolean;
 }
 
 type WordSpan = { text: string; start: number; end: number };
@@ -161,7 +163,11 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
   isApproving,
   actionLabel,
   statusOverride,
+  isNext = false,
 }) => {
+  // Three visual states so each track reads on its own: owned (gold + check),
+  // next to buy on this track (gold outline), and locked (dimmed, grey).
+  const isLocked = !isUnlocked && !isNext;
   const t = useTranslations("ChaptersPage.ChapterCard");
   const isMobile = useIsMobile(1024);
 
@@ -231,9 +237,8 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
       : { label: t("track.x6"), sub: "Self-Help Books", icon: "🧠" };
   }, [track, t]);
 
-  const getTrackBadgeClass = (trackNumber: number) => {
-    if (trackNumber === 1)
-      return "bg-gradient-to-r from-yellow-400 to-amber-500 text-black";
+  const getTrackBadgeClass = (_trackNumber: number) => {
+    if (isLocked) return "bg-slate-800 text-slate-400 ring-1 ring-slate-700";
     return "bg-gradient-to-r from-yellow-400 to-amber-500 text-black";
   };
 
@@ -246,19 +251,20 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
     if (isUnlocked) {
       return chapterState === "blocked"
         ? t("status.blocked")
-        : t("status.active");
+        : t("status.unlocked");
     }
     if (statusOverride) return statusOverride;
+    if (isNext) return t("status.available");
     if (chapter > 1) return t("status.lockedPrevious");
     return t("status.available");
   };
 
   const getStatusColor = () => {
     if (isUnlocked) {
-      return chapterState === "blocked" ? "text-red-300" : "text-yellow-300";
+      return chapterState === "blocked" ? "text-red-300" : "text-emerald-300";
     }
-    if (chapter > 1) return "text-amber-300";
-    return "text-yellow-400";
+    if (isNext) return "text-yellow-300";
+    return "text-slate-400";
   };
 
   const formattedPrice =
@@ -708,17 +714,21 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
   return (
     <>
       {/* CARD */}
-      <div className="group relative overflow-hidden rounded-2xl border border-yellow-500/10 bg-gradient-to-b from-black via-slate-950 to-slate-900 p-5 shadow-[0_0_45px_rgba(0,0,0,0.7)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-yellow-400/40 hover:shadow-[0_0_70px_rgba(250,204,21,0.28)]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-300 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+      <div
+        className={`group relative overflow-hidden rounded-2xl border bg-gradient-to-b from-black via-slate-950 to-slate-900 p-5 shadow-[0_0_45px_rgba(0,0,0,0.7)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 ${
+          isUnlocked
+            ? "border-yellow-500/30 hover:border-yellow-400/50 hover:shadow-[0_0_70px_rgba(250,204,21,0.28)]"
+            : isNext
+              ? "border-yellow-400/60 shadow-[0_0_35px_rgba(250,204,21,0.18)] hover:shadow-[0_0_70px_rgba(250,204,21,0.28)]"
+              : "border-slate-800 opacity-60 saturate-50 hover:opacity-80"
+        }`}
+      >
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] transition-opacity duration-300 group-hover:opacity-100 ${
+            isLocked ? "bg-slate-700 opacity-60" : "bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-300 opacity-70"
+          }`}
+        />
         <div className="pointer-events-none absolute inset-x-0 -top-24 h-32 bg-[radial-gradient(circle_at_top,_rgba(250,204,21,0.28),_transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-        {isUnlocked && (
-          <div className="pointer-events-none absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-        )}
 
         <div className="relative flex items-start justify-between mb-4">
           <span
@@ -733,7 +743,21 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
           </span>
 
           <div className="text-right">
-            <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">
+            <p className="flex items-center justify-end gap-1.5 text-[10px] uppercase tracking-[0.18em] text-slate-400">
+              {isUnlocked && (
+                <span className="flex h-4 w-4 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/15 text-emerald-300" aria-label="Unlocked">
+                  <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              )}
+              {isLocked && (
+                <span className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-600 bg-slate-800 text-slate-400" aria-label="Locked">
+                  <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </span>
+              )}
               {track === 1 ? "CHAPTER" : "BOOK"}
             </p>
             <p className="text-2xl font-extrabold text-yellow-200 drop-shadow-[0_0_12px_rgba(250,204,21,0.45)]">
