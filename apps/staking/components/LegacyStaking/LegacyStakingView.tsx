@@ -65,8 +65,6 @@ export type LegacyStakingViewProps = {
   balance: bigint;
   allowance: bigint;
   reader: ReaderSummary;
-  /** Where the migration flow lives, when it is open. */
-  migrateHref?: string;
   onRefresh: () => void;
   onApprove: () => void;
   onStake: (amount: bigint, days: number) => void;
@@ -123,22 +121,6 @@ export const LegacyStakingView = (props: LegacyStakingViewProps) => {
         />
       </div>
 
-      {props.migrateHref && (
-        <PanelNotice tone="gold">
-          <span className="flex flex-wrap items-center justify-between gap-3">
-            <span>
-              <b>New staking is coming:</b> 1 year 25%, 3 years 85%, 5 years 150% APY. Your current positions can be
-              carried across with their original rates and dates.
-            </span>
-            <a
-              href={props.migrateHref}
-              className="rounded-lg bg-[#e8b64c] px-3 py-1.5 font-mono text-[12px] font-bold text-[#1a1405]"
-            >
-              Migration →
-            </a>
-          </span>
-        </PanelNotice>
-      )}
       {props.paused && <PanelNotice tone="red">The staking contract is paused by its owner.</PanelNotice>}
       {connected && props.wrongChain && (
         <PanelNotice tone="red">Switch your wallet to BNB Smart Chain to stake, unstake or restake.</PanelNotice>

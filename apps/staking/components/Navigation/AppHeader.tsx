@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
 
-// Staking is standalone — its nav covers its own routes only. /migrate is
-// here because both migrators are configured in this app. Token info now
+// Staking is standalone — its nav covers its own routes only. Token info
 // lives in its own app (apps/token), so that entry links out.
 export const Header = () => {
   const pathname = usePathname();
@@ -26,12 +25,6 @@ export const Header = () => {
       current: false,
       icon: "⬡",
       external: true,
-    },
-    {
-      name: t("navigation.migrate"),
-      href: "/migrate",
-      current: pathname === "/migrate",
-      icon: "⇄",
     },
   ];
 

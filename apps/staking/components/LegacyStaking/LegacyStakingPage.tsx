@@ -1,7 +1,6 @@
 "use client";
 
 import { Header } from "@/components/Navigation/AppHeader";
-import { MigrationCallout } from "@/components/Migration/MigrationCallout";
 
 import { LegacyStakingView } from "./LegacyStakingView";
 import { useLegacyStaking } from "./useLegacyStaking";
@@ -15,7 +14,6 @@ export const LegacyStakingPage = () => {
       <Header />
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4 sm:px-6 lg:px-8">
-          <MigrationCallout className="mx-auto mb-6 max-w-7xl" />
           <LegacyStakingView
             connected={s.isConnected}
             wrongChain={!s.isHubChain}
@@ -35,7 +33,6 @@ export const LegacyStakingPage = () => {
             balance={s.balance}
             allowance={s.allowance}
             reader={s.reader}
-            migrateHref="/migrate"
             onRefresh={() => void s.refetch()}
             onApprove={() => void s.actions.approve()}
             onStake={(amount, days) => void s.actions.stake(amount, days)}

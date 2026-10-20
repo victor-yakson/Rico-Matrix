@@ -3,7 +3,6 @@
 import { RICO_STAKING_V2_ADDRESS } from "@rico-matrix/contracts";
 
 import { Header } from "@/components/Navigation/AppHeader";
-import { MigrationCallout } from "@/components/Migration/MigrationCallout";
 
 import { StakingDashboard } from "./StakingDashboard";
 import { useStakingV2 } from "./useStakingV2";
@@ -17,7 +16,6 @@ export const StakingV2Page = () => {
       <Header />
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4 sm:px-6 lg:px-8">
-          <MigrationCallout className="mx-auto mb-6 max-w-7xl" />
           <StakingDashboard
             connected={s.isConnected}
             wrongChain={!s.isHubChain}

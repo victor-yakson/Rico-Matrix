@@ -59,7 +59,6 @@ export default function LegacyStakingPreviewPage() {
             balance={rico(18_400)}
             allowance={BigInt(0)}
             reader={{ exists: true, track1Unlocked: 6, track2Unlocked: 4, ricoShouldHave: (rico(12_000)).toString(), ricoSent: (rico(8_500)).toString() }}
-            migrateHref="/migrate"
             onRefresh={previewOnly}
             onApprove={previewOnly}
             onStake={previewOnly}
