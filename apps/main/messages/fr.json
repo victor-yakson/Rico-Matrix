@@ -651,7 +651,7 @@
         "title": "👑 Partage de Redevances",
         "available": "Disponible",
         "claimed": "Réclamé",
-        "description": "Votre part du pool de redevances basée sur les achats de chapitres"
+        "description": "Votre part du pool de redevances basée sur les achats de packages"
       },
       "tracks": {
         "track1": "Voie 1 Débloquée",
@@ -677,8 +677,8 @@
     "stats": {
       "title": "Vue d'ensemble des Performances",
       "progress": {
-        "title": "Progression des Chapitres",
-        "chapters": "Chapitres",
+        "title": "Progression des Packages",
+        "chapters": "Packages",
         "cycles": "Cycles",
         "earned": "Gagné"
       },
@@ -688,7 +688,7 @@
         "x6": "Matrice X6",
         "earnings": "Gains :",
         "cycles": "Cycles :",
-        "chapters": "Chapitres :"
+        "chapters": "Packages :"
       },
       "quickStats": {
         "title": "Statistiques Rapides",
@@ -717,8 +717,8 @@
             "icon": "👑"
           },
           {
-            "name": "Chapitres Débloqués",
-            "description": "Total de chapitres sur les deux voies",
+            "name": "Packages Débloqués",
+            "description": "Total de packages sur les deux voies",
             "icon": "📚"
           },
           {
@@ -850,7 +850,7 @@
       },
       "share": {
         "button": "Partager sur Twitter",
-        "twitterText": "Rejoignez-moi sur RicoMatrix - Lisez de vrais chapitres de livres et gagnez des récompenses sur la blockchain ! 🚀📚\n\nUtilisez mon lien de parrainage : {link}\n\n#RicoMatrix #Blockchain #GagnezEnLisant"
+        "twitterText": "Rejoignez-moi sur RicoMatrix - Lisez de vrais packages de livres et gagnez des récompenses sur la blockchain ! 🚀📚\n\nUtilisez mon lien de parrainage : {link}\n\n#RicoMatrix #Blockchain #GagnezEnLisant"
       },
       "stats": {
         "title": "Avantages du Parrainage",
@@ -860,20 +860,20 @@
     },
     "Registration": {
       "header": {
-        "title": "Rejoignez la Bibliothèque RicoMatrix (Accès Chapitre 1)",
+        "title": "Rejoignez la Bibliothèque RicoMatrix (Accès Package 1)",
         "subtitle": "Rejoindre RicoMatrix • Intégration",
         "stepIndicator": "Étape {stepIndex} sur 2",
         "allowanceLabel": "Autorisation : {allowance} {token}",
         "registeredBadge": "Inscrit ✓"
       },
       "benefits": {
-        "title": "Ce que vous débloquez avec le Chapitre 1",
+        "title": "Ce que vous débloquez avec le Package 1",
         "subtitle": "Une inscription unique sur la blockchain qui vous positionne dans X3 et X6.",
         "matrixBadge": "Matrice X3 + X6",
         "items": [
           {
             "title": "Entrée double piste matricielle",
-            "description": "Placement instantané dans les matrices X3 et X6 pour le Chapitre 1."
+            "description": "Placement instantané dans les matrices X3 et X6 pour le Package 1."
           },
           {
             "title": "Position matricielle globale",
@@ -881,7 +881,7 @@
           },
           {
             "title": "Droits de gains par parrainage",
-            "description": "Partagez votre lien et gagnez sur chaque activation du Chapitre 1."
+            "description": "Partagez votre lien et gagnez sur chaque activation du Package 1."
           },
           {
             "title": "Accès au pool de redevances",
@@ -968,7 +968,7 @@
             },
             "serviceDescription": {
               "title": "2. Description du Service",
-              "content": "RicoMatrix est une application décentralisée construite sur la technologie blockchain qui permet aux utilisateurs de participer à des programmes de parrainage matriciels via l'achat de chapitres. La plateforme fonctionne sur le Binance Smart Chain (BSC)."
+              "content": "RicoMatrix est une application décentralisée construite sur la technologie blockchain qui permet aux utilisateurs de participer à des programmes de parrainage matriciels via l'achat de packages. La plateforme fonctionne sur le Binance Smart Chain (BSC)."
             },
             "userResponsibilities": {
               "title": "3. Responsabilités de l'Utilisateur",
@@ -986,7 +986,7 @@
                 "Les positions matricielles ne sont pas transférables",
                 "Les gains de parrainage sont calculés sur la base de la logique des smart contracts",
                 "Le cyclage matriciel suit des règles prédéfinies de smart contracts",
-                "Le déblocage des chapitres nécessite un paiement en USDT",
+                "Le déblocage des packages nécessite un paiement en USDT",
                 "Les distributions de redevances suivent les pourcentages spécifiés dans le contrat"
               ]
             },
@@ -1072,12 +1072,12 @@
       "loading": {
         "subtitle": "Bibliothèque Rico",
         "title": "🔥📚✨ RICOMATRIX",
-        "description": "LIRE • GAGNER • POSSÉDER — De vrais chapitres de livres sur la blockchain avec récompenses matricielles et redevances."
+        "description": "LIRE • GAGNER • POSSÉDER — De vrais packages de livres sur la blockchain avec récompenses matricielles et redevances."
       },
       "header": {
         "subtitle": "Tableau de Bord",
         "title": "🔥📚✨ RICOMATRIX",
-        "description": "LIRE • GAGNER • POSSÉDER — Gérez vos positions matricielles, débloquez des chapitres et surveillez vos gains de redevances en un seul endroit.",
+        "description": "LIRE • GAGNER • POSSÉDER — Gérez vos positions matricielles, débloquez des packages et surveillez vos gains de redevances en un seul endroit.",
         "ricoAnnouncement": "Gagnez des tokens RICO 1:1 avec toute activité USDT !",
         "telegram": "Rejoignez notre Telegram pour les mises à jour",
         "featureCarousel": {
@@ -1115,7 +1115,7 @@
         "yourBalance": "Votre Solde RICO",
         "stats": {
           "totalEarned": "Total Gagné",
-          "fromPurchases": "De tous les achats de chapitres",
+          "fromPurchases": "De tous les achats de packages",
           "alreadyReceived": "Déjà Reçu",
           "autoSent": "Réclamé dans votre portefeuille",
           "pending": "En Attente",
@@ -1132,13 +1132,13 @@
       },
       "quickLinks": {
         "viewChapters": {
-          "title": "Voir les Chapitres",
-          "description": "Explorez tous les chapitres de livres disponibles et montez de niveau au fur et à mesure de votre croissance.",
-          "button": "Parcourir les Chapitres"
+          "title": "Voir les Packages",
+          "description": "Explorez tous les packages de livres disponibles et montez de niveau au fur et à mesure de votre croissance.",
+          "button": "Parcourir les Packages"
         },
         "skillLab": {
           "title": "Skill Lab",
-          "description": "Accédez aux parcours d'apprentissage après avoir débloqué le Chapitre 5.",
+          "description": "Accédez aux parcours d'apprentissage après avoir débloqué le Package 5.",
           "button": "Ouvrir les Compétences"
         },
         "checkRoyalty": {
@@ -1148,12 +1148,12 @@
         },
         "viewRICO": {
           "title": "Voir le Farming RICO",
-          "description": "Suivez vos gains de tokens RICO provenant des achats de chapitres et des récompenses de upline.",
+          "description": "Suivez vos gains de tokens RICO provenant des achats de packages et des récompenses de upline.",
           "button": "Voir les Stats RICO"
         },
         "viewMatrix": {
           "title": "Voir Matrix",
-          "description": "Ouvrez l espace matrix complet et consultez toutes les positions par chapitre.",
+          "description": "Ouvrez l espace matrix complet et consultez toutes les positions par package.",
           "button": "Ouvrir Matrix"
         }
       },
@@ -1161,7 +1161,7 @@
         "title": "🌍 Résumé du Réseau Global",
         "stats": {
           "totalReaders": "Total de Lecteurs",
-          "chaptersPurchased": "Chapitres Achetés",
+          "chaptersPurchased": "Packages Achetés",
           "usdtDistributed": "USDT Distribués",
           "royaltyPool": "Pool de Redevances",
           "ricoFarmed": "RICO Farmé",
@@ -1179,10 +1179,10 @@
       },
       "blockedChapter": {
         "kicker": "Gains bloques",
-        "title": "Votre chapitre actuel est bloque",
-        "description": "Passez au chapitre suivant pour continuer a gagner avec vos positions matrix.",
+        "title": "Votre package actuel est bloque",
+        "description": "Passez au package suivant pour continuer a gagner avec vos positions matrix.",
         "action": "Mettre a niveau maintenant",
-        "item": "{track} Chapitre {chapter} bloque"
+        "item": "{track} Package {chapter} bloque"
       }
     }
   },
@@ -1209,8 +1209,8 @@
         "label": "Partager sur les réseaux",
         "twitter": "Twitter",
         "telegram": "Telegram",
-        "twitterText": "Rejoignez-moi sur RicoMatrix - Lisez de vrais chapitres de livres et gagnez des récompenses sur la blockchain ! 🚀📚\n\nUtilisez mon lien de parrainage : {link}\n\n#RicoMatrix #Blockchain #GagnezEnLisant",
-        "telegramText": "Rejoignez-moi sur RicoMatrix - Lisez de vrais chapitres de livres et gagnez des récompenses sur la blockchain ! 🚀📚\n\nUtilisez mon lien de parrainage : {link}"
+        "twitterText": "Rejoignez-moi sur RicoMatrix - Lisez de vrais packages de livres et gagnez des récompenses sur la blockchain ! 🚀📚\n\nUtilisez mon lien de parrainage : {link}\n\n#RicoMatrix #Blockchain #GagnezEnLisant",
+        "telegramText": "Rejoignez-moi sur RicoMatrix - Lisez de vrais packages de livres et gagnez des récompenses sur la blockchain ! 🚀📚\n\nUtilisez mon lien de parrainage : {link}"
       },
       "stats": {
         "title": "Points forts du parrainage",
@@ -1758,7 +1758,7 @@
     "header": {
       "label": "Votre Profil",
       "title": "Aperçu du Compte",
-      "description": "Suivez vos chapitres, gains, statut et réseau de parrainage dans l'écosystème RicoMatrix."
+      "description": "Suivez vos packages, gains, statut et réseau de parrainage dans l'écosystème RicoMatrix."
     }
   },
   "Documentation": {

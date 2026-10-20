@@ -684,7 +684,7 @@
         "title": "👑 Royalty Share",
         "available": "Available",
         "claimed": "Claimed",
-        "description": "Your share of the royalty pool based on chapter purchases"
+        "description": "Your share of the royalty pool based on package purchases"
       },
       "tracks": {
         "track1": "Track 1 Unlocked",
@@ -710,8 +710,8 @@
     "stats": {
       "title": "Performance Overview",
       "progress": {
-        "title": "Chapter Progress",
-        "chapters": "Chapters",
+        "title": "Package Progress",
+        "chapters": "Packages",
         "cycles": "Cycles",
         "earned": "Earned"
       },
@@ -721,7 +721,7 @@
         "x6": "X6 Collaborative",
         "earnings": "Earnings:",
         "cycles": "Cycles:",
-        "chapters": "Chapters:"
+        "chapters": "Packages:"
       },
       "quickStats": {
         "title": "Quick Stats",
@@ -750,8 +750,8 @@
             "icon": "👑"
           },
           {
-            "name": "Chapters Unlocked",
-            "description": "Total chapters across both tracks",
+            "name": "Packages Unlocked",
+            "description": "Total packages across both tracks",
             "icon": "📚"
           },
           {
@@ -788,10 +788,10 @@
       "live": "Live data",
       "readers": "Total franchise users",
       "readersNote": "Total unique users on the contract",
-      "transactions": "Chapters purchased",
-      "transactionsNote": "Total ChapterPurchased events",
+      "transactions": "Packages purchased",
+      "transactionsNote": "Total package purchase events",
       "volume": "USDT volume",
-      "volumeNote": "Total USDT value of chapter purchases",
+      "volumeNote": "Total USDT value of package purchases",
       "loading": "Loading...",
       "unavailable": "Unavailable"
     },
@@ -882,7 +882,7 @@
       },
       "share": {
         "button": "Share on Twitter",
-        "twitterText": "Join me on RicoMatrix - activate a software franchise Chapter License and earn rewards on-chain. Use my referral link: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise"
+        "twitterText": "Join me on RicoMatrix - activate a software franchise Packages and earn rewards on-chain. Use my referral link: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise"
       },
       "stats": {
         "title": "Referral Benefits",
@@ -892,20 +892,20 @@
     },
     "Registration": {
       "header": {
-        "title": "Join the RicoMatrix Franchise (Chapter 1 License)",
+        "title": "Join the RicoMatrix Franchise (Package 1)",
         "subtitle": "Join RicoMatrix • Franchise Onboarding",
         "stepIndicator": "Step {stepIndex} of 2",
         "allowanceLabel": "Allowance: {allowance} {token}",
         "registeredBadge": "Registered ✓"
       },
       "benefits": {
-        "title": "What you unlock with Chapter 1 License",
+        "title": "What you unlock with Package 1",
         "subtitle": "A one-time on-chain activation that positions you in both X3 Direct and X6 Collaborative engines.",
         "matrixBadge": "X3 + X6 Franchise",
         "items": [
           {
             "title": "Dual-track franchise entry",
-            "description": "Instant placement in both X3 Direct and X6 Collaborative engines for Chapter 1."
+            "description": "Instant placement in both X3 Direct and X6 Collaborative engines for Package 1."
           },
           {
             "title": "Global franchise position",
@@ -913,7 +913,7 @@
           },
           {
             "title": "Referral earning rights",
-            "description": "Share your link and earn from every Chapter 1 License activation."
+            "description": "Share your link and earn from every Package 1 activation."
           },
           {
             "title": "Royalty pool access",
@@ -1000,7 +1000,7 @@
             },
             "serviceDescription": {
               "title": "2. Service Description",
-              "content": "RicoMatrix is a Decentralized Software Franchise Protocol built on blockchain technology. Users activate Chapter Licenses for software utility, reseller rights, and smart-contract-defined reward participation across supported settlement networks."
+              "content": "RicoMatrix is a Decentralized Software Franchise Protocol built on blockchain technology. Users activate Packages for software utility, reseller rights, and smart-contract-defined reward participation across supported settlement networks."
             },
             "userResponsibilities": {
               "title": "3. User Responsibilities",
@@ -1018,7 +1018,7 @@
                 "Franchise positions are controlled by smart contract rules",
                 "Referral earnings are calculated based on smart contract logic",
                 "Cycle and recycle behavior follows predefined smart contract rules",
-                "Unlocking Chapter Licenses requires payment in supported tokens",
+                "Unlocking Packages requires payment in supported tokens",
                 "Royalty distributions follow contract-specified percentages and points"
               ]
             },
@@ -1104,12 +1104,12 @@
       "loading": {
         "subtitle": "Rico Library",
         "title": "🔥📚✨ RICOMATRIX",
-        "description": "OWN • RESELL • EARN - Software franchise Chapter Licenses on-chain with royalty rewards."
+        "description": "OWN • RESELL • EARN - Software franchise Packages on-chain with royalty rewards."
       },
       "header": {
         "subtitle": "Dashboard",
         "title": "🔥📚✨ RICOMATRIX",
-        "description": "OWN • RESELL • EARN - Manage your franchise positions, unlock Chapter Licenses, and monitor royalty earnings in one place.",
+        "description": "OWN • RESELL • EARN - Manage your franchise positions, unlock Packages, and monitor royalty earnings in one place.",
         "ricoAnnouncement": "Earn RICO tokens 1:1 with all USDT activity!",
         "telegram": "Join our Telegram for updates",
         "featureCarousel": {
@@ -1147,7 +1147,7 @@
         "yourBalance": "Your RICO Balance",
         "stats": {
           "totalEarned": "Total Earned",
-          "fromPurchases": "From all chapter purchases",
+          "fromPurchases": "From all package purchases",
           "alreadyReceived": "Already Received",
           "autoSent": "Claimed to your wallet",
           "pending": "Pending",
@@ -1164,13 +1164,13 @@
       },
       "quickLinks": {
         "viewChapters": {
-          "title": "View Chapters",
-          "description": "Explore all available Chapter Licenses and upgrade levels as you grow.",
-          "button": "Browse Chapters"
+          "title": "View Packages",
+          "description": "Explore all available Packages and upgrade levels as you grow.",
+          "button": "Browse Packages"
         },
         "skillLab": {
           "title": "Skill Lab",
-          "description": "Access premium learning tracks once you unlock Chapter 5.",
+          "description": "Access premium learning tracks once you unlock Package 5.",
           "button": "Open Skills"
         },
         "checkRoyalty": {
@@ -1180,12 +1180,12 @@
         },
         "viewRICO": {
           "title": "View RICO Farming",
-          "description": "Track your RICO token earnings from chapter purchases and upline rewards.",
+          "description": "Track your RICO token earnings from package purchases and upline rewards.",
           "button": "View RICO Stats"
         },
         "viewMatrix": {
           "title": "View Franchise",
-          "description": "Open the full franchise workspace and inspect all chapter placements.",
+          "description": "Open the full franchise workspace and inspect all package placements.",
           "button": "Open Franchise"
         }
       },
@@ -1193,7 +1193,7 @@
         "title": "🌍 Global Network Summary",
         "stats": {
           "totalReaders": "Total Franchise Users",
-          "chaptersPurchased": "Chapters Purchased",
+          "chaptersPurchased": "Packages Purchased",
           "usdtDistributed": "USDT Distributed",
           "royaltyPool": "Royalty Pool",
           "ricoFarmed": "RICO Farmed",
@@ -1211,10 +1211,10 @@
       },
       "blockedChapter": {
         "kicker": "Earnings blocked",
-        "title": "Your current chapter is blocked",
-        "description": "Upgrade to the next chapter to continue earning from your franchise positions.",
-        "action": "Upgrade chapter now",
-        "item": "{track} Chapter {chapter} blocked"
+        "title": "Your current package is blocked",
+        "description": "Upgrade to the next package to continue earning from your franchise positions.",
+        "action": "Upgrade package now",
+        "item": "{track} Package {chapter} blocked"
       }
     }
   },
@@ -1241,8 +1241,8 @@
         "label": "Share on Social Media",
         "twitter": "Twitter",
         "telegram": "Telegram",
-        "twitterText": "Join me on RicoMatrix - activate a software franchise Chapter License and earn rewards on-chain.\n\nUse my referral link: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise",
-        "telegramText": "Join me on RicoMatrix - activate a software franchise Chapter License and earn rewards on-chain.\n\nUse my referral link: {link}"
+        "twitterText": "Join me on RicoMatrix - activate a software franchise Packages and earn rewards on-chain.\n\nUse my referral link: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise",
+        "telegramText": "Join me on RicoMatrix - activate a software franchise Packages and earn rewards on-chain.\n\nUse my referral link: {link}"
       },
       "stats": {
         "title": "Referral Highlights",
@@ -1790,7 +1790,7 @@
     "header": {
       "label": "Your Profile",
       "title": "Account Overview",
-      "description": "Track your Chapter Licenses, earnings, status, and referral network inside the Ricomatrix ecosystem."
+      "description": "Track your Packages, earnings, status, and referral network inside the Ricomatrix ecosystem."
     }
   },
   "Documentation": {

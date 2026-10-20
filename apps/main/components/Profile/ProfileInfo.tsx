@@ -31,7 +31,7 @@ export const ProfileInfo = ({ userData }: ProfileInfoProps) => {
 
     if (totalChapters >= 20) return 'Quantum Master';
     if (totalChapters >= 15) return 'Matrix Leader';
-    if (totalChapters >= 10) return 'Chapter Expert';
+    if (totalChapters >= 10) return 'Package Expert';
     if (totalChapters >= 5) return 'Active Reader';
     return 'Beginner Reader';
   };
@@ -42,7 +42,7 @@ export const ProfileInfo = ({ userData }: ProfileInfoProps) => {
         return 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-400';
       case 'Matrix Leader':
         return 'bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-300';
-      case 'Chapter Expert':
+      case 'Package Expert':
         return 'bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-200';
       case 'Active Reader':
         return 'bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-200';
@@ -139,7 +139,7 @@ export const ProfileInfo = ({ userData }: ProfileInfoProps) => {
             {totalChapters}
           </div>
           <div className="text-xs uppercase tracking-[0.16em] text-slate-500 mt-1">
-            Chapters
+            Packages
           </div>
         </div>
         <div className="text-center">

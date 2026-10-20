@@ -95,7 +95,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
   ];
 
   const achievements = [
-    { name: 'First Chapter', earned: userData?.exists, icon: '🎯' },
+    { name: 'First Package', earned: userData?.exists, icon: '🎯' },
     { name: 'Matrix Master', earned: totalCycles > 0, icon: '🔮' },
     {
       name: 'Royalty Earner',
@@ -116,7 +116,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
         {/* Progress Bar */}
         <div className="mb-5">
           <div className="mb-2 flex justify-between text-xs text-slate-400">
-            <span>Chapter Progress</span>
+            <span>Package Progress</span>
             <span>
               {totalChapters}/24 ({Math.round(progressPercentage)}%)
             </span>
@@ -136,7 +136,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
               {totalChapters}
             </div>
             <div className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
-              Chapters
+              Packages
             </div>
           </div>
           <div className="text-center">
@@ -223,7 +223,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Chapters:</span>
+                  <span className="text-slate-400">Packages:</span>
                   <span className="font-semibold text-amber-300">
                     {track.chapters}/12
                   </span>
