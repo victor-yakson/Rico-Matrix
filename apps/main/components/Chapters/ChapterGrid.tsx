@@ -147,67 +147,6 @@ const formatTxError = (error: unknown, fallback: string) => {
   return message;
 };
 
-function SegmentedControl<T extends string | number>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: T;
-  onChange: (value: T) => void;
-  options: { value: T; label: string }[];
-}) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="text-[0.65rem] font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </span>
-      <div className="flex rounded-lg border border-slate-700 bg-slate-900 p-0.5">
-        {options.map((option) => (
-          <button
-            key={String(option.value)}
-            type="button"
-            onClick={() => onChange(option.value)}
-            className={`flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition ${
-              value === option.value
-                ? "bg-gradient-to-r from-yellow-400 to-amber-500 text-black"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function BatchStat({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-}) {
-  return (
-    <div className="rounded-lg border border-slate-700/60 bg-slate-950/50 px-2 py-1.5 text-center">
-      <p
-        className={`truncate text-sm font-semibold ${
-          accent ? "text-yellow-300" : "text-slate-100"
-        }`}
-      >
-        {value}
-      </p>
-      <p className="mt-0.5 text-[0.6rem] uppercase tracking-wide text-slate-500">
-        {label}
-      </p>
-    </div>
-  );
-}
-
 function ToggleSwitch({
   checked,
   onChange,
@@ -233,6 +172,104 @@ function ToggleSwitch({
           checked ? "translate-x-5" : "translate-x-0.5"
         }`}
       />
+    </button>
+  );
+}
+
+const usdFrom18 = (value: bigint | string) => {
+  try {
+    const n = Number(formatUnits(BigInt(String(value || "0")), 18));
+    return n.toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  } catch {
+    return "0";
+  }
+};
+
+/** 12 segments: owned (gold), next (outlined), locked (dark). */
+function ProgressSegments({ unlocked }: { unlocked: number }) {
+  return (
+    <div className="flex gap-1" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+        <span
+          key={n}
+          className={`h-1.5 flex-1 rounded-full transition-colors ${
+            n <= unlocked
+              ? "bg-gradient-to-r from-yellow-300 to-amber-500 shadow-[0_0_8px_rgba(250,204,21,0.45)]"
+              : n === unlocked + 1
+                ? "bg-yellow-400/25 ring-1 ring-yellow-400/60"
+                : "bg-slate-800"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Track progress tile; doubles as the track switcher. */
+function TrackTile({
+  icon,
+  name,
+  subtitle,
+  unlocked,
+  nextPrice,
+  active,
+  onSelect,
+}: {
+  icon: string;
+  name: string;
+  subtitle: string;
+  unlocked: number;
+  nextPrice: string;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  const done = unlocked >= 12;
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 sm:p-5 ${
+        active
+          ? "border-yellow-400/60 bg-gradient-to-br from-yellow-500/[0.12] via-slate-950 to-slate-950 shadow-[0_0_40px_rgba(250,204,21,0.14)]"
+          : "border-slate-800 bg-slate-950/70 hover:border-slate-600"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span
+            className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg ${
+              active ? "bg-yellow-400/15 ring-1 ring-yellow-400/40" : "bg-slate-900 ring-1 ring-slate-700"
+            }`}
+          >
+            {icon}
+          </span>
+          <div>
+            <p className={`text-sm font-semibold ${active ? "text-yellow-100" : "text-slate-200"}`}>{name}</p>
+            <p className="text-xs text-slate-500">{subtitle}</p>
+          </div>
+        </div>
+        <p className="text-right">
+          <span className={`text-2xl font-bold tabular-nums ${active ? "text-yellow-200" : "text-slate-100"}`}>
+            {unlocked}
+          </span>
+          <span className="text-sm text-slate-500">/12</span>
+        </p>
+      </div>
+      <div className="mt-4">
+        <ProgressSegments unlocked={unlocked} />
+      </div>
+      <p className="mt-3 text-xs text-slate-400">
+        {done ? (
+          <span className="text-emerald-300">Every chapter unlocked</span>
+        ) : (
+          <>
+            Next: <span className="font-semibold text-slate-200">Chapter {unlocked + 1}</span>
+            <span className="text-slate-600"> · </span>
+            <span className="font-semibold text-yellow-200">${nextPrice}</span>
+          </>
+        )}
+      </p>
     </button>
   );
 }
@@ -469,8 +506,8 @@ export const ChapterGrid = () => {
     if (chapter !== unlocked + 1) {
       return {
         canAct: false,
-        statusOverride: "Buy the next package tier in sequence first.",
-        actionLabel: "Locked in sequence",
+        statusOverride: `Unlock #${chapter - 1} first`,
+        actionLabel: "Locked",
       };
     }
 
@@ -601,9 +638,6 @@ export const ChapterGrid = () => {
     }
   };
 
-  const track1Chapters = Array.from({ length: 12 }, (_, i) => i + 1);
-  const track2Chapters = Array.from({ length: 12 }, (_, i) => i + 1);
-
   const getChapterPrice = (chapter: number) => {
     if (!chapterPrices || chapterPrices.length === 0) return "0";
     return chapterPrices[chapter - 1]?.toString() || "0";
@@ -645,271 +679,228 @@ export const ChapterGrid = () => {
   };
 
   const chapterCount = Math.max(0, batchQuantity);
+  const activeTrack = batchTrack;
+  const tokenSymbol = resolvedPaymentToken?.symbol || paymentTokenSymbol || "USDT";
+  const balanceNum = parseFloat(usdtBalance || "0");
+  const batchCostNum = Number(formatUnits(batchCost, 18));
+  const shortOfBalance = userData?.exists && !allChaptersUnlocked && balanceNum < batchCostNum;
+  const batchRange = Array.from({ length: chapterCount }, (_, k) => batchStart + k).filter((c) => c <= 12);
+
+  const renderCard = (track: number, chapter: number, index: number) => {
+    const chapterPrice = getChapterPrice(chapter);
+    const purchaseState = getPurchaseState(track, chapter);
+    const unlockedOnTrack = track === 1 ? resolvedUnlockedState.track1Unlocked : resolvedUnlockedState.track2Unlocked;
+    return (
+      <motion.div
+        key={`track${track}-${chapter}`}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, delay: Math.min(index, 8) * 0.035 }}
+      >
+        <ChapterCard
+          track={track}
+          chapter={chapter}
+          title={CHAPTER_NAMES[chapter as keyof typeof CHAPTER_NAMES]}
+          price={chapterPrice}
+          isUnlocked={Boolean(userData?.exists) && unlockedOnTrack >= chapter}
+          chapterState={(track === 1 ? track1States : track2States)[chapter]}
+          isNext={Boolean(userData?.exists) && chapter === unlockedOnTrack + 1}
+          onPurchase={handleBuyChapter}
+          onApprove={(amount) => handleApproveUsdt(amount, track, chapter)}
+          disabled={isProcessing || !purchaseState.canAct}
+          needsApproval={needsApproval(chapterPrice)}
+          isApproving={isChapterApproving(track, chapter)}
+          actionLabel={purchaseState.actionLabel}
+          statusOverride={purchaseState.statusOverride}
+        />
+      </motion.div>
+    );
+  };
+
+  const ctaLabel = registrationUpgradeBlocked
+    ? "Upgrades paused"
+    : isBatchBuying
+      ? "Processing…"
+      : allChaptersUnlocked
+        ? "All chapters unlocked"
+        : batchNeedsApproval
+          ? `Approve ${usdFrom18(batchCost)} ${tokenSymbol}`
+          : chapterCount > 1
+            ? `Unlock chapters ${batchStart}–${batchEnd}`
+            : `Unlock chapter ${batchStart}`;
 
   return (
-    <div className="space-y-8">
-      <div className="theme-panel-soft rounded-2xl p-4">
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
-            Network
-          </p>
-          <p className="text-base font-semibold text-slate-50">
-            {activeChain.name}
-          </p>
-          <p className="text-sm text-slate-300">
-            {isHubChain
-              ? "Computer Licenses and Software Packages are bought directly on BNB Smart Chain."
-              : "Licenses and packages are only sold on BNB Smart Chain. Your wallet will be asked to switch to BSC when you buy."}
-          </p>
-          <p className="text-xs text-cyan-100/80">Data source: {dataScopeLabel}</p>
-        </div>
+    <div className="space-y-6">
+      {/* Progress overview: one tile per track, doubling as the track switcher */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <TrackTile
+          icon="📚"
+          name={t("tracks.x3")}
+          subtitle="Direct referrals · 3 positions"
+          unlocked={resolvedUnlockedState.track1Unlocked}
+          nextPrice={usdFrom18(getChapterPrice(Math.min(12, resolvedUnlockedState.track1Unlocked + 1)))}
+          active={activeTrack === 1}
+          onSelect={() => setBatchTrack(1)}
+        />
+        <TrackTile
+          icon="🧠"
+          name={t("tracks.x6")}
+          subtitle="Team spillover · 6 positions"
+          unlocked={resolvedUnlockedState.track2Unlocked}
+          nextPrice={usdFrom18(getChapterPrice(Math.min(12, resolvedUnlockedState.track2Unlocked + 1)))}
+          active={activeTrack === 2}
+          onSelect={() => setBatchTrack(2)}
+        />
       </div>
 
-      <div className="theme-panel-soft rounded-2xl p-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h4 className="text-sm font-medium text-slate-400">
-              {t("balance.title")}
-            </h4>
-            <p className="text-lg font-bold text-slate-50">
-              {Number(usdtBalance).toFixed(2) || "0"} {paymentTokenSymbol || t("balance.currency")}
-            </p>
-          </div>
-          <div>
-            <h4 className="text-sm font-medium text-slate-400">
-              {t("balance.approved")}
-            </h4>
-            <p className="text-lg font-bold text-yellow-300">
-              {Number(usdtAllowance).toFixed(2) || "0"} {paymentTokenSymbol || t("balance.currency")}
-            </p>
-          </div>
-        </div>
-        {parseFloat(usdtBalance || "0") === 0 && (
-          <div className="mt-2 text-sm text-amber-400">
-            {t("balance.warning")}
-          </div>
-        )}
-      </div>
-
-      <div className="theme-panel-soft rounded-2xl p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-3">
-          <h4 className="text-base font-semibold text-slate-50">Batch buy</h4>
-          <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300">
-            Ch. {allChaptersUnlocked ? "12/12" : `${batchStart}–${batchEnd}`}
-          </span>
-        </div>
-
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <SegmentedControl
-            label="Track"
-            value={batchTrack}
-            onChange={(value) => setBatchTrack(value)}
-            options={[
-              { value: 1, label: "X3" },
-              { value: 2, label: "X6" },
-            ]}
-          />
-          {paymentTokens?.length > 1 && (
-            <label className="flex flex-col gap-1">
-              <span className="text-[0.65rem] font-medium uppercase tracking-wide text-slate-500">
-                Token
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        {/* Unlock panel: sticky on desktop, first on mobile */}
+        <aside className="order-first lg:order-last">
+          <div className="rounded-2xl border border-yellow-500/20 bg-gradient-to-b from-slate-950 via-slate-950 to-black p-5 shadow-[0_0_45px_rgba(0,0,0,0.6)] lg:sticky lg:top-24">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-yellow-300/80">
+                  {activeTrack === 1 ? "X3 Direct" : "X6 Collaborative"}
+                </p>
+                <h4 className="mt-1 text-lg font-semibold text-slate-50">Unlock chapters</h4>
+              </div>
+              <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-slate-300">
+                {allChaptersUnlocked ? "12 / 12" : chapterCount > 1 ? `Ch. ${batchStart}–${batchEnd}` : `Ch. ${batchStart}`}
               </span>
-              <select
-                value={selectedPaymentTokenAddress}
-                onChange={(event) =>
-                  setSelectedPaymentTokenAddress(event.target.value as `0x${string}`)
-                }
-                className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-semibold text-slate-100"
-              >
-                {paymentTokens.map((token) => (
-                  <option key={token.address} value={token.address}>
-                    {token.symbol}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-        </div>
-
-        <div className="mt-3 rounded-xl border border-slate-700/70 bg-slate-950/60 px-4 py-3">
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => setBatchQuantity((current) => Math.max(1, current - 1))}
-              disabled={isProcessing || isBatchBuying || batchQuantity <= 1}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-lg font-bold text-slate-100 transition hover:border-yellow-400 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              −
-            </button>
-            <div className="flex-1 text-center">
-              <p className="text-2xl font-bold leading-none text-slate-50">
-                {chapterCount}
-              </p>
-              <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-slate-500">
-                package{chapterCount === 1 ? "" : "s"}
-              </p>
             </div>
+
+            {!allChaptersUnlocked && userData?.exists && (
+              <>
+                <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2">
+                  <button
+                    type="button"
+                    aria-label="Fewer chapters"
+                    onClick={() => setBatchQuantity((current) => Math.max(1, current - 1))}
+                    disabled={isProcessing || isBatchBuying || batchQuantity <= 1}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-xl font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    −
+                  </button>
+                  <div className="text-center">
+                    <p className="text-2xl font-bold leading-none text-slate-50 tabular-nums">{chapterCount}</p>
+                    <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-slate-500">
+                      chapter{chapterCount === 1 ? "" : "s"}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="More chapters"
+                    onClick={() => setBatchQuantity((current) => Math.min(maxBatchQuantity || 1, current + 1))}
+                    disabled={isProcessing || isBatchBuying || maxBatchQuantity === 0 || batchQuantity >= maxBatchQuantity}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-xl font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <ul className="mt-4 space-y-1.5">
+                  {batchRange.map((c) => (
+                    <li key={c} className="flex items-center justify-between text-sm">
+                      <span className="truncate pr-3 text-slate-400">
+                        <span className="text-slate-500">#{c}</span>{" "}
+                        {CHAPTER_NAMES[c as keyof typeof CHAPTER_NAMES]?.replace(/^Chapter \d+:\s*/, "")}
+                      </span>
+                      <span className="shrink-0 font-medium text-slate-200 tabular-nums">${usdFrom18(getChapterPrice(c))}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 flex items-end justify-between border-t border-slate-800 pt-4">
+                  <span className="text-sm text-slate-400">Total</span>
+                  <span className="text-2xl font-bold text-yellow-200 tabular-nums">
+                    {feeBreakdown ? `$${Number(feeBreakdown.totalUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : "…"}
+                  </span>
+                </div>
+              </>
+            )}
+
+            {paymentTokens?.length > 1 && (
+              <label className="mt-4 flex items-center justify-between gap-3 text-sm">
+                <span className="text-slate-400">Pay with</span>
+                <select
+                  value={selectedPaymentTokenAddress}
+                  onChange={(event) => setSelectedPaymentTokenAddress(event.target.value as `0x${string}`)}
+                  className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-100"
+                >
+                  {paymentTokens.map((token) => (
+                    <option key={token.address} value={token.address}>
+                      {token.symbol}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+
             <button
               type="button"
-              onClick={() =>
-                setBatchQuantity((current) =>
-                  Math.min(maxBatchQuantity || 1, current + 1),
-                )
-              }
-              disabled={
-                isProcessing ||
-                isBatchBuying ||
-                maxBatchQuantity === 0 ||
-                batchQuantity >= maxBatchQuantity
-              }
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-lg font-bold text-slate-100 transition hover:border-yellow-400 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={batchNeedsApproval ? () => approveForTarget(batchCost) : handleBatchBuy}
+              disabled={batchDisabled || allChaptersUnlocked || registrationUpgradeBlocked}
+              className="mt-5 w-full rounded-xl bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 px-4 py-3.5 text-sm font-semibold text-black shadow-[0_10px_30px_rgba(234,179,8,0.25)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:from-slate-800 disabled:via-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:shadow-none"
             >
-              +
+              {ctaLabel}
             </button>
+            {batchNeedsApproval && !registrationUpgradeBlocked && !allChaptersUnlocked && (
+              <p className="mt-2 text-center text-xs text-slate-500">Step 1 of 2 — approve, then unlock.</p>
+            )}
+            {shortOfBalance && !registrationUpgradeBlocked && (
+              <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                You need {usdFrom18(batchCost)} {tokenSymbol}; your wallet has {balanceNum.toFixed(2)}.
+              </p>
+            )}
+
+            <dl className="mt-5 space-y-2 border-t border-slate-800 pt-4 text-xs">
+              <div className="flex justify-between">
+                <dt className="text-slate-500">{t("balance.title")}</dt>
+                <dd className="font-semibold text-slate-200 tabular-nums">
+                  {balanceNum.toFixed(2)} {tokenSymbol}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-slate-500">{t("balance.approved")}</dt>
+                <dd className="font-semibold text-yellow-200 tabular-nums">
+                  {Number(usdtAllowance || 0).toFixed(2)} {tokenSymbol}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-slate-500">Network</dt>
+                <dd className="font-semibold text-slate-200">{activeChain.name}</dd>
+              </div>
+            </dl>
+            {!isHubChain && (
+              <p className="mt-3 text-xs text-cyan-200/80">Your wallet will switch to BNB Smart Chain when you buy.</p>
+            )}
           </div>
-          <input
-            type="range"
-            min={1}
-            max={Math.max(1, maxBatchQuantity)}
-            value={Math.min(batchQuantity, Math.max(1, maxBatchQuantity))}
-            onChange={(event) =>
-              setBatchQuantity(
-                Math.min(
-                  Math.max(1, Number(event.target.value)),
-                  Math.max(1, maxBatchQuantity),
-                ),
-              )
-            }
-            disabled={maxBatchQuantity === 0}
-            className="mt-3 w-full accent-yellow-400 disabled:cursor-not-allowed disabled:opacity-40"
-          />
-        </div>
+        </aside>
 
-        {feeBreakdown ? (
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <BatchStat label="USD" value={`$${Number(feeBreakdown.totalUsd).toFixed(2)}`} accent />
-            <BatchStat
-              label={resolvedPaymentToken?.symbol || paymentTokenSymbol || "Token"}
-              value={Number(feeBreakdown.tokenAmount).toFixed(4)}
-            />
+        {/* Chapters of the selected track */}
+        <section>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 className="text-xl font-semibold text-white">
+              {activeTrack === 1 ? t("tracks.x3") : t("tracks.x6")}
+            </h3>
+            <div className="hidden items-center gap-3 text-[0.7rem] text-slate-500 sm:flex">
+              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-400" />Unlocked</span>
+              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-yellow-400" />Next</span>
+              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-slate-600" />Locked</span>
+            </div>
           </div>
-        ) : (
-          <p className="mt-3 text-xs text-slate-500">
-            Loading package prices…
-          </p>
-        )}
-
-        <button
-          type="button"
-          onClick={batchNeedsApproval ? () => approveForTarget(batchCost) : handleBatchBuy}
-          disabled={batchDisabled || allChaptersUnlocked || registrationUpgradeBlocked}
-          className="mt-3 w-full rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 py-3 text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {registrationUpgradeBlocked
-            ? "Upgrades disabled"
-            : isBatchBuying
-            ? "Processing..."
-            : allChaptersUnlocked
-              ? "All packages unlocked"
-            : batchNeedsApproval
-              ? `Approve ${formatUnits(batchCost, 18)} ${paymentTokenSymbol || "USDT"}`
-              : `Buy ${batchStart}-${batchEnd}`}
-        </button>
-
-      </div>
-
-      <div>
-        <div className="mb-6 flex items-center gap-3">
-          <span className="theme-chip theme-chip--gold">📚 X3</span>
-          <h3 className="text-2xl font-bold text-white">{t("tracks.x3")}</h3>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {track1Chapters.map((chapter, index) => {
-            const chapterPrice = getChapterPrice(chapter);
-            const purchaseState = getPurchaseState(1, chapter);
-            const chapterNeedsApproval = needsApproval(chapterPrice);
-
-            return (
-              <motion.div
-                key={`track1-${chapter}`}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(index, 8) * 0.04 }}
-              >
-                <ChapterCard
-                  track={1}
-                  chapter={chapter}
-                  title={CHAPTER_NAMES[chapter as keyof typeof CHAPTER_NAMES]}
-                  price={chapterPrice}
-                  isUnlocked={
-                    userData?.exists && userData.track1Unlocked >= chapter
-                  }
-                  chapterState={track1States[chapter]}
-                  isNext={Boolean(userData?.exists) && chapter === resolvedUnlockedState.track1Unlocked + 1}
-                  onPurchase={handleBuyChapter}
-                  onApprove={(amount) => handleApproveUsdt(amount, 1, chapter)}
-                  disabled={isProcessing || !purchaseState.canAct}
-                  needsApproval={chapterNeedsApproval}
-                  isApproving={isChapterApproving(1, chapter)}
-                  actionLabel={purchaseState.actionLabel}
-                  statusOverride={purchaseState.statusOverride}
-                />
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div>
-        <div className="mb-6 flex items-center gap-3">
-          <span className="theme-chip theme-chip--gold">🧠 X6</span>
-          <h3 className="text-2xl font-bold text-white">{t("tracks.x6")}</h3>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {track2Chapters.map((chapter, index) => {
-            const chapterPrice = getChapterPrice(chapter);
-            const purchaseState = getPurchaseState(2, chapter);
-            const chapterNeedsApproval = needsApproval(chapterPrice);
-
-            return (
-              <motion.div
-                key={`track2-${chapter}`}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(index, 8) * 0.04 }}
-              >
-                <ChapterCard
-                  track={2}
-                  chapter={chapter}
-                  title={CHAPTER_NAMES[chapter as keyof typeof CHAPTER_NAMES]}
-                  price={chapterPrice}
-                  isUnlocked={
-                    userData?.exists && userData.track2Unlocked >= chapter
-                  }
-                  chapterState={track2States[chapter]}
-                  isNext={Boolean(userData?.exists) && chapter === resolvedUnlockedState.track2Unlocked + 1}
-                  onPurchase={handleBuyChapter}
-                  onApprove={(amount) => handleApproveUsdt(amount, 2, chapter)}
-                  disabled={isProcessing || !purchaseState.canAct}
-                  needsApproval={chapterNeedsApproval}
-                  isApproving={isChapterApproving(2, chapter)}
-                  actionLabel={purchaseState.actionLabel}
-                  statusOverride={purchaseState.statusOverride}
-                />
-              </motion.div>
-            );
-          })}
-        </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {Array.from({ length: 12 }, (_, k) => k + 1).map((chapter, index) => renderCard(activeTrack, chapter, index))}
+          </div>
+        </section>
       </div>
 
       {(isProcessing || currentlyApproving) && (
-        <div className="fixed bottom-4 right-4 rounded-lg border border-yellow-500/20 bg-[rgba(8,8,8,0.95)] p-4 shadow-lg">
+        <div className="fixed bottom-4 right-4 z-40 rounded-xl border border-yellow-500/20 bg-[rgba(8,8,8,0.95)] p-4 shadow-lg">
           <div className="flex items-center space-x-3">
-            <div className="animate-spin rounded-full h-4 w-4 border-2 border-yellow-400 border-t-transparent"></div>
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-yellow-400 border-t-transparent"></div>
             <span className="text-sm text-slate-300">
-              {currentlyApproving
-                  ? t("transactionStatus.approving")
-                  : t("transactionStatus.processing")}
+              {currentlyApproving ? t("transactionStatus.approving") : t("transactionStatus.processing")}
             </span>
           </div>
         </div>

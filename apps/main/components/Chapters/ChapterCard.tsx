@@ -237,11 +237,6 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
       : { label: t("track.x6"), sub: "Self-Help Books", icon: "🧠" };
   }, [track, t]);
 
-  const getTrackBadgeClass = (_trackNumber: number) => {
-    if (isLocked) return "bg-slate-800 text-slate-400 ring-1 ring-slate-700";
-    return "bg-gradient-to-r from-yellow-400 to-amber-500 text-black";
-  };
-
   const getStatusText = () => {
     // isUnlocked reflects actual on-chain ownership and must win — statusOverride
     // is purchase-eligibility copy (e.g. "buy in sequence") computed from a
@@ -259,13 +254,7 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
     return t("status.available");
   };
 
-  const getStatusColor = () => {
-    if (isUnlocked) {
-      return chapterState === "blocked" ? "text-red-300" : "text-emerald-300";
-    }
-    if (isNext) return "text-yellow-300";
-    return "text-slate-400";
-  };
+
 
   const formattedPrice =
     price && price !== "0" ? formatUnitsSafe(price) : "0";
@@ -715,111 +704,102 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
     <>
       {/* CARD */}
       <div
-        className={`group relative overflow-hidden rounded-2xl border bg-gradient-to-b from-black via-slate-950 to-slate-900 p-5 shadow-[0_0_45px_rgba(0,0,0,0.7)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 ${
+        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 backdrop-blur-sm transition-all duration-300 ${
           isUnlocked
-            ? "border-yellow-500/30 hover:border-yellow-400/50 hover:shadow-[0_0_70px_rgba(250,204,21,0.28)]"
+            ? "border-yellow-500/25 bg-gradient-to-b from-slate-900/90 via-slate-950 to-black hover:-translate-y-1 hover:border-yellow-400/50 hover:shadow-[0_18px_50px_rgba(250,204,21,0.12)]"
             : isNext
-              ? "border-yellow-400/60 shadow-[0_0_35px_rgba(250,204,21,0.18)] hover:shadow-[0_0_70px_rgba(250,204,21,0.28)]"
-              : "border-slate-800 opacity-60 saturate-50 hover:opacity-80"
+              ? "border-yellow-400/70 bg-gradient-to-b from-yellow-500/[0.10] via-slate-950 to-black shadow-[0_0_40px_rgba(250,204,21,0.16)] hover:-translate-y-1 hover:shadow-[0_18px_60px_rgba(250,204,21,0.24)]"
+              : "border-slate-800/80 bg-slate-950/60"
         }`}
       >
-        <div
-          className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] transition-opacity duration-300 group-hover:opacity-100 ${
-            isLocked ? "bg-slate-700 opacity-60" : "bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-300 opacity-70"
-          }`}
-        />
-        <div className="pointer-events-none absolute inset-x-0 -top-24 h-32 bg-[radial-gradient(circle_at_top,_rgba(250,204,21,0.28),_transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-        <div className="relative flex items-start justify-between mb-4">
-          <span
-            className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wide shadow-sm ${getTrackBadgeClass(
-              track
-            )}`}
-          >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/25">
-              <span className="text-[12px]">{chip.icon}</span>
-            </span>
-            {chip.label} <span className="opacity-80">•</span> {chip.sub}
+        {isNext && (
+          <span className="absolute right-0 top-0 rounded-bl-xl bg-gradient-to-r from-yellow-300 to-amber-500 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-black">
+            Next
           </span>
+        )}
 
-          <div className="text-right">
-            <p className="flex items-center justify-end gap-1.5 text-[10px] uppercase tracking-[0.18em] text-slate-400">
-              {isUnlocked && (
-                <span className="flex h-4 w-4 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/15 text-emerald-300" aria-label="Unlocked">
-                  <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-              )}
-              {isLocked && (
-                <span className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-600 bg-slate-800 text-slate-400" aria-label="Locked">
-                  <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                </span>
-              )}
-              {track === 1 ? "CHAPTER" : "BOOK"}
-            </p>
-            <p className="text-2xl font-extrabold text-yellow-200 drop-shadow-[0_0_12px_rgba(250,204,21,0.45)]">
-              #{chapter}
-            </p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-baseline gap-3">
+            <span
+              className={`font-serif text-4xl font-semibold leading-none tabular-nums ${
+                isLocked ? "text-slate-700" : "bg-gradient-to-b from-yellow-100 to-amber-400 bg-clip-text text-transparent"
+              }`}
+            >
+              {String(chapter).padStart(2, "0")}
+            </span>
+            <span className={`whitespace-nowrap text-[0.65rem] font-semibold uppercase tracking-[0.18em] ${isLocked ? "text-slate-600" : "text-slate-400"}`}>
+              {track === 1 ? "X3" : "X6"}
+            </span>
           </div>
+          {!isNext && (
+            <span
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[0.65rem] font-semibold ${
+                isUnlocked
+                  ? chapterState === "blocked"
+                    ? "bg-red-500/15 text-red-300 ring-1 ring-red-400/30"
+                    : "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30"
+                  : "bg-slate-800/80 text-slate-400 ring-1 ring-slate-700"
+              }`}
+            >
+              {isUnlocked ? (
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              )}
+              {isUnlocked ? (chapterState === "blocked" ? t("status.blocked") : t("status.unlocked")) : "Locked"}
+            </span>
+          )}
         </div>
 
-        <h3 className="relative mb-1 line-clamp-2 text-base font-semibold text-slate-50">
-          {title}
+        <h3 className={`mt-4 line-clamp-2 min-h-[2.75rem] text-[0.95rem] font-semibold leading-snug ${isLocked ? "text-slate-500" : "text-slate-50"}`}>
+          {title.replace(/^Chapter \d+:\s*/, "")}
         </h3>
 
-        <div className="relative mt-3 grid grid-cols-2 gap-2">
-          <div className="rounded-xl bg-slate-900/55 p-3 ring-1 ring-slate-700/60">
-            <p className="text-[0.65rem] uppercase tracking-[0.14em] text-slate-500">
-              {t("price.label")}
-            </p>
-            <p className="mt-1 text-lg font-bold text-amber-200 tabular-nums">
-              {formattedPrice}
-              <span className="ml-1 text-xs font-medium text-slate-400">
-                {t("price.currency")}
-              </span>
-            </p>
-          </div>
-          <div className="rounded-xl bg-slate-900/55 p-3 ring-1 ring-slate-700/60">
-            <p className="text-[0.65rem] uppercase tracking-[0.14em] text-slate-500">
-              {t("status.label")}
-            </p>
-            <p className={`mt-1 text-sm font-semibold ${getStatusColor()}`}>
-              {getStatusText()}
-            </p>
-          </div>
+        {!isUnlocked && (statusOverride || isNext) && (
+          <p className={`mt-1 text-xs ${isNext && !statusOverride ? "text-yellow-200/80" : "text-slate-500"}`}>
+            {getStatusText()}
+          </p>
+        )}
+
+        <div className="mt-auto pt-5">
+          {isUnlocked ? (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={handleReadPdf}
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-yellow-300 to-amber-500 px-3 py-2 text-sm font-semibold text-black transition hover:brightness-110"
+              >
+                <span aria-hidden="true">📖</span> Read
+              </button>
+              <Link
+                href={`/matrix?track=${track}&chapter=${chapter}`}
+                title={t("button.viewChapterData")}
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:border-yellow-500/40 hover:text-yellow-100"
+              >
+                <span aria-hidden="true">◈</span> Matrix
+              </Link>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <p className="leading-none">
+                <span className={`text-xl font-bold tabular-nums ${isLocked ? "text-slate-500" : "text-yellow-100"}`}>
+                  {formattedPrice}
+                </span>
+                <span className="ml-1 text-xs text-slate-500">{t("price.currency")}</span>
+              </p>
+              <button
+                onClick={handleAction}
+                disabled={needsApproval ? isApproveButtonDisabled : isButtonDisabled}
+                className={`inline-flex min-w-[7.5rem] items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${getButtonClass()}`}
+              >
+                {getButtonText()}
+              </button>
+            </div>
+          )}
         </div>
-
-        {isUnlocked ? (
-          <Link
-            href={`/matrix?track=${track}&chapter=${chapter}`}
-            className="relative mt-4 inline-flex w-full items-center justify-center rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-4 py-2.5 text-sm font-semibold tracking-wide text-yellow-100 transition-all duration-200 hover:bg-yellow-500/20"
-          >
-            {t("button.viewChapterData")}
-          </Link>
-        ) : (
-          <button
-            onClick={handleAction}
-            disabled={needsApproval ? isApproveButtonDisabled : isButtonDisabled}
-            className={`relative mt-4 inline-flex w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold tracking-wide transition-all duration-200 ${getButtonClass()}`}
-          >
-            {getButtonText()}
-          </button>
-        )}
-
-        {isUnlocked && (
-          <div className="mt-4">
-            <button
-              onClick={handleReadPdf}
-              className="w-full bg-gradient-to-r from-yellow-500/20 to-amber-500/20 hover:from-yellow-500/25 hover:to-amber-500/25 text-slate-100 py-2.5 rounded-xl text-sm font-semibold border border-white/[0.08] transition-colors"
-            >
-              📖 Open Secure Reader
-            </button>
-          </div>
-        )}
-
       </div>
 
       {/* FULLSCREEN MODAL */}
