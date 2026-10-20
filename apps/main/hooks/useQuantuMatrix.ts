@@ -46,7 +46,7 @@ export const ROYALTY_CLAIMS_DISABLED = false;
 // the buttons are disabled and the purchase functions refuse to send a transaction.
 // Wallets in REGISTRATION_UPGRADE_ALLOWLIST can still register and upgrade.
 // Flip to false to reopen them for everyone. (The hub itself stays open on-chain.)
-export const REGISTRATION_UPGRADE_DISABLED = false;
+export const REGISTRATION_UPGRADE_DISABLED = true;
 export const REGISTRATION_UPGRADE_ALLOWLIST = new Set<string>([
   "0xcbb42e6bb4f957aec621db1e1901a4a9d97cf676",
 ]);
