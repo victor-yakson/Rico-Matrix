@@ -755,9 +755,12 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
           )}
         </div>
 
-        <h3 className={`mt-4 line-clamp-2 min-h-[2.75rem] text-[0.95rem] font-semibold leading-snug ${isLocked ? "text-slate-500" : "text-slate-50"}`}>
-          {title.replace(/^Chapter \d+:\s*/, "")}
+        <h3 className={`mt-4 text-base font-semibold leading-snug ${isLocked ? "text-slate-500" : "text-slate-50"}`}>
+          Package {chapter}
         </h3>
+        <p className={`mt-0.5 line-clamp-2 min-h-[2.5rem] text-xs leading-snug ${isLocked ? "text-slate-600" : "text-slate-400"}`}>
+          {title.replace(/^Chapter \d+:\s*/, "")}
+        </p>
 
         {!isUnlocked && (statusOverride || isNext) && (
           <p className={`mt-1 text-xs ${isNext && !statusOverride ? "text-yellow-200/80" : "text-slate-500"}`}>

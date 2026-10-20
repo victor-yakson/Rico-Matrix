@@ -88,10 +88,10 @@ const formatTxError = (error: unknown, fallback: string) => {
 
   if (message.includes("execution reverted")) {
     if (message.includes(READER_NOT_REGISTERED_SELECTOR)) {
-      return "Register your account first before buying later chapters.";
+      return "Register your account first before buying later packages.";
     }
     if (message.includes(OUT_OF_SEQUENCE_SELECTOR)) {
-      return "Buy the next unlocked chapter in sequence first.";
+      return "Buy the next package in sequence first.";
     }
     if (message.includes(INVALID_AMOUNT_SELECTOR)) {
       return "The contract rejected the amount for this purchase.";
@@ -109,16 +109,16 @@ const formatTxError = (error: unknown, fallback: string) => {
       return "That package is already active on your license.";
     }
     if (message.includes("OutOfSequence")) {
-      return "Buy the next unlocked chapter in sequence first.";
+      return "Buy the next package in sequence first.";
     }
     if (message.includes("PreviousChapterRequired")) {
-      return "You need to buy the next unlocked chapter in sequence.";
+      return "You need to buy the next package in sequence.";
     }
     if (message.includes("ChapterAlreadyUnlocked")) {
-      return "That chapter is already unlocked on your account.";
+      return "That package is already unlocked on your account.";
     }
     if (message.includes("InvalidBatch")) {
-      return "Choose a valid continuous chapter range.";
+      return "Choose a valid continuous package range.";
     }
     if (message.includes("TokenNotSupported")) {
       return "That payment token is not supported on the selected route.";
@@ -261,10 +261,10 @@ function TrackTile({
       </div>
       <p className="mt-3 text-xs text-slate-400">
         {done ? (
-          <span className="text-emerald-300">Every chapter unlocked</span>
+          <span className="text-emerald-300">Every package unlocked</span>
         ) : (
           <>
-            Next: <span className="font-semibold text-slate-200">Chapter {unlocked + 1}</span>
+            Next: <span className="font-semibold text-slate-200">Package {unlocked + 1}</span>
             <span className="text-slate-600"> · </span>
             <span className="font-semibold text-yellow-200">${nextPrice}</span>
           </>
@@ -506,7 +506,7 @@ export const ChapterGrid = () => {
     if (chapter !== unlocked + 1) {
       return {
         canAct: false,
-        statusOverride: `Unlock #${chapter - 1} first`,
+        statusOverride: `Unlock Package ${chapter - 1} first`,
         actionLabel: "Locked",
       };
     }
@@ -722,12 +722,12 @@ export const ChapterGrid = () => {
     : isBatchBuying
       ? "Processing…"
       : allChaptersUnlocked
-        ? "All chapters unlocked"
+        ? "All packages unlocked"
         : batchNeedsApproval
           ? `Approve ${usdFrom18(batchCost)} ${tokenSymbol}`
           : chapterCount > 1
-            ? `Unlock chapters ${batchStart}–${batchEnd}`
-            : `Unlock chapter ${batchStart}`;
+            ? `Unlock Packages ${batchStart}–${batchEnd}`
+            : `Unlock Package ${batchStart}`;
 
   return (
     <div className="space-y-6">
@@ -762,10 +762,10 @@ export const ChapterGrid = () => {
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-yellow-300/80">
                   {activeTrack === 1 ? "X3 Direct" : "X6 Collaborative"}
                 </p>
-                <h4 className="mt-1 text-lg font-semibold text-slate-50">Unlock chapters</h4>
+                <h4 className="mt-1 text-lg font-semibold text-slate-50">Unlock packages</h4>
               </div>
               <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-slate-300">
-                {allChaptersUnlocked ? "12 / 12" : chapterCount > 1 ? `Ch. ${batchStart}–${batchEnd}` : `Ch. ${batchStart}`}
+                {allChaptersUnlocked ? "12 / 12" : chapterCount > 1 ? `Pkg ${batchStart}–${batchEnd}` : `Pkg ${batchStart}`}
               </span>
             </div>
 
@@ -774,7 +774,7 @@ export const ChapterGrid = () => {
                 <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2">
                   <button
                     type="button"
-                    aria-label="Fewer chapters"
+                    aria-label="Fewer packages"
                     onClick={() => setBatchQuantity((current) => Math.max(1, current - 1))}
                     disabled={isProcessing || isBatchBuying || batchQuantity <= 1}
                     className="flex h-10 w-10 items-center justify-center rounded-lg text-xl font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-30"
@@ -784,12 +784,12 @@ export const ChapterGrid = () => {
                   <div className="text-center">
                     <p className="text-2xl font-bold leading-none text-slate-50 tabular-nums">{chapterCount}</p>
                     <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-slate-500">
-                      chapter{chapterCount === 1 ? "" : "s"}
+                      package{chapterCount === 1 ? "" : "s"}
                     </p>
                   </div>
                   <button
                     type="button"
-                    aria-label="More chapters"
+                    aria-label="More packages"
                     onClick={() => setBatchQuantity((current) => Math.min(maxBatchQuantity || 1, current + 1))}
                     disabled={isProcessing || isBatchBuying || maxBatchQuantity === 0 || batchQuantity >= maxBatchQuantity}
                     className="flex h-10 w-10 items-center justify-center rounded-lg text-xl font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-30"
@@ -802,8 +802,8 @@ export const ChapterGrid = () => {
                   {batchRange.map((c) => (
                     <li key={c} className="flex items-center justify-between text-sm">
                       <span className="truncate pr-3 text-slate-400">
-                        <span className="text-slate-500">#{c}</span>{" "}
-                        {CHAPTER_NAMES[c as keyof typeof CHAPTER_NAMES]?.replace(/^Chapter \d+:\s*/, "")}
+                        <span className="font-medium text-slate-300">Package {c}</span>
+                        <span className="text-slate-500"> · {CHAPTER_NAMES[c as keyof typeof CHAPTER_NAMES]?.replace(/^Chapter \d+:\s*/, "")}</span>
                       </span>
                       <span className="shrink-0 font-medium text-slate-200 tabular-nums">${usdFrom18(getChapterPrice(c))}</span>
                     </li>

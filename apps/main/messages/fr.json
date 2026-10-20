@@ -554,7 +554,7 @@
       "dashboard": "Tableau de bord",
       "authors": "Bibliothèque",
       "rico": "Staking",
-      "chapters": "Chapitres",
+      "chapters": "Packages",
       "skills": "Compétences",
       "royalty": "Royalties",
       "profile": "Profil",
@@ -1637,9 +1637,9 @@
       "button": "Aller au Tableau de Bord"
     },
     "header": {
-      "label": "RicoMatrix • Chapitres",
-      "title": "Chapitres de la Matrice",
-      "description": "Débloquez et progressez à travers les chapitres de la matrice pour maximiser vos gains."
+      "label": "RicoMatrix • Packages logiciels",
+      "title": "Packages de la franchise",
+      "description": "Débloquez et progressez à travers les 12 packages de chaque piste pour maximiser vos gains."
     },
     "skills": {
       "kicker": "Skill Lab",

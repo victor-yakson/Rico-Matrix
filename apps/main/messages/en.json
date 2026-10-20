@@ -587,7 +587,7 @@
       "dashboard": "Dashboard",
       "authors": "Library",
       "rico": "Staking",
-      "chapters": "Chapters",
+      "chapters": "Packages",
       "skills": "Skills",
       "royalty": "Royalty",
       "profile": "Profile",
@@ -1669,9 +1669,9 @@
       "button": "Go to Dashboard"
     },
     "header": {
-      "label": "RicoMatrix • Chapter Licenses",
-      "title": "Franchise Chapter Licenses",
-      "description": "Unlock and progress through the franchise chapter ladder to maximize your earnings."
+      "label": "RicoMatrix • Software Packages",
+      "title": "Franchise Packages",
+      "description": "Unlock and progress through the 12 franchise packages on each track to maximize your earnings."
     },
     "skills": {
       "kicker": "Skill Lab",
