@@ -4,13 +4,15 @@ import { useAccount } from 'wagmi';
 import { formatUnits } from 'viem';
 import { useTranslations } from 'next-intl';
 import { ProgressBar } from '@rico-matrix/ui';
-import { RICO_CLAIM_DISABLED } from '../../hooks/useQuantuMatrix';
+import { RICO_CLAIM_DISABLED, ROYALTY_CLAIMS_DISABLED } from '../../hooks/useQuantuMatrix';
 
 interface ProfileInfoProps {
   userData: any;
   rewardTokenAddress?: string;
   onClaimRico?: () => Promise<void> | void;
   isClaimingRico?: boolean;
+  onClaimRoyalty?: () => Promise<void> | void;
+  isClaimingRoyalty?: boolean;
 }
 
 const ProfileInfo = ({
@@ -18,7 +20,12 @@ const ProfileInfo = ({
   rewardTokenAddress,
   onClaimRico,
   isClaimingRico = false,
+  onClaimRoyalty,
+  isClaimingRoyalty = false,
 }: ProfileInfoProps) => {
+  // Same minimum the hook enforces before sending claimRoyalty.
+  const canClaimRoyalty =
+    !ROYALTY_CLAIMS_DISABLED && Number(userData?.royaltyAvailable || 0) >= 0.5;
   const { address } = useAccount();
   const t = useTranslations('Dashboard.profile');
   const tDashboard = useTranslations('Dashboard.page');
@@ -230,6 +237,26 @@ const ProfileInfo = ({
               <div className="text-xs text-slate-500">
                 {t('royalty.description')}
               </div>
+
+              {onClaimRoyalty && (
+                <button
+                  onClick={onClaimRoyalty}
+                  disabled={!canClaimRoyalty || isClaimingRoyalty}
+                  className={`mt-4 w-full rounded-lg px-4 py-2.5 text-sm font-semibold transition-all ${
+                    canClaimRoyalty && !isClaimingRoyalty
+                      ? 'bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-200 text-black shadow-[0_10px_26px_rgba(241,210,133,0.35)] hover:brightness-110'
+                      : 'bg-slate-900/60 text-slate-500 border border-slate-700/50 cursor-not-allowed'
+                  }`}
+                >
+                  {ROYALTY_CLAIMS_DISABLED
+                    ? 'Claim disabled'
+                    : isClaimingRoyalty
+                      ? 'Claiming…'
+                      : canClaimRoyalty
+                        ? `Claim $${formatCurrency(userData.royaltyAvailable || 0)} royalty`
+                        : 'Claim royalty (min $0.50)'}
+                </button>
+              )}
             </div>
           </div>
 

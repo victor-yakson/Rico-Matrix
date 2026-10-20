@@ -64,6 +64,7 @@ export default function Dashboard() {
     dataScopeLabel,
   } = useQuantuMatrix();
   const [isClaimingRico, setIsClaimingRico] = useState(false);
+  const [isClaimingRoyalty, setIsClaimingRoyalty] = useState(false);
   const [blockedChapters, setBlockedChapters] = useState<
     Array<{ track: "X3" | "X6"; chapter: number }>
   >([]);
@@ -429,6 +430,15 @@ export default function Dashboard() {
                           await claimRico();
                         } finally {
                           setIsClaimingRico(false);
+                        }
+                      }}
+                      isClaimingRoyalty={isClaimingRoyalty}
+                      onClaimRoyalty={async () => {
+                        try {
+                          setIsClaimingRoyalty(true);
+                          await claimRoyalty();
+                        } finally {
+                          setIsClaimingRoyalty(false);
                         }
                       }}
                     />
