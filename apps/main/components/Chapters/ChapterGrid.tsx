@@ -9,7 +9,7 @@ import {
 import { ChapterCard } from "./ChapterCard";
 import {
   CHAPTER_NAMES,
-  FRANCHISE_ROOT_LICENSE_ADDRESS,
+  FRANCHISE_DEFAULT_REFERRER_ADDRESS,
   USDT_ABI,
 } from "@rico-matrix/contracts";
 import { useEffect, useMemo, useState } from "react";
@@ -34,8 +34,8 @@ type FeeBreakdown = {
 };
 
 const WALLET_CONFIRM_TIMEOUT_MS = 45000;
-// License #1 on the franchise hub; always registered.
-const FALLBACK_REFERRER = FRANCHISE_ROOT_LICENSE_ADDRESS;
+// Default referrer for users without a referral link (the hook falls back to the root if needed).
+const FALLBACK_REFERRER = FRANCHISE_DEFAULT_REFERRER_ADDRESS;
 const REFERRAL_STORAGE_KEY = "quantumatrix_referral_address";
 const READER_NOT_REGISTERED_SELECTOR = "0x78b41a79";
 const OUT_OF_SEQUENCE_SELECTOR = "0xbbd8e55a";

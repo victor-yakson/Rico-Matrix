@@ -4,7 +4,7 @@ import { useQuantuMatrix, isRegistrationUpgradeBlocked } from "../../hooks/useQu
 import { useState, useMemo, useEffect } from "react";
 import { useReadContract, useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
-import { FRANCHISE_ROOT_LICENSE_ADDRESS } from "@rico-matrix/contracts";
+import { FRANCHISE_DEFAULT_REFERRER_ADDRESS } from "@rico-matrix/contracts";
 
 interface RegistrationSectionProps {
   referralAddress: string | null;
@@ -16,7 +16,7 @@ interface RegistrationSectionProps {
 }
 
 // License #1 on the franchise hub; always registered.
-const FALLBACK_REFERRER = FRANCHISE_ROOT_LICENSE_ADDRESS;
+const FALLBACK_REFERRER = FRANCHISE_DEFAULT_REFERRER_ADDRESS;
 const REFERRAL_STORAGE_KEY = "quantumatrix_referral_address";
 
 type PaymentTokenOption = {

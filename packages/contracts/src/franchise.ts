@@ -37,10 +37,14 @@ export const FRANCHISE_MIGRATOR_ADDRESS =
 export const FRANCHISE_RICO_TOKEN_ADDRESS =
   (process.env.NEXT_PUBLIC_FRANCHISE_RICO_TOKEN_ADDRESS as `0x${string}`) ||
   "0xCcA2feB0Daa949eA193B8d10aCD00440A43A68D7";
-/** License #1. Registered at deploy; the fallback referrer for new licenses. */
+/** License #1. Registered at deploy; the last-resort referrer for new licenses. */
 export const FRANCHISE_ROOT_LICENSE_ADDRESS =
   (process.env.NEXT_PUBLIC_FRANCHISE_ROOT_LICENSE_ADDRESS as `0x${string}`) ||
   "0x268e01C3E70AA43aEa2B9879B6137Ca9d5A63405";
+/** Referrer used when a new user arrives without a (valid) referral link. Must hold a license. */
+export const FRANCHISE_DEFAULT_REFERRER_ADDRESS =
+  (process.env.NEXT_PUBLIC_FRANCHISE_DEFAULT_REFERRER_ADDRESS as `0x${string}`) ||
+  "0xcBb42e6BB4F957aeC621DB1E1901a4a9d97cF676";
 
 /** RoyaltyLens: read-only summaries (license summary, global stats). */
 export const FRANCHISE_LENS_ADDRESS =

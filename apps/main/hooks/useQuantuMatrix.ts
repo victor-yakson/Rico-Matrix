@@ -27,6 +27,7 @@ import {
   FRANCHISE_CHAIN_ID,
   FRANCHISE_HUB_ABI,
   FRANCHISE_ROOT_LICENSE_ADDRESS,
+  FRANCHISE_DEFAULT_REFERRER_ADDRESS,
   FRANCHISE_RICO_TOKEN_ADDRESS,
   franchiseHubContract,
   franchiseLensContract,
@@ -1483,18 +1484,23 @@ export const useQuantuMatrix = () => {
           );
         }
 
-        // Referral links from the old contracts can name wallets that hold no
-        // franchise license yet; the hub would revert, so fall back to the root.
-        let referrerLicense = FRANCHISE_ROOT_LICENSE_ADDRESS;
-        if (/^0x[0-9a-fA-F]{40}$/.test(referrer)) {
-          const [referrerId] = (await publicClient.readContract({
+        // The hub reverts unless the referrer holds a license (and isn't the buyer). Use the
+        // given referrer if valid, else the default referrer, else the root license.
+        const holdsLicense = async (candidate: string) => {
+          if (!/^0x[0-9a-fA-F]{40}$/.test(candidate)) return false;
+          if (address && candidate.toLowerCase() === address.toLowerCase()) return false;
+          const [candidateId] = (await publicClient.readContract({
             ...activeMatrixContract,
             functionName: "licenses",
-            args: [referrer as `0x${string}`],
+            args: [candidate as `0x${string}`],
           })) as readonly [bigint, `0x${string}`, bigint];
-          if (referrerId > BigInt(0)) {
-            referrerLicense = referrer as `0x${string}`;
-          }
+          return candidateId > BigInt(0);
+        };
+        let referrerLicense: `0x${string}` = FRANCHISE_ROOT_LICENSE_ADDRESS;
+        if (await holdsLicense(referrer)) {
+          referrerLicense = referrer as `0x${string}`;
+        } else if (await holdsLicense(FRANCHISE_DEFAULT_REFERRER_ADDRESS)) {
+          referrerLicense = FRANCHISE_DEFAULT_REFERRER_ADDRESS;
         }
 
         // Price cap: the registration cost shown to the user (tier-1 price on both tracks). If the
