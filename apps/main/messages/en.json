@@ -56,7 +56,7 @@
       "badges": {
         "decentralized": "On-chain Chapter License ownership",
         "omnichain": "Pay in USDT on BNB Smart Chain",
-        "earnings": "X3 Direct + X6 Collaborative engines",
+        "earnings": "X3 + X6 Installations",
         "royalty": "20% Royalty Vault • 61% referral plan • 4% team bonus"
       },
       "recommendation": "Suggested start: Chapter 9 for stronger franchise positioning",
@@ -103,12 +103,12 @@
         "kicker": "X3 DIRECT FRANCHISE",
         "title": "ONE LINE • 3 PLACES",
         "subtitle": "DIRECT LICENSE DISTRIBUTION",
-        "note": "The X3 Direct track places your referrals in three positions; the third fills the cycle and recycles it. Payouts come from the 12-level referral plan."
+        "note": "The X3 Installation track places your referrals in three positions; the third fills the cycle and recycles it. Payouts come from the 12-level referral plan."
       },
       "x6": {
         "kicker": "X6 COLLABORATIVE FRANCHISE",
         "title": "TWO LINES • 2 + 4 PLACES",
-        "note": "The X6 Collaborative track places your team across two lines with spillover and recycles when full. Payouts come from the 12-level referral plan."
+        "note": "The X6 Installation track places your team across two lines with spillover and recycles when full. Payouts come from the 12-level referral plan."
       }
     },
     "whyJoin": {
@@ -170,7 +170,7 @@
           "description": "How to purchase and activate a single Chapter License in the X3 or X6 franchise track to unlock the next earning level."
         },
         {
-          "title": "Batch-Buy Chapters",
+          "title": "Batch-Buy Packages",
           "description": "How to buy multiple chapters at once to move up faster and grow your earning potential."
         }
       ]
@@ -190,7 +190,7 @@
         },
         "tutorial3": {
           "title": "3. How the RICO Software Franchise works",
-          "description": "Overview of X3 Direct, X6 Collaborative, the 12-level referral plan, the 20% Royalty Vault, team bonus ranks and RICO rewards."
+          "description": "Overview of X3 Installation, X6 Installation, the 12-level referral plan, the 20% Royalty Vault, team bonus ranks and RICO rewards."
         }
       }
     },
@@ -261,7 +261,7 @@
         },
         "dualTrack": {
           "tag": "Dual-track engine",
-          "title": "X3 Direct and X6 Collaborative engines",
+          "title": "X3 and X6 Installations",
           "description": "X3 places direct referrals and X6 places your team with spillover; both track recycles, while payouts come from the 12-level referral plan."
         },
         "royalties": {
@@ -596,7 +596,7 @@
       "whitepaper": "Whitepaper",
       "voting": "Voting",
       "migrate": "Migrate",
-      "teamBonus": "Team Bonus"
+      "teamBonus": "Bonus"
     },
     "socials": {
       "followUs": "Follow Us",
@@ -717,8 +717,8 @@
       },
       "trackPerformance": {
         "title": "Track Performance",
-        "x3": "X3 Direct",
-        "x6": "X6 Collaborative",
+        "x3": "X3 Installation",
+        "x6": "X6 Installation",
         "earnings": "Earnings:",
         "cycles": "Cycles:",
         "chapters": "Packages:"
@@ -900,12 +900,12 @@
       },
       "benefits": {
         "title": "What you unlock with Package 1",
-        "subtitle": "A one-time on-chain activation that positions you in both X3 Direct and X6 Collaborative engines.",
+        "subtitle": "A one-time on-chain activation that positions you in both X3 and X6 Installations.",
         "matrixBadge": "X3 + X6 Franchise",
         "items": [
           {
             "title": "Dual-track franchise entry",
-            "description": "Instant placement in both X3 Direct and X6 Collaborative engines for Package 1."
+            "description": "Instant placement in both X3 and X6 Installations for Package 1."
           },
           {
             "title": "Global franchise position",
@@ -1291,29 +1291,29 @@
       "connect": {
         "accessLabel": "Franchise Access",
         "title": "Connect to View Franchise",
-        "description": "Connect your wallet to visualize your X3 Direct and X6 Collaborative franchise networks and monitor how your structure is growing in real time."
+        "description": "Connect your wallet to visualize your X3 and X6 Installation franchise networks and monitor how your structure is growing in real time."
       },
       "header": {
         "networksLabel": "Franchise Networks",
         "title": "X3 & X6 Franchise Overview",
         "description": "Track your network growth, recycle cycles, and earnings across both franchise tracks in one unified view.",
         "focusTitle": "Focused Level Access",
-        "focusDescription": "You opened the franchise workspace directly from a chapter. The view is already positioned on the selected track and level."
+        "focusDescription": "You opened the franchise workspace directly from a package. The view is already positioned on the selected track and level."
       },
       "trackSelection": {
-        "x3Track": "X3 Direct Track",
-        "x6Track": "X6 Collaborative Track"
+        "x3Track": "X3 Installation",
+        "x6Track": "X6 Installation"
       }
     },
     "MatrixStats": {
       "stats": {
         "x3Earnings": {
           "name": "X3 Total Earnings",
-          "description": "Earnings from X3 Direct"
+          "description": "Earnings from X3 Installation"
         },
         "x6Earnings": {
           "name": "X6 Total Earnings",
-          "description": "Earnings from X6 Collaborative"
+          "description": "Earnings from X6 Installation"
         },
         "x3Cycles": {
           "name": "X3 Cycles",
@@ -1326,28 +1326,28 @@
       }
     },
     "track1": {
-      "title": "🌐 X3 Direct Franchise Network",
+      "title": "🌐 X3 Installation Network",
       "description": "Track your 1×3 direct franchise positions with referrals and auto-recycle.",
       "connect": {
         "title": "Connect Wallet",
-        "description": "Please connect your wallet to view your X3 Direct franchise engine."
+        "description": "Please connect your wallet to view your X3 Installation franchise engine."
       },
-      "chapter": "Chapter {chapter}",
+      "chapter": "Package {chapter}",
       "loading": {
-        "default": "Loading X3 Direct data...",
-        "retry": "Loading X3 Direct data (retry {count}/3)...",
+        "default": "Loading X3 Installation data...",
+        "retry": "Loading X3 Installation data (retry {count}/3)...",
         "slow": "Taking longer than usual..."
       },
       "error": {
         "title": "Franchise Data Unavailable",
-        "description": "The franchise visualization features are currently unavailable. You can still purchase Chapter Licenses and earn rewards.",
-        "stats": "Your X3 Direct Stats",
+        "description": "The franchise visualization features are currently unavailable. You can still purchase Package Licenses and earn rewards.",
+        "stats": "Your X3 Installation Stats",
         "refresh": "Retry Loading",
         "dashboard": "Return to Dashboard"
       },
       "notRegistered": {
         "title": "Not a Franchise Owner Yet",
-        "description": "Join the franchise protocol to start building your X3 Direct network and earn from the 1×3 structure.",
+        "description": "Join the franchise protocol to start building your X3 Installation network and earn from the 1×3 structure.",
         "button": "Go to Dashboard to Register"
       },
       "header": {
@@ -1355,20 +1355,20 @@
         "autoRefresh": "Auto-refreshes every 30s"
       },
       "chapterSelector": {
-        "title": "Select Chapter",
-        "noChapters": "No chapters unlocked yet.",
-        "buyChapter": "Buy Your First Chapter",
-        "loaded": "Showing {loaded} of {unlocked} chapters loaded",
+        "title": "Select Package",
+        "noChapters": "No packages unlocked yet.",
+        "buyChapter": "Buy Your First Package",
+        "loaded": "Showing {loaded} of {unlocked} packages loaded",
         "blockedBadge": "Blocked",
         "lockedBadge": "Locked",
         "activeBadge": "Active"
       },
       "matrixVisualization": {
-        "title": "X3 Direct - Chapter {chapter}",
+        "title": "X3 Installation - Package {chapter}",
         "refresh": "Refresh",
         "referrer": {
           "title": "Your Referrer",
-          "description": "The partner who referred you to this chapter",
+          "description": "The partner who referred you to this package",
           "none": "No direct referrer"
         },
         "directReferrals": {
@@ -1378,7 +1378,7 @@
           "empty": "No direct referrals yet."
         },
         "status": {
-          "title": "Chapter Status",
+          "title": "Package Status",
           "statusLabel": "Status",
           "active": "✅ Active",
           "blocked": "⛔ Blocked",
@@ -1391,17 +1391,17 @@
         }
       },
       "matrixRules": {
-        "title": "X3 Direct Rules",
+        "title": "X3 Installation Rules",
         "items": [
           "<strong>3 positions</strong> total (1×3 direct structure)",
           "<strong>Direct referrals:</strong> fill your 3 positions",
           "<strong>Simple structure:</strong> no spillover or second line",
           "<strong>Auto-recycle</strong> when all 3 positions are filled",
           "<strong>Payouts</strong> come from the 12-level referral plan",
-          "Cycles are tracked per chapter"
+          "Cycles are tracked per package"
         ],
         "currentStats": {
-          "title": "Current Chapter Stats",
+          "title": "Current Package Stats",
           "totalReferrals": "Total Referrals:",
           "matrixCompletion": "Franchise Completion:",
           "progress": "Progress",
@@ -1409,18 +1409,18 @@
         }
       },
       "earningsSnapshot": {
-        "title": "Chapter {chapter} Earnings Snapshot",
+        "title": "Package {chapter} Earnings Snapshot",
         "totalEarnings": {
           "label": "Total X3 Earnings:",
-          "description": "Lifetime earnings from all X3 Direct chapters"
+          "description": "Lifetime earnings from all X3 Installation packages"
         },
         "currentChapterCycles": {
-          "label": "Current Chapter Cycles:",
-          "description": "Reinvestment cycles for Chapter {chapter}"
+          "label": "Current Package Cycles:",
+          "description": "Reinvestment cycles for Package {chapter}"
         },
         "totalCycles": {
           "label": "Total X3 Cycles:",
-          "description": "Total reinvestments across all X3 chapters"
+          "description": "Total reinvestments across all X3 packages"
         },
         "matrixStatus": {
           "title": "Franchise Status",
@@ -1428,7 +1428,7 @@
           "readyToCycle": "Ready to Cycle",
           "building": "Building",
           "descriptions": {
-            "blocked": "Unlock the next chapter to unblock this franchise position",
+            "blocked": "Unlock the next package to unblock this franchise position",
             "readyToCycle": "All 3 positions filled! Next placement will trigger reinvestment",
             "building": "Place more referrals to complete the structure"
           }
@@ -1437,8 +1437,8 @@
       "quickActions": {
         "title": "Quick Actions",
         "buyChapters": {
-          "title": "Buy Chapters",
-          "icon": "📚"
+          "title": "Buy Packages",
+          "icon": "📦"
         },
         "viewEarnings": {
           "title": "View Earnings",
@@ -1446,14 +1446,14 @@
         }
       },
       "noData": {
-        "title": "Data Not Available for Chapter {chapter}",
-        "description": "No franchise data found for this chapter.",
-        "retryChapter": "Retry This Chapter",
-        "reloadAll": "Reload All Chapters"
+        "title": "Data Not Available for Package {chapter}",
+        "description": "No franchise data found for this package.",
+        "retryChapter": "Retry This Package",
+        "reloadAll": "Reload All Packages"
       },
       "stats": {
         "totalEarnings": "Total Earnings:",
-        "chaptersUnlocked": "Chapters Unlocked:",
+        "chaptersUnlocked": "Packages Unlocked:",
         "totalCycles": "Total Cycles:"
       },
       "levelOverview": {
@@ -1471,51 +1471,51 @@
       }
     },
     "Track2": {
-      "title": "🌐 X6 Collaborative Franchise Network",
+      "title": "🌐 X6 Installation Network",
       "description": "Track your 2×3 collaborative franchise positions with first line and second line referrals.",
       "refresh": "Refresh Data",
       "autoRefresh": "Auto-refreshes every 30s",
-      "chapter": "Chapter {chapter}",
+      "chapter": "Package {chapter}",
       "connectWallet": {
         "title": "Connect Wallet",
-        "description": "Please connect your wallet to view your X6 Collaborative franchise engine."
+        "description": "Please connect your wallet to view your X6 Installation franchise engine."
       },
       "loading": {
-        "loading": "Loading X6 Collaborative data...",
-        "retrying": "Loading X6 Collaborative data (retry {retryCount}/3)...",
+        "loading": "Loading X6 Installation data...",
+        "retrying": "Loading X6 Installation data (retry {retryCount}/3)...",
         "takingLonger": "Taking longer than usual..."
       },
       "error": {
         "title": "Franchise Data Unavailable",
-        "description": "The franchise visualization features are currently unavailable. You can still purchase Chapter Licenses and earn rewards.",
-        "statsTitle": "Your X6 Collaborative Stats",
+        "description": "The franchise visualization features are currently unavailable. You can still purchase Package Licenses and earn rewards.",
+        "statsTitle": "Your X6 Installation Stats",
         "retry": "Retry Loading",
         "return": "Return to Dashboard",
         "failed": "Failed to load franchise data. Please try again later.",
-        "retrySingle": "Retry This Chapter",
-        "reloadAll": "Reload All Chapters",
+        "retrySingle": "Retry This Package",
+        "reloadAll": "Reload All Packages",
         "afterRetries": "Unable to load franchise data after multiple attempts"
       },
       "notRegistered": {
         "title": "Not a Franchise Owner Yet",
-        "description": "Join the franchise protocol to start building your X6 Collaborative network and earn from the 2×3 structure.",
+        "description": "Join the franchise protocol to start building your X6 Installation network and earn from the 2×3 structure.",
         "register": "Go to Dashboard to Register"
       },
       "chapterSelector": {
-        "title": "Select Chapter",
-        "noChapters": "No chapters unlocked yet.",
-        "buyFirst": "Buy Your First Chapter",
-        "loaded": "Showing {loaded} of {total} chapters loaded",
+        "title": "Select Package",
+        "noChapters": "No packages unlocked yet.",
+        "buyFirst": "Buy Your First Package",
+        "loaded": "Showing {loaded} of {total} packages loaded",
         "blockedBadge": "Blocked",
         "lockedBadge": "Locked",
         "activeBadge": "Active"
       },
       "matrixVisualization": {
-        "title": "X6 Collaborative - Chapter {chapter}",
+        "title": "X6 Installation - Package {chapter}",
         "refresh": "Refresh",
         "yourReferrer": {
           "title": "Your Referrer",
-          "description": "The partner who referred you to this chapter",
+          "description": "The partner who referred you to this package",
           "none": "No direct referrer"
         },
         "firstLine": {
@@ -1531,7 +1531,7 @@
           "empty": "No second line referrals yet."
         },
         "chapterStatus": {
-          "title": "Chapter Status",
+          "title": "Package Status",
           "status": "Status",
           "active": "✅ Active",
           "blocked": "⛔ Blocked",
@@ -1543,7 +1543,7 @@
       },
       "matrixInfo": {
         "rules": {
-          "title": "X6 Collaborative Rules",
+          "title": "X6 Installation Rules",
           "positions": "6 positions total (2×3 collaborative structure)",
           "firstLine": "First line: 2 direct referrals you place",
           "secondLine": "Second line: 4 spillovers from referrer's structure",
@@ -1552,7 +1552,7 @@
           "earnings": "Payouts come from the 12-level referral plan"
         },
         "stats": {
-          "title": "Current Chapter Stats",
+          "title": "Current Package Stats",
           "totalReferrals": "Total Referrals:",
           "firstLine": "First Line:",
           "secondLine": "Second Line:",
@@ -1560,37 +1560,37 @@
           "progress": "{percent}%"
         },
         "earnings": {
-          "title": "Chapter {chapter} Earnings Snapshot",
+          "title": "Package {chapter} Earnings Snapshot",
           "totalEarnings": "Total X6 Earnings:",
-          "totalDescription": "Lifetime earnings from all X6 Collaborative chapters",
-          "currentCycles": "Current Chapter Cycles:",
-          "currentDescription": "Reinvestment cycles for Chapter {chapter}",
+          "totalDescription": "Lifetime earnings from all X6 Installation packages",
+          "currentCycles": "Current Package Cycles:",
+          "currentDescription": "Reinvestment cycles for Package {chapter}",
           "totalCycles": "Total X6 Cycles:",
-          "totalCyclesDescription": "Total reinvestments across all X6 chapters"
+          "totalCyclesDescription": "Total reinvestments across all X6 packages"
         },
         "status": {
           "title": "Franchise Status",
           "blocked": "Blocked",
           "ready": "Ready to Cycle",
           "building": "Building",
-          "blockedDesc": "Unlock the next chapter to unblock this franchise position",
+          "blockedDesc": "Unlock the next package to unblock this franchise position",
           "readyDesc": "All 6 positions filled! Next placement will trigger reinvestment",
           "buildingDesc": "Place more referrals to complete the structure"
         },
         "quickActions": {
           "title": "Quick Actions",
-          "buyChapters": "Buy Chapters",
+          "buyChapters": "Buy Packages",
           "viewEarnings": "View Earnings"
         }
       },
       "stats": {
         "totalEarnings": "Total Earnings:",
-        "chaptersUnlocked": "Chapters Unlocked:",
+        "chaptersUnlocked": "Packages Unlocked:",
         "totalCycles": "Total Cycles:"
       },
       "dataNotAvailable": {
-        "title": "Data Not Available for Chapter {chapter}",
-        "description": "No franchise data found for this chapter."
+        "title": "Data Not Available for Package {chapter}",
+        "description": "No franchise data found for this package."
       },
       "levelOverview": {
         "title": "Level Tree Overview",
@@ -1697,8 +1697,8 @@
     "ChapterCard": {
       "track": {
         "label": "Track",
-        "x3": "X3 Direct",
-        "x6": "X6 Collaborative"
+        "x3": "X3 Installation",
+        "x6": "X6 Installation"
       },
       "chapter": {
         "label": "Chapter"
@@ -1753,7 +1753,7 @@
         "nextPage": "Next page",
         "resetZoom": "Reset zoom",
         "shortcuts": "Use ← → keys to navigate, +/- to zoom",
-        "backToChapters": "Back to Chapters"
+        "backToChapters": "Back to Packages"
       },
       "audio": {
         "label": "Audiobook"
@@ -1767,8 +1767,8 @@
         "warning": "You need USDT to purchase chapters. Make sure you have sufficient balance."
       },
       "tracks": {
-        "x3": "X3 Direct Track",
-        "x6": "X6 Collaborative Track"
+        "x3": "X3 Installation",
+        "x6": "X6 Installation"
       },
       "transactionStatus": {
         "approving": "Approving USDT...",
@@ -2272,7 +2272,7 @@
       "contractOwner": "Contract Owner",
       "recoverToken": "Recover Token",
       "ownership": "Ownership",
-      "buyChapters": "Buy Chapters",
+      "buyChapters": "Buy Packages",
       "buyChaptersDesc": "Spend USDT and expand your RICO farming footprint.",
       "dashboard": "Dashboard",
       "dashboardDesc": "Review rewards, upline income, and account performance.",
@@ -2506,7 +2506,7 @@
       },
       "matrix": {
         "label": "Franchise",
-        "description": "Inspect chapter-by-chapter X3 Direct and X6 Collaborative positioning, referrals, and blocked levels.",
+        "description": "Inspect chapter-by-chapter X3 and X6 Installation positioning, referrals, and blocked levels.",
         "badge": "Franchise"
       }
     },

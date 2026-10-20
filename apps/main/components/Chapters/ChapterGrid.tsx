@@ -760,7 +760,7 @@ export const ChapterGrid = () => {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-yellow-300/80">
-                  {activeTrack === 1 ? "X3 Direct" : "X6 Collaborative"}
+                  {activeTrack === 1 ? t("tracks.x3") : t("tracks.x6")}
                 </p>
                 <h4 className="mt-1 text-lg font-semibold text-slate-50">Unlock packages</h4>
               </div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { formatUnits } from "viem";
 import { useTranslations } from "next-intl";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -805,9 +806,25 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
         </div>
       </div>
 
-      {/* FULLSCREEN MODAL */}
-      {showPdfViewer && (
-        <div className="fixed inset-0 z-50 bg-black/95" onClick={handleClosePdf}>
+      {/* FULLSCREEN MODAL — portalled to <body> so the card's transform (entrance animation)
+          can't trap it under the site header and mobile nav. */}
+      {showPdfViewer && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[100] bg-black/95" onClick={handleClosePdf}>
+          {/* Always-visible exit, above the site header and mobile nav. */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleClosePdf();
+            }}
+            aria-label={t("pdfViewer.closeButton")}
+            title={t("pdfViewer.closeButton")}
+            className="fixed right-3 z-[120] flex h-11 w-11 items-center justify-center rounded-full border border-yellow-400/40 bg-black/80 text-yellow-100 shadow-[0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur transition hover:bg-yellow-500/20 active:scale-95 bottom-[max(1rem,env(safe-area-inset-bottom))]"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
           <div className="absolute inset-0" onClick={(e) => e.stopPropagation()}>
             <div className="relative w-full h-[100dvh] bg-slate-950 flex flex-col overflow-hidden">
               {/* Header */}
@@ -952,7 +969,8 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
               {/* (Reader UI remains unchanged in your previous build; you can plug it back if you want) */}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

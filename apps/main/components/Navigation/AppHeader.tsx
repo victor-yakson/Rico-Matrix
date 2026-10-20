@@ -12,6 +12,7 @@ export const Header = () => {
   const t = useTranslations("Header");
 
   const navigation: HeaderNavItem[] = [
+    // The first four appear in the mobile bottom bar; the rest live under "More".
     {
       name: t("navigation.dashboard"),
       href: "/",
@@ -25,18 +26,6 @@ export const Header = () => {
       icon: "▤",
     },
     {
-      name: t("navigation.skills"),
-      href: "/skills",
-      current: pathname === "/skills",
-      icon: "◈",
-    },
-    {
-      name: t("navigation.matrix"),
-      href: "/matrix",
-      current: pathname === "/matrix",
-      icon: "◉",
-    },
-    {
       name: t("navigation.royalty"),
       href: "/royalty",
       current: pathname === "/royalty",
@@ -47,6 +36,18 @@ export const Header = () => {
       href: "/team-bonus",
       current: pathname === "/team-bonus",
       icon: "♛",
+    },
+    {
+      name: t("navigation.skills"),
+      href: "/skills",
+      current: pathname === "/skills",
+      icon: "◈",
+    },
+    {
+      name: t("navigation.matrix"),
+      href: "/matrix",
+      current: pathname === "/matrix",
+      icon: "◉",
     },
     {
       name: t("navigation.documentation"),

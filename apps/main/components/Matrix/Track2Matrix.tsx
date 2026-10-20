@@ -838,7 +838,7 @@ export const Track2Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
                   href="/chapters"
                   className="rounded-xl bg-yellow-500/10 p-4 text-center border border-yellow-500/30 hover:bg-yellow-500/12 transition-all"
                 >
-                  <div className="text-2xl mb-2">📚</div>
+                  <div className="text-2xl mb-2">📦</div>
                   <p className="text-sm font-semibold text-yellow-300">
                     {t("matrixInfo.quickActions.buyChapters")}
                   </p>

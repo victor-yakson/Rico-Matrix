@@ -102,12 +102,12 @@
         "kicker": "MATRICE LIVRE X3",
         "title": "UNE LIGNE • 3 PLACES",
         "subtitle": "VENTES DIRECTES DE CHAPITRES",
-        "note": "La piste X3 Direct place vos filleuls sur trois positions ; la troisième complète le cycle et le recycle. Les paiements proviennent du plan de parrainage sur 12 niveaux."
+        "note": "La piste Installation X3 place vos filleuls sur trois positions ; la troisième complète le cycle et le recycle. Les paiements proviennent du plan de parrainage sur 12 niveaux."
       },
       "x6": {
         "kicker": "MATRICE BIBLIOTHÈQUE X6",
         "title": "DEUX LIGNES • 2 + 4 PLACES",
-        "note": "La piste X6 Collaborative place votre équipe sur deux lignes avec débordement et se recycle une fois pleine. Les paiements proviennent du plan de parrainage sur 12 niveaux."
+        "note": "La piste Installation X6 place votre équipe sur deux lignes avec débordement et se recycle une fois pleine. Les paiements proviennent du plan de parrainage sur 12 niveaux."
       }
     },
     "whyJoin": {
@@ -166,7 +166,7 @@
         },
         {
           "title": "Activer un chapitre unique",
-          "description": "Comment acheter et activer un chapitre dans la piste matrice X3 ou X6 pour débloquer le niveau de gain suivant."
+          "description": "Comment acheter et activer un chapitre dans la piste Installation X3 ou X6 pour débloquer le niveau de gain suivant."
         },
         {
           "title": "Achat groupé de chapitres",
@@ -189,7 +189,7 @@
         },
         "tutorial3": {
           "title": "3. Comment fonctionne la matrice de bibliothèque RICO",
-          "description": "Vue d’ensemble de X3 Direct, X6 Collaborative, du plan de parrainage sur 12 niveaux, du coffre de royalties de 20 %, des rangs de bonus d’équipe et des récompenses RICO."
+          "description": "Vue d’ensemble de Installation X3, Installation X6, du plan de parrainage sur 12 niveaux, du coffre de royalties de 20 %, des rangs de bonus d’équipe et des récompenses RICO."
         }
       }
     },
@@ -474,7 +474,7 @@
       "subtitle": "Le système d’airdrop ajoute une couche d’incitation supplémentaire en récompensant les utilisateurs selon leur part de royalties et le timing.",
       "steps": [
         {
-          "title": "Acheter des chapitres",
+          "title": "Acheter des packages",
           "description": "Les utilisateurs activent des chapitres et développent leur position au sein de la plateforme."
         },
         {
@@ -563,7 +563,7 @@
       "whitepaper": "Whitepaper",
       "voting": "Vote",
       "migrate": "Migration",
-      "teamBonus": "Bonus d'équipe"
+      "teamBonus": "Bonus"
     },
     "socials": {
       "followUs": "Suivez-nous",
@@ -684,8 +684,8 @@
       },
       "trackPerformance": {
         "title": "Performance des Voies",
-        "x3": "Matrice X3",
-        "x6": "Matrice X6",
+        "x3": "Installation X3",
+        "x6": "Installation X6",
         "earnings": "Gains :",
         "cycles": "Cycles :",
         "chapters": "Packages :"
@@ -869,7 +869,7 @@
       "benefits": {
         "title": "Ce que vous débloquez avec le Package 1",
         "subtitle": "Une inscription unique sur la blockchain qui vous positionne dans X3 et X6.",
-        "matrixBadge": "Matrice X3 + X6",
+        "matrixBadge": "Installation X3 + X6",
         "items": [
           {
             "title": "Entrée double piste matricielle",
@@ -1266,22 +1266,22 @@
         "title": "Vue d'ensemble des Matrices X3 & X6",
         "description": "Suivez la croissance de votre réseau, les cycles de réinvestissement et les gains sur les deux pistes de matrices dans une vue unifiée.",
         "focusTitle": "Acces direct au niveau",
-        "focusDescription": "Vous avez ouvert l espace matrix directement depuis un chapitre. La vue est deja positionnee sur la bonne piste et le bon niveau."
+        "focusDescription": "Vous avez ouvert l espace matrix directement depuis un package. La vue est deja positionnee sur la bonne piste et le bon niveau."
       },
       "trackSelection": {
-        "x3Track": "Piste Matrice X3",
-        "x6Track": "Piste Matrice X6"
+        "x3Track": "Installation X3",
+        "x6Track": "Installation X6"
       }
     },
     "MatrixStats": {
       "stats": {
         "x3Earnings": {
           "name": "Gains totaux X3",
-          "description": "Gains de la matrice X3"
+          "description": "Gains de la Installation X3"
         },
         "x6Earnings": {
           "name": "Gains totaux X6",
-          "description": "Gains de la matrice X6"
+          "description": "Gains de la Installation X6"
         },
         "x3Cycles": {
           "name": "Cycles X3",
@@ -1294,22 +1294,22 @@
       }
     },
     "track1": {
-      "title": "🌐 Réseau Matrice X3",
+      "title": "🌐 Réseau Installation X3",
       "description": "Suivez vos positions matricielles 1×3 avec parrainages directs et réinvestissement automatique.",
       "connect": {
         "title": "Connecter le Portefeuille",
-        "description": "Veuillez connecter votre portefeuille pour voir votre matrice X3."
+        "description": "Veuillez connecter votre portefeuille pour voir votre Installation X3."
       },
-      "chapter": "Chapitre {chapter}",
+      "chapter": "Package {chapter}",
       "loading": {
-        "default": "Chargement des données de la Matrice X3...",
-        "retry": "Chargement des données de la Matrice X3 (essai {count}/3)...",
+        "default": "Chargement des données de la Installation X3...",
+        "retry": "Chargement des données de la Installation X3 (essai {count}/3)...",
         "slow": "Cela prend plus de temps que d'habitude..."
       },
       "error": {
         "title": "Données Matricielles Indisponibles",
-        "description": "Les fonctionnalités de visualisation de la matrice sont actuellement indisponibles. Vous pouvez toujours acheter des chapitres et gagner des récompenses.",
-        "stats": "Vos Statistiques Matrice X3",
+        "description": "Les fonctionnalités de visualisation de la matrice sont actuellement indisponibles. Vous pouvez toujours acheter des packages et gagner des récompenses.",
+        "stats": "Vos Statistiques Installation X3",
         "refresh": "Réessayer le Chargement",
         "dashboard": "Retour au Tableau de Bord"
       },
@@ -1323,20 +1323,20 @@
         "autoRefresh": "Auto-rafraîchissement toutes les 30s"
       },
       "chapterSelector": {
-        "title": "Sélectionner un Chapitre",
-        "noChapters": "Aucun chapitre débloqué pour l'instant.",
-        "buyChapter": "Acheter votre Premier Chapitre",
-        "loaded": "Affichage de {loaded} sur {unlocked} chapitres chargés",
+        "title": "Sélectionner un Package",
+        "noChapters": "Aucun package débloqué pour l'instant.",
+        "buyChapter": "Acheter votre Premier Package",
+        "loaded": "Affichage de {loaded} sur {unlocked} packages chargés",
         "blockedBadge": "Bloque",
         "lockedBadge": "Verrouille",
         "activeBadge": "Actif"
       },
       "matrixVisualization": {
-        "title": "Matrice X3 — Chapitre {chapter}",
+        "title": "Installation X3 — Package {chapter}",
         "refresh": "Rafraîchir",
         "referrer": {
           "title": "Votre Parrain",
-          "description": "Le lecteur qui vous a parrainé vers ce chapitre",
+          "description": "Le lecteur qui vous a parrainé vers ce package",
           "none": "Pas de parrain direct"
         },
         "directReferrals": {
@@ -1346,7 +1346,7 @@
           "empty": "Pas de parrainage direct pour l'instant."
         },
         "status": {
-          "title": "Statut du Chapitre",
+          "title": "Statut du Package",
           "statusLabel": "Statut",
           "active": "✅ Actif",
           "blocked": "⛔ Bloqué",
@@ -1359,17 +1359,17 @@
         }
       },
       "matrixRules": {
-        "title": "Règles de la Matrice X3",
+        "title": "Règles de la Installation X3",
         "items": [
           "<strong>3 positions</strong> au total (structure directe 1×3)",
           "<strong>Parrainages directs :</strong> remplissent vos 3 positions",
           "<strong>Structure simple :</strong> pas de débordement ni de deuxième ligne",
           "<strong>Recyclage automatique</strong> quand les 3 positions sont remplies",
           "<strong>Les paiements</strong> proviennent du plan de parrainage sur 12 niveaux",
-          "Les cycles sont suivis par chapitre"
+          "Les cycles sont suivis par package"
         ],
         "currentStats": {
-          "title": "Statistiques du Chapitre Actuel",
+          "title": "Statistiques du Package Actuel",
           "totalReferrals": "Total des Parrainages :",
           "matrixCompletion": "Complétion Matricielle :",
           "progress": "Progression",
@@ -1377,18 +1377,18 @@
         }
       },
       "earningsSnapshot": {
-        "title": "Aperçu des Gains du Chapitre {chapter}",
+        "title": "Aperçu des Gains du Package {chapter}",
         "totalEarnings": {
           "label": "Total des Gains X3 :",
-          "description": "Gains à vie de tous les chapitres matriciels X3"
+          "description": "Gains à vie de tous les packages matriciels X3"
         },
         "currentChapterCycles": {
-          "label": "Cycles du Chapitre Actuel :",
-          "description": "Cycles de réinvestissement pour le Chapitre {chapter}"
+          "label": "Cycles du Package Actuel :",
+          "description": "Cycles de réinvestissement pour le Package {chapter}"
         },
         "totalCycles": {
           "label": "Total des Cycles X3 :",
-          "description": "Total des réinvestissements sur tous les chapitres X3"
+          "description": "Total des réinvestissements sur tous les packages X3"
         },
         "matrixStatus": {
           "title": "Statut de la Matrice",
@@ -1396,7 +1396,7 @@
           "readyToCycle": "Prêt à Recycler",
           "building": "Construction",
           "descriptions": {
-            "blocked": "Débloquez le prochain chapitre pour débloquer cette matrice",
+            "blocked": "Débloquez le prochain package pour débloquer cette matrice",
             "readyToCycle": "Les 3 positions sont remplies ! Le prochain placement déclenchera le réinvestissement",
             "building": "Placez plus de parrainages pour compléter la matrice"
           }
@@ -1405,8 +1405,8 @@
       "quickActions": {
         "title": "Actions Rapides",
         "buyChapters": {
-          "title": "Acheter des Chapitres",
-          "icon": "📚"
+          "title": "Acheter des Packages",
+          "icon": "📦"
         },
         "viewEarnings": {
           "title": "Voir les Gains",
@@ -1414,14 +1414,14 @@
         }
       },
       "noData": {
-        "title": "Données Indisponibles pour le Chapitre {chapter}",
-        "description": "Aucune donnée matricielle trouvée pour ce chapitre.",
-        "retryChapter": "Réessayer ce Chapitre",
-        "reloadAll": "Recharger Tous les Chapitres"
+        "title": "Données Indisponibles pour le Package {chapter}",
+        "description": "Aucune donnée matricielle trouvée pour ce package.",
+        "retryChapter": "Réessayer ce Package",
+        "reloadAll": "Recharger Tous les Packages"
       },
       "stats": {
         "totalEarnings": "Total des Gains :",
-        "chaptersUnlocked": "Chapitres Débloqués :",
+        "chaptersUnlocked": "Packages Débloqués :",
         "totalCycles": "Total des Cycles :"
       },
       "levelOverview": {
@@ -1439,51 +1439,51 @@
       }
     },
     "Track2": {
-      "title": "🌐 Réseau Matrice X6",
+      "title": "🌐 Réseau Installation X6",
       "description": "Suivez vos positions de matrice 2×3 avec les références de première et deuxième ligne.",
       "refresh": "Actualiser les données",
       "autoRefresh": "Actualisation automatique toutes les 30s",
-      "chapter": "Chapitre {chapter}",
+      "chapter": "Package {chapter}",
       "connectWallet": {
         "title": "Connecter le Portefeuille",
-        "description": "Veuillez connecter votre portefeuille pour voir votre matrice X6."
+        "description": "Veuillez connecter votre portefeuille pour voir votre Installation X6."
       },
       "loading": {
-        "loading": "Chargement des données de la matrice X6...",
-        "retrying": "Chargement des données de la matrice X6 (réessai {retryCount}/3)...",
+        "loading": "Chargement des données de la Installation X6...",
+        "retrying": "Chargement des données de la Installation X6 (réessai {retryCount}/3)...",
         "takingLonger": "Cela prend plus de temps que d'habitude..."
       },
       "error": {
         "title": "Données de matrice indisponibles",
-        "description": "Les fonctionnalités de visualisation de matrice sont actuellement indisponibles. Vous pouvez toujours acheter des chapitres et gagner des récompenses.",
-        "statsTitle": "Vos statistiques de matrice X6",
+        "description": "Les fonctionnalités de visualisation de matrice sont actuellement indisponibles. Vous pouvez toujours acheter des packages et gagner des récompenses.",
+        "statsTitle": "Vos statistiques de Installation X6",
         "retry": "Réessayer le chargement",
         "return": "Retour au tableau de bord",
         "failed": "Échec du chargement des données de matrice. Veuillez réessayer plus tard.",
-        "retrySingle": "Réessayer ce chapitre",
-        "reloadAll": "Recharger tous les chapitres",
+        "retrySingle": "Réessayer ce package",
+        "reloadAll": "Recharger tous les packages",
         "afterRetries": "Impossible de charger les données de matrice après plusieurs tentatives"
       },
       "notRegistered": {
         "title": "Pas encore lecteur",
-        "description": "Rejoignez la bibliothèque pour commencer à construire votre réseau de matrice X6 et gagner avec la structure de matrice 2×3.",
+        "description": "Rejoignez la bibliothèque pour commencer à construire votre réseau de Installation X6 et gagner avec la structure de matrice 2×3.",
         "register": "Aller au tableau de bord pour s'inscrire"
       },
       "chapterSelector": {
-        "title": "Sélectionner le chapitre",
-        "noChapters": "Aucun chapitre débloqué pour le moment.",
-        "buyFirst": "Acheter votre premier chapitre",
-        "loaded": "{loaded} chapitres chargés sur {total}",
+        "title": "Sélectionner le package",
+        "noChapters": "Aucun package débloqué pour le moment.",
+        "buyFirst": "Acheter votre premier package",
+        "loaded": "{loaded} packages chargés sur {total}",
         "blockedBadge": "Bloque",
         "lockedBadge": "Verrouille",
         "activeBadge": "Actif"
       },
       "matrixVisualization": {
-        "title": "Matrice X6 — Chapitre {chapter}",
+        "title": "Installation X6 — Package {chapter}",
         "refresh": "Actualiser",
         "yourReferrer": {
           "title": "Votre parrain",
-          "description": "Le lecteur qui vous a parrainé dans ce chapitre",
+          "description": "Le lecteur qui vous a parrainé dans ce package",
           "none": "Aucun parrain direct"
         },
         "firstLine": {
@@ -1499,7 +1499,7 @@
           "empty": "Aucune référence de deuxième ligne pour le moment."
         },
         "chapterStatus": {
-          "title": "Statut du chapitre",
+          "title": "Statut du package",
           "status": "Statut",
           "active": "✅ Actif",
           "blocked": "⛔ Bloqué",
@@ -1511,7 +1511,7 @@
       },
       "matrixInfo": {
         "rules": {
-          "title": "Règles de la matrice X6",
+          "title": "Règles de la Installation X6",
           "positions": "6 positions au total (structure de matrice 2×3)",
           "firstLine": "Première ligne : 2 références directes que vous placez",
           "secondLine": "Deuxième ligne : 4 débordements de la matrice du parrain",
@@ -1520,7 +1520,7 @@
           "earnings": "Les paiements proviennent du plan de parrainage sur 12 niveaux"
         },
         "stats": {
-          "title": "Statistiques du chapitre actuel",
+          "title": "Statistiques du package actuel",
           "totalReferrals": "Références totales :",
           "firstLine": "Première ligne :",
           "secondLine": "Deuxième ligne :",
@@ -1528,37 +1528,37 @@
           "progress": "{percent}%"
         },
         "earnings": {
-          "title": "Aperçu des gains du chapitre {chapter}",
+          "title": "Aperçu des gains du package {chapter}",
           "totalEarnings": "Gains totaux X6 :",
-          "totalDescription": "Gains à vie de tous les chapitres de matrice X6",
-          "currentCycles": "Cycles du chapitre actuel :",
-          "currentDescription": "Cycles de réinvestissement pour le chapitre {chapter}",
+          "totalDescription": "Gains à vie de tous les packages de Installation X6",
+          "currentCycles": "Cycles du package actuel :",
+          "currentDescription": "Cycles de réinvestissement pour le package {chapter}",
           "totalCycles": "Cycles totaux X6 :",
-          "totalCyclesDescription": "Réinvestissements totaux sur tous les chapitres X6"
+          "totalCyclesDescription": "Réinvestissements totaux sur tous les packages X6"
         },
         "status": {
           "title": "Statut de la matrice",
           "blocked": "Bloqué",
           "ready": "Prêt à cycler",
           "building": "En construction",
-          "blockedDesc": "Débloquez le prochain chapitre pour débloquer cette matrice",
+          "blockedDesc": "Débloquez le prochain package pour débloquer cette matrice",
           "readyDesc": "Les 6 positions sont remplies ! Le prochain placement déclenchera un réinvestissement",
           "buildingDesc": "Placez plus de références pour compléter la matrice"
         },
         "quickActions": {
           "title": "Actions rapides",
-          "buyChapters": "Acheter des chapitres",
+          "buyChapters": "Acheter des packages",
           "viewEarnings": "Voir les gains"
         }
       },
       "stats": {
         "totalEarnings": "Gains totaux :",
-        "chaptersUnlocked": "Chapitres débloqués :",
+        "chaptersUnlocked": "Packages débloqués :",
         "totalCycles": "Cycles totaux :"
       },
       "dataNotAvailable": {
-        "title": "Données non disponibles pour le chapitre {chapter}",
-        "description": "Aucune donnée de matrice trouvée pour ce chapitre."
+        "title": "Données non disponibles pour le package {chapter}",
+        "description": "Aucune donnée de matrice trouvée pour ce package."
       },
       "levelOverview": {
         "title": "Vue des niveaux",
@@ -1665,8 +1665,8 @@
     "ChapterCard": {
       "track": {
         "label": "Piste",
-        "x3": "Matrice X3",
-        "x6": "Matrice X6"
+        "x3": "Installation X3",
+        "x6": "Installation X6"
       },
       "chapter": {
         "label": "Chapitre"
@@ -1721,7 +1721,7 @@
         "nextPage": "Page suivante",
         "resetZoom": "Réinitialiser le zoom",
         "shortcuts": "Utilisez les touches ← → pour naviguer, +/- pour zoomer",
-        "backToChapters": "Retour aux chapitres"
+        "backToChapters": "Retour aux packages"
       },
       "audio": {
         "label": "Livre audio"
@@ -1735,8 +1735,8 @@
         "warning": "Vous avez besoin d'USDT pour acheter des chapitres. Assurez-vous d'avoir un solde suffisant."
       },
       "tracks": {
-        "x3": "Piste Matrice X3",
-        "x6": "Piste Matrice X6"
+        "x3": "Installation X3",
+        "x6": "Installation X6"
       },
       "transactionStatus": {
         "approving": "Approbation USDT en cours...",
@@ -2215,7 +2215,7 @@
       "contractOwner": "Owner du contrat",
       "recoverToken": "Recuperer un token",
       "ownership": "Propriete",
-      "buyChapters": "Acheter des chapitres",
+      "buyChapters": "Acheter des packages",
       "buyChaptersDesc": "Depensez de l'USDT et etendez votre empreinte RICO.",
       "dashboard": "Tableau de bord",
       "dashboardDesc": "Consultez les recompenses, revenus upline et performances.",
