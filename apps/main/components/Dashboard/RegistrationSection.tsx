@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuantuMatrix, REGISTRATION_UPGRADE_DISABLED } from "../../hooks/useQuantuMatrix";
+import { useQuantuMatrix, isRegistrationUpgradeBlocked } from "../../hooks/useQuantuMatrix";
 import { useState, useMemo, useEffect } from "react";
 import { useReadContract, useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
@@ -88,6 +88,7 @@ export const RegistrationSection = ({
   } = useQuantuMatrix();
 
   const { address: userAddress } = useAccount();
+  const registrationUpgradeBlocked = isRegistrationUpgradeBlocked(userAddress);
   const t = useTranslations("Dashboard.Registration");
 
   // State for managing referral
@@ -307,7 +308,7 @@ export const RegistrationSection = ({
   };
 
   const handleApprove = async () => {
-    if (REGISTRATION_UPGRADE_DISABLED) return;
+    if (registrationUpgradeBlocked) return;
     if (!canProceed || isProcessing || userData?.exists) return;
 
     try {
@@ -326,7 +327,7 @@ export const RegistrationSection = ({
   };
 
   const handleRegister = async () => {
-    if (REGISTRATION_UPGRADE_DISABLED) return;
+    if (registrationUpgradeBlocked) return;
     // If user is already registered, don't proceed
     if (userData?.exists) {
       setError(t("error.alreadyRegistered"));
@@ -1001,7 +1002,7 @@ export const RegistrationSection = ({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {REGISTRATION_UPGRADE_DISABLED && (
+                  {registrationUpgradeBlocked && (
                     <button
                       type="button"
                       disabled
@@ -1012,7 +1013,7 @@ export const RegistrationSection = ({
                   )}
 
                   {/* Approve button */}
-                  {!REGISTRATION_UPGRADE_DISABLED && !hasSufficientAllowance && (
+                  {!registrationUpgradeBlocked && !hasSufficientAllowance && (
                     <button
                       type="button"
                       onClick={handleApprove}
@@ -1035,7 +1036,7 @@ export const RegistrationSection = ({
                   )}
 
                   {/* Register button */}
-                  {!REGISTRATION_UPGRADE_DISABLED && hasSufficientAllowance && (
+                  {!registrationUpgradeBlocked && hasSufficientAllowance && (
                     <button
                       type="button"
                       onClick={handleRegister}

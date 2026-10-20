@@ -42,10 +42,17 @@ const MIN_ROYALTY_USDT = 0.5;
 // to restore the on-chain values and claiming.
 export const ROYALTY_CLAIMS_DISABLED = false;
 
-// Registration (joining the library) and chapter upgrades are switched off:
-// the buttons are disabled and the purchase functions refuse to send a
-// transaction. Flip to false to reopen them.
-export const REGISTRATION_UPGRADE_DISABLED = false;
+// Registration (joining the library) and chapter upgrades are switched off in the app:
+// the buttons are disabled and the purchase functions refuse to send a transaction.
+// Wallets in REGISTRATION_UPGRADE_ALLOWLIST can still register and upgrade.
+// Flip to false to reopen them for everyone. (The hub itself stays open on-chain.)
+export const REGISTRATION_UPGRADE_DISABLED = true;
+export const REGISTRATION_UPGRADE_ALLOWLIST = new Set<string>([
+  "0xcbb42e6bb4f957aec621db1e1901a4a9d97cf676",
+]);
+export const isRegistrationUpgradeBlocked = (wallet?: string | null) =>
+  REGISTRATION_UPGRADE_DISABLED &&
+  !(wallet && REGISTRATION_UPGRADE_ALLOWLIST.has(wallet.toLowerCase()));
 
 // Claiming RICO tokens is switched off everywhere: the dashboard claim and the
 // rewards-page claim. Pending
@@ -1457,7 +1464,7 @@ export const useQuantuMatrix = () => {
       const toastId = "join-library";
 
       try {
-        if (REGISTRATION_UPGRADE_DISABLED) {
+        if (isRegistrationUpgradeBlocked(address)) {
           throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
         }
         setLoading(true);
@@ -1576,6 +1583,7 @@ export const useQuantuMatrix = () => {
       }
     },
     [
+      address,
       chapterPrices,
       activeChain.id,
       activeMatrixContract,
@@ -1601,7 +1609,7 @@ export const useQuantuMatrix = () => {
       const toastId = "buy-chapter-batch";
 
       try {
-        if (REGISTRATION_UPGRADE_DISABLED) {
+        if (isRegistrationUpgradeBlocked(address)) {
           throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
         }
         setLoading(true);

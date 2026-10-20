@@ -3,7 +3,7 @@
 import {
   useQuantuMatrix,
   notifyTelegramContractAlert,
-  REGISTRATION_UPGRADE_DISABLED,
+  isRegistrationUpgradeBlocked,
   REGISTRATION_UPGRADE_DISABLED_MESSAGE,
 } from "../../hooks/useQuantuMatrix";
 import { ChapterCard } from "./ChapterCard";
@@ -239,6 +239,7 @@ function ToggleSwitch({
 
 export const ChapterGrid = () => {
   const { address } = useAccount();
+  const registrationUpgradeBlocked = isRegistrationUpgradeBlocked(address);
   const publicClient = usePublicClient();
   const { writeContractAsync } = useWriteContract();
   const {
@@ -426,7 +427,7 @@ export const ChapterGrid = () => {
 
   const getPurchaseState = (track: number, chapter: number) => {
     const state = getBasePurchaseState(track, chapter);
-    if (REGISTRATION_UPGRADE_DISABLED && state.canAct) {
+    if (registrationUpgradeBlocked && state.canAct) {
       return {
         canAct: false,
         statusOverride: REGISTRATION_UPGRADE_DISABLED_MESSAGE,
@@ -486,7 +487,7 @@ export const ChapterGrid = () => {
     label?: { track: number; chapter: number },
   ) => {
     const toastId = "package-approval";
-    if (REGISTRATION_UPGRADE_DISABLED) {
+    if (registrationUpgradeBlocked) {
       throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
     }
     if (!publicClient || !resolvedPaymentToken) {
@@ -552,7 +553,7 @@ export const ChapterGrid = () => {
   };
 
   const executePurchase = async (track: number, startChapter: number, endChapter: number) => {
-    if (REGISTRATION_UPGRADE_DISABLED) {
+    if (registrationUpgradeBlocked) {
       throw new Error(REGISTRATION_UPGRADE_DISABLED_MESSAGE);
     }
 
@@ -801,10 +802,10 @@ export const ChapterGrid = () => {
         <button
           type="button"
           onClick={batchNeedsApproval ? () => approveForTarget(batchCost) : handleBatchBuy}
-          disabled={batchDisabled || allChaptersUnlocked || REGISTRATION_UPGRADE_DISABLED}
+          disabled={batchDisabled || allChaptersUnlocked || registrationUpgradeBlocked}
           className="mt-3 w-full rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 py-3 text-sm font-semibold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {REGISTRATION_UPGRADE_DISABLED
+          {registrationUpgradeBlocked
             ? "Upgrades disabled"
             : isBatchBuying
             ? "Processing..."
