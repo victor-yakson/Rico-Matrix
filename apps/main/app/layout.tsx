@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { getLocale, getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import VisitTracker from "@/components/Common/VisitTracker";
+import ReferralCapture from "@/components/Common/ReferralCapture";
 import WalletCookieSync from "@/components/Common/WalletCookieSync";
 import NetworkShowcase from "@/components/Common/NetworkShowcase";
 
@@ -115,6 +116,7 @@ export default async function RootLayout({
                 richColors
                 closeButton
               />
+              <ReferralCapture />
               <VisitTracker />
               <WalletCookieSync />
               <NetworkShowcase />
