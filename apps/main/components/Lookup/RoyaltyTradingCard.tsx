@@ -80,14 +80,14 @@ export function RoyaltyTradingCard({ address, licenseId }: { address: string; li
           ref={ref}
           onPointerMove={onMove}
           onPointerLeave={() => setTilt({ x: 0, y: 0, px: 50, py: 50, active: false })}
-          className="relative aspect-[5/7] w-full rounded-[22px] shadow-[0_25px_60px_-15px_rgba(250,204,21,0.35)] transition-transform duration-200 ease-out will-change-transform"
+          className="relative aspect-[5/7] w-full rounded-[22px] shadow-[0_25px_60px_-15px_rgba(241,210,133,0.32)] transition-transform duration-200 ease-out will-change-transform"
           style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${tilt.active ? 1.02 : 1})` }}
         >
           {!loaded && !failed && (
-            <div className="absolute inset-0 animate-pulse rounded-[22px] border border-yellow-500/30 bg-gradient-to-b from-yellow-500/10 via-slate-900 to-black" />
+            <div className="absolute inset-0 animate-pulse rounded-[22px] border border-[#f1d285]/30 bg-gradient-to-b from-[#f1d285]/10 via-[#0b0d12] to-[#05070d]" />
           )}
           {failed ? (
-            <div className="absolute inset-0 flex items-center justify-center rounded-[22px] border border-slate-700 bg-slate-900/60 p-6 text-center text-sm text-slate-400">
+            <div className="absolute inset-0 flex items-center justify-center rounded-[22px] border border-[#f1d285]/20 bg-[#0b0d12] p-6 text-center text-sm text-[#d2c2a1]">
               The card could not load right now.
             </div>
           ) : (
@@ -107,7 +107,7 @@ export function RoyaltyTradingCard({ address, licenseId }: { address: string; li
             className="pointer-events-none absolute inset-0 rounded-[22px] mix-blend-color-dodge transition-opacity duration-300"
             style={{
               opacity: tilt.active ? 0.55 : 0,
-              background: `radial-gradient(circle at ${tilt.px}% ${tilt.py}%, rgba(255,255,255,0.55), rgba(255,255,255,0) 45%), linear-gradient(${105 + tilt.y * 3}deg, rgba(255,0,170,0.18), rgba(0,255,255,0.18), rgba(255,255,0,0.18))`,
+              background: `radial-gradient(circle at ${tilt.px}% ${tilt.py}%, rgba(255,255,255,0.55), rgba(255,255,255,0) 45%), linear-gradient(${105 + tilt.y * 3}deg, rgba(166,107,34,0.22), rgba(255,226,161,0.24), rgba(214,161,60,0.22))`,
             }}
           />
         </div>
@@ -118,7 +118,7 @@ export function RoyaltyTradingCard({ address, licenseId }: { address: string; li
           type="button"
           onClick={download}
           disabled={busy !== null || failed}
-          className="flex-1 rounded-xl bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 px-4 py-2.5 text-sm font-semibold text-black transition hover:brightness-110 disabled:opacity-50"
+          className="flex-1 rounded-xl bg-gradient-to-r from-[#ffe2a1] via-[#f1d285] to-[#d6a13c] px-4 py-2.5 text-sm font-semibold text-[#05070d] transition hover:brightness-110 disabled:opacity-50"
         >
           {busy === "download" ? "Preparing…" : "Download card"}
         </button>
@@ -126,12 +126,12 @@ export function RoyaltyTradingCard({ address, licenseId }: { address: string; li
           type="button"
           onClick={share}
           disabled={busy !== null || failed}
-          className="flex-1 rounded-xl border border-yellow-500/40 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-yellow-100 transition hover:border-yellow-400 disabled:opacity-50"
+          className="flex-1 rounded-xl border border-[#d6a13c]/50 bg-[#0b0d12] px-4 py-2.5 text-sm font-semibold text-[#f6ecd4] transition hover:border-[#f1d285] disabled:opacity-50"
         >
           {busy === "share" ? "Opening…" : "Share"}
         </button>
       </div>
-      <p className="h-4 text-xs text-slate-400">{note}</p>
+      <p className="h-4 text-xs text-[#d2c2a1]">{note}</p>
     </div>
   );
 }
