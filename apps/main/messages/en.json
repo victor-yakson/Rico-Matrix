@@ -596,7 +596,8 @@
       "whitepaper": "Whitepaper",
       "voting": "Voting",
       "migrate": "Migrate",
-      "teamBonus": "Bonus"
+      "teamBonus": "Bonus",
+      "lookup": "Lookup"
     },
     "socials": {
       "followUs": "Follow Us",

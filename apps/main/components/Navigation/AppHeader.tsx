@@ -50,6 +50,12 @@ export const Header = () => {
       icon: "◉",
     },
     {
+      name: t("navigation.lookup"),
+      href: "/lookup",
+      current: pathname === "/lookup",
+      icon: "⌕",
+    },
+    {
       name: t("navigation.documentation"),
       href: "/documentation",
       current: pathname === "/documentation",
