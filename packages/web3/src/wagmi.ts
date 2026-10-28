@@ -17,7 +17,8 @@ import { fallback, http } from "viem";
 const bscRpcCandidates = [
   process.env.NEXT_PUBLIC_BSC_RPC_URL,
   "https://bsc-dataseed.binance.org",
-  "https://rpc.ankr.com/bsc",
+  // rpc.ankr.com/bsc now requires an API key (401), so it is no longer a usable fallback.
+  "https://bsc-rpc.publicnode.com",
 ].filter((url): url is string => Boolean(url && url.trim()));
 
 const ethRpcCandidates = [

@@ -9,7 +9,7 @@ import {
   useSwitchChain,
 } from "wagmi";
 import { quantuMatrixContract } from "@rico-matrix/contracts";
-import { useState, useCallback, useEffect, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { formatUnits, parseUnits } from "viem";
 import type { ContractFunctionParameters } from "viem";
 import { toast } from "sonner";
@@ -315,6 +315,26 @@ export const notifyTelegramContractAlert = async (
     console.error(`Failed to send ${action} Telegram alert:`, error);
   }
 };
+
+// Track levels bought in this session, shared by every useQuantuMatrix instance, so a purchase shows
+// at once on the bought track only (and never on the other) while slower RPC nodes catch up.
+// Keyed by lowercase address; entries are dropped once the chain reports the level.
+type UnlockOverride = { t1: number; t2: number };
+let unlockOverrides: Record<string, UnlockOverride> = {};
+const unlockListeners = new Set<() => void>();
+const setUnlockOverride = (addr: string, track: number, level: number) => {
+  const key = addr.toLowerCase();
+  const cur = unlockOverrides[key] ?? { t1: 0, t2: 0 };
+  const next = track === 1 ? { ...cur, t1: Math.max(cur.t1, level) } : { ...cur, t2: Math.max(cur.t2, level) };
+  unlockOverrides = { ...unlockOverrides, [key]: next };
+  unlockListeners.forEach((l) => l());
+};
+const subscribeUnlockOverrides = (l: () => void) => {
+  unlockListeners.add(l);
+  return () => unlockListeners.delete(l);
+};
+const getUnlockOverrides = () => unlockOverrides;
+const getServerUnlockOverrides = () => ({}) as Record<string, UnlockOverride>;
 
 export const useQuantuMatrix = () => {
   const { address, isConnected } = useAccount();
@@ -1698,11 +1718,32 @@ export const useQuantuMatrix = () => {
 
           if (address) {
             clearMatrixCache(address);
+            // Show the bought track's new level immediately (this track only)...
+            setUnlockOverride(address, track, endChapter);
+            // ...then re-read until the chain reports it: public RPC nodes can lag a few blocks,
+            // so a single refetch often returned the old levels.
+            void (async () => {
+              for (let attempt = 0; attempt < 20; attempt++) {
+                await new Promise((resolve) => setTimeout(resolve, 2000));
+                try {
+                  const summary = (await publicClient.readContract({
+                    ...franchiseLensContract,
+                    functionName: "getLicenseFullSummary",
+                    args: [address],
+                  })) as { track1Unlocked: number; track2Unlocked: number };
+                  const level = Number(track === 1 ? summary.track1Unlocked : summary.track2Unlocked);
+                  if (level >= endChapter) break;
+                } catch {
+                  // keep polling
+                }
+              }
+              await refetchAllData();
+            })();
+          } else {
+            setTimeout(() => {
+              refetchAllData();
+            }, 2000);
           }
-
-          setTimeout(() => {
-            refetchAllData();
-          }, 2000);
         } else {
           throw new Error("Transaction failed on-chain");
         }
@@ -2548,7 +2589,19 @@ export const useQuantuMatrix = () => {
     hasV1: resolvedMigrationStatus.status === 1 || resolvedMigrationStatus.status === 2,
   };
 
-  const parsedUserData = parseUserDataFromMultipleSources();
+  const unlockOverrideMap = useSyncExternalStore(subscribeUnlockOverrides, getUnlockOverrides, getServerUnlockOverrides);
+  const parsedUserDataRaw = parseUserDataFromMultipleSources();
+  const unlockOverride = address ? unlockOverrideMap[address.toLowerCase()] : undefined;
+  const parsedUserData =
+    unlockOverride && parsedUserDataRaw.exists
+      ? {
+          ...parsedUserDataRaw,
+          track1Unlocked: Math.max(parsedUserDataRaw.track1Unlocked || 0, unlockOverride.t1),
+          track2Unlocked: Math.max(parsedUserDataRaw.track2Unlocked || 0, unlockOverride.t2),
+          hubTrack1Unlocked: Math.max(parsedUserDataRaw.hubTrack1Unlocked ?? 0, unlockOverride.t1),
+          hubTrack2Unlocked: Math.max(parsedUserDataRaw.hubTrack2Unlocked ?? 0, unlockOverride.t2),
+        }
+      : parsedUserDataRaw;
   // Merge pre-migration values the contracts could not carry (see useLegacyStats): one partner
   // count, and RICO received on earlier versions added to "received" and "total".
   const addRico = (value: string, extra: bigint) => {
