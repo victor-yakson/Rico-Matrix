@@ -164,29 +164,32 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
           <div style={{ fontSize: 20, fontWeight: 700, color: BRAND.muted, letterSpacing: 2 }}>{`No. ${serial}`}</div>
         </div>
 
-        {/* Title */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 16 }}>
-          <div style={{ fontFamily: "Cormorant", fontSize: 50, color: tier.accent, letterSpacing: 4 }}>ROYALTY HOLDER</div>
+        {/* Logo + title */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 26 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${origin}/card/logo-wordmark.png`} width={200} height={90} alt="" />
+          <div style={{ marginTop: 10, fontFamily: "Cormorant", fontSize: 50, color: tier.accent, letterSpacing: 4 }}>ROYALTY HOLDER</div>
           <div style={{ marginTop: 2, fontSize: 20, color: BRAND.soft, letterSpacing: 3 }}>{short}</div>
         </div>
 
-        {/* Art window */}
+        {/* Hero window: royalty claimed */}
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             position: "relative",
             marginTop: 18,
-            height: 330,
+            height: 360,
             borderRadius: 22,
             overflow: "hidden",
             alignItems: "center",
             justifyContent: "center",
             border: `3px solid ${tier.accent}`,
             boxShadow: `0 0 40px ${tier.glow}`,
-            background: `radial-gradient(circle at 50% 42%, ${tier.glow} 0%, ${BRAND.bgElevated} 45%, ${BRAND.bg} 100%)`,
+            background: `radial-gradient(circle at 50% 42%, ${tier.glow} 0%, ${BRAND.bgElevated} 50%, ${BRAND.bg} 100%)`,
           }}
         >
-          {/* Fine gold rules behind the logo */}
+          {/* Fine gold rules */}
           <div
             style={{
               display: "flex",
@@ -195,16 +198,13 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
               backgroundImage: "repeating-linear-gradient(135deg, rgba(241,210,133,0.05) 0px, rgba(241,210,133,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 22px)",
             }}
           />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${origin}/card/logo-large.png`} width={400} height={400} style={{ marginTop: -24 }} alt="" />
-          <div
-            style={{
-              display: "flex",
-              position: "absolute",
-              inset: 0,
-              background: "linear-gradient(180deg, rgba(5,7,13,0) 62%, rgba(5,7,13,0.9) 100%)",
-            }}
-          />
+          <svg width="52" height="40" viewBox="0 0 64 48" style={{ marginTop: -30 }}>
+            <path fill={tier.accent} d="M4 14l14 12L32 4l14 22 14-12-6 28H10z" />
+            <rect x="10" y="44" width="44" height="4" rx="2" fill={tier.accent} />
+          </svg>
+          <div style={{ marginTop: 10, fontSize: 20, letterSpacing: 5, color: BRAND.muted, fontWeight: 500 }}>ROYALTY CLAIMED</div>
+          <div style={{ fontSize: 112, fontWeight: 700, color: tier.accent, lineHeight: 1.05 }}>{usd(a.royaltyClaimedUSD)}</div>
+          <div style={{ fontSize: 18, letterSpacing: 4, color: BRAND.soft }}>USDT</div>
           <div
             style={{
               display: "flex",
@@ -235,36 +235,11 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
           </div>
         </div>
 
-        {/* Hero royalty stat */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginTop: 20,
-            padding: "16px 22px",
-            borderRadius: 20,
-            background: `linear-gradient(90deg, ${tier.glow}, rgba(19,23,32,0.6))`,
-            border: `1.5px solid ${tier.accent}55`,
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 16, letterSpacing: 3, color: BRAND.muted, fontWeight: 500 }}>👑 ROYALTY CLAIMED</div>
-            <div style={{ fontSize: 66, fontWeight: 700, color: tier.accent, lineHeight: 1.05 }}>{usd(a.royaltyClaimedUSD)}</div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-            <div style={{ fontSize: 15, letterSpacing: 2.5, color: BRAND.soft }}>POOL SHARE</div>
-            <div style={{ fontSize: 30, fontWeight: 700, color: BRAND.ivory }}>{`${(a.royaltyShareBps / 100).toFixed(2)}%`}</div>
-            <div style={{ marginTop: 6, fontSize: 15, letterSpacing: 2.5, color: BRAND.soft }}>AVAILABLE</div>
-            <div style={{ fontSize: 26, fontWeight: 700, color: BRAND.ivory }}>{usd(a.royaltyAvailableUSD)}</div>
-          </div>
-        </div>
-
         {/* Stat grid */}
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, marginTop: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, marginTop: 18 }}>
           <Stat label="TOTAL EARNED" value={usd(earned)} accent={BRAND.ivory} />
           <Stat label="PARTNERS" value={String(partners)} accent={BRAND.ivory} />
-          <Stat label="CYCLES" value={String(a.track1Cycles + a.track2Cycles)} accent={BRAND.ivory} />
+          <Stat label="AVAILABLE" value={usd(a.royaltyAvailableUSD)} accent={BRAND.ivory} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, marginTop: 12 }}>
           <Stat label="RICO EARNED" value={count(rico)} accent={BRAND.ivory} />
@@ -275,8 +250,8 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
         {/* Footer */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "auto", paddingTop: 12 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "Cormorant", fontSize: 22, color: tier.accent, letterSpacing: 2 }}>RICOMATRIX</div>
-            <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>OWN · RESELL · EARN — ricomatrix.com</div>
+            <div style={{ fontFamily: "Cormorant", fontSize: 22, color: tier.accent, letterSpacing: 3 }}>OWN · RESELL · EARN</div>
+            <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>ricomatrix.com</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
             <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>SERIES v2.2</div>
