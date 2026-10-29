@@ -1,13 +1,16 @@
 {
   "Header": {
     "logo": {
-      "alt": "Logo Rico Matrix",
-      "text": "RICO MATRIX"
+      "alt": "Logo du jeton RICO",
+      "text": "RICO"
     },
     "navigation": {
       "token": "Jeton RICO",
+      "tokenomics": "Tokenomics",
       "rico": "Staking",
-      "matrix": "Matrix"
+      "roadmap": "Feuille de route",
+      "matrix": "Matrix",
+      "soon": "Bientôt"
     },
     "socials": {
       "followUs": "Suivez-nous",
@@ -23,60 +26,355 @@
   },
   "TokenPage": {
     "hero": {
-      "kicker": "Le jeton RICO",
-      "title": "Comprendre le $RICO et comment le gagner",
-      "description": "RICO est le jeton de récompense de l'écosystème RicoMatrix — gagné en lisant, en parrainant et en développant le réseau, puis mis au travail en le stakant.",
-      "whitepaper": "Lire le Whitepaper",
-      "viewContract": "Voir le contrat"
+      "kicker": "RICO MATRIX · $RICO",
+      "title": "Le jeton qui alimente le trading automatisé",
+      "description": "Chaque trade s'exécute avec une discipline mathématique. Chaque profit réduit l'offre. $RICO est le jeton utilitaire déflationniste à offre fixe qui alimente le trading automatisé sur BNB Smart Chain.",
+      "whitepaper": "Lire le livre blanc",
+      "telegram": "Rejoindre Telegram",
+      "viewContract": "Voir le contrat",
+      "stats": [
+        {
+          "value": "100M",
+          "label": "Offre plafonnée"
+        },
+        {
+          "value": "25%",
+          "label": "Du gas de la plateforme brûlé"
+        },
+        {
+          "value": "0",
+          "label": "Fonctions de minting"
+        },
+        {
+          "value": "BEP-20",
+          "label": "BNB Smart Chain"
+        }
+      ]
     },
     "contract": {
       "kicker": "Contrat du jeton",
       "title": "$RICO sur BNB Smart Chain",
-      "description": "Vérifiez toujours l'adresse ci-dessous avant d'interagir avec $RICO où que ce soit — copiez-la directement ici ou depuis le whitepaper, jamais depuis un lien ailleurs.",
+      "description": "Vérifiez toujours l'adresse ci-dessous avant d'interagir avec $RICO — copiez-la directement ici ou depuis le livre blanc, jamais depuis un lien externe.",
       "addressLabel": "Adresse du contrat",
       "copy": "Copier",
       "copied": "Copié",
       "viewOnBscScan": "Voir sur BscScan",
-      "factsSupply": "Offre totale",
-      "factsSupplyValue": "100 000 000 RICO",
-      "factsOwnership": "Propriété",
-      "factsOwnershipValue": "Renoncée",
-      "factsStandard": "Standard",
-      "factsStandardValue": "BEP-20"
+      "facts": [
+        {
+          "label": "Nom du jeton",
+          "value": "RICO MATRIX"
+        },
+        {
+          "label": "Symbole",
+          "value": "$RICO"
+        },
+        {
+          "label": "Plafond",
+          "value": "100,000,000"
+        },
+        {
+          "label": "Type de jeton",
+          "value": "Utilitaire déflationniste"
+        }
+      ],
+      "rule": "Le contrat n'a aucune fonction de minting. L'offre totale ne peut que diminuer avec le temps grâce aux rachats de la plateforme."
     },
-    "earn": {
-      "kicker": "Comment obtenir du RICO",
-      "title": "Le RICO ne s'achète pas ici — il se gagne",
-      "description": "Le RICO provient de l'activité dans tout l'écosystème RicoMatrix : lire des chapitres, développer votre réseau de parrainage et staker ce que vous gagnez pour un rendement supplémentaire.",
-      "cards": [
+    "utilities": {
+      "kicker": "Utilités concrètes",
+      "title": "6 façons dont $RICO travaille pour vous",
+      "items": [
         {
-          "icon": "📖",
-          "title": "Lire et débloquer des chapitres",
-          "description": "Acheter et progresser dans les chapitres RicoMatrix accumule automatiquement du RICO grâce au suivi des récompenses on-chain du contrat matrix.",
-          "cta": "Ouvrir les chapitres"
+          "title": "Réductions de gas",
+          "description": "Payez le gas de votre bot en $RICO pour réduire les frais de profit de la plateforme."
         },
         {
-          "icon": "🎁",
-          "title": "Récompenses de parrainage et de jalons",
-          "description": "Les inscriptions directes et les achats de chapitres dans votre ligne de parrainage sont enregistrés on-chain et débloquent des récompenses RICO que vous pouvez réclamer depuis la page Récompenses.",
-          "cta": "Ouvrir les récompenses"
+          "title": "Burns automatiques",
+          "description": "25 % de tout le gas de la plateforme est définitivement retiré de la circulation."
         },
         {
-          "icon": "🔒",
-          "title": "Stakez ce que vous gagnez",
-          "description": "Une fois que vous détenez du RICO, bloquez-le dans un plan à terme fixe sur l'application de staking pour faire fructifier votre position.",
-          "cta": "Ouvrir le staking"
+          "title": "Staking à rendement réel",
+          "description": "Verrouillez vos jetons 1, 3 ou 5 ans et gagnez des récompenses adossées à de vrais revenus.",
+          "badge": "Bientôt"
+        },
+        {
+          "title": "Accès aux bots avancés",
+          "description": "Détenez et utilisez des jetons pour débloquer de puissants outils multi-bots."
+        },
+        {
+          "title": "Vote communautaire",
+          "description": "Participez aux décisions sur les futurs outils de l'écosystème et les subventions de projets."
+        },
+        {
+          "title": "Récompenses Learn-to-Earn",
+          "description": "Gagnez des jetons en apprenant dans la Web3 Academy."
         }
       ]
     },
-    "ecosystem": {
-      "kicker": "Dans l'écosystème",
-      "title": "La place du $RICO",
-      "description": "Les récompenses RICO proviennent de l'application principale RicoMatrix — les achats de chapitres et l'activité de parrainage alimentent une réserve de récompenses commune. Le staking est une couche distincte par-dessus : une fois que vous détenez du RICO, il vous appartient de le bloquer pour un rendement supplémentaire, indépendamment de votre activité de lecture ou de parrainage."
+    "burn": {
+      "kicker": "Valeur réelle du jeton",
+      "title": "Transformer l'activité de trading en rareté directe",
+      "description": "25 % de tout le gas de la plateforme est dirigé vers le rachat et le burn. Les swaps passent par PancakeSwap avec des limites de slippage, et les jetons sont envoyés directement à l'adresse de burn 0x000…dEaD — vérifiable sur BscScan.",
+      "formulaLabel": "Jetons brûlés",
+      "formula": "(0,25 × gas total déposé) ÷ prix de marché actuel de $RICO",
+      "currencies": "Gas rechargé en USDT, USDC, BNB ou $RICO — chaque devise déclenche un rachat et un burn.",
+      "tiersTitle": "Paliers de gas simples",
+      "feeLabel": "Frais sur profit",
+      "keepLabel": "Vous gardez",
+      "exampleLabel": "Fonds de burn illustratif",
+      "tiers": [
+        {
+          "name": "Basic",
+          "gas": "$20",
+          "fee": "35%",
+          "keep": "65%",
+          "example": "5 000 utilisateurs → 25 000 $"
+        },
+        {
+          "name": "Classic",
+          "gas": "$150",
+          "fee": "34%",
+          "keep": "66%",
+          "example": "3 000 utilisateurs → 112 500 $"
+        },
+        {
+          "name": "VIP",
+          "gas": "$1,500",
+          "fee": "30%",
+          "keep": "70%",
+          "example": "2 500 utilisateurs → 937 500 $"
+        },
+        {
+          "name": "Pro Elite",
+          "gas": "$20,000",
+          "fee": "25%",
+          "keep": "75%",
+          "example": "500 utilisateurs → 2 500 000 $"
+        }
+      ],
+      "footnote": "Les scénarios montrent 25 % du gas total déposé par le nombre d'utilisateurs indiqué sur un cycle. Ce sont des illustrations du livre blanc, pas des prévisions.",
+      "fairTitle": "Nous ne gagnons que lorsque vous gagnez",
+      "fairText": "Les frais de plateforme sont nuls pendant un drawdown. Les frais sur profit ne s'appliquent qu'aux gains nets et sont prélevés sur votre réservoir de gas, jamais sur votre solde principal."
     },
-    "disclaimer": "L'offre totale, l'allocation et les détails de vesting sont résumés ici par commodité — consultez le whitepaper pour la tokenomics complète."
-  },
-  "GlobalNetworks": {
-    "availableOn": "Disponible sur :"
+    "tokenomics": {
+      "kicker": "Répartition des jetons",
+      "title": "Distribution claire de 100 000 000 de jetons",
+      "description": "Une offre fixe avec une répartition publiée. Rien ne peut être créé après le déploiement.",
+      "rows": [
+        {
+          "label": "Marketing, éducation mondiale et partenariats",
+          "percent": 25,
+          "amount": "25M"
+        },
+        {
+          "label": "Liquidité exchanges Tier-1 et DEX",
+          "percent": 20,
+          "amount": "20M"
+        },
+        {
+          "label": "Ingénierie et contributeurs",
+          "percent": 18,
+          "amount": "18M"
+        },
+        {
+          "label": "Soutiens seed et prévente",
+          "percent": 12,
+          "amount": "12M"
+        },
+        {
+          "label": "Pool de récompenses de staking",
+          "percent": 8,
+          "amount": "8M"
+        },
+        {
+          "label": "Subventions et expansion de l'écosystème",
+          "percent": 5,
+          "amount": "5M"
+        },
+        {
+          "label": "Airdrop communauté et apprenants",
+          "percent": 2,
+          "amount": "2M"
+        }
+      ],
+      "launchTitle": "Métriques de lancement",
+      "launch": [
+        {
+          "label": "Prix de listing initial",
+          "value": "$0.035"
+        },
+        {
+          "label": "Capitalisation initiale",
+          "value": "$500,000"
+        },
+        {
+          "label": "Offre circulante initiale",
+          "value": "14,285,714"
+        },
+        {
+          "label": "Valorisation totalement diluée",
+          "value": "$3,500,000"
+        }
+      ]
+    },
+    "vesting": {
+      "kicker": "Engagement réel",
+      "title": "Verrouillés, libérés lentement",
+      "team": {
+        "title": "Équipe cœur : conçue pour les 10 prochaines années",
+        "big": "10",
+        "bigLabel": "Ans",
+        "meta": "40 trimestres de libérations progressives · verrouillage initial de 6 mois",
+        "points": [
+          "La plupart des fondateurs débloquent en 1 ou 2 ans — l'équipe cœur est verrouillée pendant dix ans.",
+          "Seuls 450 000 $RICO par trimestre peuvent être libérés à l'équipe cœur."
+        ]
+      },
+      "seed": {
+        "title": "Déblocages structurés seed et prévente",
+        "amount": "12 000 000 $RICO · 12 % de l'offre",
+        "steps": [
+          {
+            "title": "Verrouillage de 6 mois",
+            "text": "Les jetons seed et prévente restent entièrement verrouillés après le lancement, protégeant la communauté des ventes massives soudaines."
+          },
+          {
+            "title": "Libérations trimestrielles de 25 %",
+            "text": "Libérés progressivement en 4 parts égales, tous les 3 mois."
+          },
+          {
+            "title": "Distribution prévisible",
+            "text": "Garde le jeton sain, fluide et liquide sur toutes les paires d'échange."
+          }
+        ]
+      }
+    },
+    "staking": {
+      "kicker": "Récompenses réelles durables",
+      "badge": "Bientôt disponible",
+      "title": "Le staking arrive bientôt",
+      "description": "Le staking $RICO est en cours de reconstruction autour d'une architecture à double flux qui sépare les incitations en jetons fixes des revenus réels de la plateforme. Il n'est pas encore actif — aucun staking n'est disponible sur ce site pour le moment.",
+      "formula": "Rendement total des stakers = pool de réserve fixe de 8 M de jetons + part des frais réels de la plateforme",
+      "streams": [
+        {
+          "name": "Flux A",
+          "subtitle": "Pool de réserve de 8 M · émissions d'amorçage",
+          "points": [
+            "Allocation séquestre fixe et non créable",
+            "Émise selon une courbe de décroissance déterminée pour protéger l'offre circulante",
+            "S'équilibre dynamiquement à mesure que la valeur totale verrouillée augmente"
+          ]
+        },
+        {
+          "name": "Flux B",
+          "subtitle": "Frais réels du protocole · cash-flow organique",
+          "points": [
+            "Financé directement par les frais de transaction de la plateforme, distribué en cash liquide/BNB",
+            "Le rendement évolue naturellement avec l'adoption de la plateforme et le volume de trading"
+          ]
+        }
+      ],
+      "vaultsTitle": "Multiplicateurs de fidélité et parts de récompense",
+      "vaultsText": "Des durées de verrouillage plus longues donnent plus de parts de récompense, augmentant les distributions mensuelles en jetons et en cash.",
+      "vaults": [
+        {
+          "name": "Coffre 1",
+          "term": "1 an · Base",
+          "multiplier": "1.0×",
+          "shares": "1 jeton = 1 part de récompense"
+        },
+        {
+          "name": "Coffre 2",
+          "term": "3 ans · Engagé",
+          "multiplier": "2.25×",
+          "shares": "1 jeton = 2,25 parts de récompense"
+        },
+        {
+          "name": "Coffre 3",
+          "term": "5 ans · Partenaire",
+          "multiplier": "4.0×",
+          "shares": "1 jeton = 4,0 parts de récompense"
+        }
+      ],
+      "logic": "Le smart contract divise chaque distribution mensuelle par le total des parts de récompense actives. Les positions déverrouillées reviennent à 1,0× à l'expiration.",
+      "notify": "Recevoir les annonces sur Telegram",
+      "disabled": "Staking — Bientôt disponible"
+    },
+    "roadmap": {
+      "kicker": "Feuille de route",
+      "title": "Horizons et jalons clairs",
+      "phases": [
+        {
+          "name": "Phase 1 : Fondation",
+          "status": "En ligne",
+          "text": "Contrat BEP-20, bots principaux Spot/Futures/DCA, Web3 Academy, airdrop de 2 %."
+        },
+        {
+          "name": "Phase 2 : Communauté et listings",
+          "status": "Prochain",
+          "text": "Atteindre 20 000 membres, déployer 20 M de liquidité, candidater aux principaux CEX."
+        },
+        {
+          "name": "Phase 3 : Outils de trading étendus",
+          "status": "Prévu",
+          "text": "Bots sniper, protection anti front-running, copy trading, Staking Vaults v2."
+        },
+        {
+          "name": "Phase 4 : IA et multi-chaînes",
+          "status": "Prévu",
+          "text": "Signaux de deep learning, ponts de gas multi-chaînes, points de contrôle du vesting sur 10 ans."
+        }
+      ],
+      "toolsTitle": "Outils automatisés en développement",
+      "tools": [
+        "Bot Sniper de jetons",
+        "Hub de copy trading",
+        "Bot de protection anti front-running",
+        "Bots Grid & DCA",
+        "Bot d'arbitrage de prix",
+        "Bot de trading de paires",
+        "Bot de market-making",
+        "Signaux de marché par IA"
+      ]
+    },
+    "security": {
+      "kicker": "La sécurité d'abord",
+      "title": "Sécurité communautaire vérifiée",
+      "items": [
+        {
+          "title": "Non-custodial par défaut",
+          "text": "Les bots se connectent via des clés API limitées au trading, retraits désactivés. Votre capital reste sur votre propre compte d'échange."
+        },
+        {
+          "title": "Trésorerie multi-signature",
+          "text": "Les fonds de la trésorerie exigent plusieurs signatures d'équipe autorisées pour toute transaction."
+        },
+        {
+          "title": "Aucun nouveau minting",
+          "text": "Le plafond de 100 M est permanent et ne peut jamais être gonflé."
+        },
+        {
+          "title": "Adresse de burn vérifiable",
+          "text": "Tous les jetons brûlés sont envoyés à 0x000…dEaD et vérifiables sur BscScan."
+        },
+        {
+          "title": "Incitations équitables",
+          "text": "La plateforme ne gagne que lorsque vous réalisez des profits de trading nets."
+        },
+        {
+          "title": "Règles ouvertes on-chain",
+          "text": "L'offre, les burns et le contrat lui-même sont inspectables par tous sur BscScan."
+        }
+      ]
+    },
+    "community": {
+      "kicker": "Rejoignez la communauté",
+      "title": "Notre communauté est notre force",
+      "description": "Atteindre 20 000 membres vérifiés de la communauté débloque les candidatures aux exchanges, le déploiement de la réserve de liquidité de 20 000 000 $RICO et un accès mondial simplifié. Chaque nouveau membre nous rapproche.",
+      "telegram": "Rejoindre le groupe Telegram",
+      "matrix": "Visiter RicoMatrix",
+      "earnTitle": "Gagnez en apprenant",
+      "earnText": "2 000 000 $RICO (2 % de l'offre) sont réservés à l'airdrop communauté et apprenants, récompensant ceux qui apprennent dans la Web3 Academy."
+    },
+    "disclaimer": "$RICO est un jeton utilitaire. Les chiffres, scénarios et calendriers proviennent du livre blanc communautaire et sont illustratifs ; ils ne constituent ni garantie ni conseil financier. Les crypto-actifs sont volatils — faites vos propres recherches avant de participer."
   }
 }

@@ -149,7 +149,7 @@ export const MAIN_APP_URL =
 /// The $RICO token info site — split out of apps/staking's old /token route
 /// into its own app so token info isn't coupled to the staking deploy.
 export const TOKEN_APP_URL =
-  process.env.NEXT_PUBLIC_TOKEN_APP_URL || "https://token.ricomatrix.com";
+  process.env.NEXT_PUBLIC_TOKEN_APP_URL || "https://ricotoken.org";
 
 export const MIGRATION_APP_URL = `${STAKING_APP_URL}/migrate`;
 

@@ -6,32 +6,31 @@ import { Toaster } from "sonner";
 import { getLocale, getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import WalletCookieSync from "@/components/Common/WalletCookieSync";
-import NetworkShowcase from "@/components/Common/NetworkShowcase";
 
-const SITE_URL = "https://token.ricomatrix.com";
+const SITE_URL = "https://ricotoken.org";
 const SITE_DESCRIPTION =
-  "$RICO, the reward token behind the RicoMatrix ecosystem: what it is, how it's earned, and where to stake it.";
+  "$RICO is the fixed-supply, deflationary utility token that powers automated trading on BNB Smart Chain: 100M hard cap, no minting, 25% of platform gas burned. Staking coming soon.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "RICO Token | RicoMatrix",
-    template: "%s | RicoMatrix Token",
+    default: "$RICO Token | The Token That Powers Automated Trading",
+    template: "%s | RICO Token",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "RicoMatrix Token",
-    title: "RICO Token | RicoMatrix",
+    siteName: "RICO Token",
+    title: "$RICO Token | The Token That Powers Automated Trading",
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    images: [{ url: "/logo.png" }],
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
-    card: "summary",
-    title: "RICO Token | RicoMatrix",
+    card: "summary_large_image",
+    title: "$RICO Token | The Token That Powers Automated Trading",
     description: SITE_DESCRIPTION,
-    images: ["/logo.png"],
+    images: ["/og.png"],
   },
 };
 
@@ -59,7 +58,6 @@ export default async function RootLayout({
               closeButton
             />
             <WalletCookieSync />
-            <NetworkShowcase />
             <PageTransition>{children}</PageTransition>
           </Web3Provider>
         </NextIntlClientProvider>

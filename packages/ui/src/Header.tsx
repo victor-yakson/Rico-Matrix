@@ -13,7 +13,17 @@ export type HeaderNavItem = {
   current: boolean;
   icon: string;
   external?: boolean;
+  badge?: string;
 };
+
+export type HeaderSocialLink = { name: string; href: string };
+
+const DEFAULT_SOCIAL_LINKS: HeaderSocialLink[] = [
+  { name: "Telegram", href: "https://t.me/ricomatrixdapp" },
+  { name: "X", href: "https://x.com/rmdapp" },
+  { name: "YouTube", href: "https://www.youtube.com/@ricomatrix" },
+  { name: "TikTok", href: "https://tiktok.com/@ricomatrix" },
+];
 
 // Cross-app links (e.g. to the library or staking domain) render as plain
 // anchors; same-app routes use next/link for client-side navigation.
@@ -40,10 +50,18 @@ export const Header = ({
   navigation,
   languageSwitcher,
   logoHref = "/",
+  logoSrc = "/logo.png",
+  brandName = "RicoMatrix",
+  tagline = "Own. Resell. Earn.",
+  socialLinks = DEFAULT_SOCIAL_LINKS,
 }: {
   navigation: HeaderNavItem[];
   languageSwitcher?: React.ReactNode;
   logoHref?: string;
+  logoSrc?: string;
+  brandName?: string;
+  tagline?: string;
+  socialLinks?: HeaderSocialLink[];
 }) => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -53,13 +71,6 @@ export const Header = ({
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const socialLinks = [
-    { name: "Telegram", href: "https://t.me/ricomatrixdapp" },
-    { name: "X", href: "https://x.com/rmdapp" },
-    { name: "YouTube", href: "https://www.youtube.com/@ricomatrix" },
-    { name: "TikTok", href: "https://tiktok.com/@ricomatrix" },
-  ];
 
   // Close mobile menu when route changes
   useEffect(() => {
@@ -99,7 +110,7 @@ export const Header = ({
             >
               <div className="relative overflow-hidden rounded-2xl border border-[rgba(241,210,133,0.22)] bg-[linear-gradient(135deg,rgba(241,210,133,0.1),rgba(66,137,255,0.16))] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.32)] transition-transform duration-200 group-hover:-translate-y-0.5">
                 <Image
-                  src="/logo.png"
+                  src={logoSrc}
                   alt={t("logo.alt")}
                   width={34}
                   height={34}
@@ -109,11 +120,9 @@ export const Header = ({
               </div>
               <div className="hidden sm:block">
                 <p className="text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-[rgba(241,210,133,0.78)]">
-                  RicoMatrix
+                  {brandName}
                 </p>
-                <p className="text-sm text-slate-200/90">
-                  Own. Resell. Earn.
-                </p>
+                <p className="text-sm text-slate-200/90">{tagline}</p>
               </div>
             </Link>
 
@@ -129,6 +138,11 @@ export const Header = ({
                   }`}
                 >
                   {item.name}
+                  {item.badge && (
+                    <span className="ml-2 rounded-full border border-[rgba(241,210,133,0.3)] bg-[rgba(241,210,133,0.1)] px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[rgba(241,210,133,0.9)]">
+                      {item.badge}
+                    </span>
+                  )}
                 </NavLink>
               ))}
             </nav>
@@ -193,6 +207,11 @@ export const Header = ({
                     }`}
                   >
                     <span>{item.name}</span>
+                    {item.badge && (
+                      <span className="ml-2 rounded-full border border-[rgba(241,210,133,0.3)] bg-[rgba(241,210,133,0.1)] px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[rgba(241,210,133,0.9)]">
+                        {item.badge}
+                      </span>
+                    )}
                     {item.current && (
                       <span className="ml-auto h-2 w-2 rounded-full bg-[var(--primary)]" />
                     )}

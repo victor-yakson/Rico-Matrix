@@ -7,7 +7,7 @@ export default function RootLoading() {
       <div className="loading-card">
         <div className="loading-mark" aria-hidden="true">
           <Image
-            src="/logo.png"
+            src="/rico-token.png"
             alt=""
             width={40}
             height={40}
@@ -15,8 +15,8 @@ export default function RootLoading() {
             priority
           />
         </div>
-        <p className="loading-kicker">Loading RicoMatrix</p>
-        <h1 className="loading-title">Read • Earn • Own</h1>
+        <p className="loading-kicker">Loading RICO Token</p>
+        <h1 className="loading-title">The token that powers automated trading</h1>
         <p className="loading-subtitle">
           Preparing the RICO token overview.
         </p>

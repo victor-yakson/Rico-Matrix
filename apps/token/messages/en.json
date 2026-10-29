@@ -1,13 +1,16 @@
 {
   "Header": {
     "logo": {
-      "alt": "Rico Matrix Logo",
-      "text": "RICO MATRIX"
+      "alt": "RICO Token logo",
+      "text": "RICO"
     },
     "navigation": {
       "token": "RICO Token",
+      "tokenomics": "Tokenomics",
       "rico": "Staking",
-      "matrix": "Matrix"
+      "roadmap": "Roadmap",
+      "matrix": "Matrix",
+      "soon": "Soon"
     },
     "socials": {
       "followUs": "Follow Us",
@@ -23,11 +26,30 @@
   },
   "TokenPage": {
     "hero": {
-      "kicker": "The RICO Token",
-      "title": "Understand $RICO, and how to earn it",
-      "description": "RICO is the reward token behind the RicoMatrix ecosystem — earned by reading, referring, and growing the network, then put to work by staking it.",
+      "kicker": "RICO MATRIX · $RICO",
+      "title": "The token that powers automated trading",
+      "description": "Every trade executes with mathematical discipline. Every profit burns supply. $RICO is the fixed-supply, deflationary utility token that fuels automated trading on BNB Smart Chain.",
       "whitepaper": "Read Whitepaper",
-      "viewContract": "View Contract"
+      "telegram": "Join Telegram",
+      "viewContract": "View Contract",
+      "stats": [
+        {
+          "value": "100M",
+          "label": "Hard-capped supply"
+        },
+        {
+          "value": "25%",
+          "label": "Of platform gas burned"
+        },
+        {
+          "value": "0",
+          "label": "Minting functions"
+        },
+        {
+          "value": "BEP-20",
+          "label": "BNB Smart Chain"
+        }
+      ]
     },
     "contract": {
       "kicker": "Token Contract",
@@ -37,46 +59,322 @@
       "copy": "Copy",
       "copied": "Copied",
       "viewOnBscScan": "View on BscScan",
-      "factsSupply": "Total Supply",
-      "factsSupplyValue": "100,000,000 RICO",
-      "factsOwnership": "Ownership",
-      "factsOwnershipValue": "Renounced",
-      "factsStandard": "Standard",
-      "factsStandardValue": "BEP-20"
+      "facts": [
+        {
+          "label": "Token Name",
+          "value": "RICO MATRIX"
+        },
+        {
+          "label": "Ticker",
+          "value": "$RICO"
+        },
+        {
+          "label": "Hard Cap",
+          "value": "100,000,000"
+        },
+        {
+          "label": "Token Type",
+          "value": "Deflationary Utility"
+        }
+      ],
+      "rule": "The contract has no minting function. Total supply can only decrease over time through platform buybacks."
     },
-    "earn": {
-      "kicker": "How To Get RICO",
-      "title": "RICO isn't bought here — it's earned",
-      "description": "RICO comes from activity across the RicoMatrix ecosystem: reading chapters, growing your referral network, and staking what you earn for extra yield.",
-      "cards": [
+    "utilities": {
+      "kicker": "Real-World Uses",
+      "title": "6 core ways $RICO works for you",
+      "items": [
         {
-          "icon": "📖",
-          "title": "Read & Unlock Chapters",
-          "description": "Buying and progressing through RicoMatrix chapters accrues RICO automatically through the matrix contract's on-chain reward tracking.",
-          "cta": "Open Chapters"
+          "title": "Gas Discounts",
+          "description": "Pay your bot gas with $RICO to lower platform profit fees."
         },
         {
-          "icon": "🎁",
-          "title": "Referral & Milestone Rewards",
-          "description": "Direct joins and chapter purchases in your referral line are recorded on-chain and unlock milestone RICO rewards you can claim from the Rewards page.",
-          "cta": "Open Rewards"
+          "title": "Automatic Burns",
+          "description": "25% of all platform gas is permanently removed from circulation."
         },
         {
-          "icon": "🔒",
-          "title": "Stake What You Earn",
-          "description": "Once you hold RICO, lock it in a fixed-term plan on the staking app to grow your position further.",
-          "cta": "Open Staking"
+          "title": "Real-Yield Staking",
+          "description": "Lock tokens for 1, 3, or 5 years and earn rewards backed by real revenue.",
+          "badge": "Coming soon"
+        },
+        {
+          "title": "Access to Advanced Bots",
+          "description": "Hold and use tokens to unlock powerful multi-bot tools."
+        },
+        {
+          "title": "Community Voting",
+          "description": "Help decide future ecosystem tools and project grants."
+        },
+        {
+          "title": "Learn-to-Earn Rewards",
+          "description": "Earn tokens as you learn inside the Web3 Academy."
         }
       ]
     },
-    "ecosystem": {
-      "kicker": "In The Ecosystem",
-      "title": "Where $RICO fits",
-      "description": "RICO rewards originate from the main RicoMatrix app — chapter purchases and referral activity feed a shared reward pool. Staking is a separate layer on top: once you hold RICO, it's yours to lock for additional yield, independent of your reading or referral activity."
+    "burn": {
+      "kicker": "Real Token Value",
+      "title": "Turning trading activity into direct scarcity",
+      "description": "25% of all platform gas is routed to buyback and burn. Swaps run through PancakeSwap with slippage limits, and the tokens are sent straight to the 0x000…dEaD burn address — verifiable on BscScan.",
+      "formulaLabel": "Tokens burned",
+      "formula": "(0.25 × total gas deposited) ÷ current market price of $RICO",
+      "currencies": "Gas refilled in USDT, USDC, BNB or $RICO — every currency triggers a buyback and burn.",
+      "tiersTitle": "Simple gas tiers",
+      "feeLabel": "Profit fee",
+      "keepLabel": "You keep",
+      "exampleLabel": "Illustrative burn fund",
+      "tiers": [
+        {
+          "name": "Basic",
+          "gas": "$20",
+          "fee": "35%",
+          "keep": "65%",
+          "example": "5,000 users → $25,000"
+        },
+        {
+          "name": "Classic",
+          "gas": "$150",
+          "fee": "34%",
+          "keep": "66%",
+          "example": "3,000 users → $112,500"
+        },
+        {
+          "name": "VIP",
+          "gas": "$1,500",
+          "fee": "30%",
+          "keep": "70%",
+          "example": "2,500 users → $937,500"
+        },
+        {
+          "name": "Pro Elite",
+          "gas": "$20,000",
+          "fee": "25%",
+          "keep": "75%",
+          "example": "500 users → $2,500,000"
+        }
+      ],
+      "footnote": "Scenarios show 25% of total gas deposited by the stated number of users in one cycle. They are illustrations from the whitepaper, not forecasts.",
+      "fairTitle": "We only earn when you win",
+      "fairText": "Platform fee is 0 during drawdown. The profit fee applies only to net wins and is deducted from your gas tank, never from your core balance."
     },
-    "disclaimer": "Total supply, allocation, and vesting details are summarized here for convenience — see the whitepaper for full tokenomics."
-  },
-  "GlobalNetworks": {
-    "availableOn": "Available On:"
+    "tokenomics": {
+      "kicker": "Token Allocation",
+      "title": "Clear distribution of 100,000,000 tokens",
+      "description": "A fixed supply with a published allocation. Nothing can be minted after deployment.",
+      "rows": [
+        {
+          "label": "Marketing, Global Education & Partnerships",
+          "percent": 25,
+          "amount": "25M"
+        },
+        {
+          "label": "Tier-1 Exchange & DEX Liquidity Pool",
+          "percent": 20,
+          "amount": "20M"
+        },
+        {
+          "label": "Core Engineering & Contributors",
+          "percent": 18,
+          "amount": "18M"
+        },
+        {
+          "label": "Early Seed Supporters & Presale",
+          "percent": 12,
+          "amount": "12M"
+        },
+        {
+          "label": "Staking Rewards Pool",
+          "percent": 8,
+          "amount": "8M"
+        },
+        {
+          "label": "Ecosystem Grants & Expansion",
+          "percent": 5,
+          "amount": "5M"
+        },
+        {
+          "label": "Community & Learner Airdrop",
+          "percent": 2,
+          "amount": "2M"
+        }
+      ],
+      "launchTitle": "Launch metrics",
+      "launch": [
+        {
+          "label": "Initial listing price",
+          "value": "$0.035"
+        },
+        {
+          "label": "Initial market cap",
+          "value": "$500,000"
+        },
+        {
+          "label": "Initial circulating supply",
+          "value": "14,285,714"
+        },
+        {
+          "label": "Fully diluted value",
+          "value": "$3,500,000"
+        }
+      ]
+    },
+    "vesting": {
+      "kicker": "Real Commitment",
+      "title": "Locked up, released slowly",
+      "team": {
+        "title": "Core team: built for the next 10 years",
+        "big": "10",
+        "bigLabel": "Years",
+        "meta": "40 quarters of gradual releases · 6-month initial lock",
+        "points": [
+          "Most founders unlock in 1 or 2 years — the core team is locked for a full decade.",
+          "Only 450,000 $RICO per quarter can be released to the core team."
+        ]
+      },
+      "seed": {
+        "title": "Structured seed & presale unlocks",
+        "amount": "12,000,000 $RICO · 12% of supply",
+        "steps": [
+          {
+            "title": "6-month lock",
+            "text": "Seed and presale tokens stay fully locked after launch, protecting the community from sudden dumps."
+          },
+          {
+            "title": "Quarterly 25% releases",
+            "text": "Released gradually in 4 equal parts, every 3 months."
+          },
+          {
+            "title": "Predictable distribution",
+            "text": "Keeps the token healthy, smooth and liquid on all exchange pairs."
+          }
+        ]
+      }
+    },
+    "staking": {
+      "kicker": "Sustainable Real Rewards",
+      "badge": "Coming soon",
+      "title": "Staking is coming soon",
+      "description": "$RICO staking is being rebuilt around a dual-stream design that separates fixed token incentives from real platform revenue. It is not live yet — no staking is available on this site today.",
+      "formula": "Total staker yield = fixed 8M token reserve pool + real platform fee share",
+      "streams": [
+        {
+          "name": "Stream A",
+          "subtitle": "8M reserve pool · bootstrap emissions",
+          "points": [
+            "Fixed, non-mintable escrow allocation",
+            "Emitted on a determinate decay curve to protect circulating supply",
+            "Self-balances dynamically as total value locked grows"
+          ]
+        },
+        {
+          "name": "Stream B",
+          "subtitle": "Real protocol fees · organic cash-flow",
+          "points": [
+            "Funded directly by platform transaction fees, distributed in liquid cash/BNB",
+            "Yield scales naturally with platform adoption and trading volume"
+          ]
+        }
+      ],
+      "vaultsTitle": "Loyalty multipliers & reward shares",
+      "vaultsText": "Longer lock durations grant more reward shares, boosting monthly token and cash distributions.",
+      "vaults": [
+        {
+          "name": "Vault 1",
+          "term": "1-year · Baseline",
+          "multiplier": "1.0×",
+          "shares": "1 token = 1 reward share"
+        },
+        {
+          "name": "Vault 2",
+          "term": "3-year · Committed",
+          "multiplier": "2.25×",
+          "shares": "1 token = 2.25 reward shares"
+        },
+        {
+          "name": "Vault 3",
+          "term": "5-year · Partner",
+          "multiplier": "4.0×",
+          "shares": "1 token = 4.0 reward shares"
+        }
+      ],
+      "logic": "The smart contract divides each monthly distribution by total active reward shares. Unlocked positions revert to 1.0× on expiry.",
+      "notify": "Get launch news on Telegram",
+      "disabled": "Staking — Coming Soon"
+    },
+    "roadmap": {
+      "kicker": "Roadmap",
+      "title": "Clear horizons & milestones",
+      "phases": [
+        {
+          "name": "Phase 1: Foundation",
+          "status": "Live",
+          "text": "BEP-20 contract, core Spot/Futures/DCA bots, Web3 Academy, 2% airdrop."
+        },
+        {
+          "name": "Phase 2: Community & Exchange Listings",
+          "status": "Next",
+          "text": "Reach 20K community members, deploy 20M liquidity, apply to top CEXs."
+        },
+        {
+          "name": "Phase 3: Expanding Trading Tools",
+          "status": "Planned",
+          "text": "Sniper bots, front-running protection, copy trading, Staking Vaults v2."
+        },
+        {
+          "name": "Phase 4: Smart AI & Multi-Chain",
+          "status": "Planned",
+          "text": "Deep learning signals, multi-chain gas bridges, ongoing 10-year vesting checkpoints."
+        }
+      ],
+      "toolsTitle": "Automated tools in development",
+      "tools": [
+        "Token Sniper Bot",
+        "Copy Trading Hub",
+        "Front-Running Protection Bot",
+        "Grid & DCA Bots",
+        "Price Arbitrage Bot",
+        "Pairs Trading Bot",
+        "Market-Making Bot",
+        "AI Market Signals"
+      ]
+    },
+    "security": {
+      "kicker": "Safety First",
+      "title": "Verified community security",
+      "items": [
+        {
+          "title": "Non-custodial by default",
+          "text": "Bots connect through trade-only API keys with withdrawals disabled. Your capital stays in your own exchange account."
+        },
+        {
+          "title": "Multi-signature treasury",
+          "text": "Treasury funds require multiple authorized team signatures for all transactions."
+        },
+        {
+          "title": "Zero new minting",
+          "text": "The 100M total supply cap is permanent and can never be inflated."
+        },
+        {
+          "title": "Verifiable burn address",
+          "text": "All burned tokens are sent to 0x000…dEaD and can be verified on BscScan."
+        },
+        {
+          "title": "Fair incentives",
+          "text": "The platform only earns when you realize net trading profits."
+        },
+        {
+          "title": "Open on-chain rules",
+          "text": "Supply, burns and the contract itself are all inspectable by anyone on BscScan."
+        }
+      ]
+    },
+    "community": {
+      "kicker": "Join The Community",
+      "title": "Our community is our strength",
+      "description": "Reaching 20,000 verified community members unlocks exchange submissions, deployment of the 20,000,000 $RICO liquidity reserve, and easy worldwide access. Every new member brings us closer.",
+      "telegram": "Join the Telegram group",
+      "matrix": "Visit RicoMatrix",
+      "earnTitle": "Earn while you learn",
+      "earnText": "2,000,000 $RICO (2% of supply) is set aside for the community & learner airdrop, rewarding people who learn inside the Web3 Academy."
+    },
+    "disclaimer": "$RICO is a utility token. Figures, scenarios and timelines come from the community whitepaper and are illustrative, not guarantees or financial advice. Crypto assets are volatile — do your own research before taking part."
   }
 }

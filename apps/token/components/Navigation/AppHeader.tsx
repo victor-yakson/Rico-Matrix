@@ -4,14 +4,10 @@ import { Header as SharedHeader, type HeaderNavItem } from "@rico-matrix/ui";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
+import { MAIN_APP_URL, TELEGRAM_URL } from "@/lib/links";
 
-const MAIN_APP_URL =
-  process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://matrix.ricomatrix.com";
-const STAKING_APP_URL =
-  process.env.NEXT_PUBLIC_STAKING_APP_URL || "https://stake.ricomatrix.com";
-
-// Token is standalone — its own single page, plus outbound links to the
-// apps that actually handle earning (main) and locking (staking) RICO.
+// Token is a single page: its nav jumps between sections, with Staking
+// flagged "Soon" until the new staking launches, plus a link out to the main app.
 export const Header = () => {
   const pathname = usePathname();
   const t = useTranslations("Header");
@@ -24,11 +20,23 @@ export const Header = () => {
       icon: "⬡",
     },
     {
+      name: t("navigation.tokenomics"),
+      href: "/#tokenomics",
+      current: false,
+      icon: "◔",
+    },
+    {
       name: t("navigation.rico"),
-      href: STAKING_APP_URL,
+      href: "/#staking",
       current: false,
       icon: "◎",
-      external: true,
+      badge: t("navigation.soon"),
+    },
+    {
+      name: t("navigation.roadmap"),
+      href: "/#roadmap",
+      current: false,
+      icon: "➤",
     },
     {
       name: t("navigation.matrix"),
@@ -43,6 +51,10 @@ export const Header = () => {
     <SharedHeader
       navigation={navigation}
       languageSwitcher={<LanguageSwitcher />}
+      logoSrc="/rico-token.png"
+      brandName="RICO Token"
+      tagline="Powers automated trading"
+      socialLinks={[{ name: "Telegram", href: TELEGRAM_URL }]}
     />
   );
 };
