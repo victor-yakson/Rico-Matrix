@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { ImageResponse } from "next/og";
-import { isAddress, getAddress, formatUnits } from "viem";
-import { readAccount, serverLegacyPartners, serverLegacyRicoWei, type AccountData } from "../../../../lib/lookup";
+import { formatUnits } from "viem";
+import { addressForLicenseId, parseLicenseId, readAccount, serverLegacyPartners, serverLegacyRicoWei, type AccountData } from "../../../../lib/lookup";
 
 export const dynamic = "force-dynamic";
 
@@ -266,12 +266,14 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
 }
 
 export async function GET(req: NextRequest) {
-  const raw = req.nextUrl.searchParams.get("address")?.trim() ?? "";
-  if (!isAddress(raw)) return new Response("Invalid address", { status: 400 });
+  const id = parseLicenseId(req.nextUrl.searchParams.get("id"));
+  if (id === null) return new Response("Invalid license ID", { status: 400 });
 
   try {
-    const [account, fonts] = await Promise.all([readAccount(getAddress(raw)), loadFonts()]);
-    if (!account) return new Response("No license for this address", { status: 404 });
+    const address = await addressForLicenseId(id);
+    if (!address) return new Response("No license with this ID", { status: 404 });
+    const [account, fonts] = await Promise.all([readAccount(address), loadFonts()]);
+    if (!account) return new Response("No license with this ID", { status: 404 });
     return new ImageResponse(<Card a={account} origin={req.nextUrl.origin} />, {
       width: W,
       height: H,

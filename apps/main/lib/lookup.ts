@@ -29,6 +29,8 @@ export type AccountData = {
   licenseId: number;
   totalLicenses: number;
   referrer: Address;
+  // License id of the referrer (0 when there is none) — lookups are by id.
+  referrerId: number;
   partnersOnChain: number;
   track1Unlocked: number;
   track2Unlocked: number;
@@ -49,6 +51,25 @@ export type AccountData = {
 
 const str = (v: unknown) => (typeof v === "bigint" ? v.toString() : String(v ?? "0"));
 
+const ZERO_ADDRESS = /^0x0{40}$/i;
+
+// Parses a license id from user input. Digits only (an optional leading "#" is fine).
+export function parseLicenseId(raw: string | null | undefined): number | null {
+  const m = /^#?(\d{1,9})$/.exec((raw ?? "").trim());
+  const id = m ? Number(m[1]) : 0;
+  return id > 0 ? id : null;
+}
+
+// License id -> wallet address, or null when no license has that id.
+export async function addressForLicenseId(id: number): Promise<Address | null> {
+  try {
+    const a = (await lookupClient.readContract({ ...hub, functionName: "idToAddress", args: [BigInt(id)] })) as Address;
+    return ZERO_ADDRESS.test(a) ? null : a;
+  } catch {
+    return null;
+  }
+}
+
 // Returns null when the address holds no license.
 export async function readAccount(address: Address): Promise<AccountData | null> {
   const [license, summary, dashboard, lastId] = await Promise.all([
@@ -63,11 +84,16 @@ export async function readAccount(address: Address): Promise<AccountData | null>
   const id = Number(license[0]);
   if (id === 0) return null;
 
+  const referrerId = ZERO_ADDRESS.test(license[1])
+    ? 0
+    : Number(((await lookupClient.readContract({ ...hub, functionName: "licenses", args: [license[1]] })) as LicenseTuple)[0]);
+
   return {
     address,
     licenseId: id,
     totalLicenses: Number(lastId),
     referrer: license[1],
+    referrerId,
     partnersOnChain: Number(license[2]),
     track1Unlocked: Number(summary.track1Unlocked ?? 0),
     track2Unlocked: Number(summary.track2Unlocked ?? 0),

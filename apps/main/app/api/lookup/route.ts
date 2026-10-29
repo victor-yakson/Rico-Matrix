@@ -1,21 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAddress, getAddress } from "viem";
-import { getReferralIndex, hub, lookupClient, readAccount, type LicenseTuple } from "../../../lib/lookup";
+import {
+  addressForLicenseId,
+  getReferralIndex,
+  hub,
+  lookupClient,
+  parseLicenseId,
+  readAccount,
+  type LicenseTuple,
+} from "../../../lib/lookup";
 
 export const dynamic = "force-dynamic";
 
 // Public read-only lookup of any franchise license: summary, royalty, RICO, team and direct referrals.
 export async function GET(req: NextRequest) {
-  const raw = req.nextUrl.searchParams.get("address")?.trim() ?? "";
-  if (!isAddress(raw)) {
-    return NextResponse.json({ ok: false, error: "Enter a valid wallet address (0x…)." }, { status: 400 });
+  const idParam = req.nextUrl.searchParams.get("id");
+  const id = parseLicenseId(idParam);
+  if (id === null) {
+    return NextResponse.json({ ok: false, error: "Enter a license ID (a number, e.g. 1234)." }, { status: 400 });
   }
-  const address = getAddress(raw);
 
   try {
+    const address = await addressForLicenseId(id);
+    if (!address) {
+      return NextResponse.json({ ok: true, registered: false, licenseId: id });
+    }
+
     const [account, index] = await Promise.all([readAccount(address), getReferralIndex()]);
     if (!account) {
-      return NextResponse.json({ ok: true, registered: false, address });
+      return NextResponse.json({ ok: true, registered: false, licenseId: id });
     }
 
     const referrals = (index.children.get(address.toLowerCase()) ?? []).sort((a, b) => a.id - b.id);

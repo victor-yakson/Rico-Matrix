@@ -10,13 +10,14 @@ import { RoyaltyTradingCard } from "../../components/Lookup/RoyaltyTradingCard";
 type Referral = { address: string; licenseId: number; partners: number };
 type LookupResult =
   | { ok: false; error: string }
-  | { ok: true; registered: false; address: string }
+  | { ok: true; registered: false; licenseId: number }
   | {
       ok: true;
       registered: true;
       address: string;
       licenseId: number;
       referrer: string;
+      referrerId: number;
       partnersOnChain: number;
       track1Unlocked: number;
       track2Unlocked: number;
@@ -68,17 +69,17 @@ function LookupInner() {
   const router = useRouter();
   const params = useSearchParams();
   const legacy = useLegacyStats();
-  const queryAddress = params.get("address") ?? "";
-  const [input, setInput] = useState(queryAddress);
+  const queryId = params.get("id") ?? "";
+  const [input, setInput] = useState(queryId);
   const [result, setResult] = useState<LookupResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const run = useCallback(async (addr: string) => {
+  const run = useCallback(async (id: string) => {
     setLoading(true);
     setResult(null);
     try {
-      const res = await fetch(`/api/lookup?address=${encodeURIComponent(addr)}`);
+      const res = await fetch(`/api/lookup?id=${encodeURIComponent(id)}`);
       setResult((await res.json()) as LookupResult);
     } catch {
       setResult({ ok: false, error: "Network error. Please try again." });
@@ -88,14 +89,14 @@ function LookupInner() {
   }, []);
 
   useEffect(() => {
-    setInput(queryAddress);
-    if (queryAddress) void run(queryAddress);
-  }, [queryAddress, run]);
+    setInput(queryId);
+    if (queryId) void run(queryId);
+  }, [queryId, run]);
 
-  const lookup = (addr: string) => {
-    const a = addr.trim();
-    if (!a) return;
-    router.push(`/lookup?address=${a}`);
+  const lookup = (id: string | number) => {
+    const v = String(id).trim().replace(/^#/, "");
+    if (!v) return;
+    router.push(`/lookup?id=${encodeURIComponent(v)}`);
   };
 
   const r = result && result.ok && result.registered ? result : null;
@@ -109,8 +110,8 @@ function LookupInner() {
         <p className="theme-kicker mb-3 justify-center">RicoMatrix • Public Lookup</p>
         <h1 className="theme-title mb-3 text-3xl md:text-4xl">Look up any account</h1>
         <p className="theme-copy text-sm md:text-base">
-          Enter a wallet address to see its license, packages, earnings, royalty, RICO and referrals — read
-          live from BNB Smart Chain.
+          Enter a license ID to see its packages, earnings, royalty, RICO and referrals — read live from BNB
+          Smart Chain.
         </p>
       </div>
 
@@ -124,7 +125,8 @@ function LookupInner() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="0x… wallet address"
+          placeholder="License ID, e.g. 1234"
+          inputMode="numeric"
           spellCheck={false}
           autoComplete="off"
           className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-slate-100 outline-none transition focus:border-yellow-400/60"
@@ -152,7 +154,7 @@ function LookupInner() {
 
       {result && result.ok && !result.registered && (
         <p className="mx-auto max-w-2xl rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-6 text-center text-sm text-slate-300">
-          <span className="font-mono">{short(result.address)}</span> has no RicoMatrix license.
+          No RicoMatrix license has the ID <span className="font-mono">#{result.licenseId}</span>.
         </p>
       )}
 
@@ -166,7 +168,7 @@ function LookupInner() {
             <button
               type="button"
               onClick={() => {
-                void navigator.clipboard?.writeText(`${window.location.origin}/lookup?address=${r.address}`);
+                void navigator.clipboard?.writeText(`${window.location.origin}/lookup?id=${r.licenseId}`);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1500);
               }}
@@ -178,7 +180,7 @@ function LookupInner() {
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_1fr]">
             <div className="lg:sticky lg:top-24 lg:self-start">
-              <RoyaltyTradingCard address={r.address} licenseId={r.licenseId} />
+              <RoyaltyTradingCard licenseId={r.licenseId} />
             </div>
 
             <div className="space-y-5">
@@ -186,13 +188,17 @@ function LookupInner() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
                     <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-slate-500">Referrer</p>
-                    <button
-                      type="button"
-                      onClick={() => lookup(r.referrer)}
-                      className="mt-1 break-all text-left font-mono text-sm text-yellow-200 underline-offset-2 hover:underline"
-                    >
-                      {r.referrer}
-                    </button>
+                    {r.referrerId > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => lookup(r.referrerId)}
+                        className="mt-1 break-all text-left font-mono text-sm text-yellow-200 underline-offset-2 hover:underline"
+                      >
+                        #{r.referrerId} · {r.referrer}
+                      </button>
+                    ) : (
+                      <p className="mt-1 text-sm text-slate-500">None</p>
+                    )}
                   </div>
                   <Stat label="Direct partners" value={String(partners)} accent />
                   <Stat label="Packages" value={`${r.track1Unlocked + r.track2Unlocked}/24`} sub={`X3 ${r.track1Unlocked}/12 · X6 ${r.track2Unlocked}/12`} />
@@ -248,7 +254,7 @@ function LookupInner() {
                         <td className="px-4 py-2.5">
                           <button
                             type="button"
-                            onClick={() => lookup(ref.address)}
+                            onClick={() => lookup(ref.licenseId)}
                             className="font-mono text-yellow-200 underline-offset-2 hover:underline"
                           >
                             <span className="sm:hidden">{short(ref.address)}</span>
