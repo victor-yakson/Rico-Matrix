@@ -4,10 +4,10 @@ import { Header as SharedHeader, type HeaderNavItem } from "@rico-matrix/ui";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
-import { MAIN_APP_URL, TELEGRAM_URL } from "@/lib/links";
+import { TELEGRAM_URL } from "@/lib/links";
 
 // Token is a single page: its nav jumps between sections, with Staking
-// flagged "Soon" until the new staking launches, plus a link out to the main app.
+// flagged "Soon" until the new staking launches.
 export const Header = () => {
   const pathname = usePathname();
   const t = useTranslations("Header");
@@ -37,13 +37,6 @@ export const Header = () => {
       href: "/#roadmap",
       current: false,
       icon: "➤",
-    },
-    {
-      name: t("navigation.matrix"),
-      href: MAIN_APP_URL,
-      current: false,
-      icon: "◆",
-      external: true,
     },
   ];
 
