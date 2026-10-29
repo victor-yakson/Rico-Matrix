@@ -118,7 +118,7 @@ export function RoyaltyTradingCard({ licenseId }: { licenseId: number }) {
           type="button"
           onClick={download}
           disabled={busy !== null || failed}
-          className="flex-1 rounded-xl bg-gradient-to-r from-[#ffe2a1] via-[#f1d285] to-[#d6a13c] px-4 py-2.5 text-sm font-semibold text-[#05070d] transition hover:brightness-110 disabled:opacity-50"
+          className="flex-1 rounded-[8px] bg-gradient-to-r from-[#ffe2a1] via-[#f1d285] to-[#d6a13c] px-4 py-2.5 text-sm font-semibold text-[#05070d] transition hover:brightness-110 disabled:opacity-50"
         >
           {busy === "download" ? "Preparing…" : "Download card"}
         </button>
@@ -126,7 +126,7 @@ export function RoyaltyTradingCard({ licenseId }: { licenseId: number }) {
           type="button"
           onClick={share}
           disabled={busy !== null || failed}
-          className="flex-1 rounded-xl border border-[#d6a13c]/50 bg-[#0b0d12] px-4 py-2.5 text-sm font-semibold text-[#f6ecd4] transition hover:border-[#f1d285] disabled:opacity-50"
+          className="flex-1 rounded-[8px] border border-[#d6a13c]/50 bg-[#0b0d12] px-4 py-2.5 text-sm font-semibold text-[#f6ecd4] transition hover:border-[#f1d285] disabled:opacity-50"
         >
           {busy === "share" ? "Opening…" : "Share"}
         </button>
