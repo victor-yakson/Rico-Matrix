@@ -21,6 +21,16 @@ const nextConfig: NextConfig = {
     },
   },
 
+  // The public lookup page was renamed to /proof; keep old shared links
+  // (and their link-preview card images) working.
+  async redirects() {
+    return [
+      { source: "/lookup", destination: "/proof", permanent: true },
+      { source: "/api/lookup/card", destination: "/api/proof/card", permanent: true },
+      { source: "/api/lookup", destination: "/api/proof", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {

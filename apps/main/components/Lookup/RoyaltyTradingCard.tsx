@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 
-// The account's royalty card (rendered server-side by /api/lookup/card) with a holographic tilt,
-// plus download and share for marketing. The same PNG is the link preview for shared lookup URLs.
+// The account's royalty card (rendered server-side by /api/proof/card) with a holographic tilt,
+// plus download and share for marketing. The same PNG is the link preview for shared proof URLs.
 export function RoyaltyTradingCard({ licenseId }: { licenseId: number }) {
-  const src = `/api/lookup/card?id=${licenseId}`;
+  const src = `/api/proof/card?id=${licenseId}`;
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0, px: 50, py: 50, active: false });
   const [loaded, setLoaded] = useState(false);
@@ -50,7 +50,7 @@ export function RoyaltyTradingCard({ licenseId }: { licenseId: number }) {
   };
 
   const share = async () => {
-    const link = `${window.location.origin}/lookup?id=${licenseId}`;
+    const link = `${window.location.origin}/proof?id=${licenseId}`;
     const text = "My RicoMatrix royalty card 👑 Own. Resell. Earn.";
     setBusy("share");
     try {

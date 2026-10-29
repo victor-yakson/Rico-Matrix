@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   addressForLicenseId,
   getReferralIndex,
+  getTotalLicenses,
   hub,
   lookupClient,
   parseLicenseId,
@@ -11,7 +12,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-// Public read-only lookup of any franchise license: summary, royalty, RICO, team and direct referrals.
+// Public read-only proof lookup of any franchise license: summary, royalty, RICO, team and direct referrals.
 export async function GET(req: NextRequest) {
   const idParam = req.nextUrl.searchParams.get("id");
   const id = parseLicenseId(idParam);
@@ -22,12 +23,12 @@ export async function GET(req: NextRequest) {
   try {
     const address = await addressForLicenseId(id);
     if (!address) {
-      return NextResponse.json({ ok: true, registered: false, licenseId: id });
+      return NextResponse.json({ ok: true, registered: false, licenseId: id, totalLicenses: await getTotalLicenses().catch(() => null) });
     }
 
     const [account, index] = await Promise.all([readAccount(address), getReferralIndex()]);
     if (!account) {
-      return NextResponse.json({ ok: true, registered: false, licenseId: id });
+      return NextResponse.json({ ok: true, registered: false, licenseId: id, totalLicenses: await getTotalLicenses().catch(() => null) });
     }
 
     const referrals = (index.children.get(address.toLowerCase()) ?? []).sort((a, b) => a.id - b.id);

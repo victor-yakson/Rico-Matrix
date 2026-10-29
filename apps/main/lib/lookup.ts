@@ -7,7 +7,7 @@ import {
 } from "@rico-matrix/contracts";
 import legacyStats from "../public/legacy-stats.json";
 
-// Server-side, read-only reads for the public lookup page, its API and the shareable royalty card.
+// Server-side, read-only reads for the public proof page, its API and the shareable royalty card.
 export const lookupClient = createPublicClient({
   chain: bsc,
   transport: fallback(
@@ -58,6 +58,11 @@ export function parseLicenseId(raw: string | null | undefined): number | null {
   const m = /^#?(\d{1,9})$/.exec((raw ?? "").trim());
   const id = m ? Number(m[1]) : 0;
   return id > 0 ? id : null;
+}
+
+// Number of licenses issued so far — i.e. how many users exist. Ids run 1..total.
+export async function getTotalLicenses(): Promise<number> {
+  return Number(await lookupClient.readContract({ ...hub, functionName: "lastLicenseId" }));
 }
 
 // License id -> wallet address, or null when no license has that id.

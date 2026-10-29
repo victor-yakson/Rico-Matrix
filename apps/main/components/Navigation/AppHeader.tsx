@@ -51,8 +51,8 @@ export const Header = () => {
     },
     {
       name: t("navigation.lookup"),
-      href: "/lookup",
-      current: pathname === "/lookup",
+      href: "/proof",
+      current: pathname === "/proof",
       icon: "⌕",
     },
     {

@@ -254,7 +254,6 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
             <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>ricomatrix.com</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-            <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>SERIES v2.2</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: BRAND.ivory, letterSpacing: 1 }}>
               {`${a.licenseId.toLocaleString("en-US")} / ${a.totalLicenses.toLocaleString("en-US")}`}
             </div>
