@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Web3Provider } from "@rico-matrix/web3";
 import { PageTransition } from "@/components/Layout/PageTransition";
-import { Toaster } from "sonner";
 import { getLocale, getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
-import WalletCookieSync from "@/components/Common/WalletCookieSync";
 
 const SITE_URL = "https://ricotoken.org";
 const SITE_DESCRIPTION =
@@ -50,16 +47,7 @@ export default async function RootLayout({
       >
         <div className="theme-background" />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Web3Provider appName="RicoMatrix Token">
-            <Toaster
-              position="top-center"
-              expand={true}
-              richColors
-              closeButton
-            />
-            <WalletCookieSync />
-            <PageTransition>{children}</PageTransition>
-          </Web3Provider>
+          <PageTransition>{children}</PageTransition>
         </NextIntlClientProvider>
       </body>
     </html>

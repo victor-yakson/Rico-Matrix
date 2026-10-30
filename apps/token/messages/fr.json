@@ -48,7 +48,20 @@
           "value": "BEP-20",
           "label": "BNB Smart Chain"
         }
-      ]
+      ],
+      "live": "En ligne sur BNB Smart Chain",
+      "titleLead": "Le jeton qui alimente",
+      "titleAccent": "le trading automatisé",
+      "ticker": [
+        "Plafond de 100 000 000",
+        "Aucune fonction de minting",
+        "25 % du gas brûlé",
+        "BEP-20 sur BNB Smart Chain",
+        "Trading non-custodial",
+        "Verrouillage équipe de 10 ans",
+        "Burns vérifiables sur BscScan"
+      ],
+      "scroll": "Défiler"
     },
     "contract": {
       "kicker": "Contrat du jeton",
@@ -152,7 +165,34 @@
       ],
       "footnote": "Les scénarios montrent 25 % du gas total déposé par le nombre d'utilisateurs indiqué sur un cycle. Ce sont des illustrations du livre blanc, pas des prévisions.",
       "fairTitle": "Nous ne gagnons que lorsque vous gagnez",
-      "fairText": "Les frais de plateforme sont nuls pendant un drawdown. Les frais sur profit ne s'appliquent qu'aux gains nets et sont prélevés sur votre réservoir de gas, jamais sur votre solde principal."
+      "fairText": "Les frais de plateforme sont nuls pendant un drawdown. Les frais sur profit ne s'appliquent qu'aux gains nets et sont prélevés sur votre réservoir de gas, jamais sur votre solde principal.",
+      "flow": [
+        {
+          "title": "Gas déposé",
+          "text": "Les utilisateurs rechargent le gas de leur bot en USDT, USDC, BNB ou $RICO."
+        },
+        {
+          "title": "25 % dirigés",
+          "text": "Un quart de tout le gas de la plateforme va au rachat."
+        },
+        {
+          "title": "Racheté",
+          "text": "Échangé contre du $RICO sur PancakeSwap avec limites de slippage."
+        },
+        {
+          "title": "Brûlé pour toujours",
+          "text": "Envoyé à 0x000…dEaD et retiré de l'offre."
+        }
+      ],
+      "calc": {
+        "title": "Calculateur de burn",
+        "text": "Choisissez un palier et un nombre d'utilisateurs pour voir 25 % du gas déposé sur un cycle.",
+        "tier": "Palier de gas",
+        "users": "Utilisateurs actifs",
+        "deposited": "Gas total déposé",
+        "result": "Fonds de rachat et burn",
+        "note": "Illustration de la formule du livre blanc, pas une prévision."
+      }
     },
     "tokenomics": {
       "kicker": "Répartition des jetons",
@@ -213,7 +253,10 @@
           "label": "Valorisation totalement diluée",
           "value": "$3,500,000"
         }
-      ]
+      ],
+      "unassigned": "Pas encore attribué",
+      "center": "Offre totale",
+      "hint": "Survolez une part"
     },
     "vesting": {
       "kicker": "Engagement réel",
@@ -226,7 +269,10 @@
         "points": [
           "La plupart des fondateurs débloquent en 1 ou 2 ans — l'équipe cœur est verrouillée pendant dix ans.",
           "Seuls 450 000 $RICO par trimestre peuvent être libérés à l'équipe cœur."
-        ]
+        ],
+        "gridLabel": "1 carré = 1 trimestre = 450 000 $RICO",
+        "locked": "Verrouillage initial de 6 mois",
+        "released": "Libération trimestrielle"
       },
       "seed": {
         "title": "Déblocages structurés seed et prévente",
@@ -296,7 +342,8 @@
       ],
       "logic": "Le smart contract divise chaque distribution mensuelle par le total des parts de récompense actives. Les positions déverrouillées reviennent à 1,0× à l'expiration.",
       "notify": "Recevoir les annonces sur Telegram",
-      "disabled": "Staking — Bientôt disponible"
+      "disabled": "Staking — Bientôt disponible",
+      "locked": "Verrouillé"
     },
     "roadmap": {
       "kicker": "Feuille de route",
@@ -372,8 +419,36 @@
       "telegram": "Rejoindre le groupe Telegram",
       "matrix": "Visiter RicoMatrix",
       "earnTitle": "Gagnez en apprenant",
-      "earnText": "2 000 000 $RICO (2 % de l'offre) sont réservés à l'airdrop communauté et apprenants, récompensant ceux qui apprennent dans la Web3 Academy."
+      "earnText": "2 000 000 $RICO (2 % de l'offre) sont réservés à l'airdrop communauté et apprenants, récompensant ceux qui apprennent dans la Web3 Academy.",
+      "goal": "Objectif : membres vérifiés de la communauté"
     },
-    "disclaimer": "$RICO est un jeton utilitaire. Les chiffres, scénarios et calendriers proviennent du livre blanc communautaire et sont illustratifs ; ils ne constituent ni garantie ni conseil financier. Les crypto-actifs sont volatils — faites vos propres recherches avant de participer."
+    "disclaimer": "$RICO est un jeton utilitaire. Les chiffres, scénarios et calendriers proviennent du livre blanc communautaire et sont illustratifs ; ils ne constituent ni garantie ni conseil financier. Les crypto-actifs sont volatils — faites vos propres recherches avant de participer.",
+    "faq": {
+      "kicker": "FAQ",
+      "title": "Réponses rapides",
+      "items": [
+        {
+          "q": "$RICO est-il actif et puis-je le staker ?",
+          "a": "Le contrat du jeton est actif sur BNB Smart Chain. Le staking n'est pas encore actif et sera annoncé d'abord sur Telegram."
+        },
+        {
+          "q": "Peut-on créer plus de $RICO ?",
+          "a": "Non. Le contrat n'a aucune fonction de minting et le plafond de 100 000 000 est permanent. L'offre ne peut que baisser via le rachat et le burn."
+        },
+        {
+          "q": "Comment le $RICO est-il brûlé ?",
+          "a": "25 % de tout le gas de la plateforme achète du $RICO sur PancakeSwap et l'envoie à l'adresse 0x000…dEaD, vérifiable par tous sur BscScan."
+        },
+        {
+          "q": "Quand sera-t-il listé sur les exchanges ?",
+          "a": "Atteindre 20 000 membres vérifiés débloque les candidatures aux exchanges et le déploiement de la réserve de liquidité de 20 000 000 $RICO."
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Le jeton qui alimente le trading automatisé.",
+      "links": "Liens",
+      "rights": "Tous droits réservés."
+    }
   }
 }

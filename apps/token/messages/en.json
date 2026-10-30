@@ -48,7 +48,20 @@
           "value": "BEP-20",
           "label": "BNB Smart Chain"
         }
-      ]
+      ],
+      "live": "Live on BNB Smart Chain",
+      "titleLead": "The token that powers",
+      "titleAccent": "automated trading",
+      "ticker": [
+        "100,000,000 hard cap",
+        "No minting function",
+        "25% of gas burned",
+        "BEP-20 on BNB Smart Chain",
+        "Non-custodial trading",
+        "10-year team lock",
+        "Verifiable burns on BscScan"
+      ],
+      "scroll": "Scroll"
     },
     "contract": {
       "kicker": "Token Contract",
@@ -152,7 +165,34 @@
       ],
       "footnote": "Scenarios show 25% of total gas deposited by the stated number of users in one cycle. They are illustrations from the whitepaper, not forecasts.",
       "fairTitle": "We only earn when you win",
-      "fairText": "Platform fee is 0 during drawdown. The profit fee applies only to net wins and is deducted from your gas tank, never from your core balance."
+      "fairText": "Platform fee is 0 during drawdown. The profit fee applies only to net wins and is deducted from your gas tank, never from your core balance.",
+      "flow": [
+        {
+          "title": "Gas deposited",
+          "text": "Users top up their bot gas in USDT, USDC, BNB or $RICO."
+        },
+        {
+          "title": "25% routed",
+          "text": "A quarter of all platform gas goes to buyback."
+        },
+        {
+          "title": "Bought back",
+          "text": "Swapped for $RICO on PancakeSwap with slippage limits."
+        },
+        {
+          "title": "Burned forever",
+          "text": "Sent to 0x000…dEaD and removed from supply."
+        }
+      ],
+      "calc": {
+        "title": "Burn calculator",
+        "text": "Pick a tier and a number of users to see 25% of the gas they deposit in one cycle.",
+        "tier": "Gas tier",
+        "users": "Active users",
+        "deposited": "Total gas deposited",
+        "result": "Buyback & burn fund",
+        "note": "Illustration of the whitepaper formula, not a forecast."
+      }
     },
     "tokenomics": {
       "kicker": "Token Allocation",
@@ -213,7 +253,10 @@
           "label": "Fully diluted value",
           "value": "$3,500,000"
         }
-      ]
+      ],
+      "unassigned": "Not yet assigned",
+      "center": "Total supply",
+      "hint": "Hover a slice"
     },
     "vesting": {
       "kicker": "Real Commitment",
@@ -226,7 +269,10 @@
         "points": [
           "Most founders unlock in 1 or 2 years — the core team is locked for a full decade.",
           "Only 450,000 $RICO per quarter can be released to the core team."
-        ]
+        ],
+        "gridLabel": "1 square = 1 quarter = 450,000 $RICO",
+        "locked": "Initial 6-month lock",
+        "released": "Quarterly release"
       },
       "seed": {
         "title": "Structured seed & presale unlocks",
@@ -296,7 +342,8 @@
       ],
       "logic": "The smart contract divides each monthly distribution by total active reward shares. Unlocked positions revert to 1.0× on expiry.",
       "notify": "Get launch news on Telegram",
-      "disabled": "Staking — Coming Soon"
+      "disabled": "Staking — Coming Soon",
+      "locked": "Locked"
     },
     "roadmap": {
       "kicker": "Roadmap",
@@ -372,8 +419,36 @@
       "telegram": "Join the Telegram group",
       "matrix": "Visit RicoMatrix",
       "earnTitle": "Earn while you learn",
-      "earnText": "2,000,000 $RICO (2% of supply) is set aside for the community & learner airdrop, rewarding people who learn inside the Web3 Academy."
+      "earnText": "2,000,000 $RICO (2% of supply) is set aside for the community & learner airdrop, rewarding people who learn inside the Web3 Academy.",
+      "goal": "Target: verified community members"
     },
-    "disclaimer": "$RICO is a utility token. Figures, scenarios and timelines come from the community whitepaper and are illustrative, not guarantees or financial advice. Crypto assets are volatile — do your own research before taking part."
+    "disclaimer": "$RICO is a utility token. Figures, scenarios and timelines come from the community whitepaper and are illustrative, not guarantees or financial advice. Crypto assets are volatile — do your own research before taking part.",
+    "faq": {
+      "kicker": "FAQ",
+      "title": "Quick answers",
+      "items": [
+        {
+          "q": "Is $RICO live and can I stake it?",
+          "a": "The token contract is live on BNB Smart Chain. Staking is not live yet and will be announced on Telegram first."
+        },
+        {
+          "q": "Can more $RICO ever be created?",
+          "a": "No. The contract has no minting function and the 100,000,000 cap is permanent. Supply can only go down through buyback and burn."
+        },
+        {
+          "q": "How does $RICO get burned?",
+          "a": "25% of all platform gas buys $RICO on PancakeSwap and sends it to the 0x000…dEaD address, which anyone can verify on BscScan."
+        },
+        {
+          "q": "When will it list on exchanges?",
+          "a": "Reaching 20,000 verified community members unlocks exchange submissions and deployment of the 20,000,000 $RICO liquidity reserve."
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "The token that powers automated trading.",
+      "links": "Links",
+      "rights": "All rights reserved."
+    }
   }
 }

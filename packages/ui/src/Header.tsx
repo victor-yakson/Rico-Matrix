@@ -54,6 +54,7 @@ export const Header = ({
   brandName = "RicoMatrix",
   tagline = "Own. Resell. Earn.",
   socialLinks = DEFAULT_SOCIAL_LINKS,
+  showConnectWallet = true,
 }: {
   navigation: HeaderNavItem[];
   languageSwitcher?: React.ReactNode;
@@ -62,6 +63,7 @@ export const Header = ({
   brandName?: string;
   tagline?: string;
   socialLinks?: HeaderSocialLink[];
+  showConnectWallet?: boolean;
 }) => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -156,13 +158,17 @@ export const Header = ({
                 {languageSwitcher}
               </div>
 
-                <div className="hidden sm:flex items-center">
-                <ConnectWallet />
-              </div>  
+              {showConnectWallet && (
+                <>
+                  <div className="hidden sm:flex items-center">
+                    <ConnectWallet />
+                  </div>
 
-              <div className="flex sm:hidden items-center">
-                <ConnectWallet />
-              </div>
+                  <div className="flex sm:hidden items-center">
+                    <ConnectWallet />
+                  </div>
+                </>
+              )}
 
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

@@ -1,32 +1,42 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Reveal, SectionHeading, SoonBadge } from './Section';
+import { Reveal, SectionHeading, SoonBadge, SpotCard } from './Section';
+import { BookIcon, BotIcon, FlameIcon, GasIcon, LockIcon, VoteIcon } from './icons';
 
 type Item = { title: string; description: string; badge?: string };
+
+const ICONS = [GasIcon, FlameIcon, LockIcon, BotIcon, VoteIcon, BookIcon];
 
 export function Utilities() {
   const t = useTranslations('TokenPage.utilities');
   const items = t.raw('items') as Item[];
 
   return (
-    <section id="utility" className="theme-section mt-14 scroll-mt-24">
+    <section id="utility" className="scroll-mt-24 py-16 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} />
-      <div className="theme-grid-cards grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => (
-          <Reveal key={item.title} delay={index * 0.05}>
-            <div className="theme-card flex h-full flex-col gap-3 p-6">
-              <div className="flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[rgba(241,210,133,0.24)] bg-[rgba(241,210,133,0.08)] text-sm font-semibold text-rico-gold">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {item.badge && <SoonBadge>{item.badge}</SoonBadge>}
-              </div>
-              <h3 className="text-lg font-semibold text-rico-text">{item.title}</h3>
-              <p className="theme-copy text-sm">{item.description}</p>
-            </div>
-          </Reveal>
-        ))}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4">
+        {items.map((item, index) => {
+          const Icon = ICONS[index] ?? GasIcon;
+          return (
+            <Reveal key={item.title} delay={index * 0.05}>
+              <SpotCard className="group h-full p-6">
+                <div className="flex items-start justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[rgba(241,210,133,0.25)] bg-[rgba(241,210,133,0.07)] text-[var(--tk-gold)] transition group-hover:scale-105 group-hover:bg-[rgba(241,210,133,0.14)]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  {item.badge ? (
+                    <SoonBadge>{item.badge}</SoonBadge>
+                  ) : (
+                    <span className="tk-mono text-xs text-slate-600">{String(index + 1).padStart(2, '0')}</span>
+                  )}
+                </div>
+                <h3 className="tk-display mt-6 text-xl font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.description}</p>
+              </SpotCard>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

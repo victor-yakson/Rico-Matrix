@@ -48,6 +48,7 @@ export const Header = () => {
       brandName="RICO Token"
       tagline="Powers automated trading"
       socialLinks={[{ name: "Telegram", href: TELEGRAM_URL }]}
+      showConnectWallet={false}
     />
   );
 };

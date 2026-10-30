@@ -1,7 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Reveal, SectionHeading } from './Section';
+import { Reveal, SectionHeading, SpotCard } from './Section';
+import { CheckIcon } from './icons';
 
 type Item = { title: string; text: string };
 
@@ -10,20 +11,18 @@ export function Security() {
   const items = t.raw('items') as Item[];
 
   return (
-    <section id="security" className="theme-section mt-14 scroll-mt-24">
+    <section id="security" className="scroll-mt-24 py-16 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4">
         {items.map((item, index) => (
           <Reveal key={item.title} delay={index * 0.04}>
-            <div className="theme-card h-full p-6">
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
-                  <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-              <h3 className="font-semibold text-rico-text">{item.title}</h3>
-              <p className="theme-copy mt-1.5 text-sm">{item.text}</p>
-            </div>
+            <SpotCard className="h-full p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-400/10 text-[var(--tk-em)]">
+                <CheckIcon className="h-4 w-4" />
+              </span>
+              <h3 className="tk-display mt-5 text-lg font-semibold text-white">{item.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{item.text}</p>
+            </SpotCard>
           </Reveal>
         ))}
       </div>
