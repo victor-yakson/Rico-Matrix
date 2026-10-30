@@ -5,11 +5,12 @@ import { useTranslations } from 'next-intl';
 import { Reveal, SectionHeading, SpotCard } from './Section';
 import { CoinsIcon, FlameIcon, GasIcon, SwapIcon } from './icons';
 
-type Tier = { name: string; gas: string; fee: string; keep: string; example: string };
+type Tier = { name: string; gas: string; fee: string; keep: string; example: string; users: string; fund: string };
 type Step = { title: string; text: string };
 
 const STEP_ICONS = [GasIcon, CoinsIcon, SwapIcon, FlameIcon];
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const usdExact = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 const gasNumber = (gas: string) => Number(gas.replace(/[^\d.]/g, ''));
 
 function Flow({ steps }: { steps: Step[] }) {
@@ -144,30 +145,55 @@ export function BurnModel() {
         <Calculator tiers={tiers} />
       </div>
 
-      <h3 className="tk-display mb-4 mt-14 text-xl font-semibold text-white">{t('tiersTitle')}</h3>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:gap-4">
-        {tiers.map((tier, index) => (
-          <Reveal key={tier.name} delay={index * 0.05}>
-            <SpotCard className="h-full p-5">
-              <p className="tk-mono text-[0.66rem] uppercase tracking-[0.2em] text-[var(--tk-gold)]">{tier.name}</p>
-              <p className="tk-display mt-2 text-3xl font-semibold text-white">
-                {tier.gas}
-                <span className="ml-2 text-sm font-normal text-slate-500">gas</span>
-              </p>
-              <dl className="mt-4 space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <dt className="text-slate-500">{t('feeLabel')}</dt>
-                  <dd className="text-slate-200">{tier.fee}</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-slate-500">{t('keepLabel')}</dt>
-                  <dd className="font-semibold text-[var(--tk-em)]">{tier.keep}</dd>
-                </div>
-              </dl>
-            </SpotCard>
-          </Reveal>
-        ))}
+      <div className="mb-5 mt-14 max-w-2xl">
+        <h3 className="tk-display text-2xl font-semibold text-white">{t('tiersTitle')}</h3>
+        <p className="mt-2 text-sm text-slate-400">{t('tiersText')}</p>
       </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:gap-4">
+        {tiers.map((tier, index) => {
+          const burnEach = gasNumber(tier.gas) * 0.25;
+          return (
+            <Reveal key={tier.name} delay={index * 0.05}>
+              <SpotCard className="flex h-full flex-col p-5">
+                <div className="flex items-center justify-between">
+                  <p className="tk-mono text-[0.66rem] uppercase tracking-[0.2em] text-[var(--tk-gold)]">{tier.name}</p>
+                  <FlameIcon className="h-4 w-4 text-orange-400" />
+                </div>
+
+                <p className="tk-mono mt-5 text-[0.62rem] uppercase tracking-[0.16em] text-slate-500">{t('depositLabel')}</p>
+                <p className="tk-display text-2xl font-semibold text-slate-200">{tier.gas}</p>
+
+                {/* 25% of the deposit goes to buyback & burn */}
+                <div className="mt-4">
+                  <div className="flex h-2 overflow-hidden rounded-full bg-white/[0.07]">
+                    <span className="h-full w-1/4 rounded-full bg-gradient-to-r from-orange-500 to-amber-300" />
+                  </div>
+                  <p className="tk-mono mt-2 text-[0.62rem] uppercase tracking-[0.14em] text-orange-300">{t('shareLabel')}</p>
+                </div>
+
+                <p className="tk-mono mt-5 text-[0.62rem] uppercase tracking-[0.16em] text-slate-500">{t('burnPerDeposit')}</p>
+                <p className="tk-display mt-1 flex items-center gap-2 text-3xl font-semibold text-white">
+                  <FlameIcon className="h-6 w-6 text-orange-400" />
+                  {usdExact(burnEach)}
+                </p>
+
+                <div className="mt-5 border-t border-white/[0.08] pt-4">
+                  <p className="tk-mono text-[0.6rem] uppercase tracking-[0.16em] text-slate-500">{t('cycleLabel')}</p>
+                  <p className="mt-1 text-sm text-slate-300">
+                    {tier.users} <span className="text-slate-600">→</span>{' '}
+                    <span className="font-semibold text-orange-300">{tier.fund}</span>
+                  </p>
+                </div>
+
+                <p className="tk-mono mt-auto pt-4 text-[0.6rem] text-slate-600">
+                  {t('feeLabel')} {tier.fee} · {t('keepLabel')} {tier.keep}
+                </p>
+              </SpotCard>
+            </Reveal>
+          );
+        })}
+      </div>
+      <p className="mt-3 text-xs text-slate-500">{t('footnote')}</p>
 
       <Reveal className="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.05] p-5 md:p-6">
         <h3 className="tk-display text-lg font-semibold text-white">{t('fairTitle')}</h3>

@@ -129,7 +129,7 @@
       "formulaLabel": "Tokens burned",
       "formula": "(0.25 × total gas deposited) ÷ current market price of $RICO",
       "currencies": "Gas refilled in USDT, USDC, BNB or $RICO — every currency triggers a buyback and burn.",
-      "tiersTitle": "Simple gas tiers",
+      "tiersTitle": "Every package feeds the burn",
       "feeLabel": "Profit fee",
       "keepLabel": "You keep",
       "exampleLabel": "Illustrative burn fund",
@@ -139,28 +139,36 @@
           "gas": "$20",
           "fee": "35%",
           "keep": "65%",
-          "example": "5,000 users → $25,000"
+          "example": "5,000 users → $25,000",
+          "users": "5,000 users",
+          "fund": "$25,000"
         },
         {
           "name": "Classic",
           "gas": "$150",
           "fee": "34%",
           "keep": "66%",
-          "example": "3,000 users → $112,500"
+          "example": "3,000 users → $112,500",
+          "users": "3,000 users",
+          "fund": "$112,500"
         },
         {
           "name": "VIP",
           "gas": "$1,500",
           "fee": "30%",
           "keep": "70%",
-          "example": "2,500 users → $937,500"
+          "example": "2,500 users → $937,500",
+          "users": "2,500 users",
+          "fund": "$937,500"
         },
         {
           "name": "Pro Elite",
           "gas": "$20,000",
           "fee": "25%",
           "keep": "75%",
-          "example": "500 users → $2,500,000"
+          "example": "500 users → $2,500,000",
+          "users": "500 users",
+          "fund": "$2,500,000"
         }
       ],
       "footnote": "Scenarios show 25% of total gas deposited by the stated number of users in one cycle. They are illustrations from the whitepaper, not forecasts.",
@@ -187,12 +195,17 @@
       "calc": {
         "title": "Burn calculator",
         "text": "Pick a tier and a number of users to see 25% of the gas they deposit in one cycle.",
-        "tier": "Gas tier",
+        "tier": "Package",
         "users": "Active users",
         "deposited": "Total gas deposited",
         "result": "Buyback & burn fund",
         "note": "Illustration of the whitepaper formula, not a forecast."
-      }
+      },
+      "tiersText": "Whichever package a user picks, 25% of the gas they deposit is routed to buyback and burn.",
+      "depositLabel": "Gas deposit",
+      "burnPerDeposit": "Bought back & burned per deposit",
+      "shareLabel": "25% to buyback & burn",
+      "cycleLabel": "Illustrative cycle"
     },
     "tokenomics": {
       "kicker": "Token Allocation",

@@ -129,7 +129,7 @@
       "formulaLabel": "Jetons brûlés",
       "formula": "(0,25 × gas total déposé) ÷ prix de marché actuel de $RICO",
       "currencies": "Gas rechargé en USDT, USDC, BNB ou $RICO — chaque devise déclenche un rachat et un burn.",
-      "tiersTitle": "Paliers de gas simples",
+      "tiersTitle": "Chaque forfait alimente le burn",
       "feeLabel": "Frais sur profit",
       "keepLabel": "Vous gardez",
       "exampleLabel": "Fonds de burn illustratif",
@@ -139,28 +139,36 @@
           "gas": "$20",
           "fee": "35%",
           "keep": "65%",
-          "example": "5 000 utilisateurs → 25 000 $"
+          "example": "5 000 utilisateurs → 25 000 $",
+          "users": "5 000 utilisateurs",
+          "fund": "25 000 $"
         },
         {
           "name": "Classic",
           "gas": "$150",
           "fee": "34%",
           "keep": "66%",
-          "example": "3 000 utilisateurs → 112 500 $"
+          "example": "3 000 utilisateurs → 112 500 $",
+          "users": "3 000 utilisateurs",
+          "fund": "112 500 $"
         },
         {
           "name": "VIP",
           "gas": "$1,500",
           "fee": "30%",
           "keep": "70%",
-          "example": "2 500 utilisateurs → 937 500 $"
+          "example": "2 500 utilisateurs → 937 500 $",
+          "users": "2 500 utilisateurs",
+          "fund": "937 500 $"
         },
         {
           "name": "Pro Elite",
           "gas": "$20,000",
           "fee": "25%",
           "keep": "75%",
-          "example": "500 utilisateurs → 2 500 000 $"
+          "example": "500 utilisateurs → 2 500 000 $",
+          "users": "500 utilisateurs",
+          "fund": "2 500 000 $"
         }
       ],
       "footnote": "Les scénarios montrent 25 % du gas total déposé par le nombre d'utilisateurs indiqué sur un cycle. Ce sont des illustrations du livre blanc, pas des prévisions.",
@@ -187,12 +195,17 @@
       "calc": {
         "title": "Calculateur de burn",
         "text": "Choisissez un palier et un nombre d'utilisateurs pour voir 25 % du gas déposé sur un cycle.",
-        "tier": "Palier de gas",
+        "tier": "Forfait",
         "users": "Utilisateurs actifs",
         "deposited": "Gas total déposé",
         "result": "Fonds de rachat et burn",
         "note": "Illustration de la formule du livre blanc, pas une prévision."
-      }
+      },
+      "tiersText": "Quel que soit le forfait choisi, 25 % du gas déposé est dirigé vers le rachat et le burn.",
+      "depositLabel": "Dépôt de gas",
+      "burnPerDeposit": "Racheté et brûlé par dépôt",
+      "shareLabel": "25 % vers rachat et burn",
+      "cycleLabel": "Cycle illustratif"
     },
     "tokenomics": {
       "kicker": "Répartition des jetons",
