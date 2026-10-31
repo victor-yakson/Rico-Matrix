@@ -1,9 +1,10 @@
-import { createPublicClient, fallback, http, type Address } from "viem";
+import { createPublicClient, fallback, http, pad, parseAbiItem, toEventSelector, type Address } from "viem";
 import { bsc } from "viem/chains";
 import {
   franchiseHubContract,
   franchiseLensContract,
   franchiseCareerVaultContract,
+  FRANCHISE_CAREER_VAULT_FROM_BLOCK as franchiseCareerVaultFromBlock,
 } from "@rico-matrix/contracts";
 import legacyStats from "../public/legacy-stats.json";
 
@@ -47,6 +48,8 @@ export type AccountData = {
   teamSize: number | null;
   teamVolumeUSD: string | null;
   directLegs: number | null;
+  // Unix seconds of the most recent package purchase or placement, or null when there is none on the current contracts.
+  lastPackageAt: number | null;
 };
 
 const str = (v: unknown) => (typeof v === "bigint" ? v.toString() : String(v ?? "0"));
@@ -75,15 +78,53 @@ export async function addressForLicenseId(id: number): Promise<Address | null> {
   }
 }
 
+// Package activity is only in events (the contracts keep no timestamp), all indexed by the license holder.
+const PACKAGE_EVENTS = [
+  parseAbiItem("event SoftwarePackagePurchased(address indexed licenseHolder, uint8 track, uint8 startTier, uint8 endTier, uint256 totalUSD)"),
+  parseAbiItem("event NewLicensePlaced(address indexed licenseHolder, address indexed referrer, uint8 track, uint8 packageTier, uint8 slotPosition)"),
+] as const;
+const SUITE_FROM_BLOCK = franchiseCareerVaultFromBlock;
+const PACKAGE_TTL_MS = 5 * 60 * 1000;
+const packageCache = new Map<string, { at: number; value: number | null }>();
+
+// Date of the holder's latest package event. Needs an RPC that allows wide log ranges (the configured one does);
+// on any failure it returns null and the date is simply left off.
+export async function getLastPackageAt(address: Address): Promise<number | null> {
+  const key = address.toLowerCase();
+  const hit = packageCache.get(key);
+  if (hit && Date.now() - hit.at < PACKAGE_TTL_MS) return hit.value;
+  try {
+    const head = await lookupClient.getBlockNumber();
+    const logs = await lookupClient.request({
+      method: "eth_getLogs",
+      params: [
+        {
+          address: hub.address,
+          topics: [PACKAGE_EVENTS.map((e) => toEventSelector(e)), pad(address, { size: 32 })],
+          fromBlock: `0x${SUITE_FROM_BLOCK.toString(16)}`,
+          toBlock: `0x${head.toString(16)}`,
+        },
+      ],
+    });
+    const lastBlock = logs.reduce((max, l) => (l.blockNumber && BigInt(l.blockNumber) > max ? BigInt(l.blockNumber) : max), BigInt(0));
+    const value = lastBlock > BigInt(0) ? Number((await lookupClient.getBlock({ blockNumber: lastBlock })).timestamp) : null;
+    packageCache.set(key, { at: Date.now(), value });
+    return value;
+  } catch {
+    return null;
+  }
+}
+
 // Returns null when the address holds no license.
 export async function readAccount(address: Address): Promise<AccountData | null> {
-  const [license, summary, dashboard, lastId] = await Promise.all([
+  const [license, summary, dashboard, lastId, lastPackageAt] = await Promise.all([
     lookupClient.readContract({ ...hub, functionName: "licenses", args: [address] }) as Promise<LicenseTuple>,
     lookupClient.readContract({ ...lens, functionName: "getLicenseFullSummary", args: [address] }) as Promise<Record<string, unknown>>,
     (lookupClient.readContract({ ...career, functionName: "getCareerDashboard", args: [address] }) as Promise<Record<string, unknown>>).catch(
       () => null,
     ),
     lookupClient.readContract({ ...hub, functionName: "lastLicenseId" }) as Promise<bigint>,
+    getLastPackageAt(address),
   ]);
 
   const id = Number(license[0]);
@@ -115,6 +156,7 @@ export async function readAccount(address: Address): Promise<AccountData | null>
     teamSize: dashboard ? Number(dashboard.totalFranchiseSize ?? 0) : null,
     teamVolumeUSD: dashboard ? str(dashboard.cumulativeVolumeUSD) : null,
     directLegs: dashboard ? Number(dashboard.directLegsCount ?? 0) : null,
+    lastPackageAt,
   };
 }
 

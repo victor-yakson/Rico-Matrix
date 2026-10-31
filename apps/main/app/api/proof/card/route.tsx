@@ -116,6 +116,8 @@ function Stat({ label, value, accent }: { label: string; value: string; accent: 
   );
 }
 
+const fmtDate = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).toUpperCase();
+
 function Card({ a, origin }: { a: AccountData; origin: string }) {
   const packages = a.track1Unlocked + a.track2Unlocked;
   const tier = tierFor(packages);
@@ -124,6 +126,8 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
   const earned = BigInt(a.track1EarnedUSD) + BigInt(a.track2EarnedUSD);
   const short = `${a.address.slice(0, 6)}…${a.address.slice(-4)}`;
   const serial = String(a.licenseId).padStart(4, "0");
+  const today = fmtDate(new Date());
+  const lastPackage = a.lastPackageAt ? fmtDate(new Date(a.lastPackageAt * 1000)) : null;
 
   return (
     <div style={{ display: "flex", width: W, height: H, padding: 18, borderRadius: 44, background: tier.foil, fontFamily: "DM Sans" }}>
@@ -233,6 +237,11 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
           >
             {`PACKAGES ${packages}/24`}
           </div>
+          {lastPackage && (
+            <div style={{ display: "flex", position: "absolute", right: 20, bottom: 40, fontSize: 16, fontWeight: 500, color: BRAND.muted, letterSpacing: 2 }}>
+              {`LAST PACKAGE ${lastPackage}`}
+            </div>
+          )}
         </div>
 
         {/* Stat grid */}
@@ -251,7 +260,7 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "auto", paddingTop: 12 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontFamily: "Cormorant", fontSize: 22, color: tier.accent, letterSpacing: 3 }}>OWN · RESELL · EARN</div>
-            <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>ricomatrix.com</div>
+            <div style={{ fontSize: 15, color: BRAND.soft, letterSpacing: 2 }}>{`ricomatrix.com · VERIFIED ${today}`}</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
             <div style={{ fontSize: 18, fontWeight: 700, color: BRAND.ivory, letterSpacing: 1 }}>

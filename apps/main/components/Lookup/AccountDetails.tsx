@@ -30,6 +30,9 @@ export type RegisteredAccount = {
   teamSize: number | null;
   teamVolumeUSD: string | null;
   directLegs: number | null;
+  lastPackageAt: number | null;
+  // Unix ms when this answer was read from the chain.
+  asOf?: number;
   referrals: Referral[];
 };
 export type ProofResult =
@@ -42,6 +45,8 @@ export const money = (wei: string | bigint, digits = 2) => {
   const n = Number(formatUnits(BigInt(String(wei || "0")), 18));
   return n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 };
+
+export const dateLabel = (ms: number) => new Date(ms).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
 // One short line shown above the details; the cards carry the numbers.
 export function summarize(r: RegisteredAccount): string {
@@ -149,7 +154,11 @@ export function AccountDetails({ r, onAsk }: { r: RegisteredAccount; onAsk: (id:
         <Headline label="Total earned" value={`$${money(earnedTotal)}`} sub={`${cycles} cycle${cycles === 1 ? "" : "s"}`} accent />
         <Headline label="RICO earned" value={money(BigInt(r.ricoTotal) + ricoLegacy)} sub={ricoPending > BigInt(0) ? `${money(ricoPending)} pending` : "all received"} />
         <Headline label="Partners" value={String(partners)} sub="direct referrals" />
-        <Headline label="Packages" value={`${packages}/24`} sub="unlocked" />
+        <Headline
+          label="Packages"
+          value={`${packages}/24`}
+          sub={r.lastPackageAt ? `last ${dateLabel(r.lastPackageAt * 1000)}` : "unlocked"}
+        />
       </div>
 
       {/* Packages + royalty card */}
@@ -162,6 +171,9 @@ export function AccountDetails({ r, onAsk }: { r: RegisteredAccount; onAsk: (id:
         <div className="order-1 space-y-2.5 lg:order-2">
           <div className={CARD}>
             <CardTitle>Packages & earnings</CardTitle>
+            <p className="text-[0.75rem] text-slate-400">
+              Last package: <span className="font-semibold text-slate-100">{r.lastPackageAt ? dateLabel(r.lastPackageAt * 1000) : "none on the current contracts"}</span>
+            </p>
             <div className="divide-y divide-slate-800/80">
               <TrackBar name="X3" unlocked={r.track1Unlocked} earned={r.track1EarnedUSD} cycles={r.track1Cycles} />
               <TrackBar name="X6" unlocked={r.track2Unlocked} earned={r.track2EarnedUSD} cycles={r.track2Cycles} />
@@ -188,6 +200,8 @@ export function AccountDetails({ r, onAsk }: { r: RegisteredAccount; onAsk: (id:
           )}
         </div>
       </div>
+
+      {r.asOf && <p className="px-1 text-[0.7rem] text-slate-500">Verified on-chain · {dateLabel(r.asOf)}</p>}
 
       {/* Referrals */}
       <div className={CARD}>

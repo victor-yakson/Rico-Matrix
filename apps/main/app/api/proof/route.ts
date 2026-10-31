@@ -45,6 +45,7 @@ export async function GET(req: NextRequest) {
         ok: true,
         registered: true,
         ...account,
+        asOf: Date.now(),
         referrals: referrals.map((r, k) => {
           const lr = refLicenses[k];
           const partners = lr && lr.status === "success" ? Number((lr.result as LicenseTuple)[2]) : 0;
