@@ -10,7 +10,7 @@
       ]
     },
     "title": "Own. Resell. Earn. On-Chain.",
-    "subtitle": "Rico Matrix is a Decentralized Software Franchise Protocol on BNB Smart Chain. Buy Chapter Licenses with USDT and every purchase is split on-chain between your referral network, the Global Royalty Vault and the team bonus.",
+    "subtitle": "Rico Matrix is a Decentralized Software Franchise Protocol on BNB Smart Chain. Buy Chapter Licenses with USDT and every purchase is split on-chain between your referral network, the Global Royalty Vault and operations.",
     "activateLevel": "Connect Wallet",
     "joinTelegram": "Join Telegram",
     "nav": {
@@ -46,7 +46,7 @@
         "whales": "Whales"
       },
       "footer": {
-        "royalty": "Global Royalty Vault: 35% of every purchase, shared by royalty points.",
+        "royalty": "Global Royalty Vault: a share of every purchase, split by royalty points.",
         "farming": "RICO rewards: $1 spent = 5 free RICO, claimable from your dashboard."
       }
     },
@@ -57,7 +57,7 @@
         "decentralized": "On-chain Chapter License ownership",
         "omnichain": "Pay in USDT on BNB Smart Chain",
         "earnings": "X3 + X6 Installations",
-        "royalty": "35% Royalty Vault • 61% referral plan • 4% team bonus"
+        "royalty": "Royalty Vault • 61% referral plan • RICO rewards"
       },
       "recommendation": "Suggested start: Chapter 9 for stronger franchise positioning",
       "partners": "Bring 3 ready partners to activate your engine from day one.",
@@ -114,12 +114,12 @@
     "whyJoin": {
       "kicker": "Why franchise owners are joining",
       "title": "Four revenue engines from one software franchise protocol.",
-      "subtitle": "RICO MATRIX blends Chapter License reseller rights, software utility, a 12-level referral plan, royalty dividends, team bonus ranks and RICO rewards, all on BNB Smart Chain.",
+      "subtitle": "RICO MATRIX blends Chapter License reseller rights, software utility, a 12-level referral plan, royalty dividends and RICO rewards, all on BNB Smart Chain.",
       "features": {
         "spillovers": {
           "kicker": "Spillovers",
           "title": "Grow with your team",
-          "description": "Every package your team buys pays up to 12 qualified uplines and adds team points toward bonus ranks. Uplines who don't own that package are skipped, so the share moves to the next qualified one."
+          "description": "Every package your team buys pays up to 12 qualified uplines. Uplines who don't own that package are skipped, so the share moves to the next qualified one."
         },
         "ip": {
           "kicker": "Franchise ownership",
@@ -128,8 +128,8 @@
         },
         "royalty": {
           "kicker": "Royalties & unilevel",
-          "title": "35% royalty vault + 61% referral plan",
-          "description": "Every purchase is split on-chain: 50% to your first qualified upline, 11% across levels 2–12, 35% to the Global Royalty Vault shared by royalty points, 4% to team bonus and marketing, and 15% to operations."
+          "title": "Royalty vault + 61% referral plan",
+          "description": "Every purchase is split on-chain: 50% to your first qualified upline, 11% across levels 2–12, a share to the Global Royalty Vault split by royalty points, and 15% to operations."
         }
       }
     },
@@ -190,7 +190,7 @@
         },
         "tutorial3": {
           "title": "3. How the RICO Software Franchise works",
-          "description": "Overview of X3 Installation, X6 Installation, the 12-level referral plan, the 35% Royalty Vault, team bonus ranks and RICO rewards."
+          "description": "Overview of X3 Installation, X6 Installation, the 12-level referral plan, the Royalty Vault and RICO rewards."
         }
       }
     },
@@ -300,11 +300,11 @@
         },
         {
           "question": "How do I earn in the software franchise protocol?",
-          "answer": "You earn from the 12-level referral plan (50% from your direct referrals' purchases, 11% across levels 2–12), the 20% Global Royalty Vault, team bonus ranks reached with balanced team volume, and RICO rewards on everything you spend."
+          "answer": "You earn from the 12-level referral plan (50% from your direct referrals' purchases, 11% across levels 2–12), the Global Royalty Vault, and RICO rewards on everything you spend."
         },
         {
           "question": "Do I need referrals to earn?",
-          "answer": "Referral payouts come from your network, so building a team is how you earn. Team bonus ranks need volume spread across at least three direct legs. Own the packages your team buys so their payouts reach you."
+          "answer": "Referral payouts come from your network, so building a team is how you earn. Own the packages your team buys so their payouts reach you."
         },
         {
           "question": "Why is Chapter 9 recommended at launch?",
@@ -405,7 +405,7 @@
     "ecosystem": {
       "kicker": "Ecosystem Overview",
       "title": "Everything inside the Rico Matrix software franchise",
-      "subtitle": "More than a chapter marketplace, Rico Matrix is a software franchise protocol on BNB Smart Chain, with a Global Royalty Vault and team bonus ranks.",
+      "subtitle": "More than a chapter marketplace, Rico Matrix is a software franchise protocol on BNB Smart Chain, with a Global Royalty Vault and RICO rewards.",
       "cards": {
         "skills": {
           "kicker": "Skills Hub",

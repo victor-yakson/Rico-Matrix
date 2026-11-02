@@ -10,7 +10,7 @@
       ]
     },
     "title": "Apprenez, publiez, gagnez et stakez dans un seul écosystème éducatif Web3",
-    "subtitle": "Rico Matrix est un protocole de franchise logicielle décentralisé sur BNB Smart Chain. Achetez des licences de chapitre en USDT : chaque achat est réparti on-chain entre votre réseau de parrainage, le coffre mondial de royalties et le bonus d’équipe.",
+    "subtitle": "Rico Matrix est un protocole de franchise logicielle décentralisé sur BNB Smart Chain. Achetez des licences de chapitre en USDT : chaque achat est réparti on-chain entre votre réseau de parrainage, le coffre mondial de royalties et les opérations.",
     "activateLevel": "Connecter le portefeuille",
     "joinTelegram": "Rejoindre Telegram",
     "nav": {
@@ -45,7 +45,7 @@
         "whales": "Whales"
       },
       "footer": {
-        "royalty": "Coffre mondial de royalties : 20 % de chaque achat, partagés selon les points de royalties.",
+        "royalty": "Coffre mondial de royalties : une part de chaque achat, répartie selon les points de royalties.",
         "farming": "Récompenses RICO : 1 $ dépensé = 5 RICO gratuits, à réclamer depuis votre tableau de bord."
       }
     },
@@ -56,7 +56,7 @@
         "decentralized": "Propriété on-chain des chapitres",
         "omnichain": "Payez en USDT sur BNB Smart Chain",
         "earnings": "Gains directs X3 + gains par débordement X6",
-        "royalty": "Royalties 20 % • Parrainage 61 % • Bonus d’équipe 4 %"
+        "royalty": "Coffre de royalties • Parrainage 61 % • Récompenses RICO"
       },
       "recommendation": "Point de départ suggéré : Chapitre 9 pour les débordements mondiaux",
       "partners": "Amenez 3 lecteurs prêts à démarrer pour activer votre moteur dès le premier jour.",
@@ -113,12 +113,12 @@
     "whyJoin": {
       "kicker": "Pourquoi les lecteurs rejoignent",
       "title": "Plusieurs sources de revenus à partir d’une seule marketplace d’apprentissage.",
-      "subtitle": "RICO MATRIX associe droits de revente des licences, utilité logicielle, plan de parrainage sur 12 niveaux, dividendes de royalties, rangs de bonus d’équipe et récompenses RICO, le tout sur BNB Smart Chain.",
+      "subtitle": "RICO MATRIX associe droits de revente des licences, utilité logicielle, plan de parrainage sur 12 niveaux, dividendes de royalties et récompenses RICO, le tout sur BNB Smart Chain.",
       "features": {
         "spillovers": {
           "kicker": "Débordements",
           "title": "Grandissez avec votre équipe",
-          "description": "Chaque package acheté par votre équipe rémunère jusqu’à 12 uplines qualifiés et ajoute des points d’équipe pour les rangs de bonus. Les uplines qui ne possèdent pas ce package sont ignorés : la part passe au suivant qualifié."
+          "description": "Chaque package acheté par votre équipe rémunère jusqu’à 12 uplines qualifiés et ajoute des points d’équipe. Les uplines qui ne possèdent pas ce package sont ignorés : la part passe au suivant qualifié."
         },
         "ip": {
           "kicker": "Propriété intellectuelle",
@@ -127,8 +127,8 @@
         },
         "royalty": {
           "kicker": "Royalties & unilevel",
-          "title": "Coffre de royalties 20 % + parrainage 61 %",
-          "description": "Chaque achat est réparti on-chain : 50 % au premier upline qualifié, 11 % sur les niveaux 2 à 12, 20 % au coffre mondial de royalties partagé selon les points, 4 % au bonus d’équipe et au marketing, et 15 % aux opérations."
+          "title": "Coffre de royalties + parrainage 61 %",
+          "description": "Chaque achat est réparti on-chain : 50 % au premier upline qualifié, 11 % sur les niveaux 2 à 12, une part au coffre mondial de royalties partagé selon les points, et 15 % aux opérations."
         }
       }
     },
@@ -189,7 +189,7 @@
         },
         "tutorial3": {
           "title": "3. Comment fonctionne la matrice de bibliothèque RICO",
-          "description": "Vue d’ensemble de Installation X3, Installation X6, du plan de parrainage sur 12 niveaux, du coffre de royalties de 20 %, des rangs de bonus d’équipe et des récompenses RICO."
+          "description": "Vue d’ensemble de Installation X3, Installation X6, du plan de parrainage sur 12 niveaux, du coffre de royalties et des récompenses RICO."
         }
       }
     },
@@ -299,11 +299,11 @@
         },
         {
           "question": "Comment puis-je gagner dans la marketplace de livres ?",
-          "answer": "Vous gagnez grâce au plan de parrainage sur 12 niveaux (50 % sur les achats de vos filleuls directs, 11 % sur les niveaux 2 à 12), au coffre mondial de royalties de 20 %, aux rangs de bonus d’équipe atteints avec un volume d’équipe équilibré, et aux récompenses RICO sur tout ce que vous dépensez."
+          "answer": "Vous gagnez grâce au plan de parrainage sur 12 niveaux (50 % sur les achats de vos filleuls directs, 11 % sur les niveaux 2 à 12), au coffre mondial de royalties et aux récompenses RICO sur tout ce que vous dépensez."
         },
         {
           "question": "Ai-je besoin de filleuls pour gagner ?",
-          "answer": "Les paiements de parrainage proviennent de votre réseau : construire une équipe est la façon de gagner. Les rangs de bonus d’équipe exigent un volume réparti sur au moins trois jambes directes. Possédez les packages achetés par votre équipe pour que leurs paiements vous parviennent."
+          "answer": "Les paiements de parrainage proviennent de votre réseau : construire une équipe est la façon de gagner. Possédez les packages achetés par votre équipe pour que leurs paiements vous parviennent."
         },
         {
           "question": "Pourquoi le Chapitre 9 est-il recommandé au lancement ?",
@@ -372,7 +372,7 @@
     "ecosystem": {
       "kicker": "Vue d’ensemble de l’écosystème",
       "title": "Tout ce qui se trouve dans la plateforme Rico Matrix",
-      "subtitle": "Plus qu’une marketplace de chapitres, Rico Matrix est un protocole de franchise logicielle sur BNB Smart Chain, avec un coffre mondial de royalties et des rangs de bonus d’équipe.",
+      "subtitle": "Plus qu’une marketplace de chapitres, Rico Matrix est un protocole de franchise logicielle sur BNB Smart Chain, avec un coffre mondial de royalties et des récompenses RICO.",
       "cards": {
         "skills": {
           "kicker": "Centre de compétences",
