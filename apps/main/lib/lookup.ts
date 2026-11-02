@@ -48,8 +48,6 @@ export type AccountData = {
   teamSize: number | null;
   teamVolumeUSD: string | null;
   directLegs: number | null;
-  // Unix seconds of the most recent package purchase or placement, or null when there is none on the current contracts.
-  lastPackageAt: number | null;
 };
 
 const str = (v: unknown) => (typeof v === "bigint" ? v.toString() : String(v ?? "0"));
@@ -117,14 +115,13 @@ export async function getLastPackageAt(address: Address): Promise<number | null>
 
 // Returns null when the address holds no license.
 export async function readAccount(address: Address): Promise<AccountData | null> {
-  const [license, summary, dashboard, lastId, lastPackageAt] = await Promise.all([
+  const [license, summary, dashboard, lastId] = await Promise.all([
     lookupClient.readContract({ ...hub, functionName: "licenses", args: [address] }) as Promise<LicenseTuple>,
     lookupClient.readContract({ ...lens, functionName: "getLicenseFullSummary", args: [address] }) as Promise<Record<string, unknown>>,
     (lookupClient.readContract({ ...career, functionName: "getCareerDashboard", args: [address] }) as Promise<Record<string, unknown>>).catch(
       () => null,
     ),
     lookupClient.readContract({ ...hub, functionName: "lastLicenseId" }) as Promise<bigint>,
-    getLastPackageAt(address),
   ]);
 
   const id = Number(license[0]);
@@ -156,7 +153,6 @@ export async function readAccount(address: Address): Promise<AccountData | null>
     teamSize: dashboard ? Number(dashboard.totalFranchiseSize ?? 0) : null,
     teamVolumeUSD: dashboard ? str(dashboard.cumulativeVolumeUSD) : null,
     directLegs: dashboard ? Number(dashboard.directLegsCount ?? 0) : null,
-    lastPackageAt,
   };
 }
 

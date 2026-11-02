@@ -2,7 +2,7 @@
 
 import { useQuantuMatrix, ROYALTY_CLAIMS_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useState, useEffect } from "react";
-import { useWaitForTransactionReceipt } from "wagmi";
+import { useAccount, useWaitForTransactionReceipt } from "wagmi";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { StatTile } from "@rico-matrix/ui";
@@ -24,6 +24,8 @@ export const RoyaltyPool = () => {
     null
   );
   const t = useTranslations("RoyaltyPool");
+  const { address } = useAccount();
+  const [lastPackage, setLastPackage] = useState<{ address: string; at: number | null } | null>(null);
 
   const { isLoading: isConfirming, isSuccess: isConfirmed } =
     useWaitForTransactionReceipt({
@@ -40,6 +42,23 @@ export const RoyaltyPool = () => {
       setCurrentTxHash(null);
     }
   }, [isConfirmed, refetchUserData]);
+
+  useEffect(() => {
+    if (!address) return;
+    let cancelled = false;
+    fetch(`/api/royalty/last-package?address=${address}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.ok) setLastPackage({ address, at: data.lastPackageAt });
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [address]);
+
+  // undefined while loading; null when the wallet has no package on the current contracts.
+  const lastPackageAt = address && lastPackage?.address === address ? lastPackage.at : undefined;
 
   const parseAmount = (value?: string) => {
     const parsed = Number.parseFloat(value || "0");
@@ -202,6 +221,18 @@ export const RoyaltyPool = () => {
           }
         />
       </div>
+
+      {/* Last package */}
+      {userData?.exists && lastPackageAt !== undefined && (
+        <div className="theme-card-compact mb-8 flex items-center justify-between gap-4 p-4">
+          <span className="text-sm text-slate-400">{t("stats.lastPackage")}</span>
+          <span className="text-sm font-semibold text-amber-200 tabular-nums">
+            {lastPackageAt
+              ? new Date(lastPackageAt * 1000).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+              : t("stats.noPackageYet")}
+          </span>
+        </div>
+      )}
 
       {/* Claim Buttons */}
       <div className="space-y-4">

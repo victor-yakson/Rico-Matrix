@@ -127,7 +127,6 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
   const short = `${a.address.slice(0, 6)}…${a.address.slice(-4)}`;
   const serial = String(a.licenseId).padStart(4, "0");
   const today = fmtDate(new Date());
-  const lastPackage = a.lastPackageAt ? fmtDate(new Date(a.lastPackageAt * 1000)) : null;
 
   return (
     <div style={{ display: "flex", width: W, height: H, padding: 18, borderRadius: 44, background: tier.foil, fontFamily: "DM Sans" }}>
@@ -237,11 +236,9 @@ function Card({ a, origin }: { a: AccountData; origin: string }) {
           >
             {`PACKAGES ${packages}/24`}
           </div>
-          {lastPackage && (
-            <div style={{ display: "flex", position: "absolute", right: 20, bottom: 40, fontSize: 16, fontWeight: 500, color: BRAND.muted, letterSpacing: 2 }}>
-              {`LAST PACKAGE ${lastPackage}`}
-            </div>
-          )}
+          <div style={{ display: "flex", position: "absolute", right: 20, bottom: 40, fontSize: 16, fontWeight: 500, color: BRAND.muted, letterSpacing: 2 }}>
+            35% GLOBAL ROYALTY
+          </div>
         </div>
 
         {/* Stat grid */}

@@ -1963,6 +1963,8 @@
       "noRoyalty": "No royalty available to claim",
       "totalClaimed": "Total Claimed",
       "claimedDescription": "All royalties claimed to date",
+      "lastPackage": "Last package",
+      "noPackageYet": "None on the current contracts",
       "currentClaimed": "Current Claimed:",
       "legacyClaimed": "Legacy Claimed:"
     },

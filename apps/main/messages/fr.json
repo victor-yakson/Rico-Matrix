@@ -1906,6 +1906,8 @@
       "noRoyalty": "Aucune redevance disponible à réclamer",
       "totalClaimed": "Total Réclamé",
       "claimedDescription": "Toutes les redevances réclamées à ce jour",
+      "lastPackage": "Dernier package",
+      "noPackageYet": "Aucun sur les contrats actuels",
       "currentClaimed": "Actuel Réclamé:",
       "legacyClaimed": "Hérité Réclamé:"
     },
