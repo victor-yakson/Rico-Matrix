@@ -46,7 +46,7 @@
         "whales": "Whales"
       },
       "footer": {
-        "royalty": "Global Royalty Vault: 20% of every purchase, shared by royalty points.",
+        "royalty": "Global Royalty Vault: 35% of every purchase, shared by royalty points.",
         "farming": "RICO rewards: $1 spent = 5 free RICO, claimable from your dashboard."
       }
     },
@@ -57,7 +57,7 @@
         "decentralized": "On-chain Chapter License ownership",
         "omnichain": "Pay in USDT on BNB Smart Chain",
         "earnings": "X3 + X6 Installations",
-        "royalty": "20% Royalty Vault • 61% referral plan • 4% team bonus"
+        "royalty": "35% Royalty Vault • 61% referral plan • 4% team bonus"
       },
       "recommendation": "Suggested start: Chapter 9 for stronger franchise positioning",
       "partners": "Bring 3 ready partners to activate your engine from day one.",
@@ -128,8 +128,8 @@
         },
         "royalty": {
           "kicker": "Royalties & unilevel",
-          "title": "20% royalty vault + 61% referral plan",
-          "description": "Every purchase is split on-chain: 50% to your first qualified upline, 11% across levels 2–12, 20% to the Global Royalty Vault shared by royalty points, 4% to team bonus and marketing, and 15% to operations."
+          "title": "35% royalty vault + 61% referral plan",
+          "description": "Every purchase is split on-chain: 50% to your first qualified upline, 11% across levels 2–12, 35% to the Global Royalty Vault shared by royalty points, 4% to team bonus and marketing, and 15% to operations."
         }
       }
     },
@@ -190,7 +190,7 @@
         },
         "tutorial3": {
           "title": "3. How the RICO Software Franchise works",
-          "description": "Overview of X3 Installation, X6 Installation, the 12-level referral plan, the 20% Royalty Vault, team bonus ranks and RICO rewards."
+          "description": "Overview of X3 Installation, X6 Installation, the 12-level referral plan, the 35% Royalty Vault, team bonus ranks and RICO rewards."
         }
       }
     },
