@@ -5,6 +5,7 @@ import {
   createPublicClient,
   decodeEventLog,
   decodeFunctionData,
+  fallback,
   formatUnits,
   http,
   type Hex,
@@ -103,6 +104,7 @@ const supportedAlertChains: Record<TelegramAlertChainId, AlertChainConfig> = {
       process.env.BSC_RPC_URL || "",
       process.env.RPC_URL || "",
       "https://bsc-dataseed.binance.org",
+      "https://bsc-rpc.publicnode.com",
     ],
   },
   137: {
@@ -114,6 +116,7 @@ const supportedAlertChains: Record<TelegramAlertChainId, AlertChainConfig> = {
       process.env.NEXT_PUBLIC_POLYGON_RPC_URL || "",
       process.env.POLYGON_RPC_URL || "",
       "https://polygon-rpc.com",
+      "https://polygon-bor-rpc.publicnode.com",
     ],
   },
   8453: {
@@ -125,6 +128,7 @@ const supportedAlertChains: Record<TelegramAlertChainId, AlertChainConfig> = {
       process.env.NEXT_PUBLIC_BASE_RPC_URL || "",
       process.env.BASE_RPC_URL || "",
       "https://mainnet.base.org",
+      "https://base-rpc.publicnode.com",
     ],
   },
 };
@@ -177,18 +181,20 @@ function getAlertChain(chainId: number): AlertChainConfig {
   return chain;
 }
 
-function getRpcUrl(chain: AlertChainConfig) {
-  const rpcUrl = chain.rpcUrls.find((url) => url.trim());
-  if (!rpcUrl) {
+function getRpcUrls(chain: AlertChainConfig) {
+  const urls = [...new Set(chain.rpcUrls.map((url) => url.trim()).filter(Boolean))];
+  if (urls.length === 0) {
     throw new Error(`No RPC URL configured for ${chain.name}.`);
   }
 
-  return rpcUrl;
+  return urls;
 }
 
+// Every configured URL is tried in order: a provider key that is over its quota (429) or
+// down must not stop the alert, so the transport falls through to the next one.
 function getPublicClient(chain: AlertChainConfig) {
   return createPublicClient({
-    transport: http(getRpcUrl(chain)),
+    transport: fallback(getRpcUrls(chain).map((url) => http(url, { timeout: 15_000 }))),
   });
 }
 
