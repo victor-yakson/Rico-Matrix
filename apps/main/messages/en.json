@@ -2693,5 +2693,10 @@
   },
   "GlobalNetworks": {
     "availableOn": "Available On:"
+  },
+  "GlobalSales": {
+    "kicker": "Live · Global Sales",
+    "label": "Total sales since launch, across every version of RicoMatrix",
+    "note": "Updates on-chain with every license and package purchase"
   }
 }

@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React, { memo, useEffect, useMemo, useState } from "react";
+import { GlobalSalesTicker } from "@/components/Common/GlobalSalesTicker";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import MobileWalletConnector from "../Common/MobileWalletConnector";
@@ -669,6 +670,7 @@ export default function RicoMatrixLandingPage() {
 
         <section className={styles.counterBarSection}>
           <div className={styles.containerWide}>
+            <GlobalSalesTicker className="mb-4" />
             <div className={styles.counterBar}>
               {counterStats.map((item, index) => (
                 <CounterChip key={item.label} value={item.value} label={item.label} delay={index * 80} />

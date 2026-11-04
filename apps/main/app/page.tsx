@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { Stats } from "../components/Dashboard/Stats";
 import RicoMatrixLandingPage from "@/components/Landingpage/Landingpage";
 import { GlobalPanel } from "@/components/Dashboard/GlobalPanel";
+import { GlobalSalesTicker } from "@/components/Common/GlobalSalesTicker";
 import SiteFooter from "@/components/Layout/SiteFooter";
 import { isRicoQuantEngineLive } from "@/lib/launchSchedule";
 import { motion } from "framer-motion";
@@ -452,6 +453,8 @@ export default function Dashboard() {
                   transition={{ duration: 0.4, delay: 0.08 }}
                   className="space-y-6 lg:space-y-8 order-1 lg:order-2 h-full"
                 >
+                  <GlobalSalesTicker />
+
                   {/* Stats Overview + Royalty Buttons */}
                   <div className="theme-panel p-5 md:p-6">
                     <Stats

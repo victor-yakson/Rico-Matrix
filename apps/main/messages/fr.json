@@ -2636,5 +2636,10 @@
   },
   "GlobalNetworks": {
     "availableOn": "Disponible sur :"
+  },
+  "GlobalSales": {
+    "kicker": "En direct · Ventes mondiales",
+    "label": "Ventes totales depuis le lancement, toutes versions de RicoMatrix confondues",
+    "note": "Mis à jour on-chain à chaque achat de licence et de package"
   }
 }

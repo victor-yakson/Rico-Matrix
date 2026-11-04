@@ -1,3 +1,4 @@
+import { announceSale } from "./useGlobalSales";
 import {
   useAccount,
   useReadContract,
@@ -1338,6 +1339,8 @@ export const useQuantuMatrix = () => {
       setDataRefreshing(true);
     }
 
+    // Purchases end with a full refresh; let the global sales counter re-read too.
+    announceSale();
     try {
       await Promise.all([
         refetchUserData({ showToast: false, showSpinner: false }),
