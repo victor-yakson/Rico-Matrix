@@ -18,7 +18,7 @@ export function StakingSoon() {
   const vaults = t.raw('vaults') as Vault[];
 
   return (
-    <section id="staking" className="scroll-mt-24 py-16 md:py-24">
+    <section id="staking" className="scroll-mt-24 py-12 md:py-24">
       <Reveal>
         <div className="relative overflow-hidden rounded-3xl border border-[rgba(241,210,133,0.2)] bg-[#07100c] p-6 md:p-12">
           <div aria-hidden="true" className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-emerald-500/20 blur-[100px]" />

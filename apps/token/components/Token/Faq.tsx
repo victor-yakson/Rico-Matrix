@@ -11,7 +11,7 @@ export function Faq() {
   const items = t.raw('items') as Item[];
 
   return (
-    <section id="faq" className="scroll-mt-24 py-16 md:py-24">
+    <section id="faq" className="scroll-mt-24 py-12 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} align="center" />
       <div className="mx-auto max-w-3xl divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
         {items.map((item, index) => (

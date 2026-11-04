@@ -11,7 +11,7 @@ export function Roadmap() {
   const tools = t.raw('tools') as string[];
 
   return (
-    <section id="roadmap" className="scroll-mt-24 py-16 md:py-24">
+    <section id="roadmap" className="scroll-mt-24 py-12 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} />
 
       <ol className="relative grid gap-8 md:grid-cols-4 md:gap-6">
@@ -43,7 +43,7 @@ export function Roadmap() {
         })}
       </ol>
 
-      <h3 className="tk-display mb-4 mt-14 text-xl font-semibold text-white">{t('toolsTitle')}</h3>
+      <h3 className="tk-display mb-4 mt-10 text-xl md:mt-14 font-semibold text-white">{t('toolsTitle')}</h3>
       <ul className="flex flex-wrap gap-2">
         {tools.map((tool) => (
           <li key={tool} className="tk-chip">

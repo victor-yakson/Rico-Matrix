@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useGlobalSales } from "../../hooks/useGlobalSales";
+import { UptimeValue } from "./Uptime";
 
 const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -10,6 +11,7 @@ const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2,
 // and briefly shows the amount of the newest sale.
 export function GlobalSalesTicker({ className = "" }: { className?: string }) {
   const t = useTranslations("GlobalSales");
+  const tu = useTranslations("Uptime");
   const { totalUSD } = useGlobalSales();
   const [shown, setShown] = useState<number | null>(null);
   const [bump, setBump] = useState<number | null>(null);
@@ -57,6 +59,10 @@ export function GlobalSalesTicker({ className = "" }: { className?: string }) {
       </p>
       <p className="relative mt-2 text-sm text-[#d2c2a1]">{t("label")}</p>
       <p className="relative mt-1 text-xs text-[#9b8760]">{t("note")}</p>
+      <p className="relative mt-4 inline-flex items-center gap-2 rounded-full border border-[#f1d285]/20 bg-black/30 px-3.5 py-1.5 text-xs text-[#d2c2a1]">
+        <span className="font-semibold uppercase tracking-[0.18em] text-[#d6a13c]">{tu("title")}</span>
+        <UptimeValue className="font-semibold text-[#f6ecd4]" />
+      </p>
       {bump !== null && (
         <span className="absolute right-4 top-4 animate-bounce rounded-full border border-[#f1d285]/40 bg-[#f1d285]/10 px-3 py-1 text-xs font-semibold text-[#f1d285]">
           +${fmt(bump)}

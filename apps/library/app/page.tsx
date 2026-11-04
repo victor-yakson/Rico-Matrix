@@ -547,7 +547,7 @@ export default function LibraryPage() {
       <Header />
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4">
-          <section className="theme-panel p-6 md:p-8 lg:p-10">
+          <section className="theme-panel p-5 md:p-8 lg:p-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="theme-kicker">
@@ -560,7 +560,7 @@ export default function LibraryPage() {
                   {copy.heroDescription}
                 </p>
               </div>
-              <nav className="flex flex-wrap items-center gap-2 rounded-[22px] border border-white/8 bg-[rgba(7,10,17,0.72)] p-2 shadow-[0_18px_34px_rgba(0,0,0,0.25)]">
+              <nav className="hidden flex-wrap items-center gap-2 rounded-[22px] border border-white/8 bg-[rgba(7,10,17,0.72)] p-2 md:flex shadow-[0_18px_34px_rgba(0,0,0,0.25)]">
                 <Link
                   href="/"
                   className="theme-button-secondary px-4 py-2 text-xs uppercase tracking-[0.18em]"
@@ -719,22 +719,22 @@ export default function LibraryPage() {
             </section>
           )}
 
-          <section className="theme-section grid gap-4 md:grid-cols-4">
+          <section className="theme-section grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-4">
             <div className="theme-stat-panel p-4">
-              <p className="text-xs uppercase tracking-wider text-slate-400">{copy.stats.listedBooks}</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-50">{stats.total}</p>
+              <p className="truncate text-[0.65rem] uppercase tracking-wider text-slate-400 md:text-xs">{copy.stats.listedBooks}</p>
+              <p className="mt-1.5 truncate text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">{stats.total}</p>
             </div>
             <div className="theme-stat-panel p-4">
-              <p className="text-xs uppercase tracking-wider text-slate-400">{copy.stats.activeAuthors}</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-50">{stats.authors}</p>
+              <p className="truncate text-[0.65rem] uppercase tracking-wider text-slate-400 md:text-xs">{copy.stats.activeAuthors}</p>
+              <p className="mt-1.5 truncate text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">{stats.authors}</p>
             </div>
             <div className="theme-stat-panel p-4">
-              <p className="text-xs uppercase tracking-wider text-slate-400">{copy.stats.averagePrice}</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-50">{stats.avgPrice} USDT</p>
+              <p className="truncate text-[0.65rem] uppercase tracking-wider text-slate-400 md:text-xs">{copy.stats.averagePrice}</p>
+              <p className="mt-1.5 truncate text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">{stats.avgPrice} USDT</p>
             </div>
             <div className="theme-stat-panel p-4">
-              <p className="text-xs uppercase tracking-wider text-slate-400">{copy.stats.wishlist}</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-50">{stats.wishlist}</p>
+              <p className="truncate text-[0.65rem] uppercase tracking-wider text-slate-400 md:text-xs">{copy.stats.wishlist}</p>
+              <p className="mt-1.5 truncate text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">{stats.wishlist}</p>
             </div>
           </section>
 
@@ -998,7 +998,7 @@ export default function LibraryPage() {
           )}
 
           {loading ? (
-            <section className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <section className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
                 <div
                   key={index}
@@ -1015,7 +1015,7 @@ export default function LibraryPage() {
               <p className="text-sm text-slate-300">{copy.empty}</p>
             </section>
           ) : (
-            <section className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <section className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {filteredBooks.map((book) => (
                 <article
                   key={book.key}
@@ -1032,10 +1032,10 @@ export default function LibraryPage() {
                           "https://placehold.co/500x700/0f172a/e2e8f0?text=Book";
                       }}
                     />
-                    <div className="absolute left-3 top-3 rounded-full border border-slate-200/20 bg-black/45 px-2 py-1 text-[10px] uppercase tracking-wider text-slate-100">
+                    <div className="absolute left-2 top-2 max-w-[60%] truncate rounded-full border border-slate-200/20 bg-black/45 px-2 py-0.5 text-[9px] uppercase tracking-wider text-slate-100 sm:left-3 sm:top-3 sm:py-1 sm:text-[10px]">
                       {book.category}
                     </div>
-                    <div className="absolute right-3 top-3">
+                    <div className="absolute right-2 top-2 sm:right-3 sm:top-3">
                       <WishlistButton
                         saved={wishlistSet.has(book.persistentId)}
                         onClick={() => toggleWishlist(book.persistentId)}
@@ -1043,8 +1043,8 @@ export default function LibraryPage() {
                         savedLabel={commonCopy.buttons.saved}
                       />
                     </div>
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3">
-                      <p className="line-clamp-2 text-sm font-semibold text-slate-100">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-2.5 sm:p-3">
+                      <p className="line-clamp-2 text-xs font-semibold text-slate-100 sm:text-sm">
                         {book.normalizedTitle}
                       </p>
                       <p className="mt-1 text-xs font-medium text-amber-200">
@@ -1052,11 +1052,11 @@ export default function LibraryPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="p-4">
-                    <p className="line-clamp-2 text-xs text-slate-400">
+                  <div className="p-2.5 sm:p-4">
+                    <p className="hidden line-clamp-2 text-xs text-slate-400 sm:block">
                       {book.normalizedDescription}
                     </p>
-                    <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="mt-3 hidden items-center justify-between text-[11px] text-slate-400 sm:flex">
                       <span>{shortAddress(book.author_address)}</span>
                       <span>
                         {book.created_at
@@ -1067,7 +1067,7 @@ export default function LibraryPage() {
                     {book.book_id ? (
                       <Link
                         href={`/book/${book.book_id}`}
-                        className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/15 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-amber-100 hover:bg-amber-400/25"
+                        className="inline-flex w-full items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/15 px-2 py-2 text-[0.68rem] font-semibold uppercase tracking-wider text-amber-100 hover:bg-amber-400/25 sm:mt-4 sm:px-3 sm:text-xs"
                       >
                         {commonCopy.buttons.viewBook}
                       </Link>
@@ -1075,7 +1075,7 @@ export default function LibraryPage() {
                       <button
                         type="button"
                         disabled
-                        className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-slate-700/70 bg-slate-900/40 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-500"
+                        className="inline-flex w-full items-center justify-center rounded-lg border border-slate-700/70 bg-slate-900/40 px-2 py-2 text-[0.68rem] font-semibold uppercase tracking-wider text-slate-500 sm:mt-4 sm:px-3 sm:text-xs"
                       >
                         {commonCopy.buttons.syncPending}
                       </button>

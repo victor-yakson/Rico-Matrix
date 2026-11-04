@@ -28,7 +28,7 @@ function Coin() {
 
   return (
     <div
-      className="relative mx-auto aspect-square w-full max-w-[26rem]"
+      className="relative mx-auto aspect-square w-full max-w-[17rem] sm:max-w-[26rem]"
       onPointerMove={(e) => {
         if (reduce) return;
         const r = e.currentTarget.getBoundingClientRect();
@@ -125,7 +125,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-8 flex flex-wrap gap-3"
+            className="mt-8 grid gap-3 sm:flex sm:flex-wrap"
           >
             <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="tk-btn tk-btn-primary">
               <TelegramIcon className="h-4 w-4" />
@@ -171,7 +171,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <dl className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+      <dl className="mt-10 grid grid-cols-2 gap-2.5 md:mt-14 md:grid-cols-4 md:gap-4">
         {stats.map((stat) => (
           <div key={stat.label} className="tk-card p-5 md:p-6">
             <dd className="tk-display text-3xl font-semibold text-white md:text-4xl">

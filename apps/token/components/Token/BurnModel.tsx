@@ -131,7 +131,7 @@ export function BurnModel() {
   const flow = t.raw('flow') as Step[];
 
   return (
-    <section id="burn" className="scroll-mt-24 py-16 md:py-24">
+    <section id="burn" className="scroll-mt-24 py-12 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} description={t('description')} />
 
       <Reveal className="mb-10 rounded-2xl border border-white/[0.08] bg-black/30 p-5 md:p-6">
@@ -145,15 +145,15 @@ export function BurnModel() {
         <Calculator tiers={tiers} />
       </div>
 
-      <div className="mb-5 mt-14 max-w-2xl">
+      <div className="mb-5 mt-10 max-w-2xl md:mt-14">
         <h3 className="tk-display text-2xl font-semibold text-white">{t('tiersTitle')}</h3>
         <p className="mt-2 text-sm text-slate-400">{t('tiersText')}</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:gap-4">
+      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 lg:grid-cols-4 md:gap-4">
         {tiers.map((tier, index) => {
           const burnEach = gasNumber(tier.gas) * 0.25;
           return (
-            <Reveal key={tier.name} delay={index * 0.05}>
+            <Reveal className="w-[80%] shrink-0 snap-start sm:w-auto" key={tier.name} delay={index * 0.05}>
               <SpotCard className="flex h-full flex-col p-5">
                 <div className="flex items-center justify-between">
                   <p className="tk-mono text-[0.66rem] uppercase tracking-[0.2em] text-[var(--tk-gold)]">{tier.name}</p>

@@ -61,13 +61,13 @@ export function SectionHeading({
   align?: 'left' | 'center';
 }) {
   return (
-    <Reveal className={`mb-10 max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
+    <Reveal className={`mb-6 max-w-3xl md:mb-10 ${align === 'center' ? 'mx-auto text-center' : ''}`}>
       <p className="tk-kicker">{kicker}</p>
       <h2 className="tk-display mt-4 text-3xl font-semibold leading-[1.05] text-white sm:text-4xl md:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-slate-400">{description}</p>
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-400 md:mt-4 md:text-base">{description}</p>
       )}
     </Reveal>
   );

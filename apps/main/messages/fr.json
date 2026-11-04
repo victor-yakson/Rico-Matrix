@@ -1234,7 +1234,8 @@
         "referrers": "Meilleurs parrains",
         "empty": "Pas encore de données",
         "you": "VOUS"
-      }
+      },
+      "uptime": "Disponibilité"
     }
   },
   "Profile": {
@@ -2882,5 +2883,13 @@
       "rights": "© {year} RicoMatrix. Tous droits réservés."
     },
     "mobileCta": "Commencer pour 5 $"
+  },
+  "Uptime": {
+    "title": "Disponibilité",
+    "since": "En ligne depuis le 15 déc. 2025",
+    "d": "j",
+    "h": "h",
+    "m": "m",
+    "s": "s"
   }
 }

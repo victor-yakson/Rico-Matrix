@@ -9,7 +9,7 @@ export function Community() {
   const t = useTranslations('TokenPage');
 
   return (
-    <section id="community" className="scroll-mt-24 py-16 md:py-24">
+    <section id="community" className="scroll-mt-24 py-12 md:py-24">
       <Reveal>
         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#080c0a] px-6 py-14 text-center md:px-12 md:py-20">
           <div aria-hidden="true" className="absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-emerald-500/25 blur-[100px]" />

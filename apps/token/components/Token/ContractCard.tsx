@@ -24,7 +24,7 @@ export function ContractCard() {
   };
 
   return (
-    <section id="contract" className="scroll-mt-24 py-16 md:py-24">
+    <section id="contract" className="scroll-mt-24 py-12 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} description={t('description')} />
 
       <Reveal>

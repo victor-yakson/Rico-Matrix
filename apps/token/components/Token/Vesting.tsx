@@ -17,7 +17,7 @@ export function Vesting() {
   const steps = t.raw('seed.steps') as Step[];
 
   return (
-    <section id="vesting" className="scroll-mt-24 py-16 md:py-24">
+    <section id="vesting" className="scroll-mt-24 py-12 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} />
 
       <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">

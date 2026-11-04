@@ -8,6 +8,7 @@ import { useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
 import { RICO_CLAIM_DISABLED, ROYALTY_CLAIMS_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useGlobalSales } from "../../hooks/useGlobalSales";
+import { UptimeValue } from "../Common/Uptime";
 
 // Phone-first dashboard: one glanceable money card, thumb-reach actions, compact tiles and
 // tabbed leaderboards. Rendered below the md breakpoint; desktop keeps its own layout.
@@ -309,6 +310,9 @@ export function MobileDashboard({
             {t("globalSales")}
           </p>
           <p className="mt-1 font-serif text-2xl font-semibold text-[#f6ecd4] tabular-nums">{totalUSD === null ? "—" : `$${Math.round(totalUSD).toLocaleString("en-US")}`}</p>
+          <p className="mt-1 text-xs text-[#b9ab8c]">
+            {t("uptime")} <UptimeValue className="font-semibold text-[#f1d285]" />
+          </p>
         </div>
         <Link href="/proof" className="flex items-center gap-0.5 text-xs font-semibold text-[#f1d285]">
           {t("proof")}

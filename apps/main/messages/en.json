@@ -1266,7 +1266,8 @@
         "referrers": "Top referrers",
         "empty": "No data yet",
         "you": "YOU"
-      }
+      },
+      "uptime": "Uptime"
     }
   },
   "Profile": {
@@ -2939,5 +2940,13 @@
       "rights": "© {year} RicoMatrix. All rights reserved."
     },
     "mobileCta": "Start for $5"
+  },
+  "Uptime": {
+    "title": "Uptime",
+    "since": "Live since 15 Dec 2025",
+    "d": "d",
+    "h": "h",
+    "m": "m",
+    "s": "s"
   }
 }

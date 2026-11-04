@@ -30,7 +30,7 @@ export function Tokenomics() {
   const focus = active !== null ? rows[active] : null;
 
   return (
-    <section id="tokenomics" className="scroll-mt-24 py-16 md:py-24">
+    <section id="tokenomics" className="scroll-mt-24 py-12 md:py-24">
       <SectionHeading kicker={t('kicker')} title={t('title')} description={t('description')} />
 
       <Reveal>

@@ -8,6 +8,7 @@ import MobileWalletConnector from "../Common/MobileWalletConnector";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
 import WorldMap, { type WorldMapCountryStat } from "../WorldMap";
 import { useGlobalSales } from "../../hooks/useGlobalSales";
+import { UptimeValue, useLaunchLabel } from "../Common/Uptime";
 import styles from "./Landing.module.css";
 
 const Wallet = memo(MobileWalletConnector);
@@ -161,6 +162,7 @@ function useNow(intervalMs = 30_000) {
 function ActivityCard({ items, salesUSD }: { items: ActivityItem[]; salesUSD: number | null }) {
   const t = useTranslations("Landing.activity");
   const ts = useTranslations("GlobalSales");
+  const tu = useTranslations("Uptime");
   const now = useNow();
   const ago = (sec: number) => {
     const s = Math.max(0, Math.floor(now / 1000 - sec));
@@ -180,6 +182,10 @@ function ActivityCard({ items, salesUSD }: { items: ActivityItem[]; salesUSD: nu
         <CountUp value={salesUSD} format={(n) => usd(n, 0)} />
       </div>
       <p className={styles.activitySalesLabel}>{ts("label")}</p>
+      <p className={styles.activityUptime}>
+        <b>{tu("title")}</b>
+        <UptimeValue />
+      </p>
 
       <div className={styles.activityDivider} />
       <p className={styles.activityTitle}>{t("title")}</p>
@@ -354,6 +360,7 @@ export default function RicoMatrixLandingPage() {
   const [showMobileCta, setShowMobileCta] = useState(false);
   const { totalUSD } = useGlobalSales();
   const activity = useActivity();
+  const launchLabel = useLaunchLabel();
   const community = useCommunity();
 
   useEffect(() => {
@@ -510,8 +517,10 @@ export default function RicoMatrixLandingPage() {
               <span>{t("stats.countries")}</span>
             </div>
             <div className={styles.stat}>
-              <strong>12</strong>
-              <span>{t("stats.packages")}</span>
+              <strong>
+                <UptimeValue />
+              </strong>
+              <span>{launchLabel}</span>
             </div>
             <div className={styles.stat}>
               <strong>100%</strong>

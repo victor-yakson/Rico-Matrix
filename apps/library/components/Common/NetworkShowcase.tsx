@@ -8,7 +8,7 @@ export default function NetworkShowcase() {
   const t = useTranslations("GlobalNetworks");
 
   return (
-    <div className="relative z-30 border-b border-yellow-400/15 bg-[linear-gradient(90deg,rgba(7,10,17,0.92),rgba(20,16,8,0.88),rgba(7,10,17,0.92))] px-3 py-2 shadow-[0_10px_28px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+    <div className="relative z-30 hidden border-b md:block border-yellow-400/15 bg-[linear-gradient(90deg,rgba(7,10,17,0.92),rgba(20,16,8,0.88),rgba(7,10,17,0.92))] px-3 py-2 shadow-[0_10px_28px_rgba(0,0,0,0.28)] backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-3">
         <span className="text-[0.64rem] font-semibold uppercase tracking-[0.28em] text-yellow-200/90">
           {t("availableOn")}
