@@ -28,7 +28,8 @@
     },
     "mobile": {
       "menuButton": "Toggle menu",
-      "more": "More"
+      "more": "More",
+      "language": "Language"
     }
   },
   "RicoPage": {

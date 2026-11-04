@@ -17,6 +17,7 @@ import { Stats } from "../components/Dashboard/Stats";
 import RicoMatrixLandingPage from "@/components/Landingpage/Landingpage";
 import { GlobalPanel } from "@/components/Dashboard/GlobalPanel";
 import { GlobalSalesTicker } from "@/components/Common/GlobalSalesTicker";
+import { MobileDashboard } from "@/components/Dashboard/MobileDashboard";
 import SiteFooter from "@/components/Layout/SiteFooter";
 import { isRicoQuantEngineLive } from "@/lib/launchSchedule";
 import { motion } from "framer-motion";
@@ -271,7 +272,7 @@ export default function Dashboard() {
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4">
           {/* Header - Show for all states except landing */}
-          <div className="mx-auto mb-8 max-w-4xl text-center md:mb-10 lg:mb-12">
+          <div className={`mx-auto mb-8 max-w-4xl text-center md:mb-10 lg:mb-12 ${dashboardState === "dashboard" ? "hidden md:block" : ""}`}>
             <p className="theme-kicker justify-center mb-3">
               {dashboardState === "register"
                   ? "WELCOME TO RICO MATRIX"
@@ -411,8 +412,34 @@ export default function Dashboard() {
                 </section>
               )}
 
+              <div className="md:hidden">
+                <MobileDashboard
+                  userData={userData}
+                  topEarners={topEarners}
+                  topReferrers={topReferrers}
+                  isClaimingRoyalty={isClaimingRoyalty}
+                  onClaimRoyalty={async () => {
+                    try {
+                      setIsClaimingRoyalty(true);
+                      await claimRoyalty();
+                    } finally {
+                      setIsClaimingRoyalty(false);
+                    }
+                  }}
+                  isClaimingRico={isClaimingRico}
+                  onClaimRico={async () => {
+                    try {
+                      setIsClaimingRico(true);
+                      await claimRico();
+                    } finally {
+                      setIsClaimingRico(false);
+                    }
+                  }}
+                />
+              </div>
+
               {/* Main Content Grid */}
-              <div className="mb-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.8fr)] lg:gap-8 xl:gap-10">
+              <div className="mb-8 hidden grid-cols-1 md:grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.8fr)] lg:gap-8 xl:gap-10">
                 {/* Left Column - Profile */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
@@ -475,13 +502,15 @@ export default function Dashboard() {
               </div>
 
               {/* Leaderboards Section */}
-              <Leaderboards
-                topEarners={topEarners}
-                topReferrers={topReferrers}
-              />
+              <div className="hidden md:block">
+                <Leaderboards
+                  topEarners={topEarners}
+                  topReferrers={topReferrers}
+                />
 
-              <div className="mt-8">
-                <GlobalPanel totalReaders={totalReaders} />
+                <div className="mt-8">
+                  <GlobalPanel totalReaders={totalReaders} />
+                </div>
               </div>
             </>
           )}

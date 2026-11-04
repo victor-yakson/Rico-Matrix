@@ -92,7 +92,7 @@ export default function ChaptersPage() {
       <Header />
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4">
-          <div className="mx-auto mb-12 max-w-4xl text-center">
+          <div className="page-intro mx-auto mb-12 max-w-4xl text-center">
             <p className="theme-kicker justify-center mb-3">
               {t("header.label")}
             </p>

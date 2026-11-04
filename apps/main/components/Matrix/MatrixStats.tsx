@@ -57,12 +57,12 @@ export const MatrixStats = ({ userData }: MatrixStatsProps) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-6 mb-8 md:grid-cols-2 lg:grid-cols-4">
+    <div className="mb-5 grid grid-cols-2 gap-2.5 md:mb-8 md:gap-6 lg:grid-cols-4">
       {stats.map((stat, index) => (
         <div
           key={index}
           className={`
-            relative overflow-hidden rounded-2xl border bg-slate-950/80 p-5
+            relative overflow-hidden rounded-[20px] border bg-slate-950/80 p-3.5 md:rounded-2xl md:p-5
             backdrop-blur-sm transition-all duration-300
             ${stat.border} ${stat.glow}
             hover:-translate-y-1
@@ -77,7 +77,7 @@ export const MatrixStats = ({ userData }: MatrixStatsProps) => {
           />
 
           <div className="flex items-center justify-between mb-2 relative">
-            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-slate-400 md:text-xs md:tracking-[0.18em]">
               {stat.name}
             </dt>
             <span
@@ -85,11 +85,11 @@ export const MatrixStats = ({ userData }: MatrixStatsProps) => {
             />
           </div>
 
-          <dd className="relative text-2xl md:text-3xl font-bold text-slate-50">
+          <dd className="relative font-serif text-[1.6rem] font-semibold leading-tight text-slate-50 tabular-nums md:font-sans md:text-3xl md:font-bold">
             {stat.value}
           </dd>
 
-          <p className="relative mt-1.5 text-sm text-slate-400">
+          <p className="relative mt-1.5 hidden text-sm text-slate-400 md:block">
             {stat.description}
           </p>
         </div>

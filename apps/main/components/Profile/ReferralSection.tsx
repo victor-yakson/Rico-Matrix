@@ -44,7 +44,7 @@ export const ReferralSection = () => {
   const isActive = Boolean(address);
 
   return (
-    <div className="theme-panel p-6">
+    <div className="theme-panel p-4 md:p-6">
       <h2 className="text-2xl font-bold text-slate-50 mb-4">
         {t('title')}
       </h2>

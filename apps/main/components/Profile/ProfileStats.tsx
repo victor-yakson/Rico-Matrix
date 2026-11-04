@@ -106,9 +106,9 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Progress Overview */}
-      <div className="theme-panel p-6">
+      <div className="theme-panel p-4 md:p-6">
         <h3 className="mb-4 text-xl font-bold text-slate-50">
           Progress Overview
         </h3>
@@ -132,7 +132,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
         {/* Quick Stats */}
         <div className="grid grid-cols-3 gap-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-yellow-300">
+            <div className="text-xl font-bold tabular-nums md:text-2xl text-yellow-300">
               {totalChapters}
             </div>
             <div className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
@@ -140,7 +140,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
             </div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-amber-300">
+            <div className="text-xl font-bold tabular-nums md:text-2xl text-amber-300">
               {totalCycles}
             </div>
             <div className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
@@ -148,7 +148,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
             </div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-slate-50">
+            <div className="text-xl font-bold tabular-nums md:text-2xl text-slate-50">
               ${formatCurrency(totalEarnings)}
             </div>
             <div className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
@@ -159,12 +159,12 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
       </div>
 
       {/* Financial Stats */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-2 gap-2.5 md:gap-6">
         {stats.map((stat, index) => (
           <div
             key={index}
             className={`
-              relative overflow-hidden rounded-2xl border bg-slate-950/80 p-4
+              relative overflow-hidden rounded-[20px] border bg-slate-950/80 p-3.5 md:rounded-2xl md:p-4
               shadow-[0_0_22px_rgba(0,0,0,0.8)] backdrop-blur-sm
               ${stat.border}
             `}
@@ -173,29 +173,29 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
               className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${stat.accent}`}
             />
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+              <div className="min-w-0">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-slate-400 md:text-xs md:tracking-[0.16em]">
                   {stat.title}
                 </p>
-                <p className={`mt-2 text-2xl font-bold ${stat.text}`}>
+                <p className={`mt-1.5 truncate text-xl font-bold tabular-nums md:mt-2 md:text-2xl ${stat.text}`}>
                   {stat.value}
                 </p>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 hidden text-xs text-slate-400 md:block">
                   {stat.description}
                 </p>
               </div>
-              <span className="text-2xl">{stat.icon}</span>
+              <span className="hidden text-2xl md:inline">{stat.icon}</span>
             </div>
           </div>
         ))}
       </div>
 
       {/* Track Performance */}
-      <div className="theme-panel p-6">
+      <div className="theme-panel p-4 md:p-6">
         <h3 className="mb-4 text-xl font-bold text-slate-50">
           Track Performance
         </h3>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6">
           {trackStats.map((track, index) => (
             <div
               key={index}
@@ -235,7 +235,7 @@ export const ProfileStats = ({ userData }: ProfileStatsProps) => {
       </div>
 
       {/* Achievement Badges */}
-      <div className="theme-panel p-6">
+      <div className="theme-panel p-4 md:p-6">
         <h3 className="mb-4 text-xl font-bold text-slate-50">
           Achievements
         </h3>

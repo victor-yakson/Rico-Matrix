@@ -62,7 +62,7 @@ export const ProfileInfo = ({ userData }: ProfileInfoProps) => {
     : 0;
 
   return (
-    <div className="theme-panel p-6">
+    <div className="theme-panel p-4 md:p-6">
       <h2 className="text-2xl font-bold text-slate-50 mb-6">
         Profile Information
       </h2>

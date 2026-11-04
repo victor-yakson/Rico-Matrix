@@ -730,9 +730,40 @@ export const ChapterGrid = () => {
             : `Unlock Package ${batchStart}`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
+      {/* Phones: a compact track switch with progress */}
+      <div className="grid grid-cols-2 gap-1.5 rounded-[22px] border border-white/[0.07] bg-[#0b0d12] p-1.5 md:hidden">
+        {([1, 2] as const).map((tr) => {
+          const unlocked = tr === 1 ? resolvedUnlockedState.track1Unlocked : resolvedUnlockedState.track2Unlocked;
+          const on = activeTrack === tr;
+          return (
+            <button
+              key={tr}
+              type="button"
+              onClick={() => setBatchTrack(tr)}
+              aria-pressed={on}
+              className={`rounded-[18px] px-3 py-2.5 text-left transition ${
+                on ? "bg-[linear-gradient(135deg,rgba(255,226,161,0.16),rgba(214,161,60,0.06))] ring-1 ring-[#f1d285]/40" : ""
+              }`}
+            >
+              <span className="flex items-baseline justify-between">
+                <span className={`text-sm font-semibold ${on ? "text-[#f1d285]" : "text-slate-400"}`}>{tr === 1 ? "X3" : "X6"}</span>
+                <span className="text-xs tabular-nums text-slate-400">
+                  <b className={on ? "text-[#f6ecd4]" : "text-slate-300"}>{unlocked}</b>/12
+                </span>
+              </span>
+              <span className="mt-2 flex gap-0.5">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <span key={i} className={`h-1 flex-1 rounded-full ${i < unlocked ? (on ? "bg-[#f1d285]" : "bg-slate-500") : "bg-white/[0.08]"}`} />
+                ))}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Progress overview: one tile per track, doubling as the track switcher */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="hidden grid-cols-1 gap-3 md:grid md:grid-cols-2">
         <TrackTile
           icon="📚"
           name={t("tracks.x3")}
@@ -754,8 +785,8 @@ export const ChapterGrid = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        {/* Unlock panel: sticky on desktop, first on mobile */}
-        <aside className="order-first lg:order-last">
+        {/* Unlock panel: sticky on desktop, first on tablets; phones use the buy bar below */}
+        <aside className="order-first hidden md:block lg:order-last">
           <div className="rounded-2xl border border-yellow-500/20 bg-gradient-to-b from-slate-950 via-slate-950 to-black p-5 shadow-[0_0_45px_rgba(0,0,0,0.6)] lg:sticky lg:top-24">
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -880,7 +911,7 @@ export const ChapterGrid = () => {
         {/* Chapters of the selected track */}
         <section>
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className="text-xl font-semibold text-white">
+            <h3 className="text-base font-semibold text-white sm:text-xl">
               {activeTrack === 1 ? t("tracks.x3") : t("tracks.x6")}
             </h3>
             <div className="hidden items-center gap-3 text-[0.7rem] text-slate-500 sm:flex">
@@ -889,11 +920,66 @@ export const ChapterGrid = () => {
               <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-slate-600" />Locked</span>
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
             {Array.from({ length: 12 }, (_, k) => k + 1).map((chapter, index) => renderCard(activeTrack, chapter, index))}
           </div>
         </section>
       </div>
+
+      {/* Phones: sticky buy bar above the tab dock */}
+      {userData?.exists && !allChaptersUnlocked && (
+        <>
+          <div className="h-36 md:hidden" aria-hidden="true" />
+          <div className="fixed inset-x-3 bottom-[calc(92px+env(safe-area-inset-bottom))] z-30 rounded-[24px] border border-[#f1d285]/25 bg-[rgba(12,14,20,0.94)] p-3 shadow-[0_-10px_40px_rgba(0,0,0,0.6)] backdrop-blur-2xl md:hidden">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center rounded-full border border-white/10 bg-black/40">
+                <button
+                  type="button"
+                  aria-label="Fewer packages"
+                  onClick={() => setBatchQuantity((current) => Math.max(1, current - 1))}
+                  disabled={isProcessing || isBatchBuying || batchQuantity <= 1}
+                  className="flex h-9 w-9 items-center justify-center text-lg text-slate-200 disabled:opacity-30"
+                >
+                  −
+                </button>
+                <span className="min-w-[1.5rem] text-center text-sm font-bold tabular-nums text-[#f6ecd4]">{chapterCount}</span>
+                <button
+                  type="button"
+                  aria-label="More packages"
+                  onClick={() => setBatchQuantity((current) => Math.min(maxBatchQuantity || 1, current + 1))}
+                  disabled={isProcessing || isBatchBuying || maxBatchQuantity === 0 || batchQuantity >= maxBatchQuantity}
+                  className="flex h-9 w-9 items-center justify-center text-lg text-slate-200 disabled:opacity-30"
+                >
+                  +
+                </button>
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs text-slate-400">
+                  {activeTrack === 1 ? "X3" : "X6"} · {chapterCount > 1 ? `Packages ${batchStart}–${batchEnd}` : `Package ${batchStart}`}
+                </p>
+                <p className="font-serif text-xl font-semibold leading-tight text-[#f1d285] tabular-nums">
+                  {feeBreakdown ? `$${Number(feeBreakdown.totalUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : "…"}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={batchNeedsApproval ? () => approveForTarget(batchCost) : handleBatchBuy}
+              disabled={batchDisabled || registrationUpgradeBlocked}
+              className="mt-2.5 h-12 w-full rounded-2xl bg-[linear-gradient(135deg,#ffe2a1,#f1d285_45%,#d6a13c)] text-sm font-bold text-[#120d04] shadow-[0_10px_26px_-10px_rgba(241,210,133,0.7)] active:scale-[0.99] disabled:bg-none disabled:bg-slate-800 disabled:text-slate-500 disabled:shadow-none"
+            >
+              {ctaLabel}
+            </button>
+            <p className={`mt-1.5 text-center text-[0.68rem] ${shortOfBalance ? "text-amber-300" : "text-slate-500"}`}>
+              {shortOfBalance
+                ? `You need ${usdFrom18(batchCost)} ${tokenSymbol}; wallet has ${balanceNum.toFixed(2)}`
+                : batchNeedsApproval
+                  ? "Step 1 of 2 — approve, then unlock"
+                  : `${t("balance.title")}: ${balanceNum.toFixed(2)} ${tokenSymbol}`}
+            </p>
+          </div>
+        </>
+      )}
 
       {(isProcessing || currentlyApproving) && (
         <div className="fixed bottom-4 right-4 z-40 rounded-xl border border-yellow-500/20 bg-[rgba(8,8,8,0.95)] p-4 shadow-lg">

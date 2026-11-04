@@ -62,7 +62,7 @@ export  function ConnectWallet() {
                     whileTap={{ scale: 0.95 }}
                     whileHover={{ scale: 1.02 }}
                     onClick={openConnectModal}
-                    className="theme-button-primary min-w-[118px] px-3 py-2.5 text-sm md:min-w-[148px] md:px-4 md:text-[0.95rem]"
+                    className="theme-button-primary h-10 min-w-[118px] rounded-full px-4 text-[0.82rem] md:h-auto md:min-w-[148px] md:rounded-2xl md:px-4 md:py-2.5 md:text-[0.95rem]"
                   >
                     Connect Wallet
                   </motion.button>
@@ -125,17 +125,27 @@ export  function ConnectWallet() {
                       whileTap={{ scale: 0.95 }}
                       whileHover={{ scale: 1.02 }}
                       onClick={() => setMobileMenuOpen((prev) => !prev)}
-                      className="theme-button-primary flex items-center gap-2 px-3 py-2 text-xs"
+                      className="flex h-10 items-center gap-2 rounded-full border border-[rgba(241,210,133,0.32)] bg-[rgba(241,210,133,0.08)] py-1 pl-1 pr-3 text-[0.8rem] font-semibold text-[#f6ecd4] backdrop-blur-xl"
                     >
-                      <span className="max-w-[92px] truncate">{shortenValue(account.displayName)}</span>
                       <span
-                        className={`text-[0.65rem] transition-transform ${
+                        className="h-8 w-8 shrink-0 rounded-full bg-[conic-gradient(from_140deg,#ffe2a1,#d6a13c,#a66b22,#f1d285,#ffe2a1)] shadow-[inset_0_0_0_2px_rgba(5,7,13,0.55)]"
+                        aria-hidden="true"
+                      />
+                      <span className="max-w-[92px] truncate font-mono tracking-tight">{shortenValue(account.displayName)}</span>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2.4}
+                        className={`text-[var(--primary)] transition-transform ${
                           mobileMenuOpen ? 'rotate-180' : 'rotate-0'
                         }`}
                         aria-hidden="true"
                       >
-                        ▼
-                      </span>
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
                     </motion.button>
 
                     <AnimatePresence>

@@ -325,16 +325,16 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-8">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-slate-50 mb-3">
+        <h1 className="mb-1 font-serif text-2xl font-semibold text-slate-50 md:mb-3 md:font-sans md:text-4xl md:font-bold">
           {t("title")}
         </h1>
-        <p className="text-sm md:text-base text-slate-400 max-w-2xl mx-auto">
+        <p className="hidden text-sm md:block md:text-base text-slate-400 max-w-2xl mx-auto">
           {t("description")}
         </p>
-        <div className="mt-4 flex justify-center items-center gap-4">
+        <div className="mt-2 flex justify-center items-center gap-4 md:mt-4">
           <button
             onClick={handleManualRefresh}
             disabled={loading}
@@ -362,18 +362,18 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
       </div>
 
       {/* Chapter Selector */}
-      <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+      <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-4 md:p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
         <h2 className="text-lg font-semibold text-slate-50 mb-4">
           {t("chapterSelector.title")}
         </h2>
         {levelCards.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:px-0 xl:grid-cols-4">
             {levelCards.map((level) => (
               <button
                 key={level.chapter}
                 onClick={() => level.unlocked && setSelectedChapter(level.chapter)}
                 disabled={!level.unlocked}
-                className={`rounded-2xl border p-4 text-left transition-all ${
+                className={`min-w-[7.75rem] shrink-0 snap-start rounded-2xl border p-3 text-left transition-all md:min-w-0 md:p-4 ${
                   selectedChapter === level.chapter
                     ? "border-yellow-400/40 bg-yellow-500/10 shadow-[0_0_16px_rgba(245,158,11,0.18)]"
                     : "border-yellow-500/20 bg-slate-950/70 hover:border-yellow-400/40"
@@ -437,9 +437,9 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
       </div>
 
       {currentData ? (
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:gap-8 lg:grid-cols-2">
           {/* Matrix Visualization */}
-          <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+          <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-4 md:p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-xl font-bold text-slate-50">
                 {t("matrixVisualization.title", { chapter: selectedChapter })}
@@ -501,7 +501,7 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
                       className="rounded-xl border border-yellow-700/35 bg-slate-900/80 p-4"
                     >
                       <div className="flex items-center justify-between">
-                        <div>
+                        <div className="min-w-0">
                           <p className="truncate font-mono text-sm text-yellow-200">
                             {referral}
                           </p>
@@ -530,7 +530,7 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
             </div>
 
             {/* Status */}
-            <div className="rounded-xl bg-slate-900/80 p-6 border border-slate-700/80">
+            <div className="rounded-xl bg-slate-900/80 p-4 md:p-6 border border-slate-700/80">
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
                 {t("matrixVisualization.status.title")}
               </h4>
@@ -587,8 +587,8 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
           </div>
 
           {/* Matrix Info */}
-          <div className="space-y-8">
-            <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+          <div className="space-y-4 md:space-y-8">
+            <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-4 md:p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
               <h3 className="mb-4 text-xl font-bold text-yellow-300">
                 {t("matrixRules.title")}
               </h3>
@@ -644,7 +644,7 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
               </div>
             </div>
 
-            <div className="rounded-2xl border border-yellow-400/35 bg-slate-950/80 p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+            <div className="rounded-2xl border border-yellow-400/35 bg-slate-950/80 p-4 md:p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
               <h3 className="mb-4 text-xl font-bold text-amber-300">
                 {t("earningsSnapshot.title", { chapter: selectedChapter })}
               </h3>
@@ -727,7 +727,7 @@ export const Track1Matrix = ({ initialChapter = 1 }: { initialChapter?: number }
               </div>
             </div>
 
-            <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+            <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-4 md:p-6 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
               <h3 className="mb-4 text-xl font-bold text-yellow-300">
                 {t("quickActions.title")}
               </h3>

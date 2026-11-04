@@ -1805,11 +1805,14 @@ h6 {
   color: var(--text-muted);
 }
 
-/* Shared grid helpers */
+/* Shared grid helpers. Layered so Tailwind utilities on the same element (gap-*, md:hidden, …)
+   win; plain `grid` elements still get the 18px default gap. */
 
-.grid {
-  display: grid;
-  gap: 18px;
+@layer components {
+  .grid {
+    display: grid;
+    gap: 18px;
+  }
 }
 
 .grid--3 {
@@ -2771,5 +2774,90 @@ h6 {
   .hero-card-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile app layer (phones). Pages render as a native-feeling app here rather
+   than a narrowed desktop: tighter shells, flatter panels, compact headings.
+   --------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .site-header {
+    background: rgba(5, 7, 12, 0.72);
+    box-shadow: none;
+    border-bottom-color: transparent;
+    transition: background 0.25s, border-color 0.25s;
+  }
+
+  .site-header--scrolled {
+    background: rgba(5, 7, 12, 0.9);
+    border-bottom-color: rgba(241, 210, 133, 0.1);
+  }
+
+  .theme-page-shell {
+    min-height: auto;
+    padding: 0.75rem 0 1.5rem;
+  }
+
+  .theme-panel,
+  .theme-panel-soft,
+  .theme-stat-panel,
+  .theme-card,
+  .theme-card-compact {
+    border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    backdrop-filter: none;
+  }
+
+  .theme-kicker {
+    margin-bottom: 0.4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+  }
+
+  .theme-title {
+    font-size: 2rem;
+    line-height: 1.06;
+  }
+
+  .theme-section {
+    margin-top: 1.1rem;
+  }
+}
+
+/* Page intros on phones: a left-aligned title, no paragraph. */
+@media (max-width: 767px) {
+  .page-intro {
+    margin-bottom: 1rem !important;
+    text-align: left !important;
+  }
+
+  .page-intro .theme-kicker {
+    justify-content: flex-start;
+  }
+
+  .page-intro .theme-title {
+    margin-bottom: 0;
+    font-size: 2rem !important;
+  }
+
+  .page-intro .theme-copy {
+    display: none;
+  }
+}
+
+/* Wrapper panels that only add chrome around an already-carded component: flatten on phones. */
+@media (max-width: 767px) {
+  .mobile-flat {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .mobile-flat::before,
+  .mobile-flat::after {
+    display: none !important;
   }
 }

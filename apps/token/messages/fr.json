@@ -20,7 +20,8 @@
     },
     "mobile": {
       "menuButton": "Basculer le menu",
-      "more": "Plus"
+      "more": "Plus",
+      "language": "Langue"
     }
   },
   "TokenPage": {

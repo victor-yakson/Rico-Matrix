@@ -62,7 +62,7 @@ export default function ProfilePage() {
       <div className="theme-shell theme-page-shell pb-20 md:pb-8">
         <div className="theme-container px-4">
           {/* Header */}
-          <div className="mx-auto mb-8 max-w-4xl text-center md:mb-10">
+          <div className="page-intro mx-auto mb-8 max-w-4xl text-center md:mb-10">
             <p className="theme-kicker justify-center mb-3">
               {t('header.label')}
             </p>
@@ -75,22 +75,22 @@ export default function ProfilePage() {
           </div>
 
           {/* Profile Content */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:gap-8 lg:grid-cols-3">
             {/* Left Column - Profile Info & Referral */}
-            <div className="space-y-6 lg:col-span-1">
+            <div className="space-y-4 md:space-y-6 lg:col-span-1">
               {/* Expect these components to be themed as well; container them in dark cards if needed ..*/}
-              <div className="theme-panel-soft p-5">
+              <div className="theme-panel-soft mobile-flat p-5">
                 <ProfileInfo userData={userData} />
               </div>
 
-              <div className="theme-panel-soft p-5">
+              <div className="theme-panel-soft mobile-flat p-5">
                 <ReferralSection />
               </div>
             </div>
 
             {/* Right Column - Stats */}
             <div className="lg:col-span-2">
-              <div className="theme-panel p-5 md:p-6">
+              <div className="theme-panel mobile-flat p-5 md:p-6">
                 <ProfileStats userData={userData} />
               </div>
             </div>

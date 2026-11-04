@@ -705,7 +705,7 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
     <>
       {/* CARD */}
       <div
-        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 backdrop-blur-sm transition-all duration-300 ${
+        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-3 backdrop-blur-sm transition-all duration-300 sm:p-5 ${
           isUnlocked
             ? "border-yellow-500/25 bg-gradient-to-b from-slate-900/90 via-slate-950 to-black hover:-translate-y-1 hover:border-yellow-400/50 hover:shadow-[0_18px_50px_rgba(250,204,21,0.12)]"
             : isNext
@@ -713,6 +713,78 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
               : "border-slate-800/80 bg-slate-950/60"
         }`}
       >
+        {/* Phones: one compact row per package */}
+        <div className="flex items-center gap-3 sm:hidden">
+          <span
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-serif text-xl font-semibold tabular-nums ${
+              isUnlocked
+                ? "bg-[linear-gradient(135deg,rgba(255,226,161,0.18),rgba(214,161,60,0.08))] text-[#f1d285] ring-1 ring-[#f1d285]/30"
+                : isNext
+                  ? "bg-[linear-gradient(135deg,#ffe2a1,#d6a13c)] text-[#120d04]"
+                  : "bg-white/[0.04] text-slate-600 ring-1 ring-white/[0.06]"
+            }`}
+          >
+            {String(chapter).padStart(2, "0")}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className={`flex items-center gap-1.5 text-sm font-semibold ${isLocked ? "text-slate-500" : "text-slate-50"}`}>
+              Package {chapter}
+              {isUnlocked ? (
+                <span className={`h-1.5 w-1.5 rounded-full ${chapterState === "blocked" ? "bg-red-400" : "bg-emerald-400"}`} />
+              ) : isNext ? (
+                <span className="rounded-full bg-[#f1d285]/15 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wider text-[#f1d285]">Next</span>
+              ) : null}
+            </p>
+            <p className={`truncate text-xs ${isLocked ? "text-slate-600" : "text-slate-400"}`}>
+              {isUnlocked && chapterState === "blocked"
+                ? t("status.blocked")
+                : !isUnlocked && statusOverride
+                  ? getStatusText()
+                  : title.replace(/^Chapter \d+:\s*/, "")}
+            </p>
+          </div>
+          {isUnlocked ? (
+            <div className="flex shrink-0 gap-1.5">
+              <button
+                onClick={handleReadPdf}
+                aria-label={`Read package ${chapter}`}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#ffe2a1,#d6a13c)] text-[#120d04]"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2.5 5.5C4.5 4.5 7.5 4.3 12 6c4.5-1.7 7.5-1.5 9.5-.5v13c-2-1-5-1.2-9.5.5-4.5-1.7-7.5-1.5-9.5-.5v-13Z" />
+                  <path d="M12 6v13" />
+                </svg>
+              </button>
+              <Link
+                href={`/matrix?track=${track}&chapter=${chapter}`}
+                aria-label={t("button.viewChapterData")}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#f1d285]"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2" />
+                  <circle cx="5" cy="18" r="2" />
+                  <circle cx="19" cy="18" r="2" />
+                  <path d="M11 6.8 6 16.2M13 6.8l5 9.4" />
+                </svg>
+              </Link>
+            </div>
+          ) : (
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <span className={`text-sm font-bold tabular-nums ${isLocked ? "text-slate-500" : "text-[#f1d285]"}`}>${formattedPrice}</span>
+              {isNext && (
+                <button
+                  onClick={handleAction}
+                  disabled={needsApproval ? isApproveButtonDisabled : isButtonDisabled}
+                  className={`h-8 rounded-full px-3.5 text-xs font-semibold ${getButtonClass()}`}
+                >
+                  {getButtonText()}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="hidden h-full flex-col sm:flex">
         {isNext && (
           <span className="absolute right-0 top-0 rounded-bl-xl bg-gradient-to-r from-yellow-300 to-amber-500 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-black">
             Next
@@ -803,6 +875,7 @@ export const ChapterCard: React.FC<ChapterCardProps> = ({
               </button>
             </div>
           )}
+        </div>
         </div>
       </div>
 

@@ -91,19 +91,119 @@ export const RoyaltyPool = () => {
   const royaltyPercent = userData?.exists ? userData.royaltyPercent : 0;
   const totalClaimed = userData?.exists ? Number(userData.royaltiesClaimed) : 0;
 
+  const lastPackageLabel =
+    lastPackageAt === undefined
+      ? "…"
+      : lastPackageAt
+        ? new Date(lastPackageAt * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" })
+        : "—";
+  const infoItems = t.raw("info.items") as { icon: string; title: string; description: string }[];
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="theme-panel p-6 md:p-8"
-    >
+    <>
       {dataRefreshing && (
-        <div className="fixed left-1/2 top-24 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-yellow-400/30 bg-slate-950/90 px-4 py-2 text-xs font-semibold text-yellow-100 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur">
+        <div className="fixed left-1/2 top-20 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-yellow-400/30 bg-slate-950/90 px-4 py-2 text-xs font-semibold text-yellow-100 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur md:top-24">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-yellow-300 border-t-transparent" />
           <span>Refreshing data</span>
         </div>
       )}
+
+      {/* Phones: claim-first layout */}
+      <div className="space-y-3 md:hidden">
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="relative overflow-hidden rounded-[28px] border border-[#f1d285]/25 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(214,161,60,0.28),transparent_55%),linear-gradient(160deg,#1a160e,#0b0d12_60%)] p-5"
+        >
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-[#b9ab8c]">{t("stats.availableRoyalty")}</p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[0.65rem] font-semibold text-slate-300">
+              <span className={`h-1.5 w-1.5 rounded-full ${isProcessing ? "animate-pulse bg-yellow-300" : "bg-emerald-400"}`} />
+              {isProcessing ? t("status.processing") : t("status.ready")}
+            </span>
+          </div>
+          <p className={`mt-2 font-serif text-[3rem] font-semibold leading-none tabular-nums ${hasV3Royalty ? "text-[#f6ecd4]" : "text-slate-500"}`}>
+            ${v3ClaimableValue.toFixed(2)}
+          </p>
+          <p className="mt-2 text-xs text-[#857559]">
+            {ROYALTY_CLAIMS_DISABLED
+              ? t("claims.disabled.title")
+              : !isHubChain
+                ? "Switch to BSC to claim this royalty."
+                : hasV3Royalty
+                  ? v3ClaimableValue >= 0.5
+                    ? t("stats.fromRecent")
+                    : "Claimable from $0.50"
+                  : t("stats.noRoyalty")}
+          </p>
+
+          {royaltyPayoutTokens && royaltyPayoutTokens.length > 1 && hasV3Royalty && (
+            <label className="mt-4 flex items-center justify-between gap-3 text-xs text-slate-400">
+              Payout token
+              <select
+                value={selectedRoyaltyPayoutTokenAddress}
+                onChange={(event) => setSelectedRoyaltyPayoutTokenAddress(event.target.value as `0x${string}`)}
+                disabled={isProcessing}
+                className="theme-input !min-h-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+              >
+                {royaltyPayoutTokens.map((token) => (
+                  <option key={token.address} value={token.address}>
+                    {token.symbol}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          <button
+            type="button"
+            onClick={handleClaimRoyaltyV3}
+            disabled={!canClaimV3 || isProcessing || ROYALTY_CLAIMS_DISABLED}
+            className="mt-5 h-12 w-full rounded-2xl bg-[linear-gradient(135deg,#ffe2a1,#f1d285_45%,#d6a13c)] text-sm font-bold text-[#120d04] shadow-[0_10px_26px_-10px_rgba(241,210,133,0.7)] active:scale-[0.99] disabled:bg-none disabled:bg-white/[0.06] disabled:text-slate-500 disabled:shadow-none"
+          >
+            {isProcessing ? "Processing…" : isHubChain ? "Claim Royalty" : "Switch to BSC to Claim"}
+          </button>
+        </motion.section>
+
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { label: t("stats.currentShare"), value: `${royaltyPercent.toFixed(2)}%` },
+            { label: t("stats.totalClaimed"), value: `$${totalClaimed.toFixed(2)}` },
+            { label: t("stats.lastPackage"), value: lastPackageLabel },
+          ].map((item) => (
+            <div key={item.label} className="rounded-[18px] border border-white/[0.07] bg-[#0d1017] px-3 py-3">
+              <p className="line-clamp-2 min-h-[2rem] text-[0.62rem] font-semibold uppercase leading-tight tracking-wide text-[#857559]">{item.label}</p>
+              <p className="mt-1 truncate font-serif text-lg font-semibold text-[#f6ecd4] tabular-nums">{item.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <details className="group rounded-[22px] border border-white/[0.07] bg-[#0d1017] p-4 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#f6ecd4]">
+            {t("info.title")}
+            <span className="text-[#f1d285] transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="mt-3 space-y-3">
+            {infoItems.map((item, index) => (
+              <li key={index} className="flex gap-3 text-sm">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f1d285]/10 text-[#f1d285]">{item.icon}</span>
+                <span>
+                  <span className="font-medium text-[#f1d285]">{item.title}</span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-slate-400">{item.description}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="theme-panel hidden p-6 md:block md:p-8"
+    >
       <div className="mb-8">
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
@@ -362,7 +462,7 @@ export const RoyaltyPool = () => {
         </div>
 
           <ul className="space-y-3 text-sm text-slate-300">
-            {t.raw("info.items").map((item: any, index: number) => (
+            {infoItems.map((item, index) => (
               <li className="flex items-start gap-3" key={index}>
                 <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
                   <span className="text-amber-400">{item.icon}</span>
@@ -376,5 +476,6 @@ export const RoyaltyPool = () => {
           </ul>
       </div>
     </motion.div>
+    </>
   );
 };

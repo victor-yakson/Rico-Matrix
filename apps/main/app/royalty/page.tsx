@@ -12,7 +12,7 @@ export default function RoyaltyPage() {
       <Header />
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4">
-          <div className="mx-auto mb-10 max-w-4xl text-center md:mb-12">
+          <div className="page-intro mx-auto mb-10 max-w-4xl text-center md:mb-12">
             <p className="theme-kicker justify-center mb-3">
               {t("dashboard.label")}
             </p>

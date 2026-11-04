@@ -17,7 +17,12 @@ export default function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-12 border-t border-white/8 bg-[radial-gradient(circle_at_top,rgba(245,166,35,0.08),transparent_32%),linear-gradient(180deg,rgba(7,9,14,0.98),rgba(3,5,9,1))]">
+    <>
+    {/* Phones: socials live in the More sheet, so the footer is a single line */}
+    <p className="mt-8 pb-2 text-center text-[0.7rem] text-slate-500 md:hidden">
+      {t("copyright", { year })}
+    </p>
+    <footer className="mt-12 hidden border-t md:block border-white/8 bg-[radial-gradient(circle_at_top,rgba(245,166,35,0.08),transparent_32%),linear-gradient(180deg,rgba(7,9,14,0.98),rgba(3,5,9,1))]">
       <div className="theme-container px-4 py-8 md:py-10">
         <div className="rounded-[1.75rem] border border-white/8 bg-white/[0.03] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.35)] backdrop-blur-xl md:p-6">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -72,5 +77,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

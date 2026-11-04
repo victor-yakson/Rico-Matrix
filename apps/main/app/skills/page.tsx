@@ -5,6 +5,7 @@ import { useQuantuMatrix } from "@/hooks/useQuantuMatrix";
 import { LoadingSpinner } from "@rico-matrix/ui";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useState } from "react";
 
 type SkillLesson = {
   title: string;
@@ -166,9 +167,45 @@ const getYoutubeWatchUrl = (videoUrl: string) => {
   return videoUrl;
 };
 
+const getYoutubeId = (videoUrl: string) => videoUrl.match(/\/embed\/([^?&/]+)/)?.[1];
+
+// Thumbnail until tapped, so a module with many lessons doesn't load a player per lesson.
+function LessonVideo({ videoUrl, title }: { videoUrl: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+  const id = getYoutubeId(videoUrl);
+  return (
+    <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-black/60">
+      <div className="relative aspect-video">
+        {playing || !id ? (
+          <iframe
+            className="h-full w-full"
+            src={`${videoUrl}${videoUrl.includes("?") ? "&" : "?"}autoplay=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Play ${title}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover opacity-80 transition group-hover:opacity-95" />
+            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ffe2a1,#d6a13c)] text-[#120d04] shadow-[0_0_0_8px_rgba(241,210,133,0.15)] transition group-hover:scale-105">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function SkillsPage() {
   const { userData, loading } = useQuantuMatrix();
   const t = useTranslations("SkillsPage");
+  // Phones collapse modules to their headers; md+ always shows them expanded.
+  const [openModule, setOpenModule] = useState<number | null>(1);
 
   if (loading) {
     return (
@@ -200,7 +237,7 @@ export default function SkillsPage() {
       <Header />
       <div className="theme-shell theme-page-shell">
         <div className="theme-container px-4">
-          <div className="mx-auto mb-12 max-w-4xl text-center">
+          <div className="page-intro mx-auto mb-12 max-w-4xl text-center">
             <p className="theme-kicker justify-center mb-3">
               {t("header.label")}
             </p>
@@ -233,9 +270,9 @@ export default function SkillsPage() {
           )}
 
           {hasAccess && (
-            <div className="space-y-10">
-              <div className="grid gap-6 md:grid-cols-2">
-                <article className="theme-panel-soft p-6">
+            <div className="space-y-4 md:space-y-10">
+              <div className="grid gap-3 md:grid-cols-2 md:gap-6">
+                <article className="theme-panel-soft p-4 md:p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className="text-xs uppercase tracking-[0.25em] text-yellow-300/80">
                       Track 01
@@ -244,7 +281,7 @@ export default function SkillsPage() {
                       Live
                     </span>
                   </div>
-                  <h3 className="text-xl md:text-2xl font-semibold text-slate-50 mb-3">
+                  <h3 className="text-xl md:text-2xl font-semibold text-slate-50 mb-1.5 md:mb-3">
                     {t("tracks.marketing.title")}
                   </h3>
                   <p className="text-sm text-slate-400 mb-4">
@@ -255,7 +292,7 @@ export default function SkillsPage() {
                   </div>
                 </article>
 
-                <article className="theme-panel-soft p-6">
+                <article className="theme-panel-soft p-4 md:p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className="text-xs uppercase tracking-[0.25em] text-yellow-300/80">
                       Track 02
@@ -264,7 +301,7 @@ export default function SkillsPage() {
                       {t("status.comingSoon")}
                     </span>
                   </div>
-                  <h3 className="text-xl md:text-2xl font-semibold text-slate-50 mb-3">
+                  <h3 className="text-xl md:text-2xl font-semibold text-slate-50 mb-1.5 md:mb-3">
                     {t("tracks.trading.title")}
                   </h3>
                   <p className="text-sm text-slate-400 mb-4">
@@ -276,7 +313,7 @@ export default function SkillsPage() {
                 </article>
               </div>
 
-              <section className="rounded-3xl border border-yellow-500/20 bg-slate-950/85 p-6 md:p-8 shadow-[0_0_34px_rgba(0,0,0,0.85)]">
+              <section className="rounded-3xl border border-yellow-500/20 bg-slate-950/85 p-4 md:p-8 shadow-[0_0_34px_rgba(0,0,0,0.85)]">
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
                   <div>
                     <p className="text-xs uppercase tracking-[0.25em] text-yellow-300/80 mb-2">
@@ -296,30 +333,35 @@ export default function SkillsPage() {
                   </div>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-3 mb-5">
-                  <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Modules</p>
-                    <p className="mt-2 text-2xl font-semibold text-slate-50">
+                <div className="mb-4 grid grid-cols-3 gap-2 md:mb-5 md:gap-4">
+                  <div className="rounded-2xl border border-white/10 bg-black/40 p-3 md:p-4">
+                    <p className="text-[0.6rem] uppercase tracking-[0.14em] text-slate-400 md:text-xs md:tracking-[0.2em]">Modules</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">
                       {DIGITAL_MARKETING_MODULES.length}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Lessons</p>
-                    <p className="mt-2 text-2xl font-semibold text-slate-50">{totalLessons}</p>
+                  <div className="rounded-2xl border border-white/10 bg-black/40 p-3 md:p-4">
+                    <p className="text-[0.6rem] uppercase tracking-[0.14em] text-slate-400 md:text-xs md:tracking-[0.2em]">Lessons</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">{totalLessons}</p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
-                    <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Video lessons</p>
-                    <p className="mt-2 text-2xl font-semibold text-slate-50">{totalVideoLessons}</p>
+                  <div className="rounded-2xl border border-white/10 bg-black/40 p-3 md:p-4">
+                    <p className="text-[0.6rem] uppercase tracking-[0.14em] text-slate-400 md:text-xs md:tracking-[0.2em]">Video lessons</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-50 md:mt-2 md:text-2xl">{totalVideoLessons}</p>
                   </div>
                 </div>
 
-                <div className="grid gap-5 xl:grid-cols-2">
+                <div className="grid gap-2.5 md:gap-5 xl:grid-cols-2">
                   {DIGITAL_MARKETING_MODULES.map((module) => (
                     <article
                       key={module.module}
-                      className="rounded-2xl border border-white/10 bg-black/55 p-5 shadow-[0_10px_28px_rgba(0,0,0,0.28)]"
+                      className="rounded-2xl border border-white/10 bg-black/55 p-4 shadow-[0_10px_28px_rgba(0,0,0,0.28)] md:p-5"
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setOpenModule((m) => (m === module.module ? null : module.module))}
+                        aria-expanded={openModule === module.module}
+                        className="flex w-full items-start justify-between gap-3 text-left md:pointer-events-none"
+                      >
                         <div>
                           <p className="text-xs uppercase tracking-[0.22em] text-yellow-300/80">
                             Module {String(module.module).padStart(2, "0")}
@@ -337,8 +379,9 @@ export default function SkillsPage() {
                         >
                           {module.status === "live" ? "Live" : t("status.comingSoon")}
                         </span>
-                      </div>
+                      </button>
 
+                      <div className={`${openModule === module.module ? "block" : "hidden"} md:block`}>
                       <p className="mt-2 text-sm text-slate-400">{module.summary}</p>
 
                       {module.playlistUrl ? (
@@ -385,22 +428,11 @@ export default function SkillsPage() {
                             </div>
 
                             {lesson.videoUrl ? (
-                              <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-black/60">
-                                <div className="aspect-video">
-                                  <iframe
-                                    className="h-full w-full"
-                                    src={lesson.videoUrl}
-                                    title={`${module.title} - ${lesson.title}`}
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerPolicy="strict-origin-when-cross-origin"
-                                    allowFullScreen
-                                    loading="lazy"
-                                  />
-                                </div>
-                              </div>
+                              <LessonVideo videoUrl={lesson.videoUrl} title={`${module.title} - ${lesson.title}`} />
                             ) : null}
                           </div>
                         ))}
+                      </div>
                       </div>
                     </article>
                   ))}

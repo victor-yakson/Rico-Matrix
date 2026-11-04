@@ -12,6 +12,8 @@ export type HeaderNavItem = {
   href: string;
   current: boolean;
   icon: string;
+  /** Optional SVG icon for the mobile tab bar and More sheet; falls back to `icon`. */
+  iconSvg?: React.ReactNode;
   external?: boolean;
   badge?: string;
 };
@@ -55,6 +57,8 @@ export const Header = ({
   tagline = "Own. Resell. Earn.",
   socialLinks = DEFAULT_SOCIAL_LINKS,
   showConnectWallet = true,
+  mobileLogoSrc,
+  mobileTabCount = 4,
 }: {
   navigation: HeaderNavItem[];
   languageSwitcher?: React.ReactNode;
@@ -64,14 +68,24 @@ export const Header = ({
   tagline?: string;
   socialLinks?: HeaderSocialLink[];
   showConnectWallet?: boolean;
+  /** Wide wordmark shown instead of the square logo on small screens. */
+  mobileLogoSrc?: string;
+  /** How many nav items sit in the mobile tab bar; the rest go in the More sheet. */
+  mobileTabCount?: number;
 }) => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const t = useTranslations("Header");
 
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Close mobile menu when route changes
@@ -103,14 +117,18 @@ export const Header = ({
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
         <div className="theme-container px-4">
-          <div className="flex min-h-16 items-center justify-between gap-2 py-2 md:gap-3">
+          <div className="flex min-h-14 lg:min-h-16 items-center justify-between gap-2 py-2 md:gap-3">
             <Link
               href={logoHref}
               className="group flex min-w-0 flex-shrink items-center gap-3"
             >
-              <div className="relative overflow-hidden rounded-2xl border border-[rgba(241,210,133,0.22)] bg-[linear-gradient(135deg,rgba(241,210,133,0.1),rgba(66,137,255,0.16))] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.32)] transition-transform duration-200 group-hover:-translate-y-0.5">
+              {mobileLogoSrc && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={mobileLogoSrc} alt={t("logo.alt")} className="lg:hidden" style={{ height: 28, width: "auto" }} />
+              )}
+              <div className={`${mobileLogoSrc ? "hidden lg:block " : ""}relative overflow-hidden rounded-2xl border border-[rgba(241,210,133,0.22)] bg-[linear-gradient(135deg,rgba(241,210,133,0.1),rgba(66,137,255,0.16))] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.32)] transition-transform duration-200 group-hover:-translate-y-0.5`}>
                 <Image
                   src={logoSrc}
                   alt={t("logo.alt")}
@@ -150,9 +168,6 @@ export const Header = ({
             </nav>
 
             <div className="flex shrink-0 items-center gap-2 md:gap-3">
-              <div className="flex lg:hidden items-center">
-                {languageSwitcher}
-              </div>
 
               <div className="hidden lg:flex">
                 {languageSwitcher}
@@ -199,7 +214,7 @@ export const Header = ({
 
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
-          <div className="xl:hidden border-t border-white/8 bg-[rgba(4,6,11,0.95)] shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+          <div className="hidden lg:block xl:hidden border-t border-white/8 bg-[rgba(4,6,11,0.95)] shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
             <nav className="theme-container max-h-[calc(100vh-9.5rem)] overflow-y-auto px-4 py-3 space-y-3 overscroll-contain">
               <div className="space-y-1">
                 {navigation.map((item) => (
@@ -265,52 +280,128 @@ export const Header = ({
         )}
       </header>
 
-      {/* Bottom Navigation Bar for Mobile (App-like) */}
-      <nav className="safe-area-inset-bottom fixed bottom-0 left-0 right-0 z-40 border-t border-white/8 bg-[rgba(5,7,12,0.94)] shadow-[0_-12px_36px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:hidden">
-        <div className="flex justify-around items-center">
-          {navigation.slice(0, 4).map((item) => (
+      {/* Mobile tab bar: a floating dock with the main destinations */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(10px,env(safe-area-inset-bottom))] lg:hidden"
+        aria-label="Primary"
+      >
+        <div className="mx-auto flex max-w-md items-stretch justify-between rounded-[26px] border border-[rgba(241,210,133,0.14)] bg-[rgba(9,11,17,0.86)] p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,236,196,0.06)] backdrop-blur-2xl">
+          {navigation.slice(0, mobileTabCount).map((item) => (
             <NavLink
               key={item.name}
               item={item}
-              className={`flex flex-col items-center py-3 px-2 flex-1 min-w-0 relative transition-colors ${
-                item.current
-                  ? "text-[var(--primary)]"
-                  : "text-slate-400 hover:text-[var(--primary)]"
+              className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[20px] py-2 transition-colors ${
+                item.current ? "text-[#120d04]" : "text-slate-400 active:text-[var(--primary)]"
               }`}
             >
-              <span className="mb-1 text-xl">{item.icon}</span>
-              <span className="text-xs font-medium truncate max-w-full">
+              {item.current && (
+                <span className="absolute inset-0 rounded-[20px] bg-[linear-gradient(135deg,#ffe2a1,#f1d285_45%,#d6a13c)] shadow-[0_8px_22px_-6px_rgba(241,210,133,0.6)]" />
+              )}
+              <span className="relative flex h-6 items-center justify-center text-lg leading-none">
+                {item.iconSvg ?? item.icon}
+              </span>
+              <span className="relative max-w-full truncate px-1 text-[0.66rem] font-semibold tracking-wide">
                 {item.name}
               </span>
-              {item.current && (
-                <span className="absolute top-1 h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-              )}
             </NavLink>
           ))}
-
-          {/* More menu item */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`flex flex-col items-center py-3 px-2 flex-1 min-w-0 relative transition-colors ${
-              isMobileMenuOpen
+            type="button"
+            onClick={() => setIsMobileMenuOpen(true)}
+            className={`relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[20px] py-2 transition-colors ${
+              navigation.slice(mobileTabCount).some((item) => item.current)
                 ? "text-[var(--primary)]"
-                : "text-slate-400 hover:text-[var(--primary)]"
+                : "text-slate-400"
             }`}
+            aria-expanded={isMobileMenuOpen}
           >
-            <span className="text-xl mb-1">⋯</span>
-            <span className="text-xs font-medium">{t("mobile.more")}</span>
-            {isMobileMenuOpen && (
-              <span className="absolute top-1 h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-            )}
+            <span className="flex h-6 items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.8" />
+                <circle cx="12" cy="12" r="1.8" />
+                <circle cx="19" cy="12" r="1.8" />
+              </svg>
+            </span>
+            <span className="text-[0.66rem] font-semibold tracking-wide">{t("mobile.more")}</span>
           </button>
         </div>
       </nav>
 
-      {/* Add padding to main content for bottom nav */}
+      {/* Mobile More sheet */}
+      <div
+        className={`fixed inset-0 z-[60] lg:hidden ${isMobileMenuOpen ? "" : "pointer-events-none"}`}
+        aria-hidden={!isMobileMenuOpen}
+      >
+        <button
+          type="button"
+          aria-label={t("mobile.menuButton")}
+          onClick={() => setIsMobileMenuOpen(false)}
+          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${
+            isMobileMenuOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <div
+          className={`absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto overscroll-contain rounded-t-[32px] border-t border-[rgba(241,210,133,0.18)] bg-[linear-gradient(180deg,#11141c,#07090e)] px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-30px_80px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isMobileMenuOpen ? "translate-y-0" : "translate-y-full"
+          }`}
+        >
+          <div className="mx-auto mb-5 h-1.5 w-12 rounded-full bg-white/15" />
+          <div className="grid grid-cols-3 gap-2.5">
+            {navigation.map((item) => (
+              <NavLink
+                key={item.name}
+                item={item}
+                className={`flex flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-4 text-center transition ${
+                  item.current
+                    ? "border-[rgba(241,210,133,0.45)] bg-[rgba(241,210,133,0.1)] text-[var(--primary)]"
+                    : "border-white/8 bg-white/[0.03] text-slate-200 active:bg-white/[0.06]"
+                }`}
+              >
+                <span className="flex h-7 items-center justify-center text-xl leading-none">
+                  {item.iconSvg ?? item.icon}
+                </span>
+                <span className="text-xs font-medium leading-tight">{item.name}</span>
+              </NavLink>
+            ))}
+          </div>
+
+          {languageSwitcher && (
+            <div className="mt-5 flex items-center justify-between rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3">
+              <span className="text-sm text-slate-300">{t("mobile.language")}</span>
+              {languageSwitcher}
+            </div>
+          )}
+
+          <p className="mb-3 mt-6 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-slate-500">
+            {t("socials.connectWithUs")}
+          </p>
+          <div className="grid grid-cols-4 gap-2">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl border border-white/8 bg-white/[0.03] px-2 py-2.5 text-center text-xs text-slate-300"
+              >
+                {social.name}
+              </a>
+            ))}
+          </div>
+          <a
+            href="mailto:info@ricomatrix.com"
+            className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-white/8 bg-white/[0.03] p-3 text-sm text-slate-300"
+          >
+            info@ricomatrix.com
+          </a>
+        </div>
+      </div>
+
+      {/* Room for the floating tab bar */}
       <style>{`
-        @media (max-width: 1024px) {
+        @media (max-width: 1023px) {
           body {
-            padding-bottom: 64px;
+            padding-bottom: calc(92px + env(safe-area-inset-bottom));
           }
         }
       `}</style>

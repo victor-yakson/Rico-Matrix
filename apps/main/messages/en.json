@@ -608,7 +608,8 @@
     },
     "mobile": {
       "menuButton": "Toggle menu",
-      "more": "More"
+      "more": "More",
+      "language": "Language"
     }
   },
   "Dashboard": {
@@ -1216,6 +1217,55 @@
         "description": "Upgrade to the next package to continue earning from your franchise positions.",
         "action": "Upgrade package now",
         "item": "{track} Package {chapter} blocked"
+      }
+    },
+    "mobile": {
+      "greeting": "Welcome back",
+      "license": "License #{id}",
+      "active": "Active",
+      "totalEarned": "Total earned",
+      "actions": {
+        "buy": "Buy",
+        "claim": "Claim",
+        "share": "Share",
+        "matrix": "Matrix"
+      },
+      "tiles": {
+        "royalty": "Royalty",
+        "royaltyReady": "Ready to claim",
+        "royaltyMin": "Claim from $0.50",
+        "packages": "Packages",
+        "partners": "Partners",
+        "partnersSub": "Direct referrals",
+        "cycles": "Cycles",
+        "cyclesSub": "Across X3 and X6"
+      },
+      "rico": {
+        "earned": "RICO earned",
+        "pending": "{amount} ready to claim",
+        "claim": "Claim"
+      },
+      "referral": {
+        "title": "Your referral link",
+        "hint": "Earn on every package",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "copyPrompt": "Copy your referral link",
+        "shareText": "Join me on RicoMatrix"
+      },
+      "tracks": {
+        "title": "Track progress",
+        "installation": "Installation",
+        "packages": "{n}/12 packages",
+        "cycles": "{n} cycles"
+      },
+      "globalSales": "Global sales",
+      "proof": "See proof",
+      "boards": {
+        "earners": "Top earners",
+        "referrers": "Top referrers",
+        "empty": "No data yet",
+        "you": "YOU"
       }
     }
   },

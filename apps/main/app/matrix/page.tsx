@@ -60,27 +60,27 @@ export default function MatrixPage() {
     <>
       <Header />
       <div className="min-h-[calc(100vh-4rem)]">
-        <div className="container mx-auto px-4 py-8 md:py-10">
+        <div className="container mx-auto px-4 py-3 md:py-10">
           {/* Header */}
-          <div className="text-center mb-10 md:mb-12">
+          <div className="page-intro text-center mb-10 md:mb-12">
             <p className="text-xs uppercase tracking-[0.25em] text-yellow-300/80 mb-3">
               {t('header.networksLabel')}
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-50 mb-3">
+            <h1 className="theme-title text-3xl md:text-4xl font-bold text-slate-50 mb-3">
               {t('header.title')}
             </h1>
-            <p className="text-sm md:text-base text-slate-400 max-w-2xl mx-auto">
+            <p className="theme-copy text-sm md:text-base text-slate-400 max-w-2xl mx-auto">
               {t('header.description')}
             </p>
           </div>
 
-          <div className="mx-auto mb-8 max-w-4xl rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-5 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+          <div className="mx-auto mb-5 max-w-4xl rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-4 md:mb-8 md:p-5 shadow-[0_0_26px_rgba(0,0,0,0.8)] backdrop-blur-sm">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-yellow-300/80">
                   {t('header.focusTitle')}
                 </p>
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 hidden text-sm text-slate-400 md:block">
                   {t('header.focusDescription')}
                 </p>
               </div>
@@ -94,8 +94,8 @@ export default function MatrixPage() {
           <MatrixStats userData={userData} />
 
           {/* Track Selection */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex rounded-2xl bg-slate-900/70 border border-yellow-500/20 p-1 shadow-[0_0_24px_rgba(0,0,0,0.6)]">
+          <div className="mb-5 flex justify-center md:mb-8">
+            <div className="grid w-full grid-cols-2 rounded-2xl md:inline-flex md:w-auto bg-slate-900/70 border border-yellow-500/20 p-1 shadow-[0_0_24px_rgba(0,0,0,0.6)]">
               <button
                 onClick={() => setActiveTrack(1)}
                 className={`px-5 md:px-6 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all ${
@@ -120,7 +120,7 @@ export default function MatrixPage() {
           </div>
 
           {/* Matrix Display */}
-          <div className="rounded-2xl border border-yellow-500/20 bg-slate-950/80 p-4 md:p-6 shadow-[0_0_32px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+          <div className="md:rounded-2xl md:border md:border-yellow-500/20 md:bg-slate-950/80 md:p-6 md:shadow-[0_0_32px_rgba(0,0,0,0.8)] md:backdrop-blur-sm">
             {activeTrack === 1 ? (
               <Track1Matrix initialChapter={initialChapter} />
             ) : (

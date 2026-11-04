@@ -575,7 +575,8 @@
     },
     "mobile": {
       "menuButton": "Basculer le menu",
-      "more": "Plus"
+      "more": "Plus",
+      "language": "Langue"
     }
   },
   "Dashboard": {
@@ -1184,6 +1185,55 @@
         "description": "Passez au package suivant pour continuer a gagner avec vos positions matrix.",
         "action": "Mettre a niveau maintenant",
         "item": "{track} Package {chapter} bloque"
+      }
+    },
+    "mobile": {
+      "greeting": "Bon retour",
+      "license": "Licence #{id}",
+      "active": "Actif",
+      "totalEarned": "Total gagné",
+      "actions": {
+        "buy": "Acheter",
+        "claim": "Réclamer",
+        "share": "Partager",
+        "matrix": "Matrice"
+      },
+      "tiles": {
+        "royalty": "Royalties",
+        "royaltyReady": "Prêt à réclamer",
+        "royaltyMin": "Réclamable dès 0,50 $",
+        "packages": "Packages",
+        "partners": "Partenaires",
+        "partnersSub": "Filleuls directs",
+        "cycles": "Cycles",
+        "cyclesSub": "Sur X3 et X6"
+      },
+      "rico": {
+        "earned": "RICO gagnés",
+        "pending": "{amount} à réclamer",
+        "claim": "Réclamer"
+      },
+      "referral": {
+        "title": "Votre lien de parrainage",
+        "hint": "Gagnez sur chaque package",
+        "copy": "Copier le lien",
+        "copied": "Copié",
+        "copyPrompt": "Copiez votre lien de parrainage",
+        "shareText": "Rejoins-moi sur RicoMatrix"
+      },
+      "tracks": {
+        "title": "Progression des pistes",
+        "installation": "Installation",
+        "packages": "{n}/12 packages",
+        "cycles": "{n} cycles"
+      },
+      "globalSales": "Ventes mondiales",
+      "proof": "Voir les preuves",
+      "boards": {
+        "earners": "Meilleurs gains",
+        "referrers": "Meilleurs parrains",
+        "empty": "Pas encore de données",
+        "you": "VOUS"
       }
     }
   },

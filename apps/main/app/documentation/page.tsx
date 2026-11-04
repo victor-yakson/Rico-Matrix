@@ -280,18 +280,18 @@ export default function DocumentationPage() {
             </div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-4 backdrop-blur">
-                <div className="text-xs text-slate-500">{t("stats.pages") || "Pages"}</div>
-                <div className="mt-1 text-2xl font-semibold text-yellow-200">{numPages ? numPages : "—"}</div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-3 backdrop-blur sm:p-4">
+                <div className="truncate text-[0.65rem] text-slate-500 sm:text-xs">{t("stats.pages") || "Pages"}</div>
+                <div className="mt-1 text-lg font-semibold sm:text-2xl text-yellow-200">{numPages ? numPages : "—"}</div>
               </div>
-              <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-4 backdrop-blur">
-                <div className="text-xs text-slate-500">{t("stats.lastUpdated") || "Last Updated"}</div>
-                <div className="mt-1 text-2xl font-semibold text-amber-200">Dec 2024</div>
+              <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-3 backdrop-blur sm:p-4">
+                <div className="truncate text-[0.65rem] text-slate-500 sm:text-xs">{t("stats.lastUpdated") || "Last Updated"}</div>
+                <div className="mt-1 text-lg font-semibold sm:text-2xl text-amber-200">Dec 2024</div>
               </div>
-              <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-4 backdrop-blur">
-                <div className="text-xs text-slate-500">{t("stats.fileType") || "File Type"}</div>
-                <div className="mt-1 text-2xl font-semibold text-yellow-200">PDF</div>
+              <div className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-3 backdrop-blur sm:p-4">
+                <div className="truncate text-[0.65rem] text-slate-500 sm:text-xs">{t("stats.fileType") || "File Type"}</div>
+                <div className="mt-1 text-lg font-semibold sm:text-2xl text-yellow-200">PDF</div>
               </div>
             </div>
           </div>
