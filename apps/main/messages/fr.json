@@ -2773,7 +2773,7 @@
       "royalty": {
         "tag": "Royalty Vault",
         "title": "Un pool de royalties mondial",
-        "body": "Une part de chaque achat alimente le Global Royalty Vault, partagé selon les points de royalties issus de l'activité des packages."
+        "body": "Chaque achat alimente le Global Royalty Vault, payé en USDT. Plus vos packages sont élevés, plus vous détenez de points de royalties et plus votre part est grande."
       },
       "rico": {
         "tag": "Récompenses RICO",
@@ -2843,6 +2843,14 @@
         {
           "q": "Comment gagne-t-on ?",
           "a": "Vous gagnez grâce au plan de parrainage sur 12 niveaux (50 % des achats de vos filleuls directs et une part sur les niveaux 2 à 12), aux Installations X3 et X6, au Global Royalty Vault et aux récompenses RICO sur chaque achat."
+        },
+        {
+          "q": "Comment fonctionnent les royalties ?",
+          "a": "Chaque package acheté sur RicoMatrix envoie une part de son prix dans le Global Royalty Vault, qui paie en USDT. À chaque achat de package, vous recevez des points de royalties proportionnels au montant payé, et le vault est partagé selon les points. Plus vos packages sont élevés, plus vous détenez de points et plus votre part de chaque distribution future est grande. Réclamez vos royalties en USDT depuis le tableau de bord dès qu'elles atteignent 0,50 $."
+        },
+        {
+          "q": "Comment le parrainage augmente-t-il mes gains ?",
+          "a": "Partagez votre lien de parrainage : quand quelqu'un rejoint grâce à lui et achète des packages, vous gagnez 50 % de chaque package acheté, plus une part de votre équipe jusqu'à 12 niveaux de profondeur. Pour recevoir un paiement, vous devez posséder le même package sur cette piste : améliorer vos propres packages débloque donc davantage les gains de votre équipe. Combinez parrainage et packages élevés pour gagner à la fois via le plan de parrainage et les royalties."
         },
         {
           "q": "Faut-il des filleuls pour gagner ?",

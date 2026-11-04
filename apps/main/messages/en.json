@@ -2830,7 +2830,7 @@
       "royalty": {
         "tag": "Royalty Vault",
         "title": "A global royalty pool",
-        "body": "A share of every purchase flows into the Global Royalty Vault, shared by royalty points from package activity."
+        "body": "Every purchase adds to the Global Royalty Vault, paid out in USDT. The higher your packages, the more royalty points you hold and the bigger your share."
       },
       "rico": {
         "tag": "RICO rewards",
@@ -2900,6 +2900,14 @@
         {
           "q": "How do I earn?",
           "a": "You earn from the 12-level referral plan (50% of your direct referrals' purchases and a share across levels 2 to 12), the X3 and X6 Installations, the Global Royalty Vault, and RICO rewards on every purchase."
+        },
+        {
+          "q": "How does the royalty work?",
+          "a": "Every package bought on RicoMatrix sends a share of its price into the Global Royalty Vault, which pays out in USDT. Each time you buy a package you receive royalty points in proportion to what you paid, and the vault is shared by points. So the higher your packages, the more royalty points you hold and the bigger your share of every future distribution. Claim your USDT royalty from the dashboard whenever it reaches $0.50."
+        },
+        {
+          "q": "How do referrals increase my earnings?",
+          "a": "Share your referral link: when someone joins through it and buys packages, you earn 50% of each package they buy, plus a share from your team down to 12 levels deep. To receive a payout you must own the same package on that track, so upgrading your own packages unlocks more of your team's earnings. Combine referrals with higher packages to earn from both the referral plan and the royalty."
         },
         {
           "q": "Do I need referrals to earn?",
