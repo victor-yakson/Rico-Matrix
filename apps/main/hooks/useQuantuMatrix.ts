@@ -335,7 +335,8 @@ const subscribeUnlockOverrides = (l: () => void) => {
   return () => unlockListeners.delete(l);
 };
 const getUnlockOverrides = () => unlockOverrides;
-const getServerUnlockOverrides = () => ({}) as Record<string, UnlockOverride>;
+const NO_UNLOCK_OVERRIDES: Record<string, UnlockOverride> = {};
+const getServerUnlockOverrides = () => NO_UNLOCK_OVERRIDES;
 
 export const useQuantuMatrix = () => {
   const { address, isConnected } = useAccount();

@@ -2696,7 +2696,198 @@
   },
   "GlobalSales": {
     "kicker": "Live · Global Sales",
-    "label": "Total sales since launch, across every version of RicoMatrix",
+    "label": "Total sales since launch on RicoMatrix",
     "note": "Updates on-chain with every license and package purchase"
+  },
+  "Landing": {
+    "nav": {
+      "how": "How it works",
+      "earn": "Ways to earn",
+      "packages": "Packages",
+      "learn": "Learn",
+      "faq": "FAQ",
+      "menu": "Menu",
+      "close": "Close"
+    },
+    "connect": "Connect Wallet",
+    "hero": {
+      "eyebrow": "Live on BNB Smart Chain · Settled in USDT",
+      "title": "Own a software franchise.",
+      "titleAccent": "Earn on-chain.",
+      "subtitle": "RicoMatrix is a decentralized software franchise. Buy packages with USDT, unlock AI and marketing tools, and earn from your network. The smart contract splits every payment the moment it happens.",
+      "primary": "Start for $5",
+      "secondary": "See how it works",
+      "trust": [
+        "No admin withdrawals",
+        "Instant on-chain payouts",
+        "Packages never expire"
+      ]
+    },
+    "stats": {
+      "members": "Franchise owners",
+      "countries": "Countries reached",
+      "packages": "Packages on each track",
+      "contract": "Smart contract custody"
+    },
+    "activity": {
+      "title": "Live on-chain activity",
+      "joined": "joined RicoMatrix",
+      "bought": "bought Package {from}",
+      "boughtRange": "bought Packages {from}–{to}",
+      "justNow": "just now",
+      "minutes": "{n}m ago",
+      "hours": "{n}h ago",
+      "days": "{n}d ago",
+      "empty": "New activity will appear here as it happens.",
+      "view": "View on BscScan"
+    },
+    "how": {
+      "kicker": "How it works",
+      "title": "Start in three steps",
+      "subtitle": "No sign-up forms and no middleman. Your wallet is your account.",
+      "steps": [
+        {
+          "title": "Connect your wallet",
+          "body": "Use Trust Wallet, SafePal, MetaMask or any BNB Smart Chain wallet. Keep a little BNB for gas and USDT (BEP-20) for packages."
+        },
+        {
+          "title": "Register for $5",
+          "body": "Registration unlocks Package 1 on both the X3 and X6 Installations and gives you your own referral link."
+        },
+        {
+          "title": "Upgrade and grow",
+          "body": "Each next package costs twice the previous one and doubles what it can earn. Buy one at a time or several at once."
+        }
+      ]
+    },
+    "earn": {
+      "kicker": "Ways to earn",
+      "title": "Five reasons people build with RicoMatrix",
+      "subtitle": "Everything is paid out automatically by the smart contract. No one holds your money and no one can stop a payout.",
+      "referral": {
+        "tag": "Referral plan",
+        "title": "Up to 12 levels deep",
+        "body": "Every package your team buys pays up to 12 qualified uplines: 50% to the first, the rest shared across levels 2 to 12.",
+        "first": "Level 1",
+        "rest": "Levels 2–12"
+      },
+      "installations": {
+        "tag": "Installations",
+        "title": "X3 and X6 tracks",
+        "body": "Two tracks place your partners in positions that fill and recycle, so the same package keeps working for you."
+      },
+      "royalty": {
+        "tag": "Royalty Vault",
+        "title": "A global royalty pool",
+        "body": "A share of every purchase flows into the Global Royalty Vault, shared by royalty points from package activity."
+      },
+      "rico": {
+        "tag": "RICO rewards",
+        "title": "5 RICO for every $1",
+        "body": "Every package you buy earns RICO tokens, claimable from your dashboard."
+      },
+      "skills": {
+        "tag": "Skills hub",
+        "title": "AI and marketing training",
+        "body": "Package 5 unlocks premium training built for practical, real-world income skills."
+      }
+    },
+    "packages": {
+      "kicker": "Packages",
+      "title": "Choose where you start",
+      "subtitle": "Each track has 12 packages. Prices double at every level, and packages never expire.",
+      "package": "Package {n}",
+      "perTrack": "per track",
+      "bothTracks": "Both tracks",
+      "toReach": "Total to own Packages 1–{n} on both tracks",
+      "popular": "Popular with leaders",
+      "note": "To earn from a package your team buys, you need to own that same package on that track. Otherwise the payout moves to the next qualified upline.",
+      "cta": "Start now"
+    },
+    "learn": {
+      "kicker": "Learn",
+      "title": "See it in action",
+      "subtitle": "A short walkthrough of the platform, plus step-by-step guides for registering and buying packages.",
+      "watch": "Watch on YouTube",
+      "videos": [
+        {
+          "title": "Join RicoMatrix",
+          "body": "Connect your wallet and register to activate Package 1."
+        },
+        {
+          "title": "Buy a single package",
+          "body": "Unlock the next package on the X3 or X6 track."
+        },
+        {
+          "title": "Batch-buy packages",
+          "body": "Buy several packages at once to move up faster."
+        }
+      ],
+      "poster": "Platform walkthrough"
+    },
+    "world": {
+      "kicker": "Global community",
+      "title": "A franchise network without borders",
+      "subtitle": "Anyone with a wallet can join from anywhere. Here is where our community comes from.",
+      "visitors": "Unique visitors",
+      "countries": "Countries",
+      "leading": "Leading country",
+      "loading": "Loading community map…",
+      "unavailable": "Community statistics are unavailable right now."
+    },
+    "faq": {
+      "kicker": "FAQ",
+      "title": "Questions, answered",
+      "helpTitle": "Still have questions?",
+      "helpBody": "Our team answers on Telegram every day.",
+      "helpCta": "Ask on Telegram",
+      "items": [
+        {
+          "q": "Is RicoMatrix really decentralized?",
+          "a": "Yes. RicoMatrix runs as a self-executing smart contract on BNB Smart Chain. Registrations, placements, referral payouts, royalties and RICO rewards are handled by the contract, and there are no admin withdrawals of member funds."
+        },
+        {
+          "q": "How do I earn?",
+          "a": "You earn from the 12-level referral plan (50% of your direct referrals' purchases and a share across levels 2 to 12), the X3 and X6 Installations, the Global Royalty Vault, and RICO rewards on every purchase."
+        },
+        {
+          "q": "Do I need referrals to earn?",
+          "a": "Referral payouts come from your network, so building a team is how you earn. Own the packages your team buys so their payouts reach you."
+        },
+        {
+          "q": "How much does it cost to start?",
+          "a": "Registration is $5 in USDT and unlocks Package 1 on both tracks. Packages 2 to 12 each cost twice the previous one, from $5 up to $5,120 per track."
+        },
+        {
+          "q": "What is the RICO token?",
+          "a": "RICO is the platform's reward token. You get 5 RICO for every $1 you spend on packages and claim it from your dashboard. You never need to buy it."
+        },
+        {
+          "q": "Which wallets can I use?",
+          "a": "Any wallet that supports BNB Smart Chain, including Trust Wallet, SafePal, MetaMask, TokenPocket and OKX Wallet. You need USDT (BEP-20) for packages and a little BNB for gas."
+        },
+        {
+          "q": "Is this financial or investment advice?",
+          "a": "No. RicoMatrix is a decentralized software franchise with coded rewards. Participation is at your own risk. Always do your own research and never spend more than you can afford to lose."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Your franchise starts with $5",
+      "body": "Connect your wallet, register, and share your link. The smart contract handles the rest.",
+      "secondary": "Join Telegram",
+      "disclaimer": "Not investment advice. Always do your own research before interacting with any smart contract."
+    },
+    "footer": {
+      "tagline": "Own. Resell. Earn. A decentralized software franchise on BNB Smart Chain.",
+      "product": "Product",
+      "community": "Community",
+      "resources": "Resources",
+      "whitepaper": "Whitepaper",
+      "proof": "Payment proof",
+      "email": "Email us",
+      "rights": "© {year} RicoMatrix. All rights reserved."
+    },
+    "mobileCta": "Start for $5"
   }
 }
