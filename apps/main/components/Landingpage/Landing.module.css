@@ -641,6 +641,133 @@
   color: var(--soft);
 }
 
+
+/* ---------- Community ---------- */
+.communitySection {
+  padding: 0 0 56px;
+}
+
+.community {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+  padding: 28px 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 50% 90% at 0% 50%, rgba(56, 160, 220, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(241, 210, 133, 0.05), rgba(241, 210, 133, 0.01)),
+    var(--bg-soft);
+}
+
+.communityGlow {
+  position: absolute;
+  top: -60%;
+  right: -10%;
+  width: 360px;
+  height: 260px;
+  background: radial-gradient(closest-side, rgba(214, 161, 60, 0.18), transparent);
+  pointer-events: none;
+}
+
+.communityIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #3ab0ea, #1f7fc4);
+  color: #fff;
+  box-shadow: 0 14px 30px -10px rgba(42, 150, 220, 0.6);
+}
+
+.communityIcon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid rgba(58, 176, 234, 0.45);
+  border-radius: 24px;
+  animation: communityPing 2.4s ease-out infinite;
+}
+
+@keyframes communityPing {
+  0% { opacity: 0.9; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+.communityText {
+  position: relative;
+  min-width: 0;
+}
+
+.communityTitle {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.communityText p {
+  margin: 8px 0 0;
+  max-width: 520px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.communityActions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btnTelegram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3ab0ea, #1f7fc4);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px -12px rgba(42, 150, 220, 0.8);
+  transition: transform 0.25s var(--ease), filter 0.25s;
+}
+
+.page .btnTelegram {
+  color: #fff;
+}
+
+.btnTelegram:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.communityActions .btnGhost {
+  min-height: 46px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.communityCount {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+
 /* ---------- Stats band ---------- */
 .statsBand {
   border-top: 1px solid var(--line);
@@ -1604,6 +1731,35 @@
 }
 
 @media (max-width: 760px) {
+  .communitySection {
+    padding-bottom: 40px;
+  }
+
+  .community {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px 14px;
+    padding: 20px 18px;
+    border-radius: 24px;
+  }
+
+  .communityIcon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .communityTitle {
+    font-size: 1.45rem;
+  }
+
+  .communityText p {
+    font-size: 0.88rem;
+  }
+
+  .communityActions {
+    grid-column: 1 / -1;
+  }
+
   .container,
   .headerInner {
     padding: 0 16px;
@@ -1816,7 +1972,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liveDot {
+  .liveDot,
+  .communityIcon::after {
     animation: none;
   }
 

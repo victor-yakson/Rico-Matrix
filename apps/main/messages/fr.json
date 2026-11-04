@@ -1672,7 +1672,7 @@
     },
     "dashboard": {
       "label": "Tableau de bord des Royalties",
-      "title": "Pool de Royalties",
+      "title": "Paiement des royalties",
       "description": "Suivez votre part du pool de royalties global et réclamez vos récompenses USDT quand vous le souhaitez."
     }
   },
@@ -2895,7 +2895,16 @@
       "email": "Nous écrire",
       "rights": "© {year} RicoMatrix. Tous droits réservés."
     },
-    "mobileCta": "Commencer pour 5 $"
+    "mobileCta": "Commencer pour 5 $",
+    "community": {
+      "kicker": "Communauté",
+      "title": "Rejoignez la communauté RicoMatrix",
+      "titleCount": "Rejoignez {count} membres sur Telegram",
+      "body": "Posez vos questions, obtenez de l'aide pour configurer votre wallet et rencontrez des partenaires qui bâtissent leur franchise. L'équipe répond chaque jour.",
+      "join": "Rejoindre le groupe",
+      "alerts": "Recevoir les alertes",
+      "alertsCount": "{count} abonnés"
+    }
   },
   "Uptime": {
     "title": "Disponibilité",

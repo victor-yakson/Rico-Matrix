@@ -14,6 +14,7 @@ import styles from "./Landing.module.css";
 const Wallet = memo(MobileWalletConnector);
 
 const TELEGRAM = "https://t.me/ricomatrixdapp";
+const TELEGRAM_ALERTS = "https://t.me/earnrico";
 const WALKTHROUGH_ID = "ZhBtH28m3es";
 const GUIDE_IDS = ["hx40ES2IyoE", "0z-COgK37ak", "ODy9463TFjw"] as const;
 const POPULAR_PACKAGE = 9;
@@ -224,6 +225,50 @@ function ActivityCard({ items, salesUSD }: { items: ActivityItem[]; salesUSD: nu
         {items.length === 0 ? <li className={styles.feedEmpty}>{t("empty")}</li> : null}
       </ul>
     </div>
+  );
+}
+
+function TelegramIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M21.4 4.2 2.9 11.3c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM8.3 14.1l9.9-6.3c.5-.3.9-.1.5.2l-8.5 7.7-.3 3.6-1.6-5.2Z" />
+    </svg>
+  );
+}
+
+function CommunityCard() {
+  const t = useTranslations("Landing.community");
+  const [counts, setCounts] = useState<{ group: number | null; channel: number | null }>({ group: null, channel: null });
+  useEffect(() => {
+    fetch("/api/community")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => json && setCounts(json))
+      .catch(() => undefined);
+  }, []);
+  const fmt = (n: number) => n.toLocaleString("en-US");
+
+  return (
+    <Reveal className={styles.community}>
+      <div className={styles.communityGlow} aria-hidden="true" />
+      <span className={styles.communityIcon}>
+        <TelegramIcon size={26} />
+      </span>
+      <div className={styles.communityText}>
+        <span className={styles.kicker}>{t("kicker")}</span>
+        <h2 className={styles.communityTitle}>{counts.group ? t("titleCount", { count: fmt(counts.group) }) : t("title")}</h2>
+        <p>{t("body")}</p>
+      </div>
+      <div className={styles.communityActions}>
+        <a href={TELEGRAM} target="_blank" rel="noreferrer" className={styles.btnTelegram}>
+          <TelegramIcon size={18} />
+          {t("join")}
+        </a>
+        <a href={TELEGRAM_ALERTS} target="_blank" rel="noreferrer" className={styles.btnGhost}>
+          {t("alerts")}
+          {counts.channel ? <span className={styles.communityCount}>{t("alertsCount", { count: fmt(counts.channel) })}</span> : null}
+        </a>
+      </div>
+    </Reveal>
   );
 }
 
@@ -528,6 +573,13 @@ export default function RicoMatrixLandingPage() {
             >
               <ActivityCard items={activity.items} salesUSD={totalUSD} />
             </motion.div>
+          </div>
+        </section>
+
+        {/* Community: right after the hero, so visitors find the group early */}
+        <section className={styles.communitySection}>
+          <div className={styles.container}>
+            <CommunityCard />
           </div>
         </section>
 

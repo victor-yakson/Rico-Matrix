@@ -1704,7 +1704,7 @@
     },
     "dashboard": {
       "label": "Royalty Dashboard",
-      "title": "Royalty Pool",
+      "title": "Royalty Payout",
       "description": "Track your share of the global royalty pool and claim your USDT rewards whenever you're ready."
     }
   },
@@ -2952,7 +2952,16 @@
       "email": "Email us",
       "rights": "© {year} RicoMatrix. All rights reserved."
     },
-    "mobileCta": "Start for $5"
+    "mobileCta": "Start for $5",
+    "community": {
+      "kicker": "Community",
+      "title": "Join the RicoMatrix community",
+      "titleCount": "Join {count} members on Telegram",
+      "body": "Ask questions, get help setting up your wallet, and meet partners building their franchise. The team answers every day.",
+      "join": "Join the group chat",
+      "alerts": "Get live alerts",
+      "alertsCount": "{count} following"
+    }
   },
   "Uptime": {
     "title": "Uptime",
