@@ -2715,7 +2715,12 @@
         "Aucun retrait par l'admin",
         "Paiements on-chain instantanés",
         "Les packages n'expirent jamais"
-      ]
+      ],
+      "accentWords": [
+        "Apprenez",
+        "Gagnez"
+      ],
+      "accentRest": "on-chain."
     },
     "stats": {
       "members": "Propriétaires de franchise",

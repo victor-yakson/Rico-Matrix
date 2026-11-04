@@ -2772,7 +2772,12 @@
         "No admin withdrawals",
         "Instant on-chain payouts",
         "Packages never expire"
-      ]
+      ],
+      "accentWords": [
+        "Learn",
+        "Earn"
+      ],
+      "accentRest": "on-chain."
     },
     "stats": {
       "members": "Franchise owners",

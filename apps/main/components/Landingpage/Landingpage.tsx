@@ -358,6 +358,9 @@ export default function RicoMatrixLandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showMobileCta, setShowMobileCta] = useState(false);
+  const accentWords = t.raw("hero.accentWords") as string[];
+  // Hero accent alternates "Learn" → "Earn".
+  const [wordIndex, setWordIndex] = useState(0);
   const { totalUSD } = useGlobalSales();
   const activity = useActivity();
   const launchLabel = useLaunchLabel();
@@ -372,6 +375,12 @@ export default function RicoMatrixLandingPage() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => setWordIndex((i) => (i + 1) % accentWords.length), 2400);
+    return () => clearInterval(id);
+  }, [reduce, accentWords.length]);
 
   const nav = useMemo(
     () => [
@@ -468,7 +477,28 @@ export default function RicoMatrixLandingPage() {
               </motion.span>
               <motion.h1 {...fadeUp(1)} className={styles.h1}>
                 {t("hero.title")}
-                <span className={styles.h1Accent}>{t("hero.titleAccent")}</span>
+                <span className={styles.h1Accent}>
+                  <span className="sr-only">{t("hero.titleAccent")}</span>
+                  <span aria-hidden="true">
+                    <span className={styles.wordSlot}>
+                      {/* Reserves the longest word's width so "on-chain." never shifts */}
+                      <span className={styles.wordSizer}>{accentWords.reduce((a, b) => (b.length > a.length ? b : a), "")}</span>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={accentWords[wordIndex]}
+                        className={styles.h1AccentWord}
+                        initial={{ opacity: 0, y: "0.45em", filter: "blur(6px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        exit={{ opacity: 0, y: "-0.45em", filter: "blur(6px)" }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        {accentWords[wordIndex]}
+                      </motion.span>
+                    </AnimatePresence>
+                    </span>{" "}
+                    {t("hero.accentRest")}
+                  </span>
+                </span>
               </motion.h1>
               <motion.p {...fadeUp(2)} className={styles.heroLead}>
                 {t("hero.subtitle")}

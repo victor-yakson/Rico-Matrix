@@ -71,11 +71,36 @@
 .h1Accent {
   display: block;
   font-style: italic;
+  color: var(--gold);
+  padding-bottom: 0.06em;
+}
+
+.h1Accent > span[aria-hidden],
+.h1AccentWord {
   background: linear-gradient(100deg, var(--gold-bright) 0%, var(--gold) 40%, var(--gold-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-bottom: 0.06em;
+}
+
+.h1AccentWord {
+  display: inline-block;
+  padding-right: 0.06em;
+}
+
+.wordSlot {
+  position: relative;
+  display: inline-block;
+}
+
+.wordSizer {
+  visibility: hidden;
+}
+
+.wordSlot .h1AccentWord {
+  position: absolute;
+  left: 0;
+  top: 0;
 }
 
 .h2 {
