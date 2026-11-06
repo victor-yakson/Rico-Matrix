@@ -30,6 +30,8 @@ export type RegisteredAccount = {
   teamSize: number | null;
   teamVolumeUSD: string | null;
   directLegs: number | null;
+  // Unix seconds of the latest package purchase on any version; null when none is on record.
+  lastPackageAt?: number | null;
   // Unix ms when this answer was read from the chain.
   asOf?: number;
   referrals: Referral[];
@@ -115,6 +117,9 @@ export function AccountDetails({ r, onAsk }: { r: RegisteredAccount; onAsk: (id:
   const packages = r.track1Unlocked + r.track2Unlocked;
   const ricoPending = BigInt(r.ricoPending || "0");
   const referrals = showAll ? r.referrals : r.referrals.slice(0, PREVIEW);
+  const lastBought = r.lastPackageAt
+    ? new Date(r.lastPackageAt * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
+    : null;
 
   return (
     <div className="mt-3 space-y-2.5">
@@ -153,7 +158,7 @@ export function AccountDetails({ r, onAsk }: { r: RegisteredAccount; onAsk: (id:
         <Headline label="Total earned" value={`$${money(earnedTotal)}`} sub={`${cycles} cycle${cycles === 1 ? "" : "s"}`} accent />
         <Headline label="RICO earned" value={money(BigInt(r.ricoTotal) + ricoLegacy)} sub={ricoPending > BigInt(0) ? `${money(ricoPending)} pending` : "all received"} />
         <Headline label="Partners" value={String(partners)} sub="direct referrals" />
-        <Headline label="Packages" value={`${packages}/24`} sub="unlocked" />
+        <Headline label="Packages" value={`${packages}/24`} sub={lastBought ? `last bought ${lastBought}` : "unlocked"} />
       </div>
 
       {/* Packages + royalty card */}
@@ -169,6 +174,7 @@ export function AccountDetails({ r, onAsk }: { r: RegisteredAccount; onAsk: (id:
             <div className="divide-y divide-slate-800/80">
               <TrackBar name="X3" unlocked={r.track1Unlocked} earned={r.track1EarnedUSD} cycles={r.track1Cycles} />
               <TrackBar name="X6" unlocked={r.track2Unlocked} earned={r.track2EarnedUSD} cycles={r.track2Cycles} />
+              <Row label="Last package bought" value={lastBought ?? (packages > 0 ? "Not on record" : "—")} />
             </div>
           </div>
 

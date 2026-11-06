@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   addressForLicenseId,
+  getLastPackageAt,
   getReferralIndex,
   getTotalLicenses,
   hub,
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ ok: true, registered: false, licenseId: id, totalLicenses: await getTotalLicenses().catch(() => null) });
     }
 
-    const [account, index] = await Promise.all([readAccount(address), getReferralIndex()]);
+    const [account, index, lastPackageAt] = await Promise.all([readAccount(address), getReferralIndex(), getLastPackageAt(address)]);
     if (!account) {
       return NextResponse.json({ ok: true, registered: false, licenseId: id, totalLicenses: await getTotalLicenses().catch(() => null) });
     }
@@ -45,6 +46,7 @@ export async function GET(req: NextRequest) {
         ok: true,
         registered: true,
         ...account,
+        lastPackageAt,
         asOf: Date.now(),
         referrals: referrals.map((r, k) => {
           const lr = refLicenses[k];

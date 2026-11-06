@@ -8,6 +8,9 @@ import {
 } from "@rico-matrix/contracts";
 import legacyStats from "../public/legacy-stats.json";
 
+// p: extra legacy partners, r: legacy RICO received (wei), l: last legacy package payment (unix s).
+const legacyRaw = (legacyStats as { data: Record<string, { p?: number; r?: string; l?: number }> }).data;
+
 // Server-side, read-only reads for the public proof page, its API and the shareable royalty card.
 export const lookupClient = createPublicClient({
   chain: bsc,
@@ -76,21 +79,25 @@ export async function addressForLicenseId(id: number): Promise<Address | null> {
   }
 }
 
-// Package activity is only in events (the contracts keep no timestamp), all indexed by the license holder.
+// Purchases are only in events (the contracts keep no timestamp), indexed by the license holder.
+// Registration buys Package 1 on both tracks. NewLicensePlaced is deliberately not used: it also
+// fires when a slot recycles, which re-places the referrer without any purchase.
 const PACKAGE_EVENTS = [
   parseAbiItem("event SoftwarePackagePurchased(address indexed licenseHolder, uint8 track, uint8 startTier, uint8 endTier, uint256 totalUSD)"),
-  parseAbiItem("event NewLicensePlaced(address indexed licenseHolder, address indexed referrer, uint8 track, uint8 packageTier, uint8 slotPosition)"),
+  parseAbiItem("event ComputerLicenseRegistered(address indexed licenseHolder, address indexed referrerLicense, uint256 indexed licenseId, uint256 referrerId)"),
 ] as const;
 const SUITE_FROM_BLOCK = franchiseCareerVaultFromBlock;
 const PACKAGE_TTL_MS = 5 * 60 * 1000;
 const packageCache = new Map<string, { at: number; value: number | null }>();
 
-// Date of the holder's latest package event. Needs an RPC that allows wide log ranges (the configured one does);
-// on any failure it returns null and the date is simply left off.
+// Date of the holder's latest package purchase on any version: the v2.2 events, or the last package
+// payment on the old contracts (legacy-stats `l`) when nothing newer exists. Needs an RPC that
+// allows wide log ranges (the configured one does); if that read fails, the legacy date still stands.
 export async function getLastPackageAt(address: Address): Promise<number | null> {
   const key = address.toLowerCase();
   const hit = packageCache.get(key);
   if (hit && Date.now() - hit.at < PACKAGE_TTL_MS) return hit.value;
+  const legacyAt = legacyRaw[key]?.l ?? null;
   try {
     const head = await lookupClient.getBlockNumber();
     const logs = await lookupClient.request({
@@ -105,11 +112,12 @@ export async function getLastPackageAt(address: Address): Promise<number | null>
       ],
     });
     const lastBlock = logs.reduce((max, l) => (l.blockNumber && BigInt(l.blockNumber) > max ? BigInt(l.blockNumber) : max), BigInt(0));
-    const value = lastBlock > BigInt(0) ? Number((await lookupClient.getBlock({ blockNumber: lastBlock })).timestamp) : null;
+    const current = lastBlock > BigInt(0) ? Number((await lookupClient.getBlock({ blockNumber: lastBlock })).timestamp) : null;
+    const value = current ?? legacyAt;
     packageCache.set(key, { at: Date.now(), value });
     return value;
   } catch {
-    return null;
+    return legacyAt;
   }
 }
 
@@ -157,7 +165,7 @@ export async function readAccount(address: Address): Promise<AccountData | null>
 }
 
 // Pre-v2.2 values that live off-chain (see hooks/useLegacyStats.ts).
-const legacy = (legacyStats as { data: Record<string, { p?: number; r?: string }> }).data;
+const legacy = legacyRaw;
 export const serverLegacyPartners = (address: string) => legacy[address.toLowerCase()]?.p ?? 0;
 export const serverLegacyRicoWei = (address: string) => {
   const r = legacy[address.toLowerCase()]?.r;

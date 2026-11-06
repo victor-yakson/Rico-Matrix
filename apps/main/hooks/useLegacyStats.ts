@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 //  - r: RICO already received on earlier versions (wei). The v2.2 farming vault can only import
 //       claimable RICO, so received history lives here and is added to "received" and "total".
 // Generated once from the old contracts (public/legacy-stats.json); it never changes.
-export type LegacyEntry = { p?: number; r?: string };
+export type LegacyEntry = { p?: number; r?: string; l?: number };
 type LegacyFile = { data: Record<string, LegacyEntry>; leaders: string[] };
 
 const EMPTY: LegacyFile = { data: {}, leaders: [] };
