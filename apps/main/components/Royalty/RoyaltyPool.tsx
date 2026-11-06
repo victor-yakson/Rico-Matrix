@@ -116,64 +116,74 @@ export const RoyaltyPool = () => {
           transition={{ duration: 0.45 }}
           className="relative overflow-hidden rounded-[28px] border border-[#f1d285]/25 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(214,161,60,0.28),transparent_55%),linear-gradient(160deg,#1a160e,#0b0d12_60%)] p-5"
         >
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-[#b9ab8c]">{t("stats.availableRoyalty")}</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[0.65rem] font-semibold text-slate-300">
-              <span className={`h-1.5 w-1.5 rounded-full ${isProcessing ? "animate-pulse bg-yellow-300" : "bg-emerald-400"}`} />
-              {isProcessing ? t("status.processing") : t("status.ready")}
-            </span>
+          {/* Lifetime total first; what can be claimed now sits underneath with the action */}
+          <p className="text-xs font-medium text-[#b9ab8c]">{t("stats.totalClaimed")}</p>
+          <p className="mt-2 font-serif text-[3rem] font-semibold leading-none text-[#f6ecd4] tabular-nums">
+            ${totalClaimed.toFixed(2)}
+          </p>
+          <p className="mt-2 text-xs text-[#857559]">{t("stats.claimedDescription")}</p>
+
+          <div className="mt-5 rounded-2xl border border-white/[0.08] bg-black/30 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#857559]">{t("stats.availableRoyalty")}</p>
+                <p className={`mt-1 font-serif text-2xl font-semibold tabular-nums ${hasV3Royalty ? "text-[#f1d285]" : "text-slate-500"}`}>
+                  ${v3ClaimableValue.toFixed(2)}
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[0.65rem] font-semibold text-slate-300">
+                <span className={`h-1.5 w-1.5 rounded-full ${isProcessing ? "animate-pulse bg-yellow-300" : canClaimV3 ? "bg-emerald-400" : "bg-slate-500"}`} />
+                {isProcessing ? t("status.processing") : canClaimV3 ? t("status.ready") : t("mobile.notYet")}
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs text-[#857559]">
+              {ROYALTY_CLAIMS_DISABLED
+                ? t("claims.disabled.title")
+                : !isHubChain
+                  ? t("mobile.switchHint")
+                  : hasV3Royalty
+                    ? v3ClaimableValue >= 0.5
+                      ? t("stats.fromRecent")
+                      : t("mobile.claimFrom")
+                    : t("stats.noRoyalty")}
+            </p>
+
+            {royaltyPayoutTokens && royaltyPayoutTokens.length > 1 && hasV3Royalty && (
+              <label className="mt-3 flex items-center justify-between gap-3 text-xs text-slate-400">
+                {t("mobile.payoutToken")}
+                <select
+                  value={selectedRoyaltyPayoutTokenAddress}
+                  onChange={(event) => setSelectedRoyaltyPayoutTokenAddress(event.target.value as `0x${string}`)}
+                  disabled={isProcessing}
+                  className="theme-input !min-h-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                >
+                  {royaltyPayoutTokens.map((token) => (
+                    <option key={token.address} value={token.address}>
+                      {token.symbol}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+
+            <button
+              type="button"
+              onClick={handleClaimRoyaltyV3}
+              disabled={!canClaimV3 || isProcessing || ROYALTY_CLAIMS_DISABLED}
+              className="mt-4 h-12 w-full rounded-2xl bg-[linear-gradient(135deg,#ffe2a1,#f1d285_45%,#d6a13c)] text-sm font-bold text-[#120d04] shadow-[0_10px_26px_-10px_rgba(241,210,133,0.7)] active:scale-[0.99] disabled:bg-none disabled:bg-white/[0.06] disabled:text-slate-500 disabled:shadow-none"
+            >
+              {isProcessing ? t("status.processing") : isHubChain ? t("mobile.claim") : t("mobile.switchToClaim")}
+            </button>
           </div>
-          <p className={`mt-2 font-serif text-[3rem] font-semibold leading-none tabular-nums ${hasV3Royalty ? "text-[#f6ecd4]" : "text-slate-500"}`}>
-            ${v3ClaimableValue.toFixed(2)}
-          </p>
-          <p className="mt-2 text-xs text-[#857559]">
-            {ROYALTY_CLAIMS_DISABLED
-              ? t("claims.disabled.title")
-              : !isHubChain
-                ? "Switch to BSC to claim this royalty."
-                : hasV3Royalty
-                  ? v3ClaimableValue >= 0.5
-                    ? t("stats.fromRecent")
-                    : "Claimable from $0.50"
-                  : t("stats.noRoyalty")}
-          </p>
-
-          {royaltyPayoutTokens && royaltyPayoutTokens.length > 1 && hasV3Royalty && (
-            <label className="mt-4 flex items-center justify-between gap-3 text-xs text-slate-400">
-              Payout token
-              <select
-                value={selectedRoyaltyPayoutTokenAddress}
-                onChange={(event) => setSelectedRoyaltyPayoutTokenAddress(event.target.value as `0x${string}`)}
-                disabled={isProcessing}
-                className="theme-input !min-h-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
-              >
-                {royaltyPayoutTokens.map((token) => (
-                  <option key={token.address} value={token.address}>
-                    {token.symbol}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-
-          <button
-            type="button"
-            onClick={handleClaimRoyaltyV3}
-            disabled={!canClaimV3 || isProcessing || ROYALTY_CLAIMS_DISABLED}
-            className="mt-5 h-12 w-full rounded-2xl bg-[linear-gradient(135deg,#ffe2a1,#f1d285_45%,#d6a13c)] text-sm font-bold text-[#120d04] shadow-[0_10px_26px_-10px_rgba(241,210,133,0.7)] active:scale-[0.99] disabled:bg-none disabled:bg-white/[0.06] disabled:text-slate-500 disabled:shadow-none"
-          >
-            {isProcessing ? "Processing…" : isHubChain ? "Claim Royalty" : "Switch to BSC to Claim"}
-          </button>
         </motion.section>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {[
             { label: t("stats.currentShare"), value: `${royaltyPercent.toFixed(2)}%` },
-            { label: t("stats.totalClaimed"), value: `$${totalClaimed.toFixed(2)}` },
             { label: t("stats.lastPackage"), value: lastPackageLabel },
           ].map((item) => (
-            <div key={item.label} className="rounded-[18px] border border-white/[0.07] bg-[#0d1017] px-3 py-3">
-              <p className="line-clamp-2 min-h-[2rem] text-[0.62rem] font-semibold uppercase leading-tight tracking-wide text-[#857559]">{item.label}</p>
+            <div key={item.label} className="rounded-[18px] border border-white/[0.07] bg-[#0d1017] px-4 py-3">
+              <p className="truncate text-[0.62rem] font-semibold uppercase tracking-wide text-[#857559]">{item.label}</p>
               <p className="mt-1 truncate font-serif text-lg font-semibold text-[#f6ecd4] tabular-nums">{item.value}</p>
             </div>
           ))}

@@ -2074,6 +2074,14 @@
           "description": "Claim anytime - no waiting periods or restrictions"
         }
       ]
+    },
+    "mobile": {
+      "claim": "Claim Royalty",
+      "switchToClaim": "Switch to BSC to Claim",
+      "switchHint": "Switch to BSC to claim this royalty.",
+      "claimFrom": "Claimable from $0.50",
+      "payoutToken": "Payout token",
+      "notYet": "Not yet"
     }
   },
   "LibraryCommon": {

@@ -2017,6 +2017,14 @@
           "description": "Réclamez à tout moment - pas de périodes d'attente ni de restrictions"
         }
       ]
+    },
+    "mobile": {
+      "claim": "Réclamer les royalties",
+      "switchToClaim": "Passer sur BSC pour réclamer",
+      "switchHint": "Passez sur BSC pour réclamer ces royalties.",
+      "claimFrom": "Réclamable dès 0,50 $",
+      "payoutToken": "Token de paiement",
+      "notYet": "Pas encore"
     }
   },
   "LibraryCommon": {
