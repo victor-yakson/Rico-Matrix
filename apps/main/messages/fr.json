@@ -886,8 +886,8 @@
             "description": "Partagez votre lien et gagnez sur chaque activation du Package 1."
           },
           {
-            "title": "Accès au pool de redevances",
-            "description": "Participez au coffre mondial de royalties, alimenté par 20 % de chaque achat."
+            "title": "Accès aux paiements de royalties",
+            "description": "Participez au coffre mondial de royalties, alimenté par 35 % de chaque achat."
           }
         ]
       },
@@ -1211,7 +1211,10 @@
       "rico": {
         "earned": "RICO gagnés",
         "pending": "{amount} à réclamer",
-        "claim": "Réclamer"
+        "claim": "Réclamer",
+        "tokenAddress": "Adresse du jeton RICO",
+        "copyToken": "Copier l’adresse du jeton RICO",
+        "tokenHint": "Ajoutez-la à votre portefeuille comme jeton personnalisé sur BNB Smart Chain."
       },
       "referral": {
         "title": "Votre lien de parrainage",

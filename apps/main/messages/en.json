@@ -918,8 +918,8 @@
             "description": "Share your link and earn from every Package 1 activation."
           },
           {
-            "title": "Royalty pool access",
-            "description": "Participate in the Global Royalty Vault, funded by 20% of every purchase."
+            "title": "Royalty Payout Access",
+            "description": "Participate in the Global Royalty Vault, funded by 35% of every purchase."
           }
         ]
       },
@@ -1243,7 +1243,10 @@
       "rico": {
         "earned": "RICO earned",
         "pending": "{amount} ready to claim",
-        "claim": "Claim"
+        "claim": "Claim",
+        "tokenAddress": "RICO token address",
+        "copyToken": "Copy the RICO token address",
+        "tokenHint": "Add it to your wallet as a custom token on BNB Smart Chain."
       },
       "referral": {
         "title": "Your referral link",

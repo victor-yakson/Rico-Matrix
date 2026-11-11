@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
+import { FRANCHISE_RICO_TOKEN_ADDRESS } from "@rico-matrix/contracts";
 import { RICO_CLAIM_DISABLED, ROYALTY_CLAIMS_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useGlobalSales } from "../../hooks/useGlobalSales";
 import { UptimeValue } from "../Common/Uptime";
@@ -77,6 +78,7 @@ export function MobileDashboard({
   const { address } = useAccount();
   const { totalUSD } = useGlobalSales();
   const [copied, setCopied] = useState(false);
+  const [tokenCopied, setTokenCopied] = useState(false);
   const [board, setBoard] = useState<"earners" | "referrers">("earners");
 
   const x3 = toNum(userData?.track1TotalEarned);
@@ -126,6 +128,16 @@ export function MobileDashboard({
       }
     }
     void copy();
+  };
+
+  const copyToken = async () => {
+    try {
+      await navigator.clipboard.writeText(FRANCHISE_RICO_TOKEN_ADDRESS);
+      setTokenCopied(true);
+      setTimeout(() => setTokenCopied(false), 1800);
+    } catch {
+      window.prompt(t("rico.tokenAddress"), FRANCHISE_RICO_TOKEN_ADDRESS);
+    }
   };
 
   const actions = [
@@ -237,7 +249,8 @@ export function MobileDashboard({
 
       {/* RICO */}
       {(ricoTotal > 0 || ricoPending > 0) && (
-        <motion.section {...enter(3)} className="flex items-center gap-4 rounded-[22px] border border-white/[0.07] bg-[#0d1017] p-4">
+        <motion.section {...enter(3)} className="rounded-[22px] border border-white/[0.07] bg-[#0d1017] p-4">
+          <div className="flex items-center gap-4">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[conic-gradient(from_140deg,#ffe2a1,#d6a13c,#a66b22,#f1d285,#ffe2a1)] font-serif text-sm font-bold text-[#120d04]">
             RICO
           </span>
@@ -254,6 +267,25 @@ export function MobileDashboard({
           >
             {isClaimingRico ? "…" : t("rico.claim")}
           </button>
+          </div>
+
+          <div className="mt-3.5 border-t border-white/[0.07] pt-3">
+            <p className="text-xs text-[#857559]">{t("rico.tokenAddress")}</p>
+            <div className="mt-2 flex items-center gap-2">
+              <div className="min-w-0 flex-1 break-all rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2 font-mono text-[0.7rem] leading-snug text-[#b9ab8c]">
+                {FRANCHISE_RICO_TOKEN_ADDRESS}
+              </div>
+              <button
+                type="button"
+                onClick={copyToken}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-[#f1d285]"
+                aria-label={t("rico.copyToken")}
+              >
+                <Ico d={tokenCopied ? I.check : I.copy} size={18} />
+              </button>
+            </div>
+            <p className="mt-2 text-[0.7rem] text-[#857559]">{t("rico.tokenHint")}</p>
+          </div>
         </motion.section>
       )}
 
