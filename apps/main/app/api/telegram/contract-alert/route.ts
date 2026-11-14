@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import type { Hex } from "viem";
 
 import {
   sendMatrixContractAlert,
   type MatrixAlertAction,
 } from "@/lib/telegram-contract-alerts";
+import { checkPromoPool } from "@/lib/promo-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -69,6 +70,9 @@ export async function POST(request: NextRequest) {
       chainId,
       dryRun,
     });
+
+    // Every purchase can use up the 2X giveaway pool, so check it after each one.
+    if (!dryRun && action !== "royalty-claim") after(() => checkPromoPool());
 
     return NextResponse.json(result);
   } catch (error) {

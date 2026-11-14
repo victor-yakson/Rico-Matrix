@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { RICO_PROMO } from "../../lib/promo";
 import { usePromoCountdown, type PromoCountdown } from "./usePromoCountdown";
+import { usePromoPool, type PromoPool } from "./usePromoPool";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -54,12 +55,56 @@ function Clock({ c, big }: { c: PromoCountdown; big?: boolean }) {
   );
 }
 
+
+function PoolBar({ pool, hot }: { pool: PromoPool | null; hot: boolean }) {
+  const t = useTranslations("Dashboard.promo");
+  if (!pool) return null;
+  const pct = Math.round(pool.fraction * 100);
+  const almost = pool.fraction >= 0.8;
+  return (
+    <div className="mt-4">
+      <div className="mb-1.5 flex items-baseline justify-between gap-3 text-xs font-bold uppercase tracking-[0.14em]">
+        <span className={almost || hot ? "text-red-200" : "text-[#e6bd62]"}>{almost ? t("almostGone") : t("poolClaimed")}</span>
+        <span className="tabular-nums text-[#f6ecd4]">
+          {Math.round(pool.used).toLocaleString("en-US")} / {pool.pool.toLocaleString("en-US")} <span className="text-[#d2c2a1]">$RICO</span> · {pct}%
+        </span>
+      </div>
+      <div
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={pool.pool}
+        aria-valuenow={Math.round(pool.used)}
+        aria-label={t("poolClaimed")}
+        className="relative h-4 overflow-hidden rounded-full border border-white/10 bg-black/50"
+      >
+        <div
+          className={`h-full rounded-full transition-[width] duration-1000 ease-out ${
+            almost ? "bg-gradient-to-r from-orange-500 via-red-500 to-red-400" : "bg-gradient-to-r from-[#d6a13c] via-[#f1d285] to-[#ffe2a1]"
+          }`}
+          style={{ width: `${Math.max(pct > 0 ? 3 : 0, pool.fraction * 100).toFixed(1)}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 /** The big banner pinned to the top of the dashboard. */
 export function PromoBanner() {
   const t = useTranslations("Dashboard.promo");
   const reduce = useReducedMotion();
   const c = usePromoCountdown();
+  const pool = usePromoPool();
   if (!c) return null;
+
+  // The pool is gone: the offer is over even though the clock is still running.
+  if (pool?.exhausted) {
+    return (
+      <section className="mb-6 rounded-[22px] border border-white/10 bg-[#0d1017] p-5 text-center" aria-label={t("ended.title")}>
+        <p className="font-serif text-2xl font-bold text-[#f6ecd4]">{t("ended.title")}</p>
+        <p className="mt-1.5 text-sm text-[#d2c2a1]">{t("ended.text", { pool: pool.pool.toLocaleString("en-US") })}</p>
+      </section>
+    );
+  }
 
   return (
     <motion.section
@@ -105,12 +150,7 @@ export function PromoBanner() {
             {t("endsIn")}
           </p>
           <Clock c={c} big />
-          <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-            <div
-              className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${c.finalHour ? "bg-gradient-to-r from-red-500 to-orange-400" : "bg-gradient-to-r from-[#d6a13c] via-[#f1d285] to-[#ffe2a1]"}`}
-              style={{ width: `${(c.fraction * 100).toFixed(2)}%` }}
-            />
-          </div>
+          <PoolBar pool={pool} hot={c.finalHour} />
           <Link
             href="/chapters"
             className="mt-4 flex w-full items-center justify-center gap-2 rounded-[14px] bg-gradient-to-r from-[#ffe2a1] via-[#f1d285] to-[#d6a13c] px-6 py-3.5 text-base font-extrabold text-[#120d04] shadow-[0_14px_34px_-10px_rgba(241,210,133,0.8)] transition hover:brightness-110 active:scale-[0.98]"
@@ -131,9 +171,11 @@ export function PromoPopup() {
   const t = useTranslations("Dashboard.promo");
   const reduce = useReducedMotion();
   const c = usePromoCountdown();
+  const pool = usePromoPool();
   const [open, setOpen] = useState(false);
   const ctaRef = useRef<HTMLAnchorElement>(null);
-  const live = c !== null;
+  // Not live once the clock has run out or the pool is empty.
+  const live = c !== null && !pool?.exhausted;
 
   useEffect(() => {
     if (!live) return;
@@ -172,7 +214,7 @@ export function PromoPopup() {
 
   return (
     <AnimatePresence>
-      {open && c && (
+      {open && c && live && (
         <motion.div
           key="promo-popup"
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
@@ -218,6 +260,10 @@ export function PromoPopup() {
             <div className="mt-5">
               <p className={`mb-2 text-xs font-extrabold uppercase tracking-[0.22em] ${c.finalHour ? "text-red-200" : "text-[#e6bd62]"}`}>{t("endsIn")}</p>
               <Clock c={c} />
+            </div>
+
+            <div className="text-left">
+              <PoolBar pool={pool} hot={c.finalHour} />
             </div>
 
             <ul className="mt-5 space-y-2 text-left">

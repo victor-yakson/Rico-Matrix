@@ -1199,6 +1199,12 @@
       "cta": "Améliorez maintenant et obtenez le 2X",
       "later": "Plus tard",
       "close": "Fermer",
+      "poolClaimed": "Pool du giveaway réclamé",
+      "almostGone": "Presque épuisé",
+      "ended": {
+        "title": "Le giveaway 2X $RICO est terminé",
+        "text": "Les {pool} $RICO ont tous été réclamés. Le giveaway est maintenant clos."
+      },
       "popup": {
         "title": "Le flash 2X $RICO est en cours",
         "p1": "Package 1 : recevez 2 $RICO au lieu de 1",

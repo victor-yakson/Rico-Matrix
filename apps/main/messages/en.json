@@ -1231,6 +1231,12 @@
       "cta": "Upgrade now and claim 2X",
       "later": "Maybe later",
       "close": "Close",
+      "poolClaimed": "Giveaway pool claimed",
+      "almostGone": "Almost gone",
+      "ended": {
+        "title": "The 2X $RICO giveaway has ended",
+        "text": "All {pool} $RICO have been claimed. The giveaway is now closed."
+      },
       "popup": {
         "title": "The 2X $RICO flash is live",
         "p1": "Package 1: get 2 $RICO instead of 1",
