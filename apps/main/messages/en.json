@@ -1219,6 +1219,26 @@
         "item": "{track} Package {chapter} blocked"
       }
     },
+    "promo": {
+      "badge": "Limited time · 2X flash",
+      "finalHour": "Final hour",
+      "subtitle": "Double $RICO on every package activation and upgrade",
+      "poolLine": "{pool} $RICO pool. It closes the moment the pool runs out or the timer hits zero, whichever comes first.",
+      "endsIn": "Offer ends in",
+      "hours": "Hours",
+      "minutes": "Mins",
+      "seconds": "Secs",
+      "cta": "Upgrade now and claim 2X",
+      "later": "Maybe later",
+      "close": "Close",
+      "popup": {
+        "title": "The 2X $RICO flash is live",
+        "p1": "Package 1: get 2 $RICO instead of 1",
+        "p6": "Package 6: double your token allocation instantly",
+        "p12": "Package 12: 20,000+ $RICO instead of 10,000",
+        "rules": "Strictly {pool} $RICO for 24 hours. No extensions once the pool is drained."
+      }
+    },
     "mobile": {
       "greeting": "Welcome back",
       "license": "License #{id}",
