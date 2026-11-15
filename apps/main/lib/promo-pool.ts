@@ -20,6 +20,10 @@ export async function readPromoPool(): Promise<PromoPoolState> {
   return { used, pool: RICO_PROMO.poolRico, exhausted: used >= RICO_PROMO.poolRico };
 }
 
+// Telegram chat of @web3DarkKnight, who is told when the pool is used up. A chat ID is not a secret.
+// TELEGRAM_PROMO_ALERT_CHAT_ID overrides it.
+const DEFAULT_ALERT_CHAT_ID = "5619665635";
+
 const ALERT_KEY = `rico-2x-pool-exhausted:${RICO_PROMO.endsAt}`;
 let sentInThisInstance = false;
 
@@ -64,11 +68,7 @@ async function sendTelegram(chatId: string, text: string) {
 /** Tells the owner once, when the giveaway pool is used up, that the 2X rate must be switched off. */
 export async function notifyIfPoolExhausted(pool: PromoPoolState) {
   if (!pool.exhausted || !promoIsLive() || sentInThisInstance) return;
-  const chatId = process.env.TELEGRAM_PROMO_ALERT_CHAT_ID;
-  if (!chatId) {
-    console.error("Promo pool is full but TELEGRAM_PROMO_ALERT_CHAT_ID is not set, so no alert was sent.");
-    return;
-  }
+  const chatId = process.env.TELEGRAM_PROMO_ALERT_CHAT_ID || DEFAULT_ALERT_CHAT_ID;
 
   const claim = await claimAlert();
   if (claim === "taken") {
