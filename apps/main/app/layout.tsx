@@ -70,7 +70,7 @@ const softwareApplicationJsonLd = {
   },
   featureList: [
     "Chapter-based Learn-to-Earn book access (X3 and X6 tracks, 12 chapters each)",
-    "$RICO native reward token: 5 RICO per $1 spent, claimable from the dashboard",
+    "$RICO native reward token: 1 RICO per $1 spent, claimable from the dashboard",
     "Every purchase split on-chain: 61% to a 12-level referral plan, a share to a global royalty vault",
     "RICO staking with fixed-term plans (30/180/365 days)",
     "Runs on BNB Smart Chain, settled in USDT",

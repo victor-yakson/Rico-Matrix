@@ -47,7 +47,7 @@
       },
       "footer": {
         "royalty": "Global Royalty Vault: a share of every purchase, split by royalty points.",
-        "farming": "RICO rewards: $1 spent = 5 free RICO, claimable from your dashboard."
+        "farming": "RICO rewards: $1 spent = 1 free RICO, claimable from your dashboard."
       }
     },
     "launchInfo": {
@@ -277,7 +277,7 @@
         "coin": {
           "tag": "RICO rewards",
           "title": "Free RICO coin rewards",
-          "description": "$1 spent = 5 free RICO on every purchase, claimable from your dashboard."
+          "description": "$1 spent = 1 free RICO on every purchase, claimable from your dashboard."
         },
         "ip": {
           "tag": "Chapters as IP",
@@ -288,7 +288,7 @@
     },
     "coinAirdrop": {
       "kicker": "Franchise Rewards Airdrop",
-      "description": "Earn 5 free RICO for every $1 of qualifying Chapter License purchases, upgrades, and referral activity inside the RICO franchise protocol."
+      "description": "Earn 1 free RICO for every $1 of qualifying Chapter License purchases, upgrades, and referral activity inside the RICO franchise protocol."
     },
     "faq": {
       "kicker": "FAQ",
@@ -316,7 +316,7 @@
         },
         {
           "question": "What is the $RICO token?",
-          "answer": "$RICO is RICO MATRIX's native reward token. You earn 5 RICO for every $1 you spend on packages, and claim it from your dashboard. You never need to buy it separately."
+          "answer": "$RICO is RICO MATRIX's native reward token. You earn 1 RICO for every $1 you spend on packages, and claim it from your dashboard. You never need to buy it separately."
         },
         {
           "question": "How does the tiered access model work?",
@@ -678,7 +678,7 @@
         },
         "progress": "Distribution Progress",
         "info": {
-          "ratio": "🔄 $1 spent = 5 free RICO",
+          "ratio": "🔄 $1 spent = 1 free RICO",
           "pending": "⏳ Pending RICO: press Claim to receive it"
         }
       },
@@ -702,7 +702,7 @@
         "title": "Not Registered Yet",
         "message": "Join the RICOMATRIX software franchise to start earning from both tracks and farm RICO tokens!",
         "features": [
-          "Farm 5 free RICO for every $1 of qualifying activity",
+          "Farm 1 free RICO for every $1 of qualifying activity",
           "Earn USDT from franchise engines",
           "Participate in the Global Royalty Vault"
         ]
@@ -738,7 +738,7 @@
           "totalEarned": "Total Earned",
           "received": "Received",
           "pending": "Pending",
-          "note": "📈 You farm 5 free RICO for every $1 you spend. Claim pending RICO from your dashboard."
+          "note": "📈 You farm 1 free RICO for every $1 you spend. Claim pending RICO from your dashboard."
         },
         "metrics": [
           {
@@ -1156,7 +1156,7 @@
           "willBeSent": "Ready to claim",
           "distributionProgress": "Distribution Progress"
         },
-        "note": "📈 RICO Farming: you earn 5 free RICO for every $1 you spend on packages. Press Claim to send pending RICO to your wallet.",
+        "note": "📈 RICO Farming: you earn 1 free RICO for every $1 you spend on packages. Press Claim to send pending RICO to your wallet.",
         "globalStats": {
           "title": "Global RICO Distribution",
           "totalShouldFarm": "Total Should Farm",
@@ -2640,7 +2640,7 @@
         },
         {
           "label": "Rate",
-          "value": "$1 = 5 free RICO"
+          "value": "$1 = 1 free RICO"
         }
       ],
       "highlights": [
@@ -2876,7 +2876,7 @@
       },
       "rico": {
         "tag": "RICO rewards",
-        "title": "5 RICO for every $1",
+        "title": "1 RICO for every $1",
         "body": "Every package you buy earns RICO tokens, claimable from your dashboard."
       },
       "skills": {
@@ -2961,7 +2961,7 @@
         },
         {
           "q": "What is the RICO token?",
-          "a": "RICO is the platform's reward token. You get 5 RICO for every $1 you spend on packages and claim it from your dashboard. You never need to buy it."
+          "a": "RICO is the platform's reward token. You get 1 RICO for every $1 you spend on packages and claim it from your dashboard. You never need to buy it."
         },
         {
           "q": "Which wallets can I use?",

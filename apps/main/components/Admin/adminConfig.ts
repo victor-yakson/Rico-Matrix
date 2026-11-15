@@ -410,8 +410,8 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       {
         fn: "setRicoRate",
         title: "Set RICO rate",
-        description: "RICO accrued per $1 spent, × 100. 500 = 5 RICO per $1. Max 1000 (10 RICO per $1).",
-        fields: [{ name: "newRateBps", label: "Rate (RICO per $1 × 100)", kind: "uint", placeholder: "500" }],
+        description: "RICO accrued per $1 spent, × 100. 100 = 1 RICO per $1 (200 = 2 RICO, the giveaway rate). Max 1000 (10 RICO per $1).",
+        fields: [{ name: "newRateBps", label: "Rate (RICO per $1 × 100)", kind: "uint", placeholder: "100" }],
       },
       {
         fn: "setFarmingPaused",

@@ -46,7 +46,7 @@
       },
       "footer": {
         "royalty": "Coffre mondial de royalties : une part de chaque achat, répartie selon les points de royalties.",
-        "farming": "Récompenses RICO : 1 $ dépensé = 5 RICO gratuits, à réclamer depuis votre tableau de bord."
+        "farming": "Récompenses RICO : 1 $ dépensé = 1 RICO gratuit, à réclamer depuis votre tableau de bord."
       }
     },
     "launchInfo": {
@@ -276,7 +276,7 @@
         "coin": {
           "tag": "Récompenses RICO",
           "title": "Récompenses gratuites en RICO",
-          "description": "1 $ dépensé = 5 RICO gratuits sur chaque achat, à réclamer depuis votre tableau de bord."
+          "description": "1 $ dépensé = 1 RICO gratuit sur chaque achat, à réclamer depuis votre tableau de bord."
         },
         "ip": {
           "tag": "Chapitres comme propriété intellectuelle",
@@ -315,7 +315,7 @@
         },
         {
           "question": "Qu'est-ce que le token $RICO ?",
-          "answer": "$RICO est le token de récompense natif de RICO MATRIX. Vous gagnez 5 RICO pour chaque 1 $ dépensé en packages et vous les réclamez depuis votre tableau de bord. Vous n’avez jamais besoin de l’acheter séparément."
+          "answer": "$RICO est le token de récompense natif de RICO MATRIX. Vous gagnez 1 RICO pour chaque 1 $ dépensé en packages et vous les réclamez depuis votre tableau de bord. Vous n’avez jamais besoin de l’acheter séparément."
         },
         {
           "question": "Comment fonctionne le modèle d'accès par paliers ?",
@@ -645,7 +645,7 @@
         },
         "progress": "Progression de Distribution",
         "info": {
-          "ratio": "🔄 1 $ dépensé = 5 RICO gratuits",
+          "ratio": "🔄 1 $ dépensé = 1 RICO gratuit",
           "pending": "⏳ RICO en attente : appuyez sur Réclamer pour le recevoir"
         }
       },
@@ -705,7 +705,7 @@
           "totalEarned": "Total Gagné",
           "received": "Reçu",
           "pending": "En Attente",
-          "note": "📈 Vous farmez 5 RICO gratuits pour chaque 1 $ dépensé. Réclamez vos RICO en attente depuis votre tableau de bord."
+          "note": "📈 Vous farmez 1 RICO gratuit pour chaque 1 $ dépensé. Réclamez vos RICO en attente depuis votre tableau de bord."
         },
         "metrics": [
           {
@@ -1124,7 +1124,7 @@
           "willBeSent": "Prêt à réclamer",
           "distributionProgress": "Progression de Distribution"
         },
-        "note": "📈 Farming RICO : vous gagnez 5 RICO gratuits pour chaque 1 $ dépensé en packages. Appuyez sur Réclamer pour envoyer les RICO en attente vers votre portefeuille.",
+        "note": "📈 Farming RICO : vous gagnez 1 RICO gratuit pour chaque 1 $ dépensé en packages. Appuyez sur Réclamer pour envoyer les RICO en attente vers votre portefeuille.",
         "globalStats": {
           "title": "Distribution RICO Globale",
           "totalShouldFarm": "Total à Farmer",
@@ -2583,7 +2583,7 @@
         },
         {
           "label": "Taux",
-          "value": "1 $ = 5 RICO gratuits"
+          "value": "1 $ = 1 RICO gratuit"
         }
       ],
       "highlights": [
@@ -2819,7 +2819,7 @@
       },
       "rico": {
         "tag": "Récompenses RICO",
-        "title": "5 RICO pour chaque 1 $",
+        "title": "1 RICO pour chaque 1 $",
         "body": "Chaque package acheté vous rapporte des tokens RICO, réclamables depuis votre tableau de bord."
       },
       "skills": {
@@ -2904,7 +2904,7 @@
         },
         {
           "q": "Qu'est-ce que le token RICO ?",
-          "a": "RICO est le token de récompense de la plateforme. Vous recevez 5 RICO pour chaque 1 $ dépensé en packages et vous les réclamez depuis votre tableau de bord. Vous n'avez jamais besoin d'en acheter."
+          "a": "RICO est le token de récompense de la plateforme. Vous recevez 1 RICO pour chaque 1 $ dépensé en packages et vous les réclamez depuis votre tableau de bord. Vous n'avez jamais besoin d'en acheter."
         },
         {
           "q": "Quels wallets puis-je utiliser ?",
