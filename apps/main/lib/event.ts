@@ -6,12 +6,26 @@ export const EVENT = {
   city: "Abuja, Nigeria",
   dateIso: process.env.NEXT_PUBLIC_EVENT_DATE || "2026-12-04",
   venue: process.env.NEXT_PUBLIC_EVENT_VENUE || "",
-  giveaways: [
-    { icon: "🍚", title: "Rice", text: "Bags of rice for guests to take home" },
-    { icon: "❄️", title: "Air conditioners", text: "ACs given away on the night" },
-    { icon: "🛢️", title: "Cooking oil", text: "Cooking oil for the household" },
+  // The headline prizes, then the smaller ones. Add or reorder here and the page follows.
+  grandPrizes: [
+    { icon: "📱", title: "iPhone 18", text: "The newest iPhone, given away on the night." },
+    { icon: "✈️", title: "Vacation abroad", text: "A trip overseas for one lucky guest." },
+    { icon: "☀️", title: "Solar generator", text: "Clean power for your home, no fuel needed." },
+  ],
+  morePrizes: [
+    { icon: "❄️", title: "Air conditioners" },
+    { icon: "🍚", title: "Bags of rice" },
+    { icon: "🛢️", title: "Cooking oil" },
+    { icon: "🎁", title: "More surprises" },
   ],
 } as const;
+
+// The moment the countdown runs to. A plain date means the start of the day in Nigeria (UTC+1).
+export function eventStartMs(): number {
+  const iso = EVENT.dateIso;
+  const t = Date.parse(iso.includes("T") ? iso : `${iso}T00:00:00+01:00`);
+  return Number.isNaN(t) ? 0 : t;
+}
 
 export const EVENT_STATE = "FCT (Abuja)";
 

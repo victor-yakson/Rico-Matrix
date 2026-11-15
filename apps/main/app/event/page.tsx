@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import EventClient from "./EventClient";
-import { EVENT } from "../../lib/event";
+import { EVENT, eventStartMs } from "../../lib/event";
 
 const title = "RicoMatrix Success Gala · Abuja";
 const description =
-  "We are celebrating our users in Abuja on 4 December and you are invited. Free to attend for Abuja residents, with rice, air conditioners and cooking oil to be won. Reserve your seat.";
+  "We are celebrating our users in Abuja on 4 December and you are invited. Free for Abuja residents, with an iPhone 18, a vacation abroad, a solar generator, air conditioners, rice, cooking oil and more to be won. Reserve your seat.";
 
 export const metadata: Metadata = {
   title,
@@ -26,5 +26,5 @@ function describeDate(iso: string) {
 }
 
 export default function EventPage() {
-  return <EventClient when={describeDate(EVENT.dateIso)} venue={EVENT.venue || null} />;
+  return <EventClient when={describeDate(EVENT.dateIso)} venue={EVENT.venue || null} startsAt={eventStartMs()} />;
 }
