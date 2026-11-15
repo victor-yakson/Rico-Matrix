@@ -15,6 +15,8 @@ export type HeaderNavItem = {
   /** Optional SVG icon for the mobile tab bar and More sheet; falls back to `icon`. */
   iconSvg?: React.ReactNode;
   external?: boolean;
+  /** Open an external link in a new tab. */
+  newTab?: boolean;
   badge?: string;
 };
 
@@ -39,7 +41,11 @@ const NavLink = ({
   children: React.ReactNode;
 }) =>
   item.external ? (
-    <a href={item.href} className={className}>
+    <a
+      href={item.href}
+      className={className}
+      {...(item.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
     </a>
   ) : (

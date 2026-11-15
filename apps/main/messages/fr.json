@@ -564,7 +564,9 @@
       "voting": "Vote",
       "migrate": "Migration",
       "teamBonus": "Bonus",
-      "lookup": "Preuve"
+      "lookup": "Preuve",
+      "bot": "Bot",
+      "botBadge": "Nouveau"
     },
     "socials": {
       "followUs": "Suivez-nous",
