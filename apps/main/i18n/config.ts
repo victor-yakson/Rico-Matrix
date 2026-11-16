@@ -1,5 +1,5 @@
 // i18n.ts
-export const locales = ['en', 'fr'] as const;
+export const locales = ['en', 'fr', 'ha'] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'en';
@@ -24,7 +24,7 @@ export const pathnames = {
 
 
 // For type safety when mapping
-export const localeArray: string[] = ['en', 'fr']; // Use this for mapping
+export const localeArray: string[] = ['en', 'fr', 'ha']; // Use this for mapping
 
 // Or if you want to keep the const assertion:
 export const localesForMapping = [...locales] as string[];

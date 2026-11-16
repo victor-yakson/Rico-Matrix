@@ -1238,13 +1238,6 @@
       "ended": {
         "title": "The 2X $RICO giveaway has ended",
         "text": "All {pool} $RICO have been claimed. The giveaway is now closed."
-      },
-      "popup": {
-        "title": "The 2X $RICO flash is live",
-        "p1": "Package 1: get 2 $RICO instead of 1",
-        "p6": "Package 6: double your token allocation instantly",
-        "p12": "Package 12: 20,000+ $RICO instead of 10,000",
-        "rules": "Strictly {pool} $RICO for 24 hours. No extensions once the pool is drained."
       }
     },
     "mobile": {

@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { locales, type Locale } from '../../i18n/config';    // adjust if needed
 import { setLocale } from '../../app/actions/setLocale';      // adjust if needed
 
+const LOCALE_NAMES: Record<Locale, string> = { en: 'English', fr: 'Français', ha: 'Hausa' };
+
 export function LanguageSwitcher() {
   const activeLocale = useLocale() as Locale;
   const router = useRouter();
@@ -75,7 +77,7 @@ export function LanguageSwitcher() {
 
       {/* Dropdown menu – now positioned under the trigger */}
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-32 rounded-2xl border border-white/8 bg-[rgba(6,9,15,0.96)] shadow-[0_22px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+        <div className="absolute right-0 top-full z-50 mt-2 w-44 rounded-2xl border border-white/8 bg-[rgba(6,9,15,0.96)] shadow-[0_22px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
           <ul
             role="listbox"
             className="py-1.5 text-xs text-slate-100"
@@ -101,6 +103,7 @@ export function LanguageSwitcher() {
                       <span className="font-semibold">
                         {locale.toUpperCase()}
                       </span>
+                      <span className="text-slate-400">{LOCALE_NAMES[locale]}</span>
                     </span>
                     {isActive && (
                       <span

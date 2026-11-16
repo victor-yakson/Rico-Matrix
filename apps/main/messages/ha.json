@@ -1,0 +1,2290 @@
+{
+  "Header": {
+    "logo": {
+      "alt": "Tambarin Rico Matrix",
+      "text": "RICO MATRIX"
+    },
+    "navigation": {
+      "dashboard": "Dashboard",
+      "authors": "Ɗakin Karatu",
+      "rico": "Staking",
+      "chapters": "Packages",
+      "skills": "Ƙwarewa",
+      "royalty": "Royalty",
+      "profile": "Bayanan Kai",
+      "documentation": "Takardu",
+      "matrix": "Franchise",
+      "whitepaper": "Whitepaper",
+      "voting": "Zaɓe",
+      "migrate": "Ƙaura",
+      "teamBonus": "Kyauta",
+      "lookup": "Shaida",
+      "bot": "Bot",
+      "botBadge": "Sabo"
+    },
+    "socials": {
+      "followUs": "Ku Biyo Mu",
+      "connect": "Haɗa",
+      "connectWithUs": "Ku Haɗu Da Mu",
+      "community": "Ku shiga al'ummarmu a dukkan dandamali",
+      "emailSupport": "Tallafi ta Imel"
+    },
+    "mobile": {
+      "menuButton": "Buɗe/rufe menu",
+      "more": "Ƙari",
+      "language": "Harshe"
+    }
+  },
+  "GlobalNetworks": {
+    "availableOn": "Ana samu a:"
+  },
+  "GlobalSales": {
+    "kicker": "Kai tsaye · Tallace-tallacen Duniya",
+    "label": "Jimillar tallace-tallace tun ƙaddamar da RicoMatrix",
+    "note": "Yana sabuntawa a kan chain da kowane siyan license da package"
+  },
+  "Uptime": {
+    "title": "Lokacin aiki",
+    "since": "Yana aiki tun 15 Dis 2025",
+    "d": "r",
+    "h": "s",
+    "m": "m",
+    "s": "d"
+  },
+  "Profile": {
+    "referral": {
+      "title": "Shirin Gayyata",
+      "benefits": {
+        "title": "Ku samu har zuwa 61% na kuɗin gayyata",
+        "items": [
+          "Ku samu 50% na kowane package da waɗanda kuka gayyata kai tsaye suka saya.",
+          "Ku samu ƙarin 11% daga mataki na 2 zuwa na 12 na ƙungiyarku (4%, 2%, 1%, sannan 0.5% kowanne).",
+          "Ku mallaki packages ɗin da ƙungiyarku ke saya don kuɗin su ya riski ku.",
+          "Ku ƙara maki na royalty da matsayin kyautar ƙungiya a hankali."
+        ]
+      },
+      "link": {
+        "label": "Link ɗin Gayyatarku",
+        "noWallet": "Ku haɗa wallet ɗinku don samun link ɗin gayyata",
+        "copy": "Kwafa",
+        "copied": "An kwafa!",
+        "copiedMessage": "An kwafi link ɗin gayyata!"
+      },
+      "share": {
+        "label": "Ku Raba a Social Media",
+        "twitter": "Twitter",
+        "telegram": "Telegram",
+        "twitterText": "Ku shiga tare da ni a RicoMatrix - ku kunna software franchise Packages ku samu lada a kan chain.\n\nKu yi amfani da link ɗin gayyata na: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise",
+        "telegramText": "Ku shiga tare da ni a RicoMatrix - ku kunna software franchise Packages ku samu lada a kan chain.\n\nKu yi amfani da link ɗin gayyata na: {link}"
+      },
+      "stats": {
+        "title": "Taƙaitaccen Gayyata",
+        "directValue": "50%",
+        "directLabel": "Kyautar Kai Tsaye",
+        "unilevelValue": "Matakai 12",
+        "unilevelLabel": "Samun Kuɗi na Unilevel"
+      }
+    }
+  },
+  "ProfilePage": {
+    "loading": {
+      "label": "Bayanan Kai",
+      "title": "Ana loda bayananku…",
+      "description": "Ana ɗauko ayyukanku na kan chain da alƙaluman gayyata."
+    },
+    "connect": {
+      "accessLabel": "Shiga Bayanan Kai",
+      "title": "Ku Haɗa Don Ganin Bayanan Kai",
+      "description": "Ku haɗa wallet ɗinku don ganin bayananku, ci gaban franchise da kuɗin gayyatarku."
+    },
+    "header": {
+      "label": "Bayananku",
+      "title": "Taƙaitaccen Asusu",
+      "description": "Ku bibiyi Packages, kuɗin shiga, matsayi da cibiyar gayyatarku a cikin tsarin Ricomatrix."
+    }
+  },
+  "SkillsPage": {
+    "connect": {
+      "label": "Ana Buƙatar Haɗawa",
+      "title": "Ku Haɗa Wallet ɗinku",
+      "description": "Don Allah ku haɗa wallet ɗinku don shiga Skill Lab."
+    },
+    "header": {
+      "label": "RICO MATRIX • Skill Lab",
+      "title": "Skill Lab",
+      "description": "Ku buɗe manyan darussa bisa ci gabanku a chapter."
+    },
+    "locked": {
+      "title": "Ku buɗe Chapter 5 don shiga Skill Lab",
+      "description": "Ku kammala Chapter 5 a X3 ko X6 don buɗe waɗannan darussa.",
+      "button": "Je zuwa Chapters"
+    },
+    "status": {
+      "available": "An buɗe shiga",
+      "comingSoon": "Zuwa nan ba da daɗewa ba"
+    },
+    "tracks": {
+      "marketing": {
+        "title": "Tallan Dijital",
+        "description": "Ku ƙware wajen faɗaɗa masu bibiya, tallan da ake biya, funnels da siyarwa ta hanyar al'umma.",
+        "note": "Za a wallafa darussan bidiyo a YouTube."
+      },
+      "trading": {
+        "title": "Koyon AI",
+        "description": "Ku koyi tushen AI, ayyuka masu amfani da tsarin sarrafa aiki ta atomatik ga masu ƙirƙira.",
+        "note": "Za a wallafa darussan bidiyo a YouTube."
+      }
+    }
+  },
+  "RoyaltyPage": {
+    "RoyaltyPool": {
+      "header": {
+        "label": "Royalty Pool",
+        "title": "Kuɗin Royalty na Duniya"
+      },
+      "status": {
+        "processing": "Ana aiwatar da ciniki a kan chain…",
+        "ready": "Alƙaluman pool a kan chain"
+      },
+      "stats": {
+        "share": {
+          "title": "Kason Royalty ɗinku",
+          "description": "Daga cikin royalty pool na duniya mai aiki"
+        },
+        "available": {
+          "title": "Abin da za a Karɓa",
+          "currency": "USDT"
+        },
+        "claimed": {
+          "title": "Jimillar da aka Karɓa",
+          "description": "Royalty na tsawon rayuwa"
+        }
+      },
+      "claim": {
+        "processing": "Ana aiwatar da karɓar royalty...",
+        "button": "Karɓi ${amount} USDT"
+      },
+      "info": {
+        "title": "Yadda Royalty ke Aiki",
+        "points": {
+          "share": "Kasonku ya dogara da jimillar gudummawarku da matakin ayyukanku.",
+          "payouts": "Ana biyan kuɗi gaba ɗaya a kan chain, a raba bisa gwargwado.",
+          "claim": "Kuna iya karɓa a kowane lokaci — babu lokacin kullewa ko jira."
+        }
+      }
+    },
+    "connect": {
+      "accessLabel": "Shiga Royalty",
+      "title": "Ku Haɗa Don Ganin Royalty",
+      "description": "Ku haɗa wallet ɗinku don ganin kason royalty na duniya ku karɓi kuɗinku kai tsaye a kan chain."
+    },
+    "dashboard": {
+      "label": "Dashboard na Royalty",
+      "title": "Biyan Royalty",
+      "description": "Ku bibiyi kasonku na royalty pool na duniya ku karɓi USDT ɗinku a duk lokacin da kuka shirya."
+    }
+  },
+  "Documentation": {
+    "title": "Takardun Kasuwanci",
+    "subtitle": "Ku koyi game da tsarin kasuwancinmu, hangen nesa da taswirar hanya",
+    "backToDashboard": "Koma Dashboard",
+    "version": "Sigar 1.0",
+    "stats": {
+      "pages": "Shafuka",
+      "lastUpdated": "An Sabunta Ƙarshe",
+      "fileSize": "Girman Fayil",
+      "fileType": "Nau'in Fayil"
+    },
+    "toc": {
+      "title": "Abubuwan da ke Ciki",
+      "sections": {
+        "introduction": "Gabatarwa da Hangen Nesa",
+        "businessModel": "Tsarin Kasuwanci",
+        "tokenomics": "Tokenomics",
+        "roadmap": "Taswirar Hanya",
+        "team": "Ƙungiya da Masu Shawara",
+        "technology": "Fasahar da Aka Yi Amfani da Ita",
+        "legal": "Doka da Bin Ƙa'ida",
+        "faq": "Tambayoyin da Ake Yawan Yi"
+      },
+      "quickActions": "Ayyuka Cikin Sauri"
+    },
+    "actions": {
+      "download": "Zazzage PDF",
+      "print": "Buga Takarda",
+      "openNew": "Buɗe a Sabon Tab",
+      "openWhitepaper": "Buɗe Whitepaper",
+      "openPdf": "Buɗe PDF",
+      "prev": "Na baya",
+      "next": "Na gaba",
+      "zoomOut": "Ƙanƙanta",
+      "zoomIn": "Girmama",
+      "retry": "Sake gwadawa"
+    },
+    "help": {
+      "title": "Kuna Buƙatar Taimako?",
+      "description": "Ku tuntuɓi ƙungiyar tallafinmu don kowace tambaya game da takardun.",
+      "contact": "Tuntuɓi Tallafi"
+    },
+    "viewer": {
+      "title": "Takardun Kasuwanci",
+      "subtitle": "Takardun kasuwanci na hukuma da whitepaper",
+      "footer": "Ku gungura don zagaya • Ku yi amfani da Ctrl+P don bugawa",
+      "secure": "Takarda Mai Tsaro • Rufaffiya",
+      "ready": "Mai Kallo a Shirye"
+    },
+    "loading": "Ana loda takarda...",
+    "error": {
+      "title": "An Kasa Loda Takarda",
+      "loading": "An kasa loda PDF",
+      "downloadInstead": "Maimakon haka, Zazzage"
+    },
+    "menu": {
+      "download": "Zazzage PDF",
+      "print": "Buga Takarda",
+      "copyLink": "Kwafi Link"
+    },
+    "summary": {
+      "keyPoints": "Muhimman Abubuwa",
+      "point1": "Tsarin software franchise wanda ba shi da shugaba ɗaya",
+      "point2": "Ladan gayyata ta atomatik",
+      "point3": "Tsaron smart contract",
+      "point4": "Tokenomics a bayyane",
+      "documentInfo": "Bayanin Takarda",
+      "format": "Tsari: PDF",
+      "pages": "Shafuka: 24",
+      "size": "Girma: 2.4 MB",
+      "language": "Harshe: Turanci"
+    },
+    "related": {
+      "title": "Albarkatu Masu Alaƙa",
+      "terms": "Sharuɗɗa da Ƙa'idoji",
+      "termsDesc": "Sharuɗɗan doka da ƙa'idoji",
+      "privacy": "Manufar Sirri",
+      "privacyDesc": "Kare bayanai da sirri",
+      "faq": "Tambayoyi",
+      "faqDesc": "Tambayoyin da ake yawan yi"
+    }
+  },
+  "ChaptersPage": {
+    "connect": {
+      "label": "Ana Buƙatar Haɗawa",
+      "title": "Ku Haɗa Wallet ɗinku",
+      "description": "Don Allah ku haɗa wallet ɗinku don ganin chapters ku saya."
+    },
+    "registration": {
+      "label": "Ana Buƙatar Rajista",
+      "title": "Ku Kammala Rajista Tukuna",
+      "description": "Dole ne ku kunna asusun franchise na RicoMatrix kafin ku iya shiga Chapter Licenses.",
+      "button": "Je zuwa Dashboard"
+    },
+    "header": {
+      "label": "RicoMatrix • Software Packages",
+      "title": "Franchise Packages",
+      "description": "Ku buɗe ku ci gaba ta cikin franchise packages 12 a kowane track don ƙara kuɗin shigarku."
+    },
+    "skills": {
+      "kicker": "Skill Lab",
+      "title": "Keɓantattun darussan ƙwarewa (Zuwa nan ba da daɗewa ba)",
+      "subtitle": "Ku buɗe Chapter 5 don samun darussan bidiyo na ƙwarewa masu riba.",
+      "locked": "Ku buɗe Chapter 5 don shiga wannan sashe.",
+      "comingSoon": "Zuwa nan ba da daɗewa ba",
+      "status": {
+        "unlocked": "A buɗe",
+        "locked": "A kulle"
+      },
+      "tracks": {
+        "marketing": {
+          "title": "Tallan Dijital",
+          "note": "Darussan bidiyo suna zuwa nan ba da daɗewa ba a YouTube."
+        },
+        "trading": {
+          "title": "Ciniki",
+          "note": "Darussan bidiyo suna zuwa nan ba da daɗewa ba a YouTube."
+        }
+      }
+    },
+    "ChapterCard": {
+      "track": {
+        "label": "Track",
+        "x3": "Shigar X3",
+        "x6": "Shigar X6"
+      },
+      "chapter": {
+        "label": "Chapter"
+      },
+      "price": {
+        "label": "Farashi",
+        "currency": "USDT"
+      },
+      "status": {
+        "label": "Matsayi",
+        "unlocked": "A buɗe",
+        "lockedPrevious": "A kulle — Ku kammala chapter na baya",
+        "available": "Za a iya buɗewa",
+        "chapterState": "Yanayin Chapter",
+        "active": "Yana aiki",
+        "blocked": "An toshe"
+      },
+      "approval": {
+        "label": "Amincewa",
+        "required": "Ana buƙata",
+        "approved": "An amince",
+        "warning": "Ku amince da USDT tukuna don buɗe wannan chapter"
+      },
+      "button": {
+        "unlocked": "An Buɗe Chapter",
+        "approving": "Ana amincewa...",
+        "processing": "Ana aiwatarwa...",
+        "approve": "Amince da USDT",
+        "unlock": "Buɗe Chapter",
+        "requiresPrevious": "Ku Kammala Chapter na Baya",
+        "viewMatrix": "Buɗe Duban Franchise",
+        "viewChapterData": "Duba Bayanan Chapter"
+      },
+      "pdfContent": {
+        "title": "Abubuwan Chapter",
+        "available": "Akwai",
+        "description": "Ku duba abubuwan da aka kare masu alaƙa da wannan Chapter License a cikin mai kallonmu mai tsaro.",
+        "button": "Buɗe Abubuwan Chapter"
+      },
+      "pdfViewer": {
+        "subtitle": "Track {trackNumber} • Mai Kallon Abubuwa Mai Tsaro",
+        "noDownload": "Ba a Zazzagewa",
+        "secureMessage": "Mai Kallon PDF Mai Tsaro • Ba a ƙarfafa zazzagewa • An kashe danna dama",
+        "iframeTitle": "Chapter {chapter} - {title}",
+        "protectedMessage": "Abubuwan franchise da aka kare",
+        "zoomIn": "Girmama",
+        "zoomOut": "Ƙanƙanta",
+        "closeButton": "Rufe Mai Kallo",
+        "loading": "Ana loda PDF...",
+        "loadError": "An kasa loda PDF",
+        "previousPage": "Shafin baya",
+        "nextPage": "Shafi na gaba",
+        "resetZoom": "Maido da girma",
+        "shortcuts": "Ku yi amfani da maɓallan ← → don zagaya, +/- don girmamawa",
+        "backToChapters": "Koma Packages"
+      },
+      "audio": {
+        "label": "Littafin Sauti"
+      }
+    },
+    "ChapterGrid": {
+      "balance": {
+        "title": "Ma'aunin USDT",
+        "currency": "USDT",
+        "approved": "An amince",
+        "warning": "Kuna buƙatar USDT don siyan chapters. Ku tabbatar kuna da isasshen kuɗi."
+      },
+      "tracks": {
+        "x3": "Shigar X3",
+        "x6": "Shigar X6"
+      },
+      "transactionStatus": {
+        "approving": "Ana amincewa da USDT...",
+        "processing": "Ana aiwatar da ciniki..."
+      }
+    }
+  },
+  "RoyaltyPool": {
+    "header": {
+      "label": "Royalty Pool • Samun Kuɗi",
+      "title": "Ku Karɓi Royalty ɗinku"
+    },
+    "status": {
+      "processing": "Ana aiwatarwa...",
+      "ready": "A shirye don Karɓa"
+    },
+    "migration": {
+      "v1Found": "An Sami Tsohon Asusu - Ana Buƙatar Ƙaura",
+      "migrated": "An yi Ƙaura daga Tsohon Tsari",
+      "legacyAvailable": "Tsohon Royalty yana Nan"
+    },
+    "summary": {
+      "title": "🎁 Royalty yana Nan",
+      "descriptionBoth": "Kuna da tsohon royalty da na yanzu duka a shirye",
+      "descriptionLegacy": "Kuna da tsohon royalty daga hoton ƙaurarku",
+      "descriptionCurrent": "Kuna da royalty na yanzu a shirye",
+      "totalClaimable": "Jimillar da za a Karɓa"
+    },
+    "stats": {
+      "royaltyShare": "Kason Royalty",
+      "legacyShare": "Kason Tsohon Tsari",
+      "currentShare": "Kason Yanzu",
+      "fromMigration": "Daga hoton ƙaura",
+      "activeShare": "Kason da ke aiki a yanzu",
+      "availableRoyalty": "Royalty da ke Nan",
+      "currentRoyalty": "Na Yanzu",
+      "active": "Mai aiki",
+      "legacyRoyalty": "Tsoho",
+      "snapshot": "Hoton ƙaura",
+      "fromRecent": "Daga siyayyar kwanan nan",
+      "fromSnapshot": "Daga hoton ƙaura",
+      "noRoyalty": "Babu royalty da za a karɓa",
+      "totalClaimed": "Jimillar da aka Karɓa",
+      "claimedDescription": "Dukkan royalty da aka karɓa zuwa yau",
+      "lastPackage": "Package na ƙarshe",
+      "noPackageYet": "Babu a kan contracts na yanzu",
+      "currentClaimed": "Na yanzu da aka karɓa:",
+      "legacyClaimed": "Tsoho da aka karɓa:"
+    },
+    "claims": {
+      "legacy": {
+        "title": "Tsohon Royalty",
+        "subtitle": "Daga hoton tsohon asusunku",
+        "description": "Wannan karɓa ne na sau ɗaya na ragowar tsohon royalty ɗinku a lokacin ƙaura",
+        "button": "Karɓi Tsohon Royalty"
+      },
+      "current": {
+        "title": "Royalty na Yanzu",
+        "subtitle": "Kuɗin da ke shigowa daga siyayya",
+        "description": "Ana samunsa daga siyayyarku da ayyukanku na kwanan nan",
+        "button": "Karɓi Royalty na Yanzu"
+      },
+      "none": {
+        "title": "Babu Royalty",
+        "description": "Ba ku da royalty da za ku karɓa a yanzu",
+        "hint": "Ana samun royalty daga kowace siyayya a tsarin. Ku yi siyayya don fara samun kuɗi!"
+      },
+      "disabled": {
+        "title": "An Dakatar da Karɓar Royalty",
+        "description": "An kashe karɓar royalty na ɗan lokaci, kuma ma'aunin da ke nan yana nuna 0 ga kowa.",
+        "hint": "Babu abin da ya ɓace. Ku sake dubawa don jin sanarwa idan an sake buɗewa."
+      }
+    },
+    "info": {
+      "title": "Game da Kuɗin Royalty",
+      "subtitle": "Fahimtar kuɗin royalty ɗinku",
+      "legacyTitle": "Game da Tsohon da Royalty na Yanzu",
+      "legacySection": {
+        "title": "Tsohon Royalty",
+        "items": [
+          "Daga hoton tsohon asusunku a lokacin ƙaura",
+          "Ya bambanta da sabon royalty na yanzu",
+          "Karɓa na sau ɗaya - ba zai sake cika ba"
+        ]
+      },
+      "currentSection": {
+        "title": "Royalty na Yanzu",
+        "items": [
+          "Ya dogara da kaso (kashi) na royalty ɗinku",
+          "Yana cika yayin da kuke ƙara yin siyayya"
+        ]
+      },
+      "items": [
+        {
+          "icon": "📊",
+          "title": "Rabon Bisa Kaso",
+          "description": "Kason ku ne ke tantance rabonku na pool ɗin"
+        },
+        {
+          "icon": "⚡",
+          "title": "Karɓa Nan Take",
+          "description": "Ku karɓa a kowane lokaci - babu jira ko ƙuntatawa"
+        }
+      ]
+    },
+    "mobile": {
+      "claim": "Karɓi Royalty",
+      "switchToClaim": "Koma BSC don Karɓa",
+      "switchHint": "Ku koma BSC don karɓar wannan royalty.",
+      "claimFrom": "Ana karɓa daga $0.50",
+      "payoutToken": "Token ɗin biyan kuɗi",
+      "notYet": "Ba tukuna"
+    }
+  },
+  "Matrix": {
+    "MatrixPage": {
+      "connect": {
+        "accessLabel": "Shiga Franchise",
+        "title": "Ku Haɗa Don Ganin Franchise",
+        "description": "Ku haɗa wallet ɗinku don ganin cibiyoyin franchise na X3 da X6 Installation ku kuma bibiyi yadda tsarinku ke girma a lokacin da yake faruwa."
+      },
+      "header": {
+        "networksLabel": "Cibiyoyin Franchise",
+        "title": "Taƙaitaccen Franchise na X3 da X6",
+        "description": "Ku bibiyi girman cibiyarku, zagayen sake-saka kuɗi da kuɗin shigarku a dukkan tracks ɗin franchise guda biyu a wuri ɗaya.",
+        "focusTitle": "Shiga Mataki Kai Tsaye",
+        "focusDescription": "Kun buɗe wurin aikin franchise kai tsaye daga wani package. Duban ya riga ya tsaya a kan track da matakin da aka zaɓa."
+      },
+      "trackSelection": {
+        "x3Track": "Shigar X3",
+        "x6Track": "Shigar X6"
+      }
+    },
+    "MatrixStats": {
+      "stats": {
+        "x3Earnings": {
+          "name": "Jimillar Kuɗin X3",
+          "description": "Kuɗin da aka samu daga Shigar X3"
+        },
+        "x6Earnings": {
+          "name": "Jimillar Kuɗin X6",
+          "description": "Kuɗin da aka samu daga Shigar X6"
+        },
+        "x3Cycles": {
+          "name": "Zagayen X3",
+          "description": "Zagayen sake-saka kuɗi"
+        },
+        "x6Cycles": {
+          "name": "Zagayen X6",
+          "description": "Zagayen sake-saka kuɗi"
+        }
+      }
+    },
+    "track1": {
+      "title": "🌐 Cibiyar Shigar X3",
+      "description": "Ku bibiyi wuraren franchise na 1×3 kai tsaye tare da gayyata da sake-zagayawa ta atomatik.",
+      "connect": {
+        "title": "Haɗa Wallet",
+        "description": "Don Allah ku haɗa wallet ɗinku don ganin injin franchise na Shigar X3."
+      },
+      "chapter": "Package {chapter}",
+      "loading": {
+        "default": "Ana loda bayanan Shigar X3...",
+        "retry": "Ana loda bayanan Shigar X3 (sake gwadawa {count}/3)...",
+        "slow": "Yana ɗaukar lokaci fiye da yadda aka saba..."
+      },
+      "error": {
+        "title": "Bayanan Franchise Ba Su Samu Ba",
+        "description": "Fasalolin nuna franchise ba su samu a yanzu ba. Har yanzu kuna iya siyan Package Licenses ku samu lada.",
+        "stats": "Alƙaluman Shigar X3 ɗinku",
+        "refresh": "Sake Gwadawa",
+        "dashboard": "Koma Dashboard"
+      },
+      "notRegistered": {
+        "title": "Ba Mai Franchise Ba Tukuna",
+        "description": "Ku shiga tsarin franchise don fara gina cibiyar Shigar X3 ɗinku ku samu kuɗi daga tsarin 1×3.",
+        "button": "Je Dashboard don Yin Rajista"
+      },
+      "header": {
+        "refresh": "Sabunta Bayanai",
+        "autoRefresh": "Yana sabuntawa kowane daƙiƙa 30"
+      },
+      "chapterSelector": {
+        "title": "Zaɓi Package",
+        "noChapters": "Babu package da aka buɗe tukuna.",
+        "buyChapter": "Ku Sayi Package na Farko",
+        "loaded": "Ana nuna {loaded} cikin {unlocked} na packages da aka loda",
+        "blockedBadge": "An toshe",
+        "lockedBadge": "A kulle",
+        "activeBadge": "Mai aiki"
+      },
+      "matrixVisualization": {
+        "title": "Shigar X3 - Package {chapter}",
+        "refresh": "Sabunta",
+        "referrer": {
+          "title": "Wanda Ya Gayyace Ku",
+          "description": "Abokin tarayya da ya gayyace ku zuwa wannan package",
+          "none": "Babu wanda ya gayyace ku kai tsaye"
+        },
+        "directReferrals": {
+          "title": "Gayyata Kai Tsaye",
+          "position": "Matsayi na {number}",
+          "badge": "Kai tsaye",
+          "empty": "Babu gayyata kai tsaye tukuna."
+        },
+        "status": {
+          "title": "Matsayin Package",
+          "statusLabel": "Matsayi",
+          "active": "✅ Mai aiki",
+          "blocked": "⛔ An toshe",
+          "reinvestCycles": "Zagayen Sake-saka",
+          "cycles": "zagaye",
+          "progress": {
+            "label": "Ci gaban Franchise",
+            "percentage": "{percentage}%"
+          }
+        }
+      },
+      "matrixRules": {
+        "title": "Ƙa'idojin Shigar X3",
+        "items": [
+          "Jimillar <strong>wurare 3</strong> (tsarin 1×3 kai tsaye)",
+          "<strong>Gayyata kai tsaye:</strong> suna cika wurarenku 3",
+          "<strong>Tsari mai sauƙi:</strong> babu zubar da waje ko layi na biyu",
+          "<strong>Sake-zagayawa ta atomatik</strong> idan an cika dukkan wurare 3",
+          "<strong>Biyan kuɗi</strong> yana fitowa daga shirin gayyata na matakai 12",
+          "Ana bibiyar zagaye a kowane package"
+        ],
+        "currentStats": {
+          "title": "Alƙaluman Package na Yanzu",
+          "totalReferrals": "Jimillar Gayyata:",
+          "matrixCompletion": "Kammalawar Franchise:",
+          "progress": "Ci gaba",
+          "positions": "wurare {current}/3"
+        }
+      },
+      "earningsSnapshot": {
+        "title": "Taƙaitaccen Kuɗin Package {chapter}",
+        "totalEarnings": {
+          "label": "Jimillar Kuɗin X3:",
+          "description": "Kuɗin tsawon rayuwa daga dukkan packages na Shigar X3"
+        },
+        "currentChapterCycles": {
+          "label": "Zagayen Package na Yanzu:",
+          "description": "Zagayen sake-saka kuɗi na Package {chapter}"
+        },
+        "totalCycles": {
+          "label": "Jimillar Zagayen X3:",
+          "description": "Jimillar sake-saka kuɗi a dukkan packages na X3"
+        },
+        "matrixStatus": {
+          "title": "Matsayin Franchise",
+          "blocked": "An toshe",
+          "readyToCycle": "A shirye don Zagayawa",
+          "building": "Ana Ginawa",
+          "descriptions": {
+            "blocked": "Ku buɗe package na gaba don buɗe wannan matsayi na franchise",
+            "readyToCycle": "An cika dukkan wurare 3! Sanyawa ta gaba za ta jawo sake-saka kuɗi",
+            "building": "Ku sanya ƙarin gayyata don kammala tsarin"
+          }
+        }
+      },
+      "quickActions": {
+        "title": "Ayyuka Cikin Sauri",
+        "buyChapters": {
+          "title": "Sayi Packages",
+          "icon": "📦"
+        },
+        "viewEarnings": {
+          "title": "Duba Kuɗin Shiga",
+          "icon": "💰"
+        }
+      },
+      "noData": {
+        "title": "Babu Bayanai don Package {chapter}",
+        "description": "Ba a sami bayanan franchise na wannan package ba.",
+        "retryChapter": "Sake Gwada Wannan Package",
+        "reloadAll": "Sake Loda Dukkan Packages"
+      },
+      "stats": {
+        "totalEarnings": "Jimillar Kuɗin Shiga:",
+        "chaptersUnlocked": "Packages da aka Buɗe:",
+        "totalCycles": "Jimillar Zagaye:"
+      },
+      "levelOverview": {
+        "title": "Taƙaitaccen Itacen Matakai",
+        "description": "Ku duba kowane mataki na 3x, itacen gayyatarsa, da ko an toshe kuɗin shiga har sai an haɓaka.",
+        "selectLevel": "Buɗe mataki",
+        "upgrade": "Ku haɓaka don ci gaba da samun kuɗi",
+        "locked": "Sayi mataki don buɗewa",
+        "referrer": "Wanda ya gayyata",
+        "directLine": "Layin kai tsaye",
+        "emptySlot": "Wuri a buɗe",
+        "statusActive": "Mai aiki",
+        "statusBlocked": "An toshe",
+        "statusLocked": "A kulle"
+      }
+    },
+    "Track2": {
+      "title": "🌐 Cibiyar Shigar X6",
+      "description": "Ku bibiyi wuraren franchise na haɗin gwiwa na 2×3 tare da gayyata na layi na farko da na biyu.",
+      "refresh": "Sabunta Bayanai",
+      "autoRefresh": "Yana sabuntawa kowane daƙiƙa 30",
+      "chapter": "Package {chapter}",
+      "connectWallet": {
+        "title": "Haɗa Wallet",
+        "description": "Don Allah ku haɗa wallet ɗinku don ganin injin franchise na Shigar X6."
+      },
+      "loading": {
+        "loading": "Ana loda bayanan Shigar X6...",
+        "retrying": "Ana loda bayanan Shigar X6 (sake gwadawa {retryCount}/3)...",
+        "takingLonger": "Yana ɗaukar lokaci fiye da yadda aka saba..."
+      },
+      "error": {
+        "title": "Bayanan Franchise Ba Su Samu Ba",
+        "description": "Fasalolin nuna franchise ba su samu a yanzu ba. Har yanzu kuna iya siyan Package Licenses ku samu lada.",
+        "statsTitle": "Alƙaluman Shigar X6 ɗinku",
+        "retry": "Sake Gwadawa",
+        "return": "Koma Dashboard",
+        "failed": "An kasa loda bayanan franchise. Don Allah ku sake gwadawa nan gaba.",
+        "retrySingle": "Sake Gwada Wannan Package",
+        "reloadAll": "Sake Loda Dukkan Packages",
+        "afterRetries": "An kasa loda bayanan franchise bayan ƙoƙari da yawa"
+      },
+      "notRegistered": {
+        "title": "Ba Mai Franchise Ba Tukuna",
+        "description": "Ku shiga tsarin franchise don fara gina cibiyar Shigar X6 ɗinku ku samu kuɗi daga tsarin 2×3.",
+        "register": "Je Dashboard don Yin Rajista"
+      },
+      "chapterSelector": {
+        "title": "Zaɓi Package",
+        "noChapters": "Babu package da aka buɗe tukuna.",
+        "buyFirst": "Ku Sayi Package na Farko",
+        "loaded": "Ana nuna {loaded} cikin {total} na packages da aka loda",
+        "blockedBadge": "An toshe",
+        "lockedBadge": "A kulle",
+        "activeBadge": "Mai aiki"
+      },
+      "matrixVisualization": {
+        "title": "Shigar X6 - Package {chapter}",
+        "refresh": "Sabunta",
+        "yourReferrer": {
+          "title": "Wanda Ya Gayyace Ku",
+          "description": "Abokin tarayya da ya gayyace ku zuwa wannan package",
+          "none": "Babu wanda ya gayyace ku kai tsaye"
+        },
+        "firstLine": {
+          "title": "Layi na Farko (Kai Tsaye)",
+          "position": "Matsayi na Kai Tsaye {index}",
+          "tag": "Kai tsaye",
+          "empty": "Babu gayyata ta layi na farko tukuna."
+        },
+        "secondLine": {
+          "title": "Layi na Biyu (Zubar da Waje)",
+          "position": "Matsayi na Zubar da Waje {index}",
+          "tag": "Zubar da waje",
+          "empty": "Babu gayyata ta layi na biyu tukuna."
+        },
+        "chapterStatus": {
+          "title": "Matsayin Package",
+          "status": "Matsayi",
+          "active": "✅ Mai aiki",
+          "blocked": "⛔ An toshe",
+          "reinvestCycles": "Zagayen Sake-saka",
+          "cycles": "zagaye",
+          "closedPart": "Sashen da aka Rufe",
+          "closedDescription": "Sashen franchise da ya kammala zagaye"
+        }
+      },
+      "matrixInfo": {
+        "rules": {
+          "title": "Ƙa'idojin Shigar X6",
+          "positions": "Jimillar wurare 6 (tsarin haɗin gwiwa na 2×3)",
+          "firstLine": "Layi na farko: gayyata 2 kai tsaye da kuke sanyawa",
+          "secondLine": "Layi na biyu: zubar da waje 4 daga tsarin wanda ya gayyace ku",
+          "autoReinvest": "Sake-saka kuɗi ta atomatik idan an cika dukkan wurare 6",
+          "closedPart": "Sashen da aka rufe yana nuna franchise da ya kammala zagaye",
+          "earnings": "Biyan kuɗi yana fitowa daga shirin gayyata na matakai 12"
+        },
+        "stats": {
+          "title": "Alƙaluman Package na Yanzu",
+          "totalReferrals": "Jimillar Gayyata:",
+          "firstLine": "Layi na Farko:",
+          "secondLine": "Layi na Biyu:",
+          "matrixProgress": "Ci gaban Franchise",
+          "progress": "{percent}%"
+        },
+        "earnings": {
+          "title": "Taƙaitaccen Kuɗin Package {chapter}",
+          "totalEarnings": "Jimillar Kuɗin X6:",
+          "totalDescription": "Kuɗin tsawon rayuwa daga dukkan packages na Shigar X6",
+          "currentCycles": "Zagayen Package na Yanzu:",
+          "currentDescription": "Zagayen sake-saka kuɗi na Package {chapter}",
+          "totalCycles": "Jimillar Zagayen X6:",
+          "totalCyclesDescription": "Jimillar sake-saka kuɗi a dukkan packages na X6"
+        },
+        "status": {
+          "title": "Matsayin Franchise",
+          "blocked": "An toshe",
+          "ready": "A shirye don Zagayawa",
+          "building": "Ana Ginawa",
+          "blockedDesc": "Ku buɗe package na gaba don buɗe wannan matsayi na franchise",
+          "readyDesc": "An cika dukkan wurare 6! Sanyawa ta gaba za ta jawo sake-saka kuɗi",
+          "buildingDesc": "Ku sanya ƙarin gayyata don kammala tsarin"
+        },
+        "quickActions": {
+          "title": "Ayyuka Cikin Sauri",
+          "buyChapters": "Sayi Packages",
+          "viewEarnings": "Duba Kuɗin Shiga"
+        }
+      },
+      "stats": {
+        "totalEarnings": "Jimillar Kuɗin Shiga:",
+        "chaptersUnlocked": "Packages da aka Buɗe:",
+        "totalCycles": "Jimillar Zagaye:"
+      },
+      "dataNotAvailable": {
+        "title": "Babu Bayanai don Package {chapter}",
+        "description": "Ba a sami bayanan franchise na wannan package ba."
+      },
+      "levelOverview": {
+        "title": "Taƙaitaccen Itacen Matakai",
+        "description": "Ku duba kowane mataki na 6x, layukan gayyata biyu, da ko an toshe matakin har sai an haɓaka.",
+        "selectLevel": "Buɗe mataki",
+        "upgrade": "Ku haɓaka don ci gaba da samun kuɗi",
+        "locked": "Sayi mataki don buɗewa",
+        "referrer": "Wanda ya gayyata",
+        "firstLine": "Layi na farko",
+        "secondLine": "Layi na biyu",
+        "emptySlot": "Wuri a buɗe",
+        "statusActive": "Mai aiki",
+        "statusBlocked": "An toshe",
+        "statusLocked": "A kulle"
+      }
+    }
+  },
+  "Dashboard": {
+    "leaderboards": {
+      "title": "🏆 Jerin Gwarzaye na Tsawon Rayuwa",
+      "empty": {
+        "title": "Jerin Babu Kowa",
+        "message": "Jerin zai cika yayin da masu amfani ke fara samun kuɗi da gayyatar wasu.",
+        "motivation": "Ku zama na farko da zai bayyana a jerin!"
+      },
+      "topEarners": {
+        "title": "💰 Mafi Samun Kuɗi (USDT)",
+        "noData": {
+          "message": "Babu bayanan kuɗin shiga tukuna",
+          "motivation": "Ku fara samun USDT don bayyana a nan!"
+        },
+        "total": "Jimillar Kuɗin Manyan 10:",
+        "topEarnerBadge": "🥇 Mafi Samun Kuɗi",
+        "yourBadge": "(Ku)"
+      },
+      "topReferrers": {
+        "title": "👥 Mafi Gayyata",
+        "noData": {
+          "message": "Babu bayanan gayyata tukuna",
+          "motivation": "Ku fara gayyatar wasu don bayyana a nan!"
+        },
+        "total": "Jimillar Gayyatar Manyan 10:",
+        "topReferrerBadge": "🥇 Mafi Gayyata",
+        "yourBadge": "(Ku)",
+        "partners": "Abokan Tarayya"
+      },
+      "legend": {
+        "firstPlace": "Na 1",
+        "secondPlace": "Na 2",
+        "thirdPlace": "Na 3",
+        "yourPosition": "Matsayinku",
+        "note": "Jerin yana sabuntawa a lokacin da abu ke faruwa. Matsayi yana bisa jimillar tsawon rayuwa."
+      }
+    },
+    "profile": {
+      "title": "Bayanan Kai",
+      "status": {
+        "active": "Mai Franchise Mai Aiki",
+        "inactive": "Ba a Yi Rajista Ba"
+      },
+      "wallet": {
+        "title": "Wallet ɗinku",
+        "copy": "Kwafi adireshi"
+      },
+      "readerId": "ID na Franchise",
+      "referrer": "Wanda Ya Gayyace Ku",
+      "none": "Babu",
+      "partners": {
+        "title": "Abokan Tarayya Kai Tsaye",
+        "description": "Jimillar masu amfani da kuka gayyata kai tsaye"
+      },
+      "rico": {
+        "title": "🪙 Noman Token na RICO",
+        "viewToken": "Duba token a BSCScan",
+        "claim": "Karɓa",
+        "claiming": "Ana karɓa...",
+        "stats": {
+          "totalEarned": "Jimillar da aka Samu",
+          "received": "An Karɓa",
+          "pending": "Ana Jira"
+        },
+        "progress": "Ci gaban Rabawa",
+        "info": {
+          "ratio": "🔄 $1 da aka kashe = RICO 1 kyauta",
+          "pending": "⏳ RICO da ake jira: ku danna Karɓa don karɓarsa"
+        }
+      },
+      "royalty": {
+        "title": "👑 Kason Royalty",
+        "available": "Akwai",
+        "claimed": "An Karɓa",
+        "description": "Kasonku na royalty pool bisa siyan packages"
+      },
+      "tracks": {
+        "track1": "An Buɗe Track 1",
+        "track2": "An Buɗe Track 2"
+      },
+      "earnings": {
+        "title": "Jimillar Kuɗin Shiga",
+        "track1": "Track 1",
+        "track2": "Track 2",
+        "total": "Jimilla"
+      },
+      "notRegistered": {
+        "title": "Ba a Yi Rajista Tukuna",
+        "message": "Ku shiga RICOMATRIX software franchise don fara samun kuɗi daga tracks guda biyu da noman tokens na RICO!",
+        "features": [
+          "Ku noma RICO 1 kyauta a kan kowane $1 na ayyukan da suka cancanta",
+          "Ku samu USDT daga injunan franchise",
+          "Ku shiga cikin Global Royalty Vault"
+        ]
+      },
+      "lastUpdated": "Bayanan kai suna sabuntawa a lokacin da abu ke faruwa"
+    },
+    "stats": {
+      "title": "Taƙaitaccen Aiki",
+      "progress": {
+        "title": "Ci gaban Package",
+        "chapters": "Packages",
+        "cycles": "Zagaye",
+        "earned": "An Samu"
+      },
+      "trackPerformance": {
+        "title": "Aikin Track",
+        "x3": "Shigar X3",
+        "x6": "Shigar X6",
+        "earnings": "Kuɗin shiga:",
+        "cycles": "Zagaye:",
+        "chapters": "Packages:"
+      },
+      "quickStats": {
+        "title": "Alƙaluma Cikin Sauri",
+        "ricoActive": "🪙 Noman RICO Yana Aiki",
+        "global": "Na Duniya",
+        "pending": "Ana Jira",
+        "farmed": "An Noma",
+        "progress": "Ci gaba",
+        "distributed": "An Raba",
+        "ricoSummary": {
+          "title": "Taƙaitaccen Noman RICO",
+          "totalEarned": "Jimillar da aka Samu",
+          "received": "An Karɓa",
+          "pending": "Ana Jira",
+          "note": "📈 Kuna noma RICO 1 kyauta a kan kowane $1 da kuka kashe. Ku karɓi RICO da ake jira daga dashboard ɗinku."
+        },
+        "metrics": [
+          {
+            "name": "Jimillar Kuɗin Shiga",
+            "description": "Kuɗin da aka samu daga tracks biyu gaba ɗaya",
+            "icon": "💰"
+          },
+          {
+            "name": "Royalty da ke Nan",
+            "description": "Royalty da za a iya karɓa",
+            "icon": "👑"
+          },
+          {
+            "name": "Packages da aka Buɗe",
+            "description": "Jimillar packages a tracks biyu",
+            "icon": "📚"
+          },
+          {
+            "name": "Zagayen Franchise",
+            "description": "Jimillar zagayen sake-saka kuɗi",
+            "icon": "🔄"
+          },
+          {
+            "name": "RICO da aka Samu",
+            "description": "Jimillar tokens na RICO da aka noma",
+            "icon": "🪙"
+          },
+          {
+            "name": "RICO da ake Jira",
+            "description": "RICO da ke jiran a aika",
+            "icon": "⏳"
+          },
+          {
+            "name": "RICO da aka Aika a Duniya",
+            "description": "Jimillar RICO da aka raba",
+            "icon": "🌍"
+          },
+          {
+            "name": "RICO da ake Jira a Duniya",
+            "description": "Jimillar RICO da za a raba",
+            "icon": "📊"
+          }
+        ]
+      }
+    },
+    "globalPanel": {
+      "title": "Cibiyar Duniya",
+      "subtitle": "Taƙaitaccen tattalin arzikin ɗakin karatu a kan chain a lokacin da yake faruwa",
+      "live": "Bayanai kai tsaye",
+      "readers": "Jimillar masu amfani da franchise",
+      "readersNote": "Jimillar masu amfani na musamman a kan contract",
+      "transactions": "Packages da aka saya",
+      "transactionsNote": "Jimillar abubuwan siyan package",
+      "volume": "Yawan USDT",
+      "volumeNote": "Jimillar darajar USDT na siyan packages",
+      "loading": "Ana loda...",
+      "unavailable": "Ba ya samuwa"
+    },
+    "survey": {
+      "kicker": "Zaɓen Al'umma",
+      "title": "Ya kamata mu ƙaddamar da shirin Samun Ƙwarewa?",
+      "description": "Ku yi zaɓe da RICO don nuna ko tracks ɗin ƙwarewa masu zuwa za su amfani al'umma.",
+      "note": "Ana rubuta zaɓenku a kan chain kuma yana ƙone RICO. Kuna iya yin zaɓe sau da yawa.",
+      "results": {
+        "label": "Sakamako kai tsaye",
+        "yes": "Zaɓen Eh",
+        "no": "Zaɓen A'a",
+        "total": "Jimillar da aka ƙone",
+        "live": "Kai tsaye",
+        "passed": "An Amince",
+        "failed": "Ba a Amince Ba"
+      },
+      "amount": {
+        "label": "Adadin RICO",
+        "placeholder": "Shigar da adadi",
+        "minimum": "Mafi ƙarancin zaɓe: {amount} RICO"
+      },
+      "status": {
+        "label": "Matsayi",
+        "open": "Zaɓe a buɗe yake",
+        "closed": "An rufe lokacin zaɓe",
+        "paused": "An dakatar da zaɓe",
+        "finalized": "An kammala zaɓe",
+        "disclaimer": "Kowane zaɓe yana ƙone RICO kuma yana sabuntawa a kan chain."
+      },
+      "buttons": {
+        "yes": "Zaɓi Eh",
+        "no": "Zaɓi A'a",
+        "processing": "Ana aiwatarwa...",
+        "approving": "Ana amincewa...",
+        "submitting": "Ana aikawa...",
+        "confirming": "Ana tabbatarwa..."
+      },
+      "errors": {
+        "invalidAmount": "Ku shigar da ingantaccen adadin RICO.",
+        "belowMinimum": "Adadin dole ne ya zama aƙalla {amount} RICO.",
+        "failed": "Zaɓen ya gaza. Don Allah ku sake gwadawa."
+      },
+      "footer": "Zaɓe yana amfani da kuɗin RICO kuma yana gudana kai tsaye a kan smart contract na zaɓen.",
+      "close": "Rufe"
+    },
+    "surveyResults": {
+      "kicker": "Zaɓen Samun Ƙwarewa",
+      "title": "Sakamakon zaɓen al'umma",
+      "subtitle": "Sakamako na kan chain kai tsaye yana sabuntawa a kowane block.",
+      "time": {
+        "label": "Lokacin da ya rage",
+        "unknown": "Ba a sani ba",
+        "ended": "Zaɓe ya ƙare"
+      },
+      "status": {
+        "live": "Zaɓe kai tsaye",
+        "paused": "An dakatar",
+        "passed": "An Amince",
+        "failed": "Ba a Amince Ba"
+      },
+      "chart": {
+        "label": "RICO da aka ƙone",
+        "yes": "Eh",
+        "no": "A'a",
+        "total": "Jimilla",
+        "updated": "Yana sabuntawa ta atomatik"
+      },
+      "cta": {
+        "vote": "Ku yi zaɓe yanzu"
+      }
+    },
+    "referral": {
+      "title": "Shirin Gayyata",
+      "benefits": {
+        "title": "Ku samu har zuwa 61% na kuɗin gayyata",
+        "items": [
+          "Ku samu 50% na kowane package da waɗanda kuka gayyata kai tsaye suka saya.",
+          "Ku samu ƙarin 11% daga mataki na 2 zuwa na 12 na ƙungiyarku (4%, 2%, 1%, sannan 0.5% kowanne)."
+        ]
+      },
+      "link": {
+        "noWallet": "Ku haɗa wallet don samun link ɗin gayyata",
+        "copy": "Kwafi Link",
+        "copied": "An kwafa!",
+        "copiedMessage": "An kwafi link",
+        "copyFailed": "Ba a iya kwafa ta atomatik ba. Don Allah ku kwafa da hannu:"
+      },
+      "share": {
+        "button": "Raba a Twitter",
+        "twitterText": "Ku shiga tare da ni a RicoMatrix - ku kunna software franchise Packages ku samu lada a kan chain. Ku yi amfani da link ɗin gayyata na: {link}\n\n#RicoMatrix #Blockchain #SoftwareFranchise"
+      },
+      "stats": {
+        "title": "Amfanin Gayyata",
+        "directBonus": "Kyautar Kai Tsaye",
+        "unilevel": "Unilevel"
+      }
+    },
+    "Registration": {
+      "header": {
+        "title": "Ku Shiga RicoMatrix Franchise (Package 1)",
+        "subtitle": "Ku Shiga RicoMatrix • Shigar Franchise",
+        "stepIndicator": "Mataki {stepIndex} cikin 2",
+        "allowanceLabel": "Izini: {allowance} {token}",
+        "registeredBadge": "An yi Rajista ✓"
+      },
+      "benefits": {
+        "title": "Abin da kuke buɗewa da Package 1",
+        "subtitle": "Kunnawa ta sau ɗaya a kan chain wanda ke sanya ku a Shigar X3 da X6 duka.",
+        "matrixBadge": "X3 + X6 Franchise",
+        "items": [
+          {
+            "title": "Shiga franchise na tracks biyu",
+            "description": "Sanyawa nan take a Shigar X3 da X6 duka don Package 1."
+          },
+          {
+            "title": "Matsayi na franchise na duniya",
+            "description": "Kun cancanci zubar da waje da ayyukan ƙungiya yayin da cibiyar franchise ke girma."
+          },
+          {
+            "title": "Haƙƙin samun kuɗin gayyata",
+            "description": "Ku raba link ɗinku ku samu daga kowane kunna Package 1."
+          },
+          {
+            "title": "Samun Biyan Royalty",
+            "description": "Ku shiga Global Royalty Vault, wanda ake ba da kuɗinsa daga 35% na kowace siyayya."
+          }
+        ]
+      },
+      "terms": {
+        "title": "Na amince da Sharuɗɗa da Ƙa'idojin RicoMatrix",
+        "description": "Ta hanyar yin alama a wannan akwati, kun amince da sharuɗɗan hidimarmu, ciki har da ƙa'idojin shiga, jagororin gayyata da ƙa'idojin al'umma.",
+        "readTerms": "Karanta cikakkun Sharuɗɗa da Ƙa'idoji"
+      },
+      "disclaimer": {
+        "title": "Na fahimta kuma na amince da Sanarwar Haɗarin Kuɗi",
+        "description": "Ta hanyar yin alama a wannan akwati, kun tabbatar kun fahimci haɗarin da ke tattare da cryptocurrency, smart contracts da shiga tsarin franchise. Sakamakon da ya gabata ba ya tabbatar da sakamako na gaba.",
+        "readDisclaimer": "Karanta cikakkiyar Sanarwa"
+      },
+      "referral": {
+        "detectedV2": "Ingantaccen gayyata na V2",
+        "detectedV1": "Ingantaccen gayyata na V1",
+        "linkedV2": "An haɗa V2",
+        "detected": "An Gano",
+        "linkedV1": "An haɗa V1",
+        "title": "Adireshin Gayyata",
+        "subtitle": "Ana buƙata don rajista",
+        "alreadyRegistered": "An riga an yi rajista",
+        "noReferralNeeded": "Ba a buƙatar gayyata - kun riga kun kasance cikin tsarin",
+        "required": "Ana buƙatar gayyata",
+        "defaultReferrer": "An zaɓi wanda ya gayyata na asali",
+        "checking": "Ana duba gayyata...",
+        "selfReferral": "Ba za ku iya gayyatar kanku ba",
+        "invalid": "Gayyata mara inganci",
+        "validBadge": "Gayyata mai inganci",
+        "requiredWarning": "Ana buƙatar adireshin gayyata don kammala rajista",
+        "inputHelp": "Ku shigar da ingantaccen adireshin BNB Smart Chain",
+        "warning": "Adireshin {address} bai yi rajista a V1 ko V2 ba.",
+        "warningNote": "Don Allah ku tabbatar adireshin gayyatar yana nan a tsarin V1 ko V2.",
+        "checkingBadge": "Ana duba...",
+        "selfReferralBadge": "Gayyatar Kai",
+        "invalidBadge": "Mara inganci",
+        "registeredBadge": "An yi Rajista"
+      },
+      "cost": {
+        "registrationCost": "Kuɗin Rajista",
+        "balance": "Ma'aunin {token} ɗinku",
+        "allowance": "Izinin {token}",
+        "ready": "A shirye",
+        "approvalRequired": "Ana buƙatar amincewa"
+      },
+      "buttons": {
+        "approving": "Ana amincewa...",
+        "registering": "Ana rajista...",
+        "reviewRequired": "Ana Buƙatar Dubawa",
+        "insufficientBalance": "Kuɗi Ba Su Isa Ba",
+        "processing": "Ana aiwatarwa...",
+        "approveUsdt": "Amince da {amount} {token}",
+        "confirmInWallet": "Tabbatar a Wallet",
+        "completeRegistration": "Kammala Rajista"
+      },
+      "error": {
+        "invalidReferral": "Adireshin gayyatar bai wanzu a V1 ko V2 ba.",
+        "invalidAddress": "Tsarin adireshin wallet bai inganta ba",
+        "selfReferral": "Ba za ku iya gayyatar kanku ba",
+        "referralRequired": "Ana buƙatar adireshin gayyata don yin rajista",
+        "alreadyRegistered": "Kun riga kun yi rajista",
+        "approvalFailed": "Amincewar USDT ta gaza",
+        "registrationFailed": "Rajista ta gaza",
+        "insufficientBalance": "Ma'aunin {token} bai isa ba. Ana buƙata: {joinCost} {token}, Akwai: {tokenBalance} {token}"
+      },
+      "progress": {
+        "step1": "1. Amince da {token}",
+        "step2": "2. Yi Rajistar Wallet",
+        "note": "Duk ayyuka suna faruwa kai tsaye a kan chain ta wallet ɗinku. RicoMatrix ba za ta iya motsa kuɗinku ba tare da amincewar cinikinku ba.",
+        "confirming": "Ana tabbatar da rajistarku a kan chain..."
+      },
+      "modals": {
+        "terms": {
+          "title": "Sharuɗɗa da Ƙa'idojin RicoMatrix",
+          "lastUpdated": "An sabunta ƙarshe: {date}",
+          "sections": {
+            "acceptance": {
+              "title": "1. Amincewa da Sharuɗɗa",
+              "content": "Ta hanyar shiga da amfani da RicoMatrix, kun karɓa kuma kun amince da waɗannan Sharuɗɗa da Ƙa'idoji. Idan ba ku yarda da kowane sashe na waɗannan sharuɗɗa ba, kada ku yi amfani da hidimominmu."
+            },
+            "serviceDescription": {
+              "title": "2. Bayanin Hidima",
+              "content": "RicoMatrix Tsarin Software Franchise ne wanda ba shi da shugaba ɗaya, wanda aka gina a kan fasahar blockchain. Masu amfani suna kunna Packages don amfanin software, haƙƙin sake siyarwa da shiga ladan da smart contract ya ƙayyade a duk hanyoyin sasanta kuɗi da ake tallafawa."
+            },
+            "userResponsibilities": {
+              "title": "3. Alhakin Mai Amfani",
+              "items": [
+                "Dole ne ku kasance aƙalla shekara 18 don amfani da hidimominmu",
+                "Ku ke da alhakin kare tsaron wallet ɗinku",
+                "Dole ne ku bi dukkan dokoki da ƙa'idoji da suka dace",
+                "Ba za ku yi amfani da hidimar don ayyukan haram ba",
+                "Ku kaɗai ke da alhakin ayyukan gayyatarku"
+              ]
+            },
+            "matrixRules": {
+              "title": "4. Ƙa'idojin Shiga Franchise",
+              "items": [
+                "Ƙa'idojin smart contract ne ke sarrafa matsayin franchise",
+                "Ana ƙididdige kuɗin gayyata bisa tsarin smart contract",
+                "Zagaye da sake-zagayawa suna bin ƙa'idojin smart contract da aka riga aka ƙayyade",
+                "Buɗe Packages yana buƙatar biya da tokens da ake tallafawa",
+                "Rabon royalty yana bin kashi da maki da contract ya ƙayyade"
+              ]
+            },
+            "intellectualProperty": {
+              "title": "5. Mallakar Fasaha",
+              "content": "Dukkan abubuwan ciki, har da kayan PDF, tsarin franchise, samun software da ƙirar dandamali, mallakar RicoMatrix ne. Ba za ku iya kwafa, rarraba ko ƙirƙirar abubuwan da suka samo asali daga gare su ba tare da izini ba."
+            },
+            "termination": {
+              "title": "6. Dakatarwa",
+              "content": "Muna da haƙƙin dakatarwa ko hana ku shiga dandamali bisa ra'ayinmu, ba tare da sanarwa tukuna ba, saboda halin da muka yi imanin ya saɓa wa waɗannan Sharuɗɗa da Ƙa'idoji ko yana cutar da sauran masu amfani."
+            }
+          },
+          "importantNotice": {
+            "title": "Sanarwa Mai Muhimmanci",
+            "content": "Ta hanyar yin alama a akwatin yarjejeniya, kun tabbatar cewa kun karanta, kun fahimta kuma kun amince ku bi waɗannan Sharuɗɗa da Ƙa'idoji. Wannan yarjejeniya kwangila ce mai ɗaure ku a doka tsakaninku da RicoMatrix."
+          },
+          "buttons": {
+            "accept": "Na Amince da Sharuɗɗa",
+            "close": "Rufe"
+          }
+        },
+        "disclaimer": {
+          "title": "Sanarwar Haɗarin Kuɗi",
+          "subtitle": "Muhimmin bayani kafin ku ci gaba",
+          "warning": {
+            "title": "GARGAƊI: BABBAN HAƊARIN KUƊI",
+            "content": "Shiga cikin cryptocurrency da tsarin franchise na smart contract yana ɗauke da babban haɗarin kuɗi. Kuna iya rasa wani ɓangare ko dukkan kuɗinku."
+          },
+          "sections": {
+            "noAdvice": {
+              "title": "1. Ba Shawarar Kuɗi Ba",
+              "content": "RicoMatrix ba ta bayar da shawarar kuɗi. Dukkan bayanan da aka bayar don ilimi ne kawai. Ya kamata ku tuntuɓi ƙwararren mai ba da shawarar kuɗi kafin yanke shawarar saka jari."
+            },
+            "volatility": {
+              "title": "2. Sauyin Farashin Cryptocurrency",
+              "content": "Cryptocurrencies, har da USDT, suna da saurin sauyin farashi. Sauye-sauyen kasuwa na iya shafar darajar jarinku sosai. Sakamakon da ya gabata ba shaida ba ne na sakamako na gaba."
+            },
+            "matrixRisks": {
+              "title": "3. Haɗarin Tsarin Franchise",
+              "items": [
+                "Sakamakon tsarin franchise na iya dogara da shigowar sababbin mutane",
+                "Ba a tabbatar da kuɗin shiga ba kuma yana iya sauyawa",
+                "Kuna iya kasa dawo da kuɗin siyan ku na farko",
+                "Cikar kasuwa na iya shafar damar samun kuɗi",
+                "Akwai haɗarin smart contract (duk da binciken tsaro)"
+              ]
+            },
+            "regulatory": {
+              "title": "4. Abubuwan Doka",
+              "content": "Dokokin cryptocurrency sun bambanta daga wuri zuwa wuri. Ku ke da alhakin fahimta da bin dukkan dokokin da suka dace a ƙasar da kuke zaune. Wasu wurare na iya hana ko haramta shiga tsarin lada na smart contract."
+            },
+            "investmentWarning": {
+              "title": "5. Gargaɗin Saka Jari",
+              "items": [
+                "Ku saka abin da za ku iya rasawa gaba ɗaya kawai",
+                "Ku raba jarinku a kan kadarori daban-daban",
+                "Shiga tsarin franchise bai kamata ya zama babbar dabarar saka jarinku ba",
+                "Ku ɗauki wannan a matsayin saka jari mai haɗari mai yawa na hasashe",
+                "Ku shirya don yiwuwar rasa komai"
+              ]
+            },
+            "technicalRisks": {
+              "title": "6. Haɗarin Fasaha",
+              "content": "Duk da ƙoƙarinmu na tsaro, fasahar blockchain tana da haɗari kamar raunin smart contract, matsalolin tsaron wallet, faɗuwar exchanges da sauye-sauyen fasaha da za su iya shafar aikin dandamali."
+            }
+          },
+          "acknowledgment": {
+            "title": "Ana Buƙatar Tabbatarwa",
+            "content": "Ta hanyar ci gaba da rajista, kun tabbatar cewa kun karanta wannan sanarwa, kun fahimci haɗarin da ke ciki, kuma kun karɓi cikakken alhakin shawarwarin saka jarinku. Kun tabbatar kuna shiga da son ranku kuma a kan haɗarinku."
+          },
+          "buttons": {
+            "accept": "Na Amince da Haɗari",
+            "close": "Rufe"
+          }
+        }
+      },
+      "alerts": {
+        "insufficientBalance": "Ma'aunin {token} bai isa ba. Kuna buƙatar {joinCost} {token} amma kuna da {tokenBalance} {token} kawai"
+      },
+      "sectionTitle": "Ƙirƙiri Asusunku"
+    },
+    "page": {
+      "loading": {
+        "subtitle": "Rico Library",
+        "title": "🔥📚✨ RICOMATRIX",
+        "description": "MALLAKA • SAKE SIYARWA • SAMU - Software franchise Packages a kan chain tare da ladan royalty."
+      },
+      "header": {
+        "subtitle": "Dashboard",
+        "title": "🔥📚✨ RICOMATRIX",
+        "description": "MALLAKA • SAKE SIYARWA • SAMU - Ku sarrafa matsayin franchise ɗinku, ku buɗe Packages, ku bibiyi kuɗin royalty a wuri ɗaya.",
+        "ricoAnnouncement": "Ku samu tokens na RICO 1:1 da duk ayyukan USDT!",
+        "telegram": "Ku shiga Telegram ɗinmu don samun labarai",
+        "featureCarousel": {
+          "kicker": "Duban Samfura",
+          "learnMore": "Ƙarin Bayani",
+          "items": [
+            {
+              "title": "Ingantattun Siginar Crypto na AI",
+              "status": "Kai tsaye",
+              "description": "Isar da sigina ta taimakon AI yanzu tana aiki a app.ricomatrix.com don ingantaccen lokacin kasuwa da tsabtataccen shirin ciniki."
+            },
+            {
+              "title": "Rico Quant Bot",
+              "status": "Kai tsaye",
+              "description": "Rico Quant Bot yanzu yana aiki a app.ricomatrix.com a matsayin samfurin RicoMatrix daban don ayyukan quant kai tsaye.",
+              "liveStatus": "Kai tsaye"
+            },
+            {
+              "title": "AI Crypto Scanner",
+              "status": "Kai tsaye",
+              "description": "AI Crypto Scanner yanzu yana aiki a app.ricomatrix.com don taimaka wa masu amfani gano dama, ƙarfin kasuwa da ayyukan crypto na ban mamaki cikin sauri."
+            },
+            {
+              "title": "High Frequency Trading Bot",
+              "status": "Kai tsaye",
+              "description": "High Frequency Trading Bot yanzu yana aiki a app.ricomatrix.com a matsayin matakin aiwatarwa mai sauri don dabarun atomatik na ci gaba."
+            }
+          ]
+        }
+      },
+      "ricoFarmingSection": {
+        "title": "🪙 Noman Token na RICO",
+        "viewToken": "Duba Token",
+        "viewRico": "Duba RICO",
+        "yourBalance": "Ma'aunin RICO ɗinku",
+        "stats": {
+          "totalEarned": "Jimillar da aka Samu",
+          "fromPurchases": "Daga dukkan siyan packages",
+          "alreadyReceived": "An Riga An Karɓa",
+          "autoSent": "An karɓa zuwa wallet ɗinku",
+          "pending": "Ana Jira",
+          "willBeSent": "A shirye don karɓa",
+          "distributionProgress": "Ci gaban Rabawa"
+        },
+        "note": "📈 Noman RICO: kuna samun RICO 1 kyauta a kan kowane $1 da kuka kashe a packages. Ku danna Karɓa don aika RICO da ake jira zuwa wallet ɗinku.",
+        "globalStats": {
+          "title": "Rabon RICO na Duniya",
+          "totalShouldFarm": "Jimillar da Ya Kamata a Noma",
+          "totalDistributed": "Jimillar da aka Raba",
+          "remainingToFarm": "Ragowar da za a Noma"
+        }
+      },
+      "quickLinks": {
+        "viewChapters": {
+          "title": "Duba Packages",
+          "description": "Ku bincika dukkan Packages da ake da su ku haɓaka matakai yayin da kuke girma.",
+          "button": "Bincika Packages"
+        },
+        "skillLab": {
+          "title": "Skill Lab",
+          "description": "Ku shiga manyan darussa da zarar kun buɗe Package 5.",
+          "button": "Buɗe Ƙwarewa"
+        },
+        "checkRoyalty": {
+          "title": "Duba Royalty",
+          "description": "Ku duba kason royalty pool ɗinku ku karɓi kuɗin da aka samu daga ayyukan ɗakin karatu.",
+          "button": "Duba Royalty"
+        },
+        "viewRICO": {
+          "title": "Duba Noman RICO",
+          "description": "Ku bibiyi kuɗin tokens na RICO daga siyan packages da ladan sama.",
+          "button": "Duba Alƙaluman RICO"
+        },
+        "viewMatrix": {
+          "title": "Duba Franchise",
+          "description": "Ku buɗe cikakken wurin aikin franchise ku duba dukkan sanya packages.",
+          "button": "Buɗe Franchise"
+        }
+      },
+      "globalSummary": {
+        "title": "🌍 Taƙaitaccen Cibiyar Duniya",
+        "stats": {
+          "totalReaders": "Jimillar Masu Amfani da Franchise",
+          "chaptersPurchased": "Packages da aka Saya",
+          "usdtDistributed": "USDT da aka Raba",
+          "royaltyPool": "Royalty Pool",
+          "ricoFarmed": "RICO da aka Noma",
+          "activeReferrers": "Masu Gayyata Masu Aiki"
+        },
+        "refreshButton": {
+          "refreshing": "Ana sabuntawa...",
+          "refresh": "Sabunta Duk Bayanai"
+        }
+      },
+      "royaltyClaim": {
+        "button": "Karɓi ${amount} USDT",
+        "processing": "Ana aiwatar da karɓar royalty...",
+        "note": "Ma'aunin royalty ɗinku yana sabuntawa ta atomatik bayan karɓa mai nasara."
+      },
+      "blockedChapter": {
+        "kicker": "An toshe kuɗin shiga",
+        "title": "An toshe package ɗinku na yanzu",
+        "description": "Ku haɓaka zuwa package na gaba don ci gaba da samun kuɗi daga matsayin franchise ɗinku.",
+        "action": "Haɓaka package yanzu",
+        "item": "An toshe {track} Package {chapter}"
+      }
+    },
+    "promo": {
+      "badge": "Lokaci mai iyaka · 2X ta ɗan lokaci",
+      "finalHour": "Sa'a ta ƙarshe",
+      "subtitle": "$RICO sau biyu a kan kowane kunna package da haɓakawa",
+      "poolLine": "Pool na {pool} $RICO. Yana rufewa da zarar pool ya ƙare ko lokaci ya kai sifili, duk wanda ya fara zuwa.",
+      "endsIn": "Tayin yana ƙarewa cikin",
+      "hours": "Sa'o'i",
+      "minutes": "Mintuna",
+      "seconds": "Daƙiƙu",
+      "cta": "Ku haɓaka yanzu ku karɓi 2X",
+      "later": "Wata rana",
+      "close": "Rufe",
+      "poolClaimed": "An karɓi pool ɗin kyautar",
+      "almostGone": "Ya kusa ƙarewa",
+      "ended": {
+        "title": "Kyautar 2X $RICO ta ƙare",
+        "text": "An karɓi dukkan {pool} $RICO. An rufe kyautar yanzu."
+      }
+    },
+    "mobile": {
+      "greeting": "Barka da dawowa",
+      "license": "License #{id}",
+      "active": "Mai aiki",
+      "totalEarned": "Jimillar da aka samu",
+      "actions": {
+        "buy": "Sayi",
+        "claim": "Karɓa",
+        "share": "Raba",
+        "matrix": "Matrix"
+      },
+      "tiles": {
+        "royalty": "Royalty",
+        "royaltyReady": "A shirye don karɓa",
+        "royaltyMin": "Ana karɓa daga $0.50",
+        "packages": "Packages",
+        "partners": "Abokan Tarayya",
+        "partnersSub": "Gayyata kai tsaye",
+        "cycles": "Zagaye",
+        "cyclesSub": "A X3 da X6"
+      },
+      "rico": {
+        "earned": "RICO da aka samu",
+        "pending": "{amount} a shirye don karɓa",
+        "claim": "Karɓa",
+        "tokenAddress": "Adireshin token na RICO",
+        "copyToken": "Kwafi adireshin token na RICO",
+        "tokenHint": "Ku ƙara shi a wallet ɗinku a matsayin custom token a BNB Smart Chain."
+      },
+      "referral": {
+        "title": "Link ɗin gayyatarku",
+        "hint": "Ku samu a kan kowane package",
+        "copy": "Kwafi link",
+        "copied": "An kwafa",
+        "copyPrompt": "Kwafi link ɗin gayyatarku",
+        "shareText": "Ku shiga tare da ni a RicoMatrix"
+      },
+      "tracks": {
+        "title": "Ci gaban track",
+        "installation": "Shigarwa",
+        "packages": "packages {n}/12",
+        "cycles": "zagaye {n}"
+      },
+      "globalSales": "Tallace-tallacen duniya",
+      "proof": "Duba shaida",
+      "boards": {
+        "earners": "Mafi samun kuɗi",
+        "referrers": "Mafi gayyata",
+        "empty": "Babu bayanai tukuna",
+        "you": "KU"
+      },
+      "uptime": "Lokacin aiki"
+    }
+  },
+  "Landing": {
+    "nav": {
+      "how": "Yadda yake aiki",
+      "earn": "Hanyoyin samun kuɗi",
+      "packages": "Packages",
+      "learn": "Koyo",
+      "faq": "Tambayoyi",
+      "menu": "Menu",
+      "close": "Rufe"
+    },
+    "connect": "Haɗa Wallet",
+    "hero": {
+      "eyebrow": "Kai tsaye a BNB Smart Chain · Ana sasanta kuɗi da USDT",
+      "title": "Ku mallaki software franchise.",
+      "titleAccent": "Ku samu kuɗi a kan chain.",
+      "subtitle": "RicoMatrix software franchise ce wadda ba ta da shugaba ɗaya. Ku sayi packages da USDT, ku buɗe kayan aikin AI da tallace-tallace, ku samu kuɗi daga cibiyarku. Smart contract yana raba kowane biyan kuɗi a daidai lokacin da ya faru.",
+      "primary": "Ku fara da $5",
+      "secondary": "Ku ga yadda yake aiki",
+      "trust": [
+        "Babu cirewar kuɗi daga admin",
+        "Biyan kuɗi nan take a kan chain",
+        "Packages ba sa ƙarewa"
+      ],
+      "accentWords": [
+        "Koyo",
+        "Samu"
+      ],
+      "accentRest": "a kan chain."
+    },
+    "stats": {
+      "members": "Masu franchise",
+      "countries": "Ƙasashen da aka isa",
+      "packages": "Packages a kowane track",
+      "contract": "Kula da kuɗi ta smart contract"
+    },
+    "activity": {
+      "title": "Ayyuka a kan chain kai tsaye",
+      "joined": "ya shiga RicoMatrix",
+      "bought": "ya sayi Package {from}",
+      "boughtRange": "ya sayi Packages {from}–{to}",
+      "justNow": "yanzu-yanzu",
+      "minutes": "mintuna {n} da suka wuce",
+      "hours": "awanni {n} da suka wuce",
+      "days": "kwanaki {n} da suka wuce",
+      "empty": "Sabbin ayyuka za su bayyana a nan yayin da suke faruwa.",
+      "view": "Duba a BscScan"
+    },
+    "how": {
+      "kicker": "Yadda yake aiki",
+      "title": "Ku fara cikin matakai uku",
+      "subtitle": "Babu fom ɗin rajista kuma babu ɗan tsaka-tsaki. Wallet ɗinku ne asusunku.",
+      "steps": [
+        {
+          "title": "Ku haɗa wallet ɗinku",
+          "body": "Ku yi amfani da Trust Wallet, SafePal, MetaMask ko duk wani wallet na BNB Smart Chain. Ku ajiye ɗan BNB don gas da USDT (BEP-20) don packages."
+        },
+        {
+          "title": "Ku yi rajista da $5",
+          "body": "Rajista tana buɗe Package 1 a Shigar X3 da X6 duka kuma tana ba ku link ɗin gayyatarku na kanku."
+        },
+        {
+          "title": "Ku haɓaka ku girma",
+          "body": "Kowane package na gaba yana kuɗin sau biyu na wanda ya gabace shi kuma yana ninka abin da zai iya samarwa. Ku sayi ɗaya a lokaci ɗaya ko da yawa gaba ɗaya."
+        }
+      ]
+    },
+    "earn": {
+      "kicker": "Hanyoyin samun kuɗi",
+      "title": "Dalilai biyar da mutane ke gina RicoMatrix",
+      "subtitle": "Smart contract yana biyan komai ta atomatik. Babu wanda ke riƙe kuɗinku kuma babu wanda zai iya hana biya.",
+      "referral": {
+        "tag": "Shirin gayyata",
+        "title": "Zurfin har matakai 12",
+        "body": "Kowane package da ƙungiyarku ta saya yana biyan masu sama da suka cancanta har 12: 50% ga na farko, sauran a raba a matakai na 2 zuwa 12.",
+        "first": "Mataki na 1",
+        "rest": "Matakai 2–12"
+      },
+      "installations": {
+        "tag": "Shigarwa",
+        "title": "Tracks na X3 da X6",
+        "body": "Tracks biyu suna sanya abokan tarayyarku a wurare da ke cika kuma suna sake-zagayawa, don haka package ɗaya yana ci gaba da yi muku aiki."
+      },
+      "royalty": {
+        "tag": "Royalty Vault",
+        "title": "Royalty pool na duniya",
+        "body": "Kowace siyayya tana ƙara wa Global Royalty Vault, ana biya da USDT. Idan packages ɗinku sun fi girma, haka maki na royalty da kuke da su suke ƙaruwa kuma kasonku ya fi girma."
+      },
+      "rico": {
+        "tag": "Ladan RICO",
+        "title": "RICO 1 a kan kowane $1",
+        "body": "Kowane package da kuka saya yana samar muku tokens na RICO, ana karɓa daga dashboard ɗinku."
+      },
+      "skills": {
+        "tag": "Cibiyar ƙwarewa",
+        "title": "Koyon AI da tallace-tallace",
+        "body": "Package 5 yana buɗe manyan darussa da aka tsara don ƙwarewar samun kuɗi ta zahiri."
+      }
+    },
+    "packages": {
+      "kicker": "Packages",
+      "title": "Ku zaɓi inda za ku fara",
+      "subtitle": "Kowane track yana da packages 12. Farashi yana ninkawa a kowane mataki, kuma packages ba sa ƙarewa.",
+      "package": "Package {n}",
+      "perTrack": "a kowane track",
+      "bothTracks": "Tracks biyu",
+      "toReach": "Jimilla don mallakar Packages 1–{n} a tracks biyu",
+      "popular": "Shahararre a wurin shugabanni",
+      "note": "Don samun kuɗi daga package da ƙungiyarku ta saya, dole ne ku mallaki wannan package ɗin a wannan track ɗin. In ba haka ba biyan kuɗin yana wuce wa na sama mai cancanta na gaba.",
+      "cta": "Ku fara yanzu"
+    },
+    "learn": {
+      "kicker": "Koyo",
+      "title": "Ku gani a aikace",
+      "subtitle": "Taƙaitaccen bayani na dandamali, tare da jagorori mataki-mataki don yin rajista da siyan packages.",
+      "watch": "Kalla a YouTube",
+      "videos": [
+        {
+          "title": "Ku Shiga RicoMatrix",
+          "body": "Ku haɗa wallet ɗinku ku yi rajista don kunna Package 1."
+        },
+        {
+          "title": "Ku sayi package ɗaya",
+          "body": "Ku buɗe package na gaba a track na X3 ko X6."
+        },
+        {
+          "title": "Ku sayi packages da yawa a lokaci ɗaya",
+          "body": "Ku sayi packages da yawa a lokaci guda don hawa da sauri."
+        }
+      ],
+      "poster": "Bayanin dandamali"
+    },
+    "world": {
+      "kicker": "Al'ummar duniya",
+      "title": "Cibiyar franchise marar iyaka",
+      "subtitle": "Duk wanda ke da wallet zai iya shiga daga ko'ina. Ga inda al'ummarmu ta fito.",
+      "visitors": "Baƙi na musamman",
+      "countries": "Ƙasashe",
+      "leading": "Ƙasar da ke kan gaba",
+      "loading": "Ana loda taswirar al'umma…",
+      "unavailable": "Alƙaluman al'umma ba su samu a yanzu ba."
+    },
+    "faq": {
+      "kicker": "Tambayoyi",
+      "title": "Tambayoyi da amsoshi",
+      "helpTitle": "Har yanzu kuna da tambayoyi?",
+      "helpBody": "Ƙungiyarmu tana amsawa a Telegram kowace rana.",
+      "helpCta": "Ku tambaya a Telegram",
+      "items": [
+        {
+          "q": "Shin RicoMatrix da gaske ba ta da shugaba ɗaya?",
+          "a": "Eh. RicoMatrix tana gudana a matsayin smart contract mai aiwatar da kanta a BNB Smart Chain. Rajista, sanyawa, biyan kuɗin gayyata, royalty da ladan RICO duk contract ɗin ne ke sarrafa su, kuma babu cirewar kuɗin membobi daga admin."
+        },
+        {
+          "q": "Ta yaya zan samu kuɗi?",
+          "a": "Kuna samu daga shirin gayyata na matakai 12 (50% na siyayyar waɗanda kuka gayyata kai tsaye da kuma kaso a matakai na 2 zuwa 12), Shigar X3 da X6, Global Royalty Vault, da ladan RICO a kan kowace siyayya."
+        },
+        {
+          "q": "Yaya royalty ke aiki?",
+          "a": "Kowane package da aka saya a RicoMatrix yana aika kaso na farashinsa zuwa Global Royalty Vault, wanda ke biya da USDT. Duk lokacin da kuka sayi package kuna samun maki na royalty bisa abin da kuka biya, kuma ana raba vault ɗin bisa maki. Don haka idan packages ɗinku sun fi girma, haka maki na royalty ɗinku suke ƙaruwa kuma kasonku na kowane rabo na gaba ya fi girma. Ku karɓi royalty ɗinku na USDT daga dashboard a duk lokacin da ya kai $0.50."
+        },
+        {
+          "q": "Ta yaya gayyata ke ƙara kuɗin shigata?",
+          "a": "Ku raba link ɗin gayyatarku: idan wani ya shiga ta cikinsa ya sayi packages, kuna samun 50% na kowane package da ya saya, tare da kaso daga ƙungiyarku har zurfin matakai 12. Don karɓar biyan kuɗi dole ne ku mallaki wannan package ɗin a wannan track ɗin, don haka haɓaka packages ɗinku yana buɗe ƙarin kuɗin ƙungiyarku. Ku haɗa gayyata da manyan packages don samun kuɗi daga shirin gayyata da royalty duka."
+        },
+        {
+          "q": "Shin ina buƙatar gayyata don samun kuɗi?",
+          "a": "Biyan kuɗin gayyata yana fitowa daga cibiyarku, don haka gina ƙungiya shi ne hanyar samun kuɗi. Ku mallaki packages ɗin da ƙungiyarku ke saya don kuɗinsu ya riske ku."
+        },
+        {
+          "q": "Nawa ne kuɗin farawa?",
+          "a": "Rajista $5 ce a USDT kuma tana buɗe Package 1 a tracks biyu. Packages 2 zuwa 12 kowanne yana kuɗin sau biyu na wanda ya gabace shi, daga $5 har $5,120 a kowane track."
+        },
+        {
+          "q": "Menene token ɗin RICO?",
+          "a": "RICO shi ne token na lada na dandamali. Kuna samun RICO 1 a kan kowane $1 da kuka kashe a packages kuma kuna karɓa daga dashboard. Ba kwa buƙatar saye shi."
+        },
+        {
+          "q": "Wane wallet zan iya amfani da shi?",
+          "a": "Duk wallet da ke tallafawa BNB Smart Chain, ciki har da Trust Wallet, SafePal, MetaMask, TokenPocket da OKX Wallet. Kuna buƙatar USDT (BEP-20) don packages da ɗan BNB don gas."
+        },
+        {
+          "q": "Shin wannan shawarar kuɗi ko saka jari ce?",
+          "a": "A'a. RicoMatrix software franchise ce wadda ba ta da shugaba ɗaya tare da lada da aka tsara a code. Shiga yana kan haɗarinku. Ku yi bincikenku koyaushe kuma kada ku kashe fiye da abin da za ku iya rasawa."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Franchise ɗinku yana farawa da $5",
+      "body": "Ku haɗa wallet ɗinku, ku yi rajista, ku raba link ɗinku. Smart contract zai yi sauran.",
+      "secondary": "Ku Shiga Telegram",
+      "disclaimer": "Ba shawarar saka jari ba ce. Ku yi bincikenku koyaushe kafin mu'amala da kowane smart contract."
+    },
+    "footer": {
+      "tagline": "Mallaka. Sake siyarwa. Samu. Software franchise mara shugaba ɗaya a BNB Smart Chain.",
+      "product": "Samfura",
+      "community": "Al'umma",
+      "resources": "Albarkatu",
+      "whitepaper": "Whitepaper",
+      "proof": "Shaidar biyan kuɗi",
+      "email": "Ku aiko mana imel",
+      "rights": "© {year} RicoMatrix. Duk haƙƙoƙi na kiyaye."
+    },
+    "mobileCta": "Ku fara da $5",
+    "community": {
+      "kicker": "Al'umma",
+      "title": "Ku shiga al'ummar RicoMatrix",
+      "titleCount": "Ku shiga membobi {count} a Telegram",
+      "body": "Ku yi tambayoyi, ku sami taimako wajen saita wallet ɗinku, ku haɗu da abokan tarayya masu gina franchise ɗinsu. Ƙungiyar tana amsawa kowace rana.",
+      "join": "Ku shiga group chat",
+      "alerts": "Ku samu sanarwa kai tsaye",
+      "alertsCount": "{count} suna bibiya"
+    }
+  },
+  "LandingPage": {
+    "heroTyping": {
+      "prefix": "Ku mallaki software franchise mara shugaba ɗaya a",
+      "suffix": "tare da sasanta kuɗi a kan chain.",
+      "words": [
+        "AI",
+        "Tallace-tallace",
+        "Wallafawa"
+      ]
+    },
+    "title": "Mallaka. Sake Siyarwa. Samu. A Kan Chain.",
+    "subtitle": "Rico Matrix Tsarin Software Franchise ne mara shugaba ɗaya a BNB Smart Chain. Ku sayi Chapter Licenses da USDT kuma ana raba kowace siyayya a kan chain tsakanin cibiyar gayyatarku, Global Royalty Vault da ayyuka.",
+    "activateLevel": "Haɗa Wallet",
+    "joinTelegram": "Ku Shiga Telegram",
+    "nav": {
+      "howItWorks": "Yadda yake aiki",
+      "videos": "Bidiyo",
+      "franchiseDeck": "Franchise Deck",
+      "levels": "Chapters",
+      "faq": "Tambayoyi",
+      "ecosystem": "Tsarin Sauran Samfura",
+      "skills": "Ƙwarewa",
+      "library": "Ɗakin Karatu",
+      "staking": "Staking"
+    },
+    "matrixOverview": {
+      "title": "Injunan Franchise na X3 + X6",
+      "subtitle": "Chapter Licenses suna buɗe haƙƙin sake siyar da software na dindindin",
+      "blockchain": "Haɗin franchise na chains da yawa",
+      "note": "Chapter Licenses 12 a kowane track · kowane sabon license yana kuɗin sau 2 fiye kuma yana faɗaɗa ƙarfin samun kuɗi.",
+      "chapters": {
+        "chapter1": "Chapter 1",
+        "chapter4": "Chapter 4",
+        "chapter9": "Chapter 9",
+        "chapter10": "Chapter 10",
+        "chapter11": "Chapter 11",
+        "chapter12": "Chapter 12"
+      },
+      "prices": {
+        "entry": "Mafari",
+        "teamBuilder": "Mai gina ƙungiya",
+        "globalSpillover": "Zubar da waje na duniya",
+        "scaling": "Girma",
+        "leaders": "Shugabanni",
+        "whales": "Manyan masu jari"
+      },
+      "footer": {
+        "royalty": "Global Royalty Vault: kaso na kowace siyayya, ana raba bisa maki na royalty.",
+        "farming": "Ladan RICO: $1 da aka kashe = RICO 1 kyauta, ana karɓa daga dashboard ɗinku."
+      }
+    },
+    "launchInfo": {
+      "launching": "ANA RAJISTA YANZU",
+      "time": "Rico Quant Bot zai ƙaddamar ranar Juma'a, 17 ga Yuli, 2026 da ƙarfe 11:00 na dare agogon WAT",
+      "badges": {
+        "decentralized": "Mallakar Chapter License a kan chain",
+        "omnichain": "Biya da USDT a BNB Smart Chain",
+        "earnings": "Shigar X3 + X6",
+        "royalty": "Royalty Vault • Shirin gayyata na 61% • Ladan RICO"
+      },
+      "recommendation": "Farawa da aka ba da shawara: Chapter 9 don ingantaccen matsayin franchise",
+      "partners": "Ku zo da abokan tarayya 3 a shirye don kunna injinku tun rana ta farko.",
+      "countdown": {
+        "label": "Rajista a Buɗe",
+        "days": "Kwanaki",
+        "hours": "Sa'o'i",
+        "mins": "Mintuna",
+        "secs": "Daƙiƙu",
+        "note": "Ku haɗa wallet ɗinku a BNB Smart Chain ku biya da USDT don siyan Chapter Licenses."
+      }
+    },
+    "media": {
+      "kicker": "Bayanin Dandamali",
+      "title": "Ku ga yadda tsarin Rico Matrix software franchise ke aiki.",
+      "subtitle": "Ku kalli taƙaitaccen bayani don fahimtar Chapter Licenses, haƙƙin sake siyarwa, hanyar lada da samun franchise ta wallet kafin ku fara.",
+      "items": {
+        "book": "Ku ga yadda Chapter Licenses, samun dama da kuɗin shiga ke haɗuwa a hanya ɗaya",
+        "dashboard": "Ku fahimci yadda masu franchise, abokan tarayya da lada ke haɗuwa",
+        "mobile": "Ku duba yadda ƙwarewar take a wallet, dashboard da samun franchise"
+      }
+    },
+    "worldMap": {
+      "kicker": "Tsarin Franchise na Duniya",
+      "title": "Cibiyar software franchise mai samun dama ta wallet a kowace yanki.",
+      "subtitle": "RICO MATRIX tana aiki a matsayin tattalin arzikin franchise marar iyaka tare da mallakar Chapter License a kan chain da bayyanannen kwararar royalty, ana sasantawa da USDT a BNB Smart Chain.",
+      "stats": {
+        "readers": "Masu amfani da franchise masu aiki",
+        "readersNote": "Baƙi na musamman da aka rubuta",
+        "visits": "Jimillar ziyara",
+        "visitsNote": "Jimillar ziyarar da aka rubuta",
+        "countries": "Ƙasashen da aka isa",
+        "countriesNote": "Ƙasashe na musamman masu masu amfani",
+        "leadingCountry": "Ƙasar da ke kan gaba",
+        "leadingCountryNote": "baƙi na musamman"
+      },
+      "loading": "Ana loda ayyukan duniya…",
+      "error": "Alƙaluman baƙi ba su samu na ɗan lokaci ba.",
+      "empty": "Bayanan baƙi za su bayyana a nan bayan an rubuta ƙasashen farko."
+    },
+    "visuals": {
+      "x3": {
+        "kicker": "FRANCHISE NA KAI TSAYE X3",
+        "title": "LAYI ƊAYA • WURARE 3",
+        "subtitle": "RABON LICENSE KAI TSAYE",
+        "note": "Track ɗin Shigar X3 yana sanya gayyatarku a wurare uku; na uku yana cika zagayen ya sake-zagayawa. Biyan kuɗi yana fitowa daga shirin gayyata na matakai 12."
+      },
+      "x6": {
+        "kicker": "FRANCHISE NA HAƊIN GWIWA X6",
+        "title": "LAYUKA BIYU • WURARE 2 + 4",
+        "note": "Track ɗin Shigar X6 yana sanya ƙungiyarku a layuka biyu tare da zubar da waje kuma yana sake-zagayawa idan ya cika. Biyan kuɗi yana fitowa daga shirin gayyata na matakai 12."
+      }
+    },
+    "whyJoin": {
+      "kicker": "Dalilin da masu franchise ke shiga",
+      "title": "Injunan samun kuɗi huɗu daga tsarin software franchise ɗaya.",
+      "subtitle": "RICO MATRIX tana haɗa haƙƙin sake siyarwa na Chapter License, amfanin software, shirin gayyata na matakai 12, rabon royalty da ladan RICO, duk a BNB Smart Chain.",
+      "features": {
+        "spillovers": {
+          "kicker": "Zubar da Waje",
+          "title": "Ku girma tare da ƙungiyarku",
+          "description": "Kowane package da ƙungiyarku ta saya yana biyan masu sama da suka cancanta har 12. Ana tsallake masu sama da ba su mallaki wannan package ɗin ba, don haka kasonsu yana wuce wa na gaba mai cancanta."
+        },
+        "ip": {
+          "kicker": "Mallakar franchise",
+          "title": "Kowane chapter yana buɗe haƙƙin sake siyarwa",
+          "description": "Kowane Chapter License yana ba ku samun dama ta dindindin, ta tabbatar da wallet, zuwa amfanin software da haƙƙin sake siyarwa a cikin tsarin franchise na Rico Matrix."
+        },
+        "royalty": {
+          "kicker": "Royalty & unilevel",
+          "title": "Royalty vault + shirin gayyata na 61%",
+          "description": "Ana raba kowace siyayya a kan chain: 50% ga mai sama na farko da ya cancanta, 11% a matakai na 2–12, kaso ga Global Royalty Vault da ake raba bisa maki na royalty, da 15% ga ayyuka."
+        }
+      }
+    },
+    "howItWorks": {
+      "kicker": "Yadda yake aiki",
+      "title": "Matakai uku don fara software franchise ɗinku.",
+      "subtitle": "RICO MATRIX kwangilar franchise ce mai aiwatar da kanta a BNB Smart Chain. Ku biya da USDT kuma contract ɗin yana raba kowace siyayya nan take.",
+      "steps": {
+        "step1": {
+          "index": "1",
+          "title": "Ku haɗa a kowane chain da ake tallafawa",
+          "description": "Ku yi amfani da Trust Wallet, SafePal, MetaMask, TokenPocket, OKX, ko duk wani wallet mai dacewa a BNB Smart Chain. Ku ajiye ɗan BNB don gas da USDT (BEP-20) don chapters ɗinku."
+        },
+        "step2": {
+          "index": "2",
+          "title": "Ku sayi Chapter 1 License a X3 & X6",
+          "description": "Ku yi rajista da $5 a USDT don buɗe Chapter 1 a tracks biyu ($2.50 kowanne) kuma ku shiga RICO X3 da RICO X6 a lokaci guda. Daga nan, ku sayi chapters na gaba ɗaya-ɗaya ko a rukuni."
+        },
+        "step3": {
+          "index": "3",
+          "title": "Ku haɓaka franchise ɗinku ku ƙara kuɗin shiga",
+          "description": "Chapters 2-12 kowanne yana kuɗin sau 2 na wanda ya gabace shi da ƙarfin samun kuɗi na sau 2. Kuna iya siyan chapter ɗaya ko ku sayi Chapter Licenses masu jere a rukuni a kowane chain da ake tallafawa, yayin da sync ke tabbatar da ci gaban franchise ɗinku a dukkan dandamali."
+        }
+      }
+    },
+    "tutorials": {
+      "kicker": "Ku Fara",
+      "title": "Ku koyi yadda ake rajista da amfani da RICO MATRIX",
+      "subtitle": "Gajerun jagororin bidiyo mataki-mataki - daga kunna asusun franchise ɗinku zuwa siyan Chapter Licenses ɗaya-ɗaya da a rukuni.",
+      "watchLabel": "Kalla a YouTube",
+      "videos": [
+        {
+          "title": "Ku Shiga Tsarin Franchise",
+          "description": "Yadda ake haɗa wallet ɗinku da yin rajista don kunna Chapter License ɗinku na farko."
+        },
+        {
+          "title": "Ku Kunna Chapter Ɗaya",
+          "description": "Yadda ake siya da kunna Chapter License ɗaya a track ɗin franchise na X3 ko X6 don buɗe mataki na gaba na samun kuɗi."
+        },
+        {
+          "title": "Ku Sayi Packages a Rukuni",
+          "description": "Yadda ake siyan chapters da yawa a lokaci guda don hawa da sauri da ƙara damar samun kuɗinku."
+        }
+      ]
+    },
+    "videos": {
+      "kicker": "Jagororin Koyo",
+      "title": "Ku kalli waɗannan gajerun jagorori 3 kafin ku yi rajista.",
+      "subtitle": "Saita wallet, saka USDT, da yadda Tsarin RICO Software Franchise ke aiki.",
+      "tutorials": {
+        "tutorial1": {
+          "title": "1. Ku ƙirƙiri wallet na SafePal don samun dama ga ɗakin karatu",
+          "description": "Jagora mataki-mataki don shigar da SafePal, ƙirƙirar wallet ɗinku, kare seed phrase ɗinku da haɗawa da BNB Smart Chain."
+        },
+        "tutorial2": {
+          "title": "2. Yadda ake siyan USDT a Bybit P2P",
+          "description": "Ku koyi yadda ake amfani da Bybit P2P don canza kuɗin ƙasarku zuwa USDT BEP-20 cikin aminci."
+        },
+        "tutorial3": {
+          "title": "3. Yadda RICO Software Franchise ke aiki",
+          "description": "Taƙaitaccen bayani na Shigar X3, Shigar X6, shirin gayyata na matakai 12, Royalty Vault da ladan RICO."
+        }
+      }
+    },
+    "partners": {
+      "kicker": "Abokan tarayya na dabaru",
+      "title": "Manyan kayayyakin more rayuwa na Web3 sun amince da shi.",
+      "subtitle": "RICO MATRIX tana haɗuwa da kayan aikin Web3 da ake amfani da su sosai kuma tana sasanta kowace siyayya da USDT a BNB Smart Chain."
+    },
+    "unilevel": {
+      "kicker": "Tsanin Franchise na Matakai 12",
+      "title": "Ku raba 61% na kowane Chapter License a shirin gayyata na matakai 12.",
+      "subtitle": "50% yana zuwa ga mai sama na farko da ya cancanta kuma 11% a matakai na 2–12 (4%, 2%, 1%, sannan 0.5% kowanne). Mai sama yana cancanta ta hanyar mallakar package ɗaya a track ɗaya."
+    },
+    "levels": {
+      "kicker": "Chapter Licenses 12 • X3 & X6",
+      "subtitle": "X3 da X6 duka suna da Chapter Licenses 12 iri ɗaya. Kowane sabon chapter yana kuɗin sau 2 fiye da na baya kuma yana faɗaɗa ƙarfin samun kuɗi idan ya cika ya sake-zagayawa.",
+      "note": "Abin lura: Chapter Licenses ba sa ƙarewa. Don samun kuɗi daga package da ƙungiyarku ta saya, dole ne ku mallaki wannan package ɗin a wannan track ɗin; in ba haka ba wannan biyan kuɗin zai wuce ku zuwa mai sama na gaba da ya cancanta.",
+      "chapters": {
+        "level1": "Mataki na 1",
+        "level2": "Mataki na 2",
+        "level3": "Mataki na 3",
+        "level4": "Mataki na 4",
+        "level5": "Mataki na 5",
+        "level6": "Mataki na 6",
+        "level7": "Mataki na 7",
+        "level8": "Mataki na 8",
+        "level9": "Mataki na 9",
+        "level10": "Mataki na 10",
+        "level11": "Mataki na 11",
+        "level12": "Mataki na 12"
+      },
+      "prices": {
+        "level1": "$2.50",
+        "level2": "$5",
+        "level3": "$10",
+        "level4": "$20",
+        "level5": "$40",
+        "level6": "$80",
+        "level7": "$160",
+        "level8": "$320",
+        "level9": "$640",
+        "level10": "$1,280",
+        "level11": "$2,560",
+        "level12": "$5,120"
+      },
+      "descriptions": {
+        "level1": "License na shiga - ku fara franchise ɗinku.",
+        "level2": "Ku ninka ƙarfin samun kuɗinku.",
+        "level3": "Isar franchise tana girma, royalty yana girma.",
+        "level4": "Ƙarin zubar da waje, manyan zagaye.",
+        "level5": "Yankin masu gini masu gaske.",
+        "level6": "Jagorancin al'umma na ainihi.",
+        "level7": "Ƙarfin royalty na dogon lokaci.",
+        "level8": "Ƙarfi da kwaikwayo.",
+        "level9": "Wurin zubar da waje na franchise na duniya - ana ba da shawara sosai.",
+        "level10": "Faɗaɗa samun kuɗi na unilevel mai zurfi.",
+        "level11": "Shugabanni & manyan masu jari.",
+        "level12": "License na tuta - saman tsanin franchise."
+      }
+    },
+    "whyDifferent": {
+      "kicker": "Dalilin da RICO Software Franchise ya bambanta",
+      "features": {
+        "decentralized": {
+          "tag": "Ba shugaba ɗaya",
+          "title": "Smart contract na 100% wanda ba shi da shugaba ɗaya",
+          "description": "Babu cirewar mai shi, babu sarrafa kuɗi da hannu da zarar an fara. An kulle ƙa'idojin a kan chain."
+        },
+        "dualTrack": {
+          "tag": "Inji na tracks biyu",
+          "title": "Shigar X3 da X6",
+          "description": "X3 yana sanya gayyata kai tsaye kuma X6 yana sanya ƙungiyarku tare da zubar da waje; tracks biyu suna sake-zagayawa, yayin da biyan kuɗi ke fitowa daga shirin gayyata na matakai 12."
+        },
+        "royalties": {
+          "tag": "Royalty",
+          "title": "Kuɗin shiga na royalty ba tare da aiki ba",
+          "description": "Global Royalty Vault yana raba royalty na dogon lokaci bisa maki na royalty daga ayyukan chapter."
+        },
+        "unilevel": {
+          "tag": "Unilevel",
+          "title": "Shirin gayyata na franchise na matakai 12",
+          "description": "Ana biyan 61% na farashin kowane chapter nan take ga masu sama da suka cancanta har 12: 50% ga na farko, 11% ga sauran."
+        },
+        "coin": {
+          "tag": "Ladan RICO",
+          "title": "Ladan kuɗin RICO kyauta",
+          "description": "$1 da aka kashe = RICO 1 kyauta a kan kowace siyayya, ana karɓa daga dashboard ɗinku."
+        },
+        "ip": {
+          "tag": "Chapters a matsayin mallakar fasaha",
+          "title": "Ilimi mai amfani na gaske",
+          "description": "Kowane Chapter License yana buɗe software na gaske, ilimi da amfanin sake siyarwa, don haka ba kawai kuna samun kuɗi ba - kuna gina darajar franchise na dogon lokaci."
+        }
+      }
+    },
+    "coinAirdrop": {
+      "kicker": "Airdrop na Ladan Franchise",
+      "description": "Ku samu RICO 1 kyauta a kan kowane $1 na siyan Chapter License, haɓakawa da ayyukan gayyata da suka cancanta a cikin tsarin franchise na RICO."
+    },
+    "faq": {
+      "kicker": "Tambayoyi",
+      "title": "Amsoshin tambayoyi mafi muhimmanci.",
+      "questions": [
+        {
+          "question": "Shin RICO MATRIX da gaske ba ta da shugaba ɗaya?",
+          "answer": "Eh. RICO MATRIX tana gudana a matsayin tsarin smart contract mai aiwatar da kansa a BNB Smart Chain. An rubuta rajista, sanyawa, biyan kuɗin gayyata, royalty da ladan RICO a kan chain."
+        },
+        {
+          "question": "Ta yaya zan samu kuɗi a tsarin software franchise?",
+          "answer": "Kuna samu daga shirin gayyata na matakai 12 (50% daga siyayyar waɗanda kuka gayyata kai tsaye, 11% a matakai na 2–12), Global Royalty Vault, da ladan RICO a kan duk abin da kuka kashe."
+        },
+        {
+          "question": "Shin ina buƙatar gayyata don samun kuɗi?",
+          "answer": "Biyan kuɗin gayyata yana fitowa daga cibiyarku, don haka gina ƙungiya shi ne hanyar samun kuɗi. Ku mallaki packages ɗin da ƙungiyarku ke saya don kuɗinsu ya riske ku."
+        },
+        {
+          "question": "Me yasa ake ba da shawarar Chapter 9 a lokacin ƙaddamarwa?",
+          "answer": "A lokacin ƙaddamarwa, yawancin shugabanni suna nufin chapters na tsakiya zuwa sama don tsayawa a matsayin zubar da waje na duniya da yawan unilevel. Farawa daga Chapter 9 ko sama yana sanya ku a tsakiyar harkar franchise da royalty maimakon ku zauna a ƙasa gaba ɗaya."
+        },
+        {
+          "question": "Shin wannan shawarar kuɗi ko saka jari ce?",
+          "answer": "A'a. RICO MATRIX tsarin software franchise ne mara shugaba ɗaya mai lada da aka tsara a code. Shiga gaba ɗaya yana kan haɗarinku. Ku yi bincikenku koyaushe kuma kada ku kashe kuɗin da ba za ku iya rasawa ba."
+        },
+        {
+          "question": "Menene token ɗin $RICO?",
+          "answer": "$RICO shi ne token na lada na asali na RICO MATRIX. Kuna samun RICO 1 a kan kowane $1 da kuka kashe a packages, kuma kuna karɓa daga dashboard ɗinku. Ba kwa buƙatar saye shi daban."
+        },
+        {
+          "question": "Yaya tsarin samun dama bisa mataki yake aiki?",
+          "answer": "Kowane track (X3 da X6) yana da Chapter Licenses 12, daga $2.50 yana ninkawa a kowane chapter har $5,120. Rajista ($5) tana buɗe Chapter 1 a tracks biyu. Chapter 5 yana buɗe manyan darussan AI da tallace-tallace. Buɗe chapter na dindindin ne."
+        }
+      ]
+    },
+    "support": {
+      "help": "Kuna buƙatar taimako wajen farawa ko kun makale a kowane mataki?",
+      "team": "Tallafin Ƙungiya:",
+      "telegram": "@ricomatrix"
+    },
+    "cta": {
+      "kicker": "Ku Fara Tafiyarku",
+      "title": "Kun shirya kunna Chapter License ɗinku na farko?",
+      "description": "Ku shirya wallet ɗinku a BNB Smart Chain tare da USDT, ku yi rajista da $5 don buɗe Chapter 1 a tracks biyu, ku zo da aƙalla abokan tarayya uku masu muhimmanci.",
+      "disclaimer": "Tunatarwa: Wannan ba shawarar saka jari ba ce. Ku yi bincikenku koyaushe kafin mu'amala da kowane smart contract ko tsarin DeFi."
+    },
+    "footer": {
+      "copyright": "© {year} RICO MATRIX. Duk haƙƙoƙi na kiyaye.",
+      "links": {
+        "website": "ricomatrix.com",
+        "telegram": "Telegram",
+        "twitter": "X (Twitter)",
+        "youtube": "Tashar YouTube",
+        "whitepaper": "Whitepaper"
+      }
+    },
+    "Common": {
+      "watchVideo": "Ku sake kallon taƙaitaccen bayanin RICO Software Franchise.",
+      "watchDescription": "Bayan kallon jagororin uku da ke sama, a nan ne abokan tarayya masu muhimmanci ke yanke shawarar wane Chapter License za su fara da shi."
+    },
+    "heroBadge": "Tsarin Koyo na Web3 Mai Daraja",
+    "exploreEcosystem": "Bincika Tsarin Samfura",
+    "heroVisual": {
+      "caption": "Ƙwarewa • Wallafawa • Lada • Staking"
+    },
+    "proof": {
+      "stats": [
+        {
+          "value": "12",
+          "label": "Chapters da za a haɓaka"
+        },
+        {
+          "value": "2",
+          "label": "Ginshiƙan koyo: AI + Tallace-tallace"
+        },
+        {
+          "value": "5+",
+          "label": "Matakin chapter don buɗe horon ƙwarewa"
+        }
+      ]
+    },
+    "franchiseDeck": {
+      "kicker": "Franchise Deck",
+      "title": "Ku ga tsarin franchise na Rico Matrix daga deck ɗin asali",
+      "subtitle": "Shafin farko yanzu yana nuna tsarin gani kai tsaye: taƙaitaccen tsarin, hanyoyin sasanta kuɗi da ake tallafawa, tsanin license, royalty vault da shiga mai tsaro.",
+      "items": [
+        {
+          "badge": "Tsari",
+          "title": "Software Franchise mara shugaba ɗaya",
+          "description": "Rico Matrix tana sanya Chapter Licenses a matsayin samun software franchise tare da mallaka da sasantawa a kan chain."
+        },
+        {
+          "badge": "Hanyoyi",
+          "title": "Isar sasantawa a chains biyar",
+          "description": "Franchise yana gudana a BNB Smart Chain, tare da sasanta kowace siyayya da USDT."
+        },
+        {
+          "badge": "Licenses",
+          "title": "Tsanin license na matakai 12",
+          "description": "Chapter Licenses suna girma daga shigar mafari zuwa manyan matakan franchise tare da faɗaɗa ƙarfin samun kuɗi."
+        },
+        {
+          "badge": "Royalty",
+          "title": "Global Royalty Vault",
+          "description": "Ana nuna shiga royalty a matsayin ɓangaren ladan franchise na dogon lokaci."
+        },
+        {
+          "badge": "Tsaro",
+          "title": "Shiga mai tsaro sosai",
+          "description": "Deck ɗin yana nuna shiga ta wallet, sasantawa ta smart contract da kare membobi."
+        }
+      ]
+    },
+    "ecosystem": {
+      "kicker": "Taƙaitaccen Tsarin Samfura",
+      "title": "Dukkan abin da ke cikin Rico Matrix software franchise",
+      "subtitle": "Fiye da kasuwar chapters, Rico Matrix tsarin software franchise ne a BNB Smart Chain, tare da Global Royalty Vault da ladan RICO.",
+      "cards": {
+        "skills": {
+          "kicker": "Cibiyar Ƙwarewa",
+          "title": "Horon tallace-tallace da AI",
+          "description": "Masu amfani da suka buɗe Chapter 5 suna samun manyan darussan tallace-tallace da AI da aka tsara don damar samun kuɗi ta zahiri."
+        },
+        "library": {
+          "kicker": "Samun Marubuci",
+          "title": "Ku wallafa ku jera littattafai daga Chapter 3",
+          "description": "Membobin da suka buɗe Chapter 3 za su iya wallafa da jera littattafai a cikin Rico Library, suna mai da shiga zuwa ganin mai ƙirƙira."
+        },
+        "token": {
+          "kicker": "Matakin Lada",
+          "title": "Ku samu ladan dandamali",
+          "description": "Ana ba da tokens na lada idan masu amfani suka sayi chapters suna kuma ci gaba da aiki a dandamalin."
+        },
+        "airdrop": {
+          "kicker": "Injin Airdrop",
+          "title": "Ku karɓi airdrops na lokaci",
+          "description": "Masu amfani da suka cancanta za su iya karɓar airdrops a lokuta da aka ƙayyade bisa matsayin royalty da ayyukan dandamali."
+        },
+        "staking": {
+          "kicker": "Staking Vault",
+          "title": "Ku yi stake don girma ba tare da aiki ba",
+          "description": "Masu riƙe token za su iya yin stake su samu ƙarin riba, suna ƙara wani mataki na samun kuɗi ba tare da aiki ba a ƙwarewar Rico Matrix franchise."
+        },
+        "royalty": {
+          "kicker": "Matakin Royalty",
+          "title": "An gina shi don shiga mai ci gaba",
+          "description": "Kason royalty, airdrops, gayyata da girman chapter suna aiki tare don ƙirƙirar tafiya mai arziƙi ta dogon lokaci ga mai amfani."
+        }
+      }
+    },
+    "access": {
+      "kicker": "Samun Dama bisa Chapter",
+      "title": "Damarku tana girma yayin da kuke buɗe chapters",
+      "subtitle": "Kowane chapter ya fi siyayya. Ku saya shi a kowane chain da ake tallafawa kuma yana buɗe ƙarin ƙarfin samun kuɗi, ƙarin amfanin dandamali da shiga tsarin da aka daidaita.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Chapter 1–2: Ku fara tafiyar shigarku",
+          "description": "Ku shiga tsarin, ku kunna Chapter License ɗinku ku fara tafiyar koyo da lada a cikin tracks na X3 da X6."
+        },
+        {
+          "step": "5",
+          "title": "Chapter 5+: Ku buɗe manyan ƙwarewa",
+          "description": "Masu amfani da suka kai Chapter 5 suna samun manyan darussan AI da tallace-tallace a cikin dandamalin."
+        },
+        {
+          "step": "6+",
+          "title": "Manyan chapters: Ku ƙara lada da isa",
+          "description": "Manyan matsayin chapter suna ƙarfafa kason royalty, ladan token, zubar da waje da tasiri gaba ɗaya a cikin tsarin."
+        }
+      ]
+    },
+    "skills": {
+      "kicker": "Sashen Ƙwarewa",
+      "title": "Ku gina ƙwarewa ta zahiri fiye da dandamalin",
+      "subtitle": "Rico Matrix ba kawai game da lada ba ne. Tana kuma ba masu amfani da franchise ƙwarewa masu amfani ta hanyar manyan darussan tallace-tallace da AI da ake buɗewa daga Chapter 5 zuwa sama.",
+      "points": [
+        "Tushen tallace-tallace",
+        "Kayan aikin AI don ƙara aiki",
+        "Abubuwan ciki da faɗaɗa masu bibiya",
+        "Hanyoyin aiki ta atomatik masu amfani",
+        "Hanyoyin koyo da suka mai da hankali kan kuɗin shiga"
+      ],
+      "sideCard": {
+        "kicker": "Samun Dama Mai Daraja",
+        "title": "Ku koyi a dandamali da ke ba da lada ga aiki",
+        "description": "Sashen ƙwarewa yana goyon bayan labarin franchise da amfanin samfura na gaske, ba kawai wurin shiga matsayi ba."
+      }
+    },
+    "libraryFeature": {
+      "kicker": "Wallafawa a Ɗakin Karatu",
+      "title": "Ku mai da masu amfani da franchise marubuta a Rico Library",
+      "subtitle": "Daga Chapter 3 zuwa sama, membobi za su iya wallafa da jera littattafansu a cikin tsarin, suna ƙara amfanin mai ƙirƙira ga tsarin franchise.",
+      "points": [
+        "Ku wallafa littattafai a cikin ɗakin karatu",
+        "Ku jera take don ganin tsarin",
+        "Ku faɗaɗa kasancewar marubuci a dandamali",
+        "Ku haɗa shiga da asalin mai ƙirƙira"
+      ],
+      "note": "Wannan fasalin yana ba dandamalin ƙarfin labarin tattalin arzikin masu ƙirƙira kuma yana sa shafin farko ya fi arziƙi da daraja."
+    },
+    "tokenUtility": {
+      "kicker": "Amfanin Token",
+      "title": "Matakin token ɗaya don lada, airdrops da staking",
+      "subtitle": "Token ɗin dandamali yana haɗa siyan Chapter License, rabon lada, airdrops da ake karɓa da shiga staking.",
+      "cards": [
+        "Ana samu a siyan Chapter License",
+        "Ana rabawa ta ayyukan lada",
+        "Ana karɓa ta airdrops na royalty",
+        "Ana amfani da shi don staking da girma ba tare da aiki ba"
+      ]
+    },
+    "airdropFlow": {
+      "kicker": "Tafiyar Airdrop",
+      "title": "Yadda matakin airdrop ke aiki",
+      "subtitle": "Tsarin airdrop yana ƙara wani mataki na ƙarfafawa ta hanyar ba masu amfani lada bisa kason royalty da lokaci.",
+      "steps": [
+        {
+          "title": "Ku sayi chapters",
+          "description": "Masu amfani suna kunna Chapter Licenses suna ƙara matsayin franchise ɗinsu a cikin dandamalin."
+        },
+        {
+          "title": "Ku gina kason royalty",
+          "description": "Shiga royalty yana ƙaruwa yayin da membobi ke girma kuma suna ci gaba da aiki."
+        },
+        {
+          "title": "Ku cancanta",
+          "description": "A wasu lokutan karɓa, masu amfani da suka cika sharuɗɗa suna cancantar airdrops."
+        },
+        {
+          "title": "Ku karɓi airdrop ɗinku",
+          "description": "Membobin da suka cancanta suna karɓar lada kai tsaye bisa matsayin kason royalty ɗinsu."
+        }
+      ]
+    },
+    "staking": {
+      "kicker": "Sashen Staking",
+      "title": "Ku yi stake ku buɗe wani mataki na samun kuɗi ba tare da aiki ba",
+      "subtitle": "Staking yana ba masu riƙe token hanya bayyananna ta sa tokens ɗin da ba sa aiki aiki da ƙara darajar tsarin fiye da ayyukan chapter.",
+      "cards": [
+        {
+          "title": "Ku riƙe ku girma",
+          "description": "Ku yi stake don ci gaba da shiga tsarin yayin da kuke ƙara matsayinku."
+        },
+        {
+          "title": "Ku samu riba ba tare da aiki ba",
+          "description": "Staking mai sauƙi bisa tsari yana ba masu amfani hanya bayyananna ta samun kuɗi ba tare da aiki ba."
+        },
+        {
+          "title": "Ku ƙarfafa amfani",
+          "description": "Staking yana ba dandamalin ƙarin amfani kuma yana sa ƙwarewar ta fi cikawa."
+        }
+      ]
+    },
+    "quantEngine": {
+      "kicker": "Samfurin RicoMatrix Na Musamman",
+      "title": "Rico Quant Bot zai zo ranar Juma'a, 17 ga Yuli, 2026 da ƙarfe 11:00 na dare agogon WAT.",
+      "liveTitle": "Rico Quant Bot yanzu yana aiki a app.ricomatrix.com.",
+      "subtitle": "Rico Quant Bot samfurin RicoMatrix ne daban da aka gina don aiwatar da crypto cikin hikima a app.ricomatrix.com.",
+      "liveSubtitle": "Rico Quant Bot yanzu yana aiki a matsayin samfurin RicoMatrix daban a app.ricomatrix.com.",
+      "description": "Muna nuna Rico Quant Bot a cikin tsarin RicoMatrix don masu amfani su gano sabon samfurin kai tsaye daga babban dandamali.",
+      "launchBadge": "Ƙaddamarwa Yau",
+      "launchTime": "11:00 na dare WAT · Juma'a, 17 ga Yuli, 2026",
+      "liveBadge": "Kai tsaye",
+      "liveTime": "Yanzu yana aiki a app.ricomatrix.com",
+      "ctaLaunch": "Duba Shafin Ƙaddamarwa",
+      "ctaLive": "Buɗe Rico Quant Bot",
+      "points": [
+        "Rico Quant Bot yana a app.ricomatrix.com a matsayin samfurin RicoMatrix daban.",
+        "Yanayin ƙaddamarwa yana canzawa ta atomatik da zarar ƙarfe 5:00 na yamma ya yi a Najeriya ranar Juma'a, 17 ga Yuli, 2026.",
+        "Masu amfani za su iya gano bot ɗin daga RicoMatrix su wuce kai tsaye zuwa samfurin da ke aiki."
+      ],
+      "card": {
+        "kicker": "Ƙaddamar da Samfura",
+        "title": "Na musamman a cikin tsarin RicoMatrix.",
+        "description": "Ana gabatar da Rico Quant Bot a cikin wannan samfurin a matsayin ƙaddamarwar RicoMatrix mai alaƙa yayin da yake ci gaba da zama ƙwarewa ta kansa a app.ricomatrix.com.",
+        "stats": [
+          {
+            "label": "Ranar Ƙaddamarwa",
+            "value": "17 ga Yuli, 2026"
+          },
+          {
+            "label": "Lokacin Ƙaddamarwa",
+            "value": "5:00 na yamma WAT"
+          }
+        ]
+      }
+    }
+  }
+}

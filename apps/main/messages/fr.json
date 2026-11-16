@@ -1206,13 +1206,6 @@
       "ended": {
         "title": "Le giveaway 2X $RICO est terminé",
         "text": "Les {pool} $RICO ont tous été réclamés. Le giveaway est maintenant clos."
-      },
-      "popup": {
-        "title": "Le flash 2X $RICO est en cours",
-        "p1": "Package 1 : recevez 2 $RICO au lieu de 1",
-        "p6": "Package 6 : doublez instantanément votre allocation de jetons",
-        "p12": "Package 12 : plus de 20 000 $RICO au lieu de 10 000",
-        "rules": "Strictement {pool} $RICO pendant 24 heures. Aucune prolongation une fois le pool épuisé."
       }
     },
     "mobile": {
