@@ -2286,5 +2286,11 @@
         ]
       }
     }
+  },
+  "GrandMaster": {
+    "title": "Babban Jagora",
+    "former": "Tsohon Babban Jagora",
+    "subtitle": "na Rico Matrix",
+    "nigeria": "Najeriya"
   }
 }

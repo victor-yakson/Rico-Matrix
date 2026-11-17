@@ -2945,5 +2945,11 @@
     "h": "h",
     "m": "m",
     "s": "s"
+  },
+  "GrandMaster": {
+    "title": "Grand Maître",
+    "former": "Ancien Grand Maître",
+    "subtitle": "de Rico Matrix",
+    "nigeria": "Nigéria"
   }
 }

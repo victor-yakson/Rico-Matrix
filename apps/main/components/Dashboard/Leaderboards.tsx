@@ -2,6 +2,8 @@ import React from "react";
 import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
+import { GrandMasterAvatar, GrandMasterSpotlight, GrandMasterTag } from "./GrandMaster";
+import { grandMasterState, isGrandMasterAddress } from "@/lib/grandMaster";
 
 interface LeaderboardsProps {
   topEarners?: [string[], string[]] | null;
@@ -224,6 +226,16 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
           <h3 className="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2">
             <span className="text-2xl">👥</span> {t("topReferrers.title")}
           </h3>
+          {hasTopReferrers && (() => {
+            const gm = grandMasterState(filteredReferrerAddresses);
+            return gm.current ? (
+              <GrandMasterSpotlight
+                topAddress={gm.current}
+                formatAddress={formatAddress}
+                showFormer={gm.formerOffBoard}
+              />
+            ) : null;
+          })()}
           <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
             {hasTopReferrers ? (
               filteredReferrerAddresses.map(
@@ -263,10 +275,14 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                         >
                           #{index + 1}
                         </div>
-                        <div>
+                        {isGrandMasterAddress(referrerAddress) && (
+                          <GrandMasterAvatar size={36} crowned={index === 0} />
+                        )}
+                        <div className="min-w-0">
                           <p className="text-sm font-medium text-slate-200">
                             {formatAddress(referrerAddress)}
                           </p>
+                          <GrandMasterTag address={referrerAddress} rank={index} />
                           {isCurrentUser && (
                             <span className="text-xs text-yellow-400 font-semibold">
                               {t("topReferrers.yourBadge")}
@@ -274,7 +290,7 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                           )}
                         </div>
                       </div>
-                      <div className="text-right">
+                      <div className="shrink-0 whitespace-nowrap text-right">
                         <p className="text-lg font-bold text-yellow-300">
                           {parseInt(partnerCount.toString()).toLocaleString()}{" "}
                           {t("topReferrers.partners")}

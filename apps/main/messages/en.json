@@ -3002,5 +3002,11 @@
     "h": "h",
     "m": "m",
     "s": "s"
+  },
+  "GrandMaster": {
+    "title": "Grand Master",
+    "former": "Former Grand Master",
+    "subtitle": "of Rico Matrix",
+    "nigeria": "Nigeria"
   }
 }
