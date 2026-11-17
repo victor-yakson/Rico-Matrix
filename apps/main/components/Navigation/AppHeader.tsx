@@ -35,9 +35,9 @@ export const Header = () => {
     { name: t("navigation.chapters"), href: "/chapters", current: pathname === "/chapters", icon: "▤", iconSvg: ICONS.packages },
     { name: t("navigation.royalty"), href: "/royalty", current: pathname === "/royalty", icon: "◌", iconSvg: ICONS.royalty },
     { name: t("navigation.teamBonus"), href: "/team-bonus", current: pathname === "/team-bonus", icon: "♛", iconSvg: ICONS.bonus },
-    { name: t("navigation.skills"), href: "/skills", current: pathname === "/skills", icon: "◈", iconSvg: ICONS.skills },
     { name: t("navigation.matrix"), href: "/matrix", current: pathname === "/matrix", icon: "◉", iconSvg: ICONS.matrix },
     { name: t("navigation.bot"), href: "https://quantima.app", current: false, icon: "🤖", iconSvg: ICONS.bot, external: true, newTab: true, badge: t("navigation.botBadge") },
+    { name: t("navigation.skills"), href: "/skills", current: pathname === "/skills", icon: "◈", iconSvg: ICONS.skills },
     { name: t("navigation.lookup"), href: "/proof", current: pathname === "/proof", icon: "⌕", iconSvg: ICONS.proof },
     { name: t("navigation.documentation"), href: "/documentation", current: pathname === "/documentation", icon: "≣", iconSvg: ICONS.docs },
   ];

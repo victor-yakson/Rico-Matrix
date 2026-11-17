@@ -3,7 +3,7 @@
 import { ConnectWallet } from "./ConnectWallet";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -65,6 +65,7 @@ export const Header = ({
   showConnectWallet = true,
   mobileLogoSrc,
   mobileTabCount = 4,
+  desktopInlineCount = 6,
 }: {
   navigation: HeaderNavItem[];
   languageSwitcher?: React.ReactNode;
@@ -78,6 +79,8 @@ export const Header = ({
   mobileLogoSrc?: string;
   /** How many nav items sit in the mobile tab bar; the rest go in the More sheet. */
   mobileTabCount?: number;
+  /** How many nav items sit inline in the desktop bar; the rest go in a "More" dropdown. */
+  desktopInlineCount?: number;
 }) => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -85,6 +88,24 @@ export const Header = ({
   const t = useTranslations("Header");
 
   const [scrolled, setScrolled] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMoreOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [moreOpen]);
 
   useEffect(() => {
     setMounted(true);
@@ -97,6 +118,7 @@ export const Header = ({
   // Close mobile menu when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setMoreOpen(false);
   }, [pathname]);
 
   // Skeleton while mounting (avoids hydration mismatches)
@@ -131,8 +153,11 @@ export const Header = ({
               className="group flex min-w-0 flex-shrink items-center gap-3"
             >
               {mobileLogoSrc && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={mobileLogoSrc} alt={t("logo.alt")} className="lg:hidden" style={{ height: 28, width: "auto" }} />
+                // Wrapped in a span: the global unlayered `img { display: block }` beats Tailwind's lg:hidden on the img itself.
+                <span className="lg:hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={mobileLogoSrc} alt={t("logo.alt")} style={{ height: 28, width: "auto" }} />
+                </span>
               )}
               <div className={`${mobileLogoSrc ? "hidden lg:block " : ""}relative overflow-hidden rounded-2xl border border-[rgba(241,210,133,0.22)] bg-[linear-gradient(135deg,rgba(241,210,133,0.1),rgba(66,137,255,0.16))] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.32)] transition-transform duration-200 group-hover:-translate-y-0.5`}>
                 <Image
@@ -144,7 +169,7 @@ export const Header = ({
                   priority
                 />
               </div>
-              <div className="hidden sm:block">
+              <div className="hidden sm:block xl:hidden 2xl:block">
                 <p className="text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-[rgba(241,210,133,0.78)]">
                   {brandName}
                 </p>
@@ -152,12 +177,12 @@ export const Header = ({
               </div>
             </Link>
 
-            <nav className="hidden xl:flex items-center rounded-full border border-white/8 bg-[rgba(7,10,17,0.78)] px-2 py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.28)] backdrop-blur-xl">
-              {navigation.map((item) => (
+            <nav className="hidden xl:flex items-center gap-1 rounded-full border border-white/8 bg-[rgba(7,10,17,0.78)] px-2 py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+              {navigation.slice(0, desktopInlineCount).map((item) => (
                 <NavLink
                   key={item.name}
                   item={item}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-all whitespace-nowrap border ${
+                  className={`flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition-all whitespace-nowrap border ${
                     item.current
                       ? "border-[rgba(241,210,133,0.3)] bg-[linear-gradient(135deg,rgba(241,210,133,0.14),rgba(66,137,255,0.18))] text-white shadow-[0_10px_24px_rgba(0,0,0,0.24)]"
                       : "border-transparent text-slate-400 hover:border-[rgba(107,184,255,0.2)] hover:bg-white/4 hover:text-[var(--primary)]"
@@ -165,12 +190,63 @@ export const Header = ({
                 >
                   {item.name}
                   {item.badge && (
-                    <span className="ml-2 rounded-full border border-[rgba(241,210,133,0.3)] bg-[rgba(241,210,133,0.1)] px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[rgba(241,210,133,0.9)]">
+                    <span className="ml-1.5 rounded-full border border-[rgba(241,210,133,0.3)] bg-[rgba(241,210,133,0.1)] px-1.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-[rgba(241,210,133,0.9)]">
                       {item.badge}
                     </span>
                   )}
                 </NavLink>
               ))}
+
+              {navigation.length > desktopInlineCount && (
+                <div className="relative" ref={moreRef}>
+                  <button
+                    type="button"
+                    onClick={() => setMoreOpen((o) => !o)}
+                    aria-expanded={moreOpen}
+                    aria-haspopup="menu"
+                    className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-all whitespace-nowrap ${
+                      navigation.slice(desktopInlineCount).some((i) => i.current)
+                        ? "border-[rgba(241,210,133,0.3)] bg-[linear-gradient(135deg,rgba(241,210,133,0.14),rgba(66,137,255,0.18))] text-white"
+                        : moreOpen
+                          ? "border-[rgba(107,184,255,0.2)] bg-white/4 text-[var(--primary)]"
+                          : "border-transparent text-slate-400 hover:border-[rgba(107,184,255,0.2)] hover:bg-white/4 hover:text-[var(--primary)]"
+                    }`}
+                  >
+                    {t("mobile.more")}
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform ${moreOpen ? "rotate-180" : ""}`}>
+                      <path d="m2 3.5 3 3 3-3" />
+                    </svg>
+                  </button>
+                  {moreOpen && (
+                    <div
+                      role="menu"
+                      className="absolute right-0 top-[calc(100%+12px)] z-50 w-56 rounded-2xl border border-[rgba(241,210,133,0.16)] bg-[rgba(9,11,17,0.97)] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+                    >
+                      {navigation.slice(desktopInlineCount).map((item) => (
+                        <NavLink
+                          key={item.name}
+                          item={item}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                            item.current
+                              ? "bg-[rgba(241,210,133,0.1)] text-[var(--primary)]"
+                              : "text-slate-300 hover:bg-white/5 hover:text-[var(--primary)]"
+                          }`}
+                        >
+                          <span className="flex h-5 w-5 items-center justify-center text-slate-400 [&>svg]:h-[18px] [&>svg]:w-[18px]">
+                            {item.iconSvg ?? item.icon}
+                          </span>
+                          <span>{item.name}</span>
+                          {item.badge && (
+                            <span className="ml-auto rounded-full border border-[rgba(241,210,133,0.3)] bg-[rgba(241,210,133,0.1)] px-1.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-[rgba(241,210,133,0.9)]">
+                              {item.badge}
+                            </span>
+                          )}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </nav>
 
             <div className="flex shrink-0 items-center gap-2 md:gap-3">
