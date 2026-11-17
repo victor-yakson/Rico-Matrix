@@ -1,5 +1,6 @@
 "use client";
 
+import { flagEmoji } from "@/lib/flag";
 import { useMemo, useState } from "react";
 import { geoCentroid } from "d3-geo";
 import {
@@ -214,7 +215,7 @@ export default function WorldMap({ data }: WorldMapProps) {
           className="map-tooltip"
           style={{ left: hoverPos.x, top: hoverPos.y }}
         >
-          <div className="map-tooltip-title">{hover.country_name}</div>
+          <div className="map-tooltip-title">{flagEmoji(hover.country_code)} {hover.country_name}</div>
           <div className="map-tooltip-meta">
             Users: {hover.unique_visitors.toLocaleString()}
           </div>

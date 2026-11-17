@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { flagEmoji } from "@/lib/flag";
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -371,10 +372,10 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-type MapState = { status: "loading" | "ready" | "error"; data: WorldMapCountryStat[]; visitors: number; countries: number; leading: string };
+type MapState = { status: "loading" | "ready" | "error"; data: WorldMapCountryStat[]; visitors: number; countries: number; leading: string; leadingCode: string };
 
 function useCommunity(): MapState {
-  const [state, setState] = useState<MapState>({ status: "loading", data: [], visitors: 0, countries: 0, leading: "—" });
+  const [state, setState] = useState<MapState>({ status: "loading", data: [], visitors: 0, countries: 0, leading: "—", leadingCode: "" });
   useEffect(() => {
     (async () => {
       try {
@@ -388,6 +389,7 @@ function useCommunity(): MapState {
           visitors: Number(totals.unique_visitors ?? 0),
           countries: Number(totals.countries ?? data.length),
           leading: totals.top_country_name || data[0]?.country_name || "—",
+          leadingCode: totals.top_country_code || data[0]?.country_code || "",
         });
       } catch {
         setState((s) => ({ ...s, status: "error" }));
@@ -795,7 +797,7 @@ export default function RicoMatrixLandingPage() {
                 </div>
                 <div>
                   <span>{t("world.leading")}</span>
-                  <strong className={styles.worldLeading}>{community.leading}</strong>
+                  <strong className={styles.worldLeading}>{flagEmoji(community.leadingCode) ? `${flagEmoji(community.leadingCode)} ` : ""}{community.leading}</strong>
                 </div>
               </div>
             </Reveal>
