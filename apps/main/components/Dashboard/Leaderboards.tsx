@@ -3,7 +3,7 @@ import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
 import { GrandMasterAvatar, GrandMasterSpotlight, GrandMasterTag } from "./GrandMaster";
-import { grandMasterState, isGrandMasterAddress } from "@/lib/grandMaster";
+import { GRAND_MASTER, KING, isHolderAddress, titleState } from "@/lib/grandMaster";
 
 interface LeaderboardsProps {
   topEarners?: [string[], string[]] | null;
@@ -128,6 +128,17 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
           <h3 className="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2">
             <span className="text-2xl">💰</span> {t("topEarners.title")}
           </h3>
+          {hasTopEarners && (() => {
+            const king = titleState(KING, filteredLeaderboardAddresses);
+            return king.current ? (
+              <GrandMasterSpotlight
+                holder={KING}
+                topAddress={king.current}
+                formatAddress={formatAddress}
+                showFormer={king.formerOffBoard}
+              />
+            ) : null;
+          })()}
           <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
             {hasTopEarners ? (
               filteredLeaderboardAddresses.map(
@@ -152,7 +163,7 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                           : "bg-slate-900/60"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div
                           className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold
                         ${
@@ -167,10 +178,14 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                         >
                           #{index + 1}
                         </div>
-                        <div>
+                        {isHolderAddress(KING, leaderAddress) && (
+                          <GrandMasterAvatar holder={KING} size={36} crowned={index === 0} />
+                        )}
+                        <div className="min-w-0">
                           <p className="text-sm font-medium text-slate-200">
                             {formatAddress(leaderAddress)}
                           </p>
+                          <GrandMasterTag holder={KING} address={leaderAddress} rank={index} />
                           {isCurrentUser && (
                             <span className="text-xs text-yellow-400 font-semibold">
                               {t("topEarners.yourBadge")}
@@ -178,7 +193,7 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                           )}
                         </div>
                       </div>
-                      <div className="text-right">
+                      <div className="shrink-0 whitespace-nowrap text-right">
                         <p className="text-lg font-bold text-yellow-300">
                           {formatUSDT(earnings)} USDT
                         </p>
@@ -227,9 +242,10 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
             <span className="text-2xl">👥</span> {t("topReferrers.title")}
           </h3>
           {hasTopReferrers && (() => {
-            const gm = grandMasterState(filteredReferrerAddresses);
+            const gm = titleState(GRAND_MASTER, filteredReferrerAddresses);
             return gm.current ? (
               <GrandMasterSpotlight
+                holder={GRAND_MASTER}
                 topAddress={gm.current}
                 formatAddress={formatAddress}
                 showFormer={gm.formerOffBoard}
@@ -260,7 +276,7 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                           : "bg-slate-900/60"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div
                           className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold
                         ${
@@ -275,14 +291,14 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                         >
                           #{index + 1}
                         </div>
-                        {isGrandMasterAddress(referrerAddress) && (
-                          <GrandMasterAvatar size={36} crowned={index === 0} />
+                        {isHolderAddress(GRAND_MASTER, referrerAddress) && (
+                          <GrandMasterAvatar holder={GRAND_MASTER} size={36} crowned={index === 0} />
                         )}
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-slate-200">
                             {formatAddress(referrerAddress)}
                           </p>
-                          <GrandMasterTag address={referrerAddress} rank={index} />
+                          <GrandMasterTag holder={GRAND_MASTER} address={referrerAddress} rank={index} />
                           {isCurrentUser && (
                             <span className="text-xs text-yellow-400 font-semibold">
                               {t("topReferrers.yourBadge")}

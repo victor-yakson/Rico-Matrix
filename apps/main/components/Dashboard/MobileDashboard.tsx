@@ -7,7 +7,7 @@ import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
 import { GrandMasterAvatar, GrandMasterSpotlight, GrandMasterTag } from "./GrandMaster";
-import { grandMasterState, isGrandMasterAddress } from "@/lib/grandMaster";
+import { holderForBoard, isHolderAddress, titleState } from "@/lib/grandMaster";
 import { FRANCHISE_RICO_TOKEN_ADDRESS } from "@rico-matrix/contracts";
 import { RICO_CLAIM_DISABLED, ROYALTY_CLAIMS_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useGlobalSales } from "../../hooks/useGlobalSales";
@@ -368,11 +368,12 @@ export function MobileDashboard({
             </button>
           ))}
         </div>
-        {board === "referrers" && rows.length > 0 ? (() => {
-          const gm = grandMasterState(rows.map((r) => r.address));
+        {rows.length > 0 ? (() => {
+          const holder = holderForBoard(board);
+          const gm = titleState(holder, rows.map((r) => r.address));
           return gm.current ? (
             <div className="mt-3">
-              <GrandMasterSpotlight topAddress={gm.current} formatAddress={short} showFormer={gm.formerOffBoard} />
+              <GrandMasterSpotlight holder={holder} topAddress={gm.current} formatAddress={short} showFormer={gm.formerOffBoard} />
             </div>
           ) : null;
         })() : null}
@@ -390,11 +391,11 @@ export function MobileDashboard({
               >
                 {i + 1}
               </span>
-              {board === "referrers" && isGrandMasterAddress(r.address) ? <GrandMasterAvatar size={32} crowned={i === 0} /> : null}
+              {isHolderAddress(holderForBoard(board), r.address) ? <GrandMasterAvatar holder={holderForBoard(board)} size={32} crowned={i === 0} /> : null}
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-[#f6ecd4]">
                 {short(r.address)}
                 {r.you ? <span className="ml-2 font-sans text-[0.65rem] font-semibold text-[#f1d285]">{t("boards.you")}</span> : null}
-                {board === "referrers" ? <span className="block truncate font-sans"><GrandMasterTag address={r.address} rank={i} /></span> : null}
+                <span className="block truncate font-sans"><GrandMasterTag holder={holderForBoard(board)} address={r.address} rank={i} /></span>
               </span>
               <span className="text-sm font-semibold text-[#f6ecd4] tabular-nums">{r.value}</span>
             </li>
