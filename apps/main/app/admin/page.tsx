@@ -9,6 +9,7 @@ import { AdminActionForm } from "../../components/Admin/AdminActionForm";
 import { AdminStatus } from "../../components/Admin/AdminStatus";
 import { CopyButton } from "../../components/Admin/CopyButton";
 import { PendingRankClaims } from "../../components/Admin/PendingRankClaims";
+import { UserLookup } from "../../components/Admin/UserLookup";
 import {
   ADMIN_SECTIONS,
   USDT_CONTRACT,
@@ -17,6 +18,7 @@ import {
 } from "../../components/Admin/adminConfig";
 
 const TAB_STORAGE_KEY = "rico-admin-tab";
+const LOOKUP_TAB_ID = "user-lookup";
 const subscribeNoop = () => () => {};
 const readSavedTab = () => {
   try {
@@ -163,6 +165,7 @@ export default function AdminPage() {
   };
 
   const activeId = chosenId ?? savedTab;
+  const showLookup = activeId === LOOKUP_TAB_ID;
   const active = ADMIN_SECTIONS.find((section) => section.id === activeId) ?? ADMIN_SECTIONS[0];
 
   return (
@@ -190,13 +193,24 @@ export default function AdminPage() {
                 className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
                 aria-label="Contracts"
               >
+                <button
+                  type="button"
+                  onClick={() => selectTab(LOOKUP_TAB_ID)}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                    showLookup
+                      ? "border-yellow-400 bg-yellow-400 text-black"
+                      : "border-slate-700 text-slate-300 hover:border-yellow-400"
+                  }`}
+                >
+                  User lookup
+                </button>
                 {ADMIN_SECTIONS.map((section) => (
                   <button
                     key={section.id}
                     type="button"
                     onClick={() => selectTab(section.id)}
                     className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                      section.id === active.id
+                      !showLookup && section.id === active.id
                         ? "border-yellow-400 bg-yellow-400 text-black"
                         : "border-slate-700 text-slate-300 hover:border-yellow-400"
                     }`}
@@ -206,7 +220,7 @@ export default function AdminPage() {
                 ))}
               </nav>
 
-              <SectionPanel key={active.id} section={active} address={address} />
+              {showLookup ? <UserLookup /> : <SectionPanel key={active.id} section={active} address={address} />}
             </>
           )}
         </div>
