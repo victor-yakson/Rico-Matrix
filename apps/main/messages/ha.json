@@ -2291,8 +2291,9 @@
     "title": "Babban Jagora",
     "former": "Tsohon Babban Jagora",
     "nigeria": "Najeriya",
-    "king": "Sarki na Rico Matrix",
-    "kingShort": "Sarki",
-    "formerKing": "Tsohon Sarki"
+    "formerKing": "Tsohon Sarkin Rico Matrix",
+    "queen": "Sarauniya ta Rico Matrix",
+    "queenShort": "Sarauniya",
+    "formerQueen": "Tsohuwar Sarauniya"
   }
 }

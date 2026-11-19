@@ -2950,8 +2950,9 @@
     "title": "Grand Maître",
     "former": "Ancien Grand Maître",
     "nigeria": "Nigéria",
-    "king": "Roi de Rico Matrix",
-    "kingShort": "Roi",
-    "formerKing": "Ancien Roi"
+    "formerKing": "Ancien Roi de Rico Matrix",
+    "queen": "Reine de Rico Matrix",
+    "queenShort": "Reine",
+    "formerQueen": "Ancienne Reine"
   }
 }

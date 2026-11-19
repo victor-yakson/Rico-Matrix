@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { isHolderAddress, type TitleHolder } from "@/lib/grandMaster";
+import { personAt, type BoardTitle, type Person } from "@/lib/grandMaster";
 
 const Crown = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -10,18 +10,18 @@ const Crown = ({ className = "" }: { className?: string }) => (
 
 /** Round photo avatar with a gold ring; `size` is in px. */
 export const GrandMasterAvatar = ({
-  holder,
+  person,
   size = 36,
   crowned = false,
 }: {
-  holder: TitleHolder;
+  person: Person;
   size?: number;
   crowned?: boolean;
 }) => (
   <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
     <Image
-      src={holder.avatar}
-      alt={holder.name}
+      src={person.avatar}
+      alt={person.name}
       width={size * 2}
       height={size * 2}
       className={`h-full w-full rounded-full object-cover ring-2 ${
@@ -36,54 +36,61 @@ export const GrandMasterAvatar = ({
   </span>
 );
 
-const holderLine = (holder: TitleHolder) => `${holder.flag ? `${holder.flag} ` : ""}${holder.name}`;
+const personLine = (p: Person) => `${p.flag ? `${p.flag} ` : ""}${p.name}`;
 
 /** Small label under an address on a board. Null when there is nothing to say. */
 export const GrandMasterTag = ({
-  holder,
+  title,
   address,
   rank,
 }: {
-  holder: TitleHolder;
+  title: BoardTitle;
   address: string;
   rank: number;
 }) => {
   const t = useTranslations("GrandMaster");
-  if (isHolderAddress(holder, address)) {
+  const hit = personAt(title, address);
+  if (hit) {
+    const current = hit.isHolder && rank === 0;
     return (
-      <span className={`block truncate text-xs font-semibold ${rank === 0 ? "text-yellow-300" : "text-slate-400"}`}>
-        {holderLine(holder)} · {rank === 0 ? t(holder.shortKey) : t(holder.formerKey)}
+      <span className={`block truncate text-xs font-semibold ${current ? "text-yellow-300" : "text-slate-400"}`}>
+        {personLine(hit.person)} · {current ? t(title.shortKey) : t(hit.formerKey)}
       </span>
     );
   }
   if (rank === 0) {
-    return <span className="block text-xs font-semibold text-yellow-300">👑 {t(holder.shortKey)}</span>;
+    return <span className="block text-xs font-semibold text-yellow-300">👑 {t(title.shortKey)}</span>;
   }
   return null;
 };
 
 /** Spotlight card at the top of a board. */
 export const GrandMasterSpotlight = ({
-  holder,
+  title,
   topAddress,
   formatAddress,
-  showFormer,
+  holderOffBoard,
 }: {
-  holder: TitleHolder;
+  title: BoardTitle;
   topAddress: string;
   formatAddress: (a: string) => string;
   /** The holder is no longer #1 and isn't in the visible list, so give them a line of their own. */
-  showFormer: boolean;
+  holderOffBoard: boolean;
 }) => {
   const t = useTranslations("GrandMaster");
-  const isHolder = isHolderAddress(holder, topAddress);
+  const { holder } = title;
+  const isHolder = personAt(title, topAddress)?.isHolder ?? false;
   const country = isHolder && holder.countryKey ? `${holder.flag} ${t(holder.countryKey)}` : null;
+  const formers: { person: Person; formerKey: string }[] = [
+    ...(holderOffBoard ? [{ person: holder, formerKey: title.formerKey }] : []),
+    ...title.earlier,
+  ];
   return (
     <div className="mb-4 overflow-hidden rounded-xl border border-yellow-500/30 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(241,210,133,0.16),rgba(15,17,24,0.6)_60%)] p-3.5">
       <div className="flex items-center gap-3.5">
         {isHolder ? (
           <span className="pt-2">
-            <GrandMasterAvatar holder={holder} size={64} crowned />
+            <GrandMasterAvatar person={holder} size={64} crowned />
           </span>
         ) : (
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-yellow-500/40 bg-yellow-500/10 text-yellow-300">
@@ -92,7 +99,7 @@ export const GrandMasterSpotlight = ({
         )}
         <div className="min-w-0">
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-yellow-400/80">
-            {t(holder.titleKey)}
+            {t(title.titleKey)}
           </p>
           <p className="truncate font-serif text-lg font-semibold text-slate-50">
             {isHolder ? holder.name : formatAddress(topAddress)}
@@ -100,12 +107,16 @@ export const GrandMasterSpotlight = ({
           {country && <p className="text-xs text-slate-400">{country}</p>}
         </div>
       </div>
-      {showFormer && (
-        <div className="mt-3 flex items-center gap-2.5 border-t border-white/8 pt-3 text-xs text-slate-400">
-          <GrandMasterAvatar holder={holder} size={28} />
-          <span>
-            <span className="font-semibold text-slate-200">{holderLine(holder)}</span> · {t(holder.formerKey)}
-          </span>
+      {formers.length > 0 && (
+        <div className="mt-3 space-y-2 border-t border-white/8 pt-3">
+          {formers.map(({ person, formerKey }) => (
+            <div key={person.name} className="flex items-center gap-2.5 text-xs text-slate-400">
+              <GrandMasterAvatar person={person} size={28} />
+              <span>
+                <span className="font-semibold text-slate-200">{personLine(person)}</span> · {t(formerKey)}
+              </span>
+            </div>
+          ))}
         </div>
       )}
     </div>

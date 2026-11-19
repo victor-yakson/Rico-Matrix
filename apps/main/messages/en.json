@@ -3007,8 +3007,9 @@
     "title": "Grand Master",
     "former": "Former Grand Master",
     "nigeria": "Nigeria",
-    "king": "King of Rico Matrix",
-    "kingShort": "King",
-    "formerKing": "Former King"
+    "formerKing": "Former King of Rico Matrix",
+    "queen": "Queen of Rico Matrix",
+    "queenShort": "Queen",
+    "formerQueen": "Former Queen"
   }
 }

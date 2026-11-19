@@ -3,7 +3,7 @@ import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
 import { GrandMasterAvatar, GrandMasterSpotlight, GrandMasterTag } from "./GrandMaster";
-import { GRAND_MASTER, KING, isHolderAddress, titleState } from "@/lib/grandMaster";
+import { GRAND_MASTER, QUEEN, personAt, titleState } from "@/lib/grandMaster";
 
 interface LeaderboardsProps {
   topEarners?: [string[], string[]] | null;
@@ -129,13 +129,13 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
             <span className="text-2xl">💰</span> {t("topEarners.title")}
           </h3>
           {hasTopEarners && (() => {
-            const king = titleState(KING, filteredLeaderboardAddresses);
+            const king = titleState(QUEEN, filteredLeaderboardAddresses);
             return king.current ? (
               <GrandMasterSpotlight
-                holder={KING}
+                title={QUEEN}
                 topAddress={king.current}
                 formatAddress={formatAddress}
-                showFormer={king.formerOffBoard}
+                holderOffBoard={king.formerOffBoard}
               />
             ) : null;
           })()}
@@ -178,14 +178,15 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                         >
                           #{index + 1}
                         </div>
-                        {isHolderAddress(KING, leaderAddress) && (
-                          <GrandMasterAvatar holder={KING} size={36} crowned={index === 0} />
-                        )}
+                        {(() => {
+                          const hit = personAt(QUEEN, leaderAddress);
+                          return hit ? <GrandMasterAvatar person={hit.person} size={36} crowned={hit.isHolder && index === 0} /> : null;
+                        })()}
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-slate-200">
                             {formatAddress(leaderAddress)}
                           </p>
-                          <GrandMasterTag holder={KING} address={leaderAddress} rank={index} />
+                          <GrandMasterTag title={QUEEN} address={leaderAddress} rank={index} />
                           {isCurrentUser && (
                             <span className="text-xs text-yellow-400 font-semibold">
                               {t("topEarners.yourBadge")}
@@ -245,10 +246,10 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
             const gm = titleState(GRAND_MASTER, filteredReferrerAddresses);
             return gm.current ? (
               <GrandMasterSpotlight
-                holder={GRAND_MASTER}
+                title={GRAND_MASTER}
                 topAddress={gm.current}
                 formatAddress={formatAddress}
-                showFormer={gm.formerOffBoard}
+                holderOffBoard={gm.formerOffBoard}
               />
             ) : null;
           })()}
@@ -291,14 +292,15 @@ const Leaderboards = ({ topEarners, topReferrers }: LeaderboardsProps) => {
                         >
                           #{index + 1}
                         </div>
-                        {isHolderAddress(GRAND_MASTER, referrerAddress) && (
-                          <GrandMasterAvatar holder={GRAND_MASTER} size={36} crowned={index === 0} />
-                        )}
+                        {(() => {
+                          const hit = personAt(GRAND_MASTER, referrerAddress);
+                          return hit ? <GrandMasterAvatar person={hit.person} size={36} crowned={hit.isHolder && index === 0} /> : null;
+                        })()}
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-slate-200">
                             {formatAddress(referrerAddress)}
                           </p>
-                          <GrandMasterTag holder={GRAND_MASTER} address={referrerAddress} rank={index} />
+                          <GrandMasterTag title={GRAND_MASTER} address={referrerAddress} rank={index} />
                           {isCurrentUser && (
                             <span className="text-xs text-yellow-400 font-semibold">
                               {t("topReferrers.yourBadge")}
