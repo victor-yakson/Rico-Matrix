@@ -3010,6 +3010,7 @@
     "formerKing": "Former King of Rico Matrix",
     "queen": "Queen of Rico Matrix",
     "queenShort": "Queen",
-    "formerQueen": "Former Queen"
+    "formerQueen": "Former Queen",
+    "formerKingShort": "Former King"
   }
 }

@@ -2953,6 +2953,7 @@
     "formerKing": "Ancien Roi de Rico Matrix",
     "queen": "Reine de Rico Matrix",
     "queenShort": "Reine",
-    "formerQueen": "Ancienne Reine"
+    "formerQueen": "Ancienne Reine",
+    "formerKingShort": "Ancien Roi"
   }
 }

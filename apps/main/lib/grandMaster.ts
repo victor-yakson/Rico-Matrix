@@ -23,7 +23,7 @@ export type BoardTitle = {
   formerKey: string;
   holder: Person;
   /** Earlier holders of the same title, always shown as former. */
-  earlier: { person: Person; formerKey: string }[];
+  earlier: { person: Person; formerKey: string; /** Short label for table rows. */ tagKey: string }[];
 };
 
 const addr = (env: string | undefined, fallback: string | null) =>
@@ -59,12 +59,13 @@ export const QUEEN: BoardTitle = {
   earlier: [
     {
       formerKey: "formerKing",
+      tagKey: "formerKingShort",
       person: {
         name: "Joseph Adigizi",
         flag: "",
         countryKey: null,
-        // Set NEXT_PUBLIC_FORMER_KING_ADDRESS to also show his avatar beside his address.
-        address: addr(process.env.NEXT_PUBLIC_FORMER_KING_ADDRESS, null),
+        // The #1 earner until Blessing's wallet overtook it (on-chain history); override with env.
+        address: addr(process.env.NEXT_PUBLIC_FORMER_KING_ADDRESS, "0x7740837b870e463c9da8b7aeda9476addbb70275"),
         avatar: "/grand-master/joseph-adigizi.webp",
       },
     },
@@ -78,9 +79,9 @@ const same = (a: string | null, b?: string | null) => !!a && !!b && a === b.toLo
 
 /** Who (if anyone) from the title's history owns this wallet, and in what role. */
 export const personAt = (title: BoardTitle, address?: string | null) => {
-  if (same(title.holder.address, address)) return { person: title.holder, formerKey: title.formerKey, isHolder: true };
+  if (same(title.holder.address, address)) return { person: title.holder, formerKey: title.formerKey, tagKey: title.formerKey, isHolder: true };
   const e = title.earlier.find((x) => same(x.person.address, address));
-  return e ? { person: e.person, formerKey: e.formerKey, isHolder: false } : null;
+  return e ? { person: e.person, formerKey: e.formerKey, tagKey: e.tagKey, isHolder: false } : null;
 };
 
 /** The title belongs to whoever tops the board. */

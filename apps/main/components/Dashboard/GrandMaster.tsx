@@ -54,7 +54,7 @@ export const GrandMasterTag = ({
     const current = hit.isHolder && rank === 0;
     return (
       <span className={`block truncate text-xs font-semibold ${current ? "text-yellow-300" : "text-slate-400"}`}>
-        {personLine(hit.person)} · {current ? t(title.shortKey) : t(hit.formerKey)}
+        {personLine(hit.person)} · {current ? t(title.shortKey) : t(hit.tagKey)}
       </span>
     );
   }
