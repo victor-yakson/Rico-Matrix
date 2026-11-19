@@ -3,7 +3,7 @@
 // address) and the crown moves to the new #1.
 //
 //  - Grand Master (Top Referrers): Alhaji Ukasha
-//  - Queen of Rico Matrix (Top Earners): Blessing Barawi; Joseph Adigizi is the former King
+//  - Queen of Rico Matrix (Top Earners): Barawi Blessing Adanna; Joseph Adigizi is the former King
 export type Person = {
   name: string;
   flag: string;
@@ -50,7 +50,7 @@ export const QUEEN: BoardTitle = {
   shortKey: "queenShort",
   formerKey: "formerQueen",
   holder: {
-    name: "Blessing Barawi",
+    name: "Barawi Blessing Adanna",
     flag: "",
     countryKey: null,
     address: addr(process.env.NEXT_PUBLIC_QUEEN_ADDRESS, "0x026b8b96b81caf8fc5baa69dde155f4db7875c93"),
