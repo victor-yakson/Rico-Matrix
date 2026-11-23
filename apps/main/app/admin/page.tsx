@@ -10,6 +10,7 @@ import { AdminStatus } from "../../components/Admin/AdminStatus";
 import { CopyButton } from "../../components/Admin/CopyButton";
 import { PendingRankClaims } from "../../components/Admin/PendingRankClaims";
 import { UserLookup } from "../../components/Admin/UserLookup";
+import { EventRegistrations } from "../../components/Admin/EventRegistrations";
 import {
   ADMIN_SECTIONS,
   USDT_CONTRACT,
@@ -19,6 +20,7 @@ import {
 
 const TAB_STORAGE_KEY = "rico-admin-tab";
 const LOOKUP_TAB_ID = "user-lookup";
+const GUESTS_TAB_ID = "event-guests";
 const subscribeNoop = () => () => {};
 const readSavedTab = () => {
   try {
@@ -166,6 +168,7 @@ export default function AdminPage() {
 
   const activeId = chosenId ?? savedTab;
   const showLookup = activeId === LOOKUP_TAB_ID;
+  const showGuests = activeId === GUESTS_TAB_ID;
   const active = ADMIN_SECTIONS.find((section) => section.id === activeId) ?? ADMIN_SECTIONS[0];
 
   return (
@@ -204,13 +207,24 @@ export default function AdminPage() {
                 >
                   User lookup
                 </button>
+                <button
+                  type="button"
+                  onClick={() => selectTab(GUESTS_TAB_ID)}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                    showGuests
+                      ? "border-yellow-400 bg-yellow-400 text-black"
+                      : "border-slate-700 text-slate-300 hover:border-yellow-400"
+                  }`}
+                >
+                  Event guests
+                </button>
                 {ADMIN_SECTIONS.map((section) => (
                   <button
                     key={section.id}
                     type="button"
                     onClick={() => selectTab(section.id)}
                     className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                      !showLookup && section.id === active.id
+                      !showLookup && !showGuests && section.id === active.id
                         ? "border-yellow-400 bg-yellow-400 text-black"
                         : "border-slate-700 text-slate-300 hover:border-yellow-400"
                     }`}
@@ -220,7 +234,7 @@ export default function AdminPage() {
                 ))}
               </nav>
 
-              {showLookup ? <UserLookup /> : <SectionPanel key={active.id} section={active} address={address} />}
+              {showLookup ? <UserLookup /> : showGuests ? <EventRegistrations /> : <SectionPanel key={active.id} section={active} address={address} />}
             </>
           )}
         </div>
