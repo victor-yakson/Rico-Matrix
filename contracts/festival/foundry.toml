@@ -1,0 +1,22 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+# Same compiler settings as the franchise suite (ricomatrix-franchise-contracts).
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/=lib/openzeppelin-contracts/",
+]
+
+[rpc_endpoints]
+bsc = "${BSC_RPC_URL}"
+
+[etherscan]
+bsc = { key = "${BSCSCAN_API_KEY}", chain = 56 }

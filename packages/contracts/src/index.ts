@@ -7,3 +7,5 @@ export * from "./useMigration";
 export * from "./useChapterGate";
 export * from "./franchiseAbi";
 export * from "./franchise";
+export * from "./festivalAbi";
+export * from "./festival";

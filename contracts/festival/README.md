@@ -1,0 +1,67 @@
+# Festival Promo contract
+
+`FestivalPromo.sol` tracks the RicoMatrix Festival Promo on BNB Smart Chain: it counts qualifying direct
+referrals from the franchise hub, hands out slots in the order people hit each target, releases the gift batches,
+and pays the RICO incentive.
+
+## The rules, as coded
+
+A referee counts for their **direct referrer** once they
+
+1. registered during the promo (license id ≥ `firstEligibleLicenseId`, and not a migrated legacy wallet), and
+2. reached **Package 5** on the track(s) set by `mode`.
+
+| Incentive | Referrals | Supply | Batch 1 releases at | Then every | Window |
+|---|---|---|---|---|---|
+| 100 RICO | 2 | unlimited | immediately | – | to 31 Dec 2026 |
+| 5 L vegetable oil | 7 | 1,500 | 50 eligible | 250 | to 31 Dec 2026 |
+| 25 kg rice + T-shirt | 25 | 500 | 20 eligible | 100 | to 31 Dec 2026 |
+| iPhone 18 Pro Max 512 GB | 1,200 | 150 | 2 eligible | 50 | to 30 Jun 2027 |
+
+* One claim per wallet per incentive, for life.
+* "Eligible" = a wallet that hit the target in time and holds a slot. A batch is released the moment its eligible
+  count is reached, with no manual step. The final batch (supply not a multiple of the batch size) releases when the
+  supply is fully taken.
+* When an incentive's supply is used up, later qualifiers get `SoldOut` and no slot.
+* RICO, oil and rice only count referrals **recorded** by 31 Dec 2026 23:59:59 (Nigerian time); the iPhone keeps
+  counting to 30 Jun 2027 23:59:59.
+
+## How counting works
+
+The hub keeps no timestamps, so a referral counts **when it is recorded on-chain**, not when the referee upgraded.
+Anyone can call `recordReferee(address)` / `recordReferees(address[])` (the `/festival` page has buttons for it).
+Referrals not recorded before a deadline do not count towards that incentive, so record before the deadlines.
+
+## Decisions to confirm before deploying
+
+* **`mode`** (constructor): which tracks need Package 5. Registration already buys Package 1 on both tracks.
+  `0` either track (default, most lenient), `1` track 1, `2` track 2, `3` both (strictest).
+* **`firstEligibleLicenseId`**: the first license id that counts. The promo starts on 23 Nov 2026 (Nigerian time):
+  `3784` was the first sign-up of that day, so only people who registered from then on can be counted. Existing
+  referrers start from zero: referees who signed up earlier never count, even if they upgrade to Package 5 later.
+* **Physical gifts** are claimed on-chain (registering the winner) and delivered off-chain. The owner then calls
+  `markShipped`. Delivery details are not collected by the contract.
+* **After an incentive ends**, the owner can call `finalizeBatch` to release the last, partly filled batch.
+  Without it those users would wait for a batch that can no longer fill.
+
+## Owner powers (and limits)
+
+* `setDisqualified` bars a wallet from taking a slot or claiming (self-referral rings, bots). A slot it already
+  holds stays reserved.
+* `pause` / `unpause` stop recording and claims.
+* `withdrawSurplusRico` only works after 31 Dec 2026, and never touches RICO owed to eligible users until
+  90 days after the incentive ended (`CLAIM_GRACE`).
+* The terms (targets, supply, batch sizes, RICO amount) are constants and cannot be changed after deploy.
+* Ownership is two-step (`transferOwnership` then `acceptOwnership`).
+
+## Build, test, deploy
+
+```bash
+forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0   # once
+forge test
+BSC_RPC_URL=... forge script script/DeployFestivalPromo.s.sol --rpc-url bsc --broadcast --private-key $PK
+```
+
+Then fund it by transferring RICO to the contract address and set
+`NEXT_PUBLIC_FESTIVAL_PROMO_ADDRESS` in the web app. Compiler and OpenZeppelin version match the franchise suite
+(`solc 0.8.24`, OZ 5.1.0), so the file can also live in `ricomatrix-franchise-contracts/src`.

@@ -1,0 +1,5 @@
+out/
+cache/
+broadcast/
+# Dependencies: `forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0`
+lib/
