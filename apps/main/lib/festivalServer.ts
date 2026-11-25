@@ -8,6 +8,7 @@ import {
   IPHONE_ENDS_AT,
   QUALIFYING_TIER,
   REWARDS,
+  applyTerms,
   batchOf,
   modeFromIndex,
   nextRelease,
@@ -45,6 +46,10 @@ type Referee = {
 };
 
 type ContractRewardRow = {
+  target: number;
+  cap: number | null;
+  firstBatch: number | null;
+  batchSize: number | null;
   eligible: number;
   released: number;
   nextRelease: number;
@@ -83,11 +88,12 @@ async function readContractState(): Promise<{ config: Partial<FestivalConfig>; c
   if (!c) return null;
   try {
     const base = { address: c.address, abi: c.abi } as const;
-    const [first, foodEnd, iphoneEnd, mode, rewards, paused, balance, owed] = await Promise.all([
+    const [first, foodEnd, iphoneEnd, mode, tier, rewards, paused, balance, owed] = await Promise.all([
       lookupClient.readContract({ ...base, functionName: "firstEligibleLicenseId" }),
       lookupClient.readContract({ ...base, functionName: "foodEnd" }),
       lookupClient.readContract({ ...base, functionName: "iphoneEnd" }),
       lookupClient.readContract({ ...base, functionName: "mode" }),
+      lookupClient.readContract({ ...base, functionName: "qualifyingTier" }),
       lookupClient.readContract({ ...base, functionName: "getRewards" }),
       lookupClient.readContract({ ...base, functionName: "paused" }),
       lookupClient.readContract({ ...base, functionName: "ricoBalance" }),
@@ -99,6 +105,7 @@ async function readContractState(): Promise<{ config: Partial<FestivalConfig>; c
         foodEndsAt: Number(foodEnd) * 1000,
         iphoneEndsAt: Number(iphoneEnd) * 1000,
         mode: modeFromIndex(Number(mode)),
+        qualifyingTier: Number(tier),
         source: "contract",
       },
       contract: {
@@ -107,6 +114,10 @@ async function readContractState(): Promise<{ config: Partial<FestivalConfig>; c
         ricoOwed: formatUnits(owed, 18),
         paused: Boolean(paused),
         rewards: rewards.map((r) => ({
+          target: Number(r.target),
+          cap: Number(r.cap) || null,
+          firstBatch: Number(r.firstBatch) || null,
+          batchSize: Number(r.batchSize) || null,
           eligible: Number(r.eligible),
           released: Number(r.released),
           nextRelease: Number(r.nextRelease),
@@ -156,8 +167,8 @@ async function buildSnapshot(): Promise<Snapshot> {
   });
 
   const [t1, t2, migratedRes, countedRes] = await Promise.all([
-    multi<boolean>(candidates.map((c) => ({ ...hub, functionName: "isPackageActive", args: [c.address, 1, QUALIFYING_TIER] }))),
-    multi<boolean>(candidates.map((c) => ({ ...hub, functionName: "isPackageActive", args: [c.address, 2, QUALIFYING_TIER] }))),
+    multi<boolean>(candidates.map((c) => ({ ...hub, functionName: "isPackageActive", args: [c.address, 1, config.qualifyingTier] }))),
+    multi<boolean>(candidates.map((c) => ({ ...hub, functionName: "isPackageActive", args: [c.address, 2, config.qualifyingTier] }))),
     multi<boolean>(candidates.map((c) => ({ ...franchiseMigratorContract, functionName: "isAccountMigrated", args: [c.address] }))),
     festivalPromoContract && state
       ? multi<boolean>(candidates.map((c) => ({ address: festivalPromoContract!.address, abi: festivalPromoContract!.abi, functionName: "counted", args: [c.address] })))
@@ -215,8 +226,11 @@ function qualifiedByReferrer(referees: Referee[]) {
   return map;
 }
 
+/** The prizes with the contract's live terms applied (targets, supplies and batches are owner-adjustable). */
+const defsFor = (snap: Snapshot): RewardDef[] => REWARDS.map((r) => applyTerms(r, snap.contract?.rewards[r.index]));
+
 const reachedKeys = (count: number, snap: Snapshot): RewardKey[] =>
-  REWARDS.filter((r) => count >= r.target && (r.window === "iphone" || Date.now() <= snap.config.foodEndsAt)).map((r) => r.key);
+  defsFor(snap).filter((r) => count >= r.target && (r.window === "iphone" || Date.now() <= snap.config.foodEndsAt)).map((r) => r.key);
 
 function estimateRewards(byReferrer: Map<string, number>): RewardLive[] {
   return REWARDS.map((r) => {
@@ -291,16 +305,19 @@ export async function getMe(address: Address): Promise<FestivalMe> {
     .sort((a, b) => a.id - b.id)
     .slice(0, MAX_REFERRALS_SHOWN);
 
-  // Highest package reached on either track (2 to 5; everyone starts on 1), so unfinished referees show how far along they are.
+  // Highest package reached on either track, up to the qualifying package (everyone starts on 1), so unfinished
+  // referees show how far along they are. The qualifying package is the contract's live setting.
+  const goal = snap.config.qualifyingTier;
+  const span = Math.max(0, goal - 1); // packages 2..goal
   const tierCalls = mine.flatMap((r) =>
-    [1, 2].flatMap((track) => [2, 3, 4, 5].map((tier) => ({ ...hub, functionName: "isPackageActive", args: [r.address, track, tier] }))),
+    [1, 2].flatMap((track) => Array.from({ length: span }, (_, n) => ({ ...hub, functionName: "isPackageActive", args: [r.address, track, n + 2] }))),
   );
   const tiers = tierCalls.length ? await multi<boolean>(tierCalls) : [];
 
   const referrals: MyReferral[] = mine.map((r, i) => {
     let tier = 1;
-    for (let k = 0; k < 8; k++) {
-      if (ok(tiers[i * 8 + k]) === true) tier = Math.max(tier, 2 + (k % 4));
+    for (let k = 0; k < span * 2; k++) {
+      if (ok(tiers[i * span * 2 + k]) === true) tier = Math.max(tier, 2 + (k % span));
     }
     return { address: r.address, licenseId: r.id, tier, qualifies: r.qualifies, counted: r.counted, migrated: r.migrated };
   });
@@ -319,7 +336,8 @@ export async function getMe(address: Address): Promise<FestivalMe> {
         args: [address],
       });
       recorded = { food: Number(food), total: Number(total), barred: Boolean(barred) };
-      rewards = REWARDS.map((r, i) => {
+      const defs = defsFor(snap);
+      rewards = defs.map((r, i) => {
         const s = status[i];
         const position = Number(s.position);
         const target = r.window === "iphone" ? Number(total) : Number(food);
@@ -384,7 +402,7 @@ export async function getWinnerWallets(): Promise<{ live: boolean; winners: Winn
   const rows: WinnerRow[] = [];
 
   if (c && snap.contract) {
-    for (const def of REWARDS) {
+    for (const def of defsFor(snap)) {
       const info = snap.contract.rewards[def.index];
       const holders: string[] = [];
       for (let off = 0; off < info.eligible; off += SLOT_PAGE) {

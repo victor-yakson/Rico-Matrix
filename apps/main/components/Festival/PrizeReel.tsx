@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState, type CSSProperties, type ReactNode } from "react";
-import { endsAtFor, rewardByKey, type FestivalConfig, type FestivalMedia, type RewardKey, type RewardLive } from "../../lib/festival";
+import { endsAtFor, rewardByKey, type FestivalConfig, type FestivalMedia, type RewardDef, type RewardKey, type RewardLive } from "../../lib/festival";
 import { daysLeft, fmt } from "./format";
 import { OBJECTS, POSE, PhotoCard3D, Spinner } from "./Prize3D";
 
@@ -21,6 +21,8 @@ const SCENES: Scene[] = [
 ];
 
 type Props = {
+  /** The prizes with the contract's current terms applied. */
+  rewards: RewardDef[];
   live?: RewardLive[];
   config?: FestivalConfig;
   media: FestivalMedia;
@@ -48,13 +50,13 @@ function Stage({ scene, media, mode }: { scene: Scene; media: FestivalMedia; mod
   );
 }
 
-export function PrizeReel({ live, config, media, now, cta }: Props) {
+export function PrizeReel({ rewards, live, config, media, now, cta }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [mode, setMode] = useState<"3d" | "video">("3d");
 
   const scene = SCENES[index];
-  const reward = rewardByKey(scene.key);
+  const reward = rewards.find((r) => r.key === scene.key) ?? rewardByKey(scene.key);
   const info = live?.find((l) => l.key === scene.key);
   const hasVideo = Boolean(media[scene.key]?.video);
 

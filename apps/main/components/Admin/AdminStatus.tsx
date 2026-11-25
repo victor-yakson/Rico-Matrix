@@ -23,6 +23,10 @@ export const formatStatusValue = (read: StatusRead, value: unknown): string => {
     case "rate":
       // ricoRateBps / RATE_DIVISOR (100) = RICO per $1
       return `${formatNumber(Number(value) / 100)} RICO`;
+    case "date":
+      return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" }).format(
+        new Date(Number(value) * 1000),
+      ) + " (Lagos)";
     case "bps":
       return `${formatNumber(Number(value) / 100)}%`;
     default:

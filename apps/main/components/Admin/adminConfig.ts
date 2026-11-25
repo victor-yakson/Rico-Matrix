@@ -42,6 +42,7 @@ export type FieldKind =
   | "seed"
   | "seedBatch"
   | "text"
+  | "dateTime"
   | "fixed";
 
 export type AdminField = {
@@ -72,7 +73,7 @@ export type StatusRead = {
   contract: AdminContract;
   fn: string;
   args?: readonly unknown[];
-  format: "address" | "bool" | "usd" | "rico" | "raw" | "rate" | "bps";
+  format: "address" | "bool" | "usd" | "rico" | "raw" | "rate" | "bps" | "date";
 };
 
 export type AdminSection = {
@@ -204,8 +205,69 @@ const festivalSection: AdminSection[] = festival
           { label: "Rice shipped", contract: festival, fn: "shippedCount", args: [2], format: "raw" },
           { label: "iPhone shipped", contract: festival, fn: "shippedCount", args: [3], format: "raw" },
           { label: "Pause time used (seconds)", contract: festival, fn: "pauseBudgetUsed", format: "raw" },
+          // the live settings (the owner can change all of these)
+          { label: "Package a referee must reach", contract: festival, fn: "qualifyingTier", format: "raw" },
+          { label: "Track mode (0 either, 1 track 1, 2 track 2, 3 both)", contract: festival, fn: "mode", format: "raw" },
+          { label: "First license id that counts", contract: festival, fn: "firstEligibleLicenseId", format: "raw" },
+          { label: "RICO per new RICO winner", contract: festival, fn: "ricoAmount", format: "rico" },
+          { label: "RICO, oil and rice end", contract: festival, fn: "foodEnd", format: "date" },
+          { label: "iPhone ends", contract: festival, fn: "iphoneEnd", format: "date" },
+          { label: "RICO terms (target, cap, first batch, batch size)", contract: festival, fn: "terms", args: [0], format: "raw" },
+          { label: "Oil terms", contract: festival, fn: "terms", args: [1], format: "raw" },
+          { label: "Rice terms", contract: festival, fn: "terms", args: [2], format: "raw" },
+          { label: "iPhone terms", contract: festival, fn: "terms", args: [3], format: "raw" },
         ],
         actions: [
+          {
+            fn: "setTerms",
+            title: "Change a prize's terms",
+            description:
+              "Referrals needed, how many can be won, and how batches release. Applies to FUTURE slots: slots already taken and batches already released are never taken back, and the supply cannot go below the slots already taken. For RICO set first batch and batch size to 0 (supply 0 = unlimited). Physical prizes need all four.",
+            danger: true,
+            fields: [
+              { name: "reward", label: "Prize", kind: "uint", small: true, placeholder: "1", help: "0 = RICO, " + PRIZE_HELP },
+              { name: "target", label: "Referrals needed", kind: "uint", placeholder: "7" },
+              { name: "cap", label: "Most winners (0 = unlimited, RICO only)", kind: "uint", placeholder: "1500" },
+              { name: "firstBatch", label: "Eligible winners that release batch 1", kind: "uint", placeholder: "50" },
+              { name: "batchSize", label: "Winners per later batch", kind: "uint", placeholder: "250" },
+            ],
+          },
+          {
+            fn: "setRicoAmount",
+            title: "Change the RICO prize",
+            description: "RICO paid to NEW RICO winners. Wallets that already hold a slot keep the amount they were promised.",
+            danger: true,
+            fields: [{ name: "amount", label: "RICO per winner", kind: "amount", placeholder: "100" }],
+          },
+          {
+            fn: "extendDeadlines",
+            title: "Extend the deadlines",
+            description:
+              "Moves the end dates later. They can never be shortened, and cannot be more than two years away. Enter dates like 2027-01-31 23:59 (Nigerian time).",
+            fields: [
+              { name: "newFoodEnd", label: "RICO, oil and rice end", kind: "dateTime", placeholder: "2027-01-31 23:59" },
+              { name: "newIphoneEnd", label: "iPhone ends", kind: "dateTime", placeholder: "2027-06-30 23:59" },
+            ],
+          },
+          {
+            fn: "setMode",
+            title: "Change which tracks count",
+            description: "Which tracks need the qualifying package. Referees already counted stay counted.",
+            fields: [{ name: "newMode", label: "Mode", kind: "uint", small: true, placeholder: "0", help: "0 either track, 1 track 1 only, 2 track 2 only, 3 both tracks" }],
+          },
+          {
+            fn: "setQualifyingTier",
+            title: "Change the qualifying package",
+            description: "The package a referee must reach to count (1 to 20). Referees already counted stay counted.",
+            fields: [{ name: "tier", label: "Package", kind: "uint", small: true, placeholder: "5" }],
+          },
+          {
+            fn: "setFirstEligibleLicenseId",
+            title: "Change the first license that counts",
+            description: "Sign-ups below this license id never count. Affects future recordings only. Lowering it lets earlier sign-ups count.",
+            danger: true,
+            fields: [{ name: "licenseId", label: "First license id", kind: "uint", placeholder: "3784" }],
+          },
           {
             fn: "markShipped",
             title: "Mark gifts as shipped",

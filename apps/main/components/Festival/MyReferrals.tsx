@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { QUALIFYING_TIER, type FestivalMe } from "../../lib/festival";
+import type { FestivalMe } from "../../lib/festival";
 import { fmt, short } from "./format";
 
 const SHOWN = 5;
@@ -11,17 +11,19 @@ type Props = {
   contractLive: boolean;
   canAct: boolean;
   busy: string | null;
+  /** The package a referee must reach to count (the contract's current setting). */
+  tier: number;
   onRecord: (referees: string[]) => void;
 };
 
-function chip(r: FestivalMe["referrals"][number], contractLive: boolean) {
+function chip(r: FestivalMe["referrals"][number], contractLive: boolean, goal: number) {
   if (r.migrated) return { text: "Legacy · no count", tone: "text-white/40" };
   if (r.qualifies && contractLive) return r.counted ? { text: "Counted ✓", tone: "text-emerald-300" } : { text: "Not recorded", tone: "text-amber-300" };
   if (r.qualifies) return { text: "Package 5 ✓", tone: "text-emerald-300" };
-  return { text: `Package ${r.tier}/${QUALIFYING_TIER}`, tone: "text-white/60" };
+  return { text: `Package ${r.tier}/${goal}`, tone: "text-white/60" };
 }
 
-export function MyReferrals({ me, contractLive, canAct, busy, onRecord }: Props) {
+export function MyReferrals({ me, contractLive, canAct, busy, tier, onRecord }: Props) {
   const [all, setAll] = useState(false);
   const rows = all ? me.referrals : me.referrals.slice(0, SHOWN);
   const unrecorded = contractLive ? me.referrals.filter((r) => r.qualifies && r.counted === false).map((r) => r.address) : [];
@@ -33,7 +35,7 @@ export function MyReferrals({ me, contractLive, canAct, busy, onRecord }: Props)
       <dl className="grid grid-cols-3 gap-2.5">
         {[
           ["Sign-ups", fmt(me.referrals.length)],
-          ["Package 5", fmt(me.live)],
+          [`Package ${tier}`, fmt(me.live)],
           ["Recorded", me.recorded ? fmt(me.recorded.total) : "—"],
         ].map(([k, v]) => (
           <div key={k} className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
@@ -59,7 +61,7 @@ export function MyReferrals({ me, contractLive, canAct, busy, onRecord }: Props)
       ) : (
         <ul className="space-y-2">
           {rows.map((r) => {
-            const c = chip(r, contractLive);
+            const c = chip(r, contractLive, tier);
             return (
               <li key={r.address} className="fx-row text-sm">
                 <span className="w-14 shrink-0 font-semibold text-white">#{fmt(r.licenseId)}</span>

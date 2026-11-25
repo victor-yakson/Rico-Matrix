@@ -20,6 +20,7 @@ import {
   PROMO_STARTS_AT,
   QUALIFYING_TIER,
   REWARDS,
+  applyTerms,
   type FestivalError,
   type FestivalMe,
   type FestivalMedia,
@@ -39,11 +40,13 @@ const queryFor = (viewing: string) => (/^0x/i.test(viewing) ? `address=${encodeU
 
 // Grand prize first, the same order as the reel, so the big iPhone tile leads the grid.
 const PRIZE_ORDER = ["iphone", "rice", "oil", "rico"] as const;
-const PRIZES = PRIZE_ORDER.map((k) => REWARDS.find((r) => r.key === k)!);
+const DEFAULT_PRIZES = PRIZE_ORDER.map((k) => REWARDS.find((r) => r.key === k)!);
 
-const STEPS = [
+const BATCH_NAME: Record<string, string> = { oil: "oil", rice: "rice", iphone: "iPhone", rico: "RICO" };
+
+const stepsFor = (tier: number) => [
   { n: "01", icon: "🔗", text: "Share your link" },
-  { n: "02", icon: "🤝", text: `Friends reach Package ${QUALIFYING_TIER}` },
+  { n: "02", icon: "🤝", text: `Friends reach Package ${tier}` },
   { n: "03", icon: "🎁", text: "Claim your prize" },
 ];
 
@@ -96,6 +99,9 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
   const { busy, claim, record } = useFestivalActions(refresh, fire);
 
   const data = overview.data;
+  // The owner can change the targets, supplies, batches and the qualifying package, so show the contract's live values.
+  const tier = data?.config.qualifyingTier ?? QUALIFYING_TIER;
+  const prizes = DEFAULT_PRIZES.map((p) => applyTerms(p, data?.rewards.find((r) => r.key === p.key)));
   const me = meQuery.data ?? null;
   const contractLive = Boolean(data?.contract);
   const canAct = Boolean(address && me && me.address.toLowerCase() === address.toLowerCase());
@@ -136,7 +142,7 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
                 <br />
                 <span className="fx-grad-b">Unwrap.</span>
               </h1>
-              <p className="mt-5 max-w-md text-base text-white/70 sm:text-lg">Friends who reach Package {QUALIFYING_TIER} turn into real prizes.</p>
+              <p className="mt-5 max-w-md text-base text-white/70 sm:text-lg">Friends who reach Package {tier} turn into real prizes.</p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <FestivalCta onCelebrate={fire} />
@@ -147,12 +153,12 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
 
               {data && (
                 <p className="mt-6 text-sm text-white/55">
-                  <b className="text-white">{fmt(data.totals.newLicenses)}</b> joined · <b className="text-white">{fmt(data.totals.qualifiedReferees)}</b> at Package {QUALIFYING_TIER}
+                  <b className="text-white">{fmt(data.totals.newLicenses)}</b> joined · <b className="text-white">{fmt(data.totals.qualifiedReferees)}</b> at Package {tier}
                 </p>
               )}
             </div>
 
-            <PrizeReel live={data?.rewards} config={data?.config} media={media} now={now} cta={<FestivalCta onCelebrate={fire} small primaryOnly />} />
+            <PrizeReel rewards={prizes} live={data?.rewards} config={data?.config} media={media} now={now} cta={<FestivalCta onCelebrate={fire} small primaryOnly />} />
           </section>
         </div>
 
@@ -171,7 +177,7 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
 
           {/* ------------------------------------------------ how it works */}
           <section aria-label="How it works" className="grid gap-3 sm:grid-cols-3">
-            {STEPS.map((s) => (
+            {stepsFor(tier).map((s) => (
               <div key={s.n} className="fx-glass fx-reveal flex items-center gap-4 px-5 py-4 sm:flex-col sm:items-start sm:gap-3 sm:py-6">
                 <span className="text-4xl font-bold leading-none tracking-tighter text-white/25">{s.n}</span>
                 <span className="text-lg font-bold leading-tight text-white">
@@ -193,7 +199,7 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
                   <span className="text-xs text-white/45 sm:hidden">Swipe →</span>
                 </div>
                 <div className="fx-bento">
-                  {PRIZES.map((reward) => (
+                  {prizes.map((reward) => (
                     <RewardCard
                       key={reward.key}
                       reward={reward}
@@ -272,7 +278,7 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
                   {!viewing && <p className="text-sm text-white/55">Connect your wallet or check any address.</p>}
                   {viewing && meQuery.isLoading && <p className="text-sm text-white/60">Reading referrals…</p>}
                   {viewing && meQuery.isError && <p className="text-sm text-rose-300">{(meQuery.error as Error).message}</p>}
-                  {me && <MyReferrals me={me} contractLive={contractLive} canAct={Boolean(address)} busy={busy} onRecord={(list) => void record(list)} />}
+                  {me && <MyReferrals me={me} contractLive={contractLive} canAct={Boolean(address)} busy={busy} tier={tier} onRecord={(list) => void record(list)} />}
                 </div>
               </section>
 
@@ -301,10 +307,13 @@ export default function FestivalClient({ media }: { media: FestivalMedia }) {
                 </summary>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-white/70">
                   <li>
-                    Only direct referrals count: sign-ups from {dateOf(PROMO_STARTS_AT)} (license #{fmt(data.config.firstLicenseId)} on) who reach Package {QUALIFYING_TIER} {MODE_NOTE[data.config.mode]}.
+                    Only direct referrals count: sign-ups from {dateOf(PROMO_STARTS_AT)} (license #{fmt(data.config.firstLicenseId)} on) who reach Package {tier} {MODE_NOTE[data.config.mode]}.
                   </li>
                   <li>One claim per prize per wallet. Slots go first come, first served.</li>
-                  <li>Gifts release in batches: oil at 50, rice at 20, iPhone at 2 winners, then every 250, 100 and 50.</li>
+                  <li>
+                    Gifts release in batches: {prizes.filter((p) => p.firstBatch !== null).map((p) => `${BATCH_NAME[p.key]} at ${fmt(p.firstBatch ?? 0)}`).join(", ")} winners, then every{" "}
+                    {prizes.filter((p) => p.batchSize !== null).map((p) => fmt(p.batchSize ?? 0)).join(", ")}.
+                  </li>
                   <li>
                     RICO, oil and rice count until {dateOf(data.config.foodEndsAt)}. The iPhone counts until {dateOf(data.config.iphoneEndsAt)}.
                   </li>

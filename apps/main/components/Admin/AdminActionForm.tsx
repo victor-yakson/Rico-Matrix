@@ -60,6 +60,16 @@ const parseField = (field: AdminField, raw: unknown): unknown => {
     case "text":
       if (!text) throw new Error(`${field.label}: required`);
       return text;
+    case "dateTime": {
+      // "2027-01-31 23:59" (Nigerian time) or a full ISO date with its own offset; sent as unix seconds.
+      const plain = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}(?::\d{2})?))?$/.exec(text);
+      // Anything else must carry its own zone (Z or +01:00), so it can never be read in the browser's time zone.
+      const hasZone = /(?:[zZ]|[+-]\d{2}:\d{2})$/.test(text);
+      const iso = plain ? `${plain[1]}T${plain[2] ?? "23:59:59"}${plain[2]?.length === 5 ? ":00" : ""}+01:00` : hasZone ? text : "";
+      const ms = Date.parse(iso);
+      if (Number.isNaN(ms)) throw new Error(`${field.label}: enter a date like 2027-01-31 23:59`);
+      return BigInt(Math.floor(ms / 1000));
+    }
     default:
       throw new Error(`${field.label}: unsupported field`);
   }

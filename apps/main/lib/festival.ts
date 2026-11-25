@@ -28,13 +28,64 @@ export type RewardDef = {
 };
 
 export const REWARDS: readonly RewardDef[] = [
-  { key: "rico", index: 0, emoji: "🪙", title: "100 RICO", prize: "100 RICO tokens", target: 2, cap: null, firstBatch: null, batchSize: null, window: "food" },
-  { key: "oil", index: 1, emoji: "🛢️", title: "Vegetable oil", prize: "5 litres of vegetable oil", target: 7, cap: 1500, firstBatch: 50, batchSize: 250, window: "food" },
-  { key: "rice", index: 2, emoji: "🍚", title: "Rice + T-shirt", prize: "25 kg of rice and a T-shirt", target: 25, cap: 500, firstBatch: 20, batchSize: 100, window: "food" },
-  { key: "iphone", index: 3, emoji: "📱", title: "iPhone 18 Pro Max", prize: "iPhone 18 Pro Max, 512 GB", target: 1200, cap: 150, firstBatch: 2, batchSize: 50, window: "iphone" },
+  {
+    key: "rico",
+    index: 0,
+    emoji: "🪙",
+    title: "100 RICO",
+    prize: "100 RICO tokens",
+    target: 2,
+    cap: null,
+    firstBatch: null,
+    batchSize: null,
+    window: "food",
+  },
+  {
+    key: "oil",
+    index: 1,
+    emoji: "🛢️",
+    title: "Vegetable oil",
+    prize: "5 litres of vegetable oil",
+    target: 7,
+    cap: 1500,
+    firstBatch: 50,
+    batchSize: 250,
+    window: "food",
+  },
+  {
+    key: "rice",
+    index: 2,
+    emoji: "🍚",
+    title: "Rice + T-shirt",
+    prize: "25 kg of rice and a T-shirt",
+    target: 25,
+    cap: 500,
+    firstBatch: 20,
+    batchSize: 100,
+    window: "food",
+  },
+  {
+    key: "iphone",
+    index: 3,
+    emoji: "📱",
+    title: "iPhone 18 Pro Max",
+    prize: "iPhone 18 Pro Max, 512 GB",
+    target: 1200,
+    cap: 150,
+    firstBatch: 2,
+    batchSize: 50,
+    window: "iphone",
+  },
 ] as const;
 
-export const rewardByKey = (key: RewardKey): RewardDef => REWARDS.find((r) => r.key === key) as RewardDef;
+/** A prize with the contract's current terms applied (the owner can change targets, supplies and batches). */
+export const applyTerms = (def: RewardDef, live?: Pick<RewardLive, "target" | "cap" | "firstBatch" | "batchSize">): RewardDef =>
+  live && live.target !== undefined
+    ? { ...def, target: live.target, cap: live.cap ?? null, firstBatch: live.firstBatch ?? null, batchSize: live.batchSize ?? null }
+    : def;
+
+export const rewardByKey = (key: RewardKey): RewardDef =>
+  REWARDS.find((r) => r.key === key) as RewardDef;
 
 /** Package a referee must reach (on the track(s) the mode asks for) to count. */
 export const QUALIFYING_TIER = 5;
@@ -54,10 +105,13 @@ export const PROMO_STARTS_AT = Date.parse("2026-11-23T00:00:00+01:00");
  * Everything registered before it is ignored. Override with NEXT_PUBLIC_FESTIVAL_FIRST_LICENSE_ID; once the contract
  * is configured, its `firstEligibleLicenseId` wins.
  */
-export const DEFAULT_FIRST_LICENSE_ID = Number(process.env.NEXT_PUBLIC_FESTIVAL_FIRST_LICENSE_ID) || 3784;
+export const DEFAULT_FIRST_LICENSE_ID =
+  Number(process.env.NEXT_PUBLIC_FESTIVAL_FIRST_LICENSE_ID) || 3784;
 
 const MODES: FestivalMode[] = ["either", "track1", "track2", "both"];
-export const DEFAULT_MODE: FestivalMode = MODES.includes(process.env.NEXT_PUBLIC_FESTIVAL_MODE as FestivalMode)
+export const DEFAULT_MODE: FestivalMode = MODES.includes(
+  process.env.NEXT_PUBLIC_FESTIVAL_MODE as FestivalMode,
+)
   ? (process.env.NEXT_PUBLIC_FESTIVAL_MODE as FestivalMode)
   : "either";
 /** Order of the contract's Mode enum. */
@@ -71,23 +125,51 @@ export const MODE_NOTE: Record<FestivalMode, string> = {
   both: "on both tracks",
 };
 
-export const endsAtFor = (r: RewardDef, cfg?: { foodEndsAt: number; iphoneEndsAt: number }) =>
-  r.window === "iphone" ? (cfg?.iphoneEndsAt ?? IPHONE_ENDS_AT) : (cfg?.foodEndsAt ?? FOOD_ENDS_AT);
+export const endsAtFor = (
+  r: RewardDef,
+  cfg?: { foodEndsAt: number; iphoneEndsAt: number },
+) =>
+  r.window === "iphone"
+    ? (cfg?.iphoneEndsAt ?? IPHONE_ENDS_AT)
+    : (cfg?.foodEndsAt ?? FOOD_ENDS_AT);
 
 // ---------------------------------------------------------------- batch maths (same as FestivalPromo.sol)
 
 /** Slots released for claiming when `eligible` users hold a slot. */
-export function releasedPositions(r: RewardDef, eligible: number, finalized = false): number {
-  if (r.cap === null || r.firstBatch === null || r.batchSize === null) return eligible;
+export function releasedPositions(
+  r: RewardDef,
+  eligible: number,
+  finalized = false,
+): number {
+  if (r.cap === null || r.firstBatch === null || r.batchSize === null)
+    return eligible;
   if (finalized || eligible >= r.cap) return eligible;
   if (eligible < r.firstBatch) return 0;
-  return r.firstBatch + Math.floor((eligible - r.firstBatch) / r.batchSize) * r.batchSize;
+  return (
+    r.firstBatch +
+    Math.floor((eligible - r.firstBatch) / r.batchSize) * r.batchSize
+  );
 }
 
 /** The eligible count that releases the next batch (0 = nothing left to release). */
-export function nextRelease(r: RewardDef, eligible: number, finalized = false): number {
-  if (r.cap === null || r.firstBatch === null || r.batchSize === null || finalized || eligible >= r.cap) return 0;
-  const next = eligible < r.firstBatch ? r.firstBatch : r.firstBatch + (Math.floor((eligible - r.firstBatch) / r.batchSize) + 1) * r.batchSize;
+export function nextRelease(
+  r: RewardDef,
+  eligible: number,
+  finalized = false,
+): number {
+  if (
+    r.cap === null ||
+    r.firstBatch === null ||
+    r.batchSize === null ||
+    finalized ||
+    eligible >= r.cap
+  )
+    return 0;
+  const next =
+    eligible < r.firstBatch
+      ? r.firstBatch
+      : r.firstBatch +
+        (Math.floor((eligible - r.firstBatch) / r.batchSize) + 1) * r.batchSize;
   return Math.min(next, r.cap);
 }
 
@@ -119,6 +201,11 @@ export type FestivalConfig = {
 
 export type RewardLive = {
   key: RewardKey;
+  /** The contract's live terms (the owner can change them); absent before the contract is live. */
+  target?: number;
+  cap?: number | null;
+  firstBatch?: number | null;
+  batchSize?: number | null;
   eligible: number;
   released: number;
   nextRelease: number;
@@ -143,7 +230,12 @@ export type Leader = {
 export type FestivalOverview = {
   ok: true;
   config: FestivalConfig;
-  contract: { address: string; ricoBalance: string; ricoOwed: string; paused: boolean } | null;
+  contract: {
+    address: string;
+    ricoBalance: string;
+    ricoOwed: string;
+    paused: boolean;
+  } | null;
   rewards: RewardLive[];
   totals: { newLicenses: number; qualifiedReferees: number; referrers: number };
   leaders: Leader[];
@@ -199,4 +291,6 @@ export type FestivalError = { ok: false; error: string };
  *   reel.mp4                                     a looping background video behind the whole reel
  * Photos can be jpg, jpeg, png, webp or avif; videos mp4 or webm.
  */
-export type FestivalMedia = Partial<Record<RewardKey, { photo?: string; video?: string }>> & { reel?: string };
+export type FestivalMedia = Partial<
+  Record<RewardKey, { photo?: string; video?: string }>
+> & { reel?: string };
