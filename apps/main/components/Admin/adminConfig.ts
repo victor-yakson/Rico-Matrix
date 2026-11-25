@@ -13,6 +13,8 @@ import {
   franchiseCareerVaultContract,
   franchiseMigratorContract,
   franchiseRicoTokenContract,
+  festivalPromoContract,
+  FESTIVAL_PROMO_ADDRESS,
 } from "@rico-matrix/contracts";
 
 // Every owner/admin function on the franchise suite, described for the
@@ -169,6 +171,116 @@ export const SEED_FIELDS: AdminField[] = [
   { name: "t1UnlockedPackages", label: "Track 1 highest package", kind: "uint", small: true, defaultValue: "1" },
   { name: "t2UnlockedPackages", label: "Track 2 highest package", kind: "uint", small: true, defaultValue: "1" },
 ];
+
+
+const festival = festivalPromoContract as unknown as AdminContract | null;
+const PRIZE_HELP = "1 = oil, 2 = rice + T-shirt, 3 = iPhone";
+
+/** Owner controls for the Festival Promo contract. Present once NEXT_PUBLIC_FESTIVAL_PROMO_ADDRESS is set. */
+const festivalSection: AdminSection[] = festival
+  ? [
+      {
+        id: "festival",
+        title: "Festival promo",
+        contract: festival,
+        ownerFn: "owner",
+        pendingFn: "pendingOwner",
+        summary:
+          "Counts direct referrals, hands out prize slots, releases the gift batches and pays the 100 RICO. Mark gifts shipped here once delivered. Winners' contact details are on the Festival winners tab.",
+        status: [
+          { label: "Owner", contract: festival, fn: "owner", format: "address" },
+          { label: "Pending owner", contract: festival, fn: "pendingOwner", format: "address" },
+          { label: "Paused", contract: festival, fn: "paused", format: "bool" },
+          { label: "RICO held", contract: festival, fn: "ricoBalance", format: "rico" },
+          { label: "RICO owed to winners", contract: festival, fn: "ricoOwed", format: "rico" },
+          { label: "RICO eligible", contract: festival, fn: "eligibleCount", args: [0], format: "raw" },
+          { label: "Oil eligible", contract: festival, fn: "eligibleCount", args: [1], format: "raw" },
+          { label: "Rice eligible", contract: festival, fn: "eligibleCount", args: [2], format: "raw" },
+          { label: "iPhone eligible", contract: festival, fn: "eligibleCount", args: [3], format: "raw" },
+          { label: "Oil claimed", contract: festival, fn: "claimedCount", args: [1], format: "raw" },
+          { label: "Rice claimed", contract: festival, fn: "claimedCount", args: [2], format: "raw" },
+          { label: "iPhone claimed", contract: festival, fn: "claimedCount", args: [3], format: "raw" },
+          { label: "Oil shipped", contract: festival, fn: "shippedCount", args: [1], format: "raw" },
+          { label: "Rice shipped", contract: festival, fn: "shippedCount", args: [2], format: "raw" },
+          { label: "iPhone shipped", contract: festival, fn: "shippedCount", args: [3], format: "raw" },
+          { label: "Pause time used (seconds)", contract: festival, fn: "pauseBudgetUsed", format: "raw" },
+        ],
+        actions: [
+          {
+            fn: "markShipped",
+            title: "Mark gifts as shipped",
+            description: "Records that these winners' gifts were delivered. Each wallet must already have claimed that prize.",
+            fields: [
+              { name: "reward", label: "Prize", kind: "uint", small: true, placeholder: "1", help: PRIZE_HELP },
+              { name: "users", label: "Winner wallets", kind: "addressList", help: "One per line or comma separated." },
+            ],
+          },
+          {
+            fn: "finalizeBatch",
+            title: "Release the last partial batch",
+            description: "After a prize has ended, releases every remaining slot so those winners are not left waiting for a batch that can no longer fill. Cannot be undone.",
+            danger: true,
+            fields: [{ name: "reward", label: "Prize", kind: "uint", small: true, placeholder: "1", help: PRIZE_HELP }],
+          },
+          {
+            fn: "setDisqualified",
+            title: "Bar or clear a wallet",
+            description: "A barred wallet takes no new slot and cannot claim (self-referral rings, bots). A slot it already holds stays reserved.",
+            danger: true,
+            fields: [
+              { name: "user", label: "Wallet", kind: "address" },
+              { name: "status", label: "Barred", kind: "bool", defaultValue: "true" },
+            ],
+          },
+          {
+            fn: "pause",
+            title: "Pause the promo",
+            description: "Stops recording and claims for up to 7 days (21 days in total, ever). It lifts by itself, and claim deadlines move out by the time paused.",
+            danger: true,
+            fields: [],
+          },
+          { fn: "unpause", title: "Lift a pause early", description: "Gives back the pause time that was not used.", fields: [] },
+          {
+            fn: "withdrawSurplusRico",
+            title: "Withdraw spare RICO",
+            description: "Only after the food promo ends, and never RICO still owed to winners until their claim window has closed.",
+            danger: true,
+            fields: [
+              { name: "to", label: "To", kind: "address" },
+              { name: "amount", label: "Amount (RICO)", kind: "amount" },
+            ],
+          },
+          {
+            fn: "rescueToken",
+            title: "Rescue another token",
+            description: "Recovers a token sent here by mistake. RICO itself cannot be rescued this way.",
+            danger: true,
+            fields: [
+              { name: "token", label: "Token", kind: "address" },
+              { name: "to", label: "To", kind: "address" },
+              { name: "amount", label: "Amount (in the token's own units, 18 decimals)", kind: "amount" },
+            ],
+          },
+          ...ownershipActions("owner"),
+        ],
+      },
+    ]
+  : [];
+
+/** Sends RICO from the connected wallet to fund the promo contract (it pays the 100 RICO prize from its own balance). */
+export const FESTIVAL_FUNDING_ACTIONS: AdminAction[] = FESTIVAL_PROMO_ADDRESS
+  ? [
+      {
+        fn: "transfer",
+        title: "Fund the promo with RICO",
+        description: `From your wallet to the promo contract ${FESTIVAL_PROMO_ADDRESS}. Each eligible winner is owed 100 RICO.`,
+        fields: [
+          { name: "to", label: "To", kind: "fixed", value: FESTIVAL_PROMO_ADDRESS },
+          { name: "value", label: "Amount (RICO)", kind: "amount" },
+        ],
+      },
+    ]
+  : [];
 
 export const ADMIN_SECTIONS: AdminSection[] = [
   {
@@ -614,6 +726,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       },
     ],
   },
+  ...festivalSection,
 ];
 
 /** USDT transfers for the funding tab; same form, different token contract. */
@@ -630,3 +743,4 @@ export const USDT_FUNDING_ACTIONS: AdminAction[] = [
 ];
 
 export const USDT_CONTRACT = usdt;
+export const RICO_CONTRACT = rico;

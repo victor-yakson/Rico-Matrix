@@ -11,8 +11,11 @@ import { CopyButton } from "../../components/Admin/CopyButton";
 import { PendingRankClaims } from "../../components/Admin/PendingRankClaims";
 import { UserLookup } from "../../components/Admin/UserLookup";
 import { EventRegistrations } from "../../components/Admin/EventRegistrations";
+import { FestivalWinners } from "../../components/Admin/FestivalWinners";
 import {
   ADMIN_SECTIONS,
+  FESTIVAL_FUNDING_ACTIONS,
+  RICO_CONTRACT,
   USDT_CONTRACT,
   USDT_FUNDING_ACTIONS,
   type AdminSection,
@@ -21,6 +24,7 @@ import {
 const TAB_STORAGE_KEY = "rico-admin-tab";
 const LOOKUP_TAB_ID = "user-lookup";
 const GUESTS_TAB_ID = "event-guests";
+const WINNERS_TAB_ID = "festival-winners";
 const subscribeNoop = () => () => {};
 const readSavedTab = () => {
   try {
@@ -122,6 +126,16 @@ function SectionPanel({
             onDone={() => void refetch()}
           />
         ))}
+        {section.id === "festival" &&
+          FESTIVAL_FUNDING_ACTIONS.map((action) => (
+            <AdminActionForm
+              key={`festival-fund-${action.title}`}
+              contract={RICO_CONTRACT}
+              action={action}
+              canCall={Boolean(address)}
+              onDone={() => void refetch()}
+            />
+          ))}
         {section.id === "funding" &&
           USDT_FUNDING_ACTIONS.map((action) => (
             <AdminActionForm
@@ -169,6 +183,7 @@ export default function AdminPage() {
   const activeId = chosenId ?? savedTab;
   const showLookup = activeId === LOOKUP_TAB_ID;
   const showGuests = activeId === GUESTS_TAB_ID;
+  const showWinners = activeId === WINNERS_TAB_ID;
   const active = ADMIN_SECTIONS.find((section) => section.id === activeId) ?? ADMIN_SECTIONS[0];
 
   return (
@@ -218,13 +233,24 @@ export default function AdminPage() {
                 >
                   Event guests
                 </button>
+                <button
+                  type="button"
+                  onClick={() => selectTab(WINNERS_TAB_ID)}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                    showWinners
+                      ? "border-yellow-400 bg-yellow-400 text-black"
+                      : "border-slate-700 text-slate-300 hover:border-yellow-400"
+                  }`}
+                >
+                  Festival winners
+                </button>
                 {ADMIN_SECTIONS.map((section) => (
                   <button
                     key={section.id}
                     type="button"
                     onClick={() => selectTab(section.id)}
                     className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                      !showLookup && !showGuests && section.id === active.id
+                      !showLookup && !showGuests && !showWinners && section.id === active.id
                         ? "border-yellow-400 bg-yellow-400 text-black"
                         : "border-slate-700 text-slate-300 hover:border-yellow-400"
                     }`}
@@ -234,7 +260,7 @@ export default function AdminPage() {
                 ))}
               </nav>
 
-              {showLookup ? <UserLookup /> : showGuests ? <EventRegistrations /> : <SectionPanel key={active.id} section={active} address={address} />}
+              {showLookup ? <UserLookup /> : showGuests ? <EventRegistrations /> : showWinners ? <FestivalWinners /> : <SectionPanel key={active.id} section={active} address={address} />}
             </>
           )}
         </div>

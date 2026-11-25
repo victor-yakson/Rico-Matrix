@@ -357,3 +357,72 @@ function estimateMine(live: number, snap: Snapshot): MyReward[] {
     soldOut: false,
   }));
 }
+
+// ---------------------------------------------------------------- winners (admin)
+
+export type WinnerRow = {
+  reward: RewardKey;
+  position: number;
+  batch: number;
+  wallet: string;
+  released: boolean;
+  claimed: boolean;
+  shipped: boolean;
+  /** True before the contract is live: worked out from the hub, so slot order and status are not final. */
+  estimate: boolean;
+};
+
+const SLOT_PAGE = 500;
+
+/**
+ * Every wallet holding a prize slot. With the contract live this is read from its slot list (exact order, claim and
+ * shipping status); before that it is estimated from the hub, so the team can start collecting contact details early.
+ */
+export async function getWinnerWallets(): Promise<{ live: boolean; winners: WinnerRow[] }> {
+  const snap = await getSnapshot();
+  const c = festivalPromoContract;
+  const rows: WinnerRow[] = [];
+
+  if (c && snap.contract) {
+    for (const def of REWARDS) {
+      const info = snap.contract.rewards[def.index];
+      const holders: string[] = [];
+      for (let off = 0; off < info.eligible; off += SLOT_PAGE) {
+        const page = await lookupClient.readContract({
+          address: c.address,
+          abi: c.abi,
+          functionName: "getSlotHolders",
+          args: [def.index, BigInt(off), BigInt(SLOT_PAGE)],
+        });
+        holders.push(...page);
+      }
+      const status = (fn: "claimed" | "shipped") =>
+        multi<boolean>(holders.map((h) => ({ address: c.address, abi: c.abi, functionName: fn, args: [def.index, h as Address] })));
+      const [claimed, shipped] = await Promise.all([status("claimed"), status("shipped")]);
+      holders.forEach((wallet, i) => {
+        const position = i + 1;
+        rows.push({
+          reward: def.key,
+          position,
+          batch: batchOf(def, position),
+          wallet: wallet.toLowerCase(),
+          released: position <= info.released,
+          claimed: ok(claimed[i]) === true,
+          shipped: ok(shipped[i]) === true,
+          estimate: false,
+        });
+      });
+    }
+    return { live: true, winners: rows };
+  }
+
+  const byReferrer = [...qualifiedByReferrer(snap.referees).entries()].sort((a, b) => b[1] - a[1]);
+  for (const def of REWARDS) {
+    if (def.window === "food" && Date.now() > snap.config.foodEndsAt) continue;
+    const reached = byReferrer.filter(([, n]) => n >= def.target).slice(0, def.cap ?? undefined);
+    reached.forEach(([wallet], i) =>
+      rows.push({ reward: def.key, position: i + 1, batch: batchOf(def, i + 1), wallet, released: false, claimed: false, shipped: false, estimate: true }),
+    );
+  }
+  return { live: false, winners: rows };
+}

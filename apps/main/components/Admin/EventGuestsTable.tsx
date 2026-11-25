@@ -11,7 +11,7 @@ const when = (iso: string) => {
 };
 
 // A cell that starts with = + - @ is run as a formula by spreadsheets, and guests type their own names.
-const csvCell = (v: string) => {
+export const csvCell = (v: string) => {
   const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
   return `"${safe.replace(/"/g, '""')}"`;
 };
