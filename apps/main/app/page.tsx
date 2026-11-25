@@ -19,6 +19,7 @@ import { GlobalPanel } from "@/components/Dashboard/GlobalPanel";
 import { GlobalSalesTicker } from "@/components/Common/GlobalSalesTicker";
 import { MobileDashboard } from "@/components/Dashboard/MobileDashboard";
 import { PromoBanner } from "@/components/Promo/RicoPromo";
+import { FestivalAnnouncement } from "@/components/Promo/FestivalAnnouncement";
 import SiteFooter from "@/components/Layout/SiteFooter";
 import { isRicoQuantEngineLive } from "@/lib/launchSchedule";
 import { motion } from "framer-motion";
@@ -376,6 +377,7 @@ export default function Dashboard() {
           {/* Show Full Dashboard if user exists */}
           {dashboardState === "dashboard" && (
             <>
+              <FestivalAnnouncement />
               <PromoBanner />
               {blockedChapters.length > 0 && (
                 <section className="mb-6 rounded-2xl border border-red-500/35 bg-red-500/10 p-5 shadow-[0_0_28px_rgba(127,29,29,0.22)]">

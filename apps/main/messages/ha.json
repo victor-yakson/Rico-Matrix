@@ -17,7 +17,8 @@
       "whitepaper": "Whitepaper",
       "voting": "Zaɓe",
       "migrate": "Ƙaura",
-      "teamBonus": "Kyauta",
+      "bonus": "Kyauta",
+      "teamBonus": "Kyautar ƙungiya",
       "lookup": "Shaida",
       "bot": "Bot",
       "botBadge": "Sabo"
@@ -1421,6 +1422,14 @@
         "action": "Haɓaka package yanzu",
         "item": "An toshe {track} Package {chapter}"
       }
+    },
+    "festival": {
+      "kicker": "Bikin Kirsimeti · Yanzu",
+      "headline": "Gayyata. Ci. Buɗe.",
+      "line": "Abokan da suka kai Package 5 a Track 1 da Track 2 duka suna zama RICO, shinkafa, mai da iPhone 18 Pro Max.",
+      "cta": "Shiga bikin",
+      "daysLeft": "Saura kwana {count}",
+      "dismiss": "Ɓoye wannan sanarwa"
     },
     "promo": {
       "badge": "Lokaci mai iyaka · 2X ta ɗan lokaci",

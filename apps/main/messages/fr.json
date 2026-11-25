@@ -563,7 +563,8 @@
       "whitepaper": "Whitepaper",
       "voting": "Vote",
       "migrate": "Migration",
-      "teamBonus": "Bonus",
+      "bonus": "Bonus",
+      "teamBonus": "Bonus d'équipe",
       "lookup": "Preuve",
       "bot": "Bot",
       "botBadge": "Nouveau"
@@ -1188,6 +1189,14 @@
         "action": "Mettre a niveau maintenant",
         "item": "{track} Package {chapter} bloque"
       }
+    },
+    "festival": {
+      "kicker": "Promo festive · En cours",
+      "headline": "Parrainez. Gagnez. Déballez.",
+      "line": "Les amis qui atteignent le Package 5 sur les deux tracks se transforment en RICO, riz, huile et iPhone 18 Pro Max.",
+      "cta": "Rejoindre la promo",
+      "daysLeft": "{count, plural, one {# jour restant} other {# jours restants}}",
+      "dismiss": "Masquer cette annonce"
     },
     "promo": {
       "badge": "Durée limitée · flash 2X",

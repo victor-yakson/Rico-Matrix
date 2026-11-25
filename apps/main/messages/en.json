@@ -596,7 +596,8 @@
       "whitepaper": "Whitepaper",
       "voting": "Voting",
       "migrate": "Migrate",
-      "teamBonus": "Bonus",
+      "bonus": "Bonus",
+      "teamBonus": "Team bonus",
       "lookup": "Proof",
       "bot": "Bot",
       "botBadge": "New"
@@ -1220,6 +1221,14 @@
         "action": "Upgrade package now",
         "item": "{track} Package {chapter} blocked"
       }
+    },
+    "festival": {
+      "kicker": "Festival promo · Live",
+      "headline": "Refer. Win. Unwrap.",
+      "line": "Friends who reach Package 5 on both tracks turn into RICO, rice, oil and an iPhone 18 Pro Max.",
+      "cta": "Join the promo",
+      "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+      "dismiss": "Hide this announcement"
     },
     "promo": {
       "badge": "Limited time · 2X flash",
