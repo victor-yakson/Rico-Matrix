@@ -189,3 +189,14 @@ export type FestivalMe = {
 };
 
 export type FestivalError = { ok: false; error: string };
+
+// ---------------------------------------------------------------- real photos and videos
+
+/**
+ * Real media for the 3D reel, found in /public/festival when the site is built:
+ *   iphone.jpg  rice.jpg  oil.jpg  rico.jpg      a photo of that prize (shown as a 3D card, replacing the model)
+ *   iphone.mp4  rice.mp4  oil.mp4  rico.mp4      a short video of that prize (adds a "Video" tab)
+ *   reel.mp4                                     a looping background video behind the whole reel
+ * Photos can be jpg, jpeg, png, webp or avif; videos mp4 or webm.
+ */
+export type FestivalMedia = Partial<Record<RewardKey, { photo?: string; video?: string }>> & { reel?: string };

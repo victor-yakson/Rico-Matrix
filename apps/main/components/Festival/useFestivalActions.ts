@@ -15,7 +15,7 @@ const messageOf = (e: unknown) => {
 };
 
 /** Claim and record transactions for the promo contract. All are sent on BNB Smart Chain. */
-export function useFestivalActions(onDone: () => void) {
+export function useFestivalActions(onDone: () => void, onWin?: () => void) {
   const chainId = useChainId();
   const { switchChainAsync } = useSwitchChain();
   const { writeContractAsync } = useWriteContract();
@@ -54,9 +54,12 @@ export function useFestivalActions(onDone: () => void) {
         reward.key === "rico"
           ? writeContractAsync({ ...c, functionName: "claimRico" })
           : writeContractAsync({ ...c, functionName: "claimGift", args: [reward.index] }),
-      );
+      ).then((done) => {
+        if (done) onWin?.();
+        return done;
+      });
     },
-    [send, writeContractAsync],
+    [onWin, send, writeContractAsync],
   );
 
   const record = useCallback(
