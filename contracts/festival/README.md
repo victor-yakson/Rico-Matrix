@@ -53,8 +53,23 @@ Referrals not recorded before a deadline do not count towards that incentive, so
 * `renounceOwnership` is disabled; ownership moves in two steps.
 * `withdrawSurplusRico` only works after 31 Dec 2026, and never touches RICO owed to eligible users until
   90 days after the incentive ended (`CLAIM_GRACE`).
-* The terms (targets, supply, batch sizes, RICO amount) are constants and cannot be changed after deploy.
+* The owner can adjust the promo's settings (see below). The hub and RICO token addresses are fixed at deploy time.
 * Ownership is two-step (`transferOwnership` then `acceptOwnership`).
+
+## Adjusting the promo (owner)
+
+| Function | What it changes |
+|---|---|
+| `setTerms(prize, target, cap, firstBatch, batchSize)` | Referrals needed, supply, and how batches release |
+| `setRicoAmount(amount)` | RICO owed to **new** RICO winners |
+| `extendDeadlines(foodEnd, iphoneEnd)` | Moves the end dates later (never earlier) |
+| `setMode(mode)` | Which tracks need the qualifying package (0 either, 1 track 1, 2 track 2, 3 both) |
+| `setQualifyingTier(tier)` | The package a referee must reach (default 5) |
+| `setFirstEligibleLicenseId(id)` | The first license id that counts (default 3784) |
+
+Changes apply to **future** slots and recordings only. A slot already taken, a batch already released, RICO already
+owed and a referee already counted are never taken back; supply cannot drop below the slots already taken; each RICO
+winner keeps the amount they were promised. All of it is on the admin page's **Festival promo** section.
 
 ## Winners and contact details
 
@@ -70,7 +85,7 @@ See [`SECURITY.md`](./SECURITY.md) for the review, findings and trust assumption
 
 ```bash
 forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0   # once
-forge test                       # 52 unit tests + 7 invariants
+forge test                       # 72 unit tests + 9 invariants
 FOUNDRY_INVARIANT_RUNS=1500 FOUNDRY_INVARIANT_DEPTH=120 forge test --match-contract Invariant   # heavy run
 BSC_RPC_URL=... forge script script/DeployFestivalPromo.s.sol --rpc-url bsc --broadcast --private-key $PK
 ```

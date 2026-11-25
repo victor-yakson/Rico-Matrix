@@ -164,7 +164,7 @@ contract FestivalPromoTest is Test {
         FestivalPromo.RewardInfo[4] memory r = promo.getRewards();
         assertEq(r[0].target, 2);
         assertEq(r[0].cap, 0);
-        assertEq(promo.RICO_AMOUNT(), 100 ether);
+        assertEq(promo.ricoAmount(), 100 ether);
 
         assertEq(r[1].target, 7);
         assertEq(r[1].cap, 1500);
@@ -976,5 +976,304 @@ contract FestivalPromoTest is Test {
         h.recordReferee(_referee(alice, 1));
         assertEq(h.slotHolder(phone, 151), address(0));
         assertEq(h.getSlotHolders(phone, 149, 10).length, 1, "only the 150 real slots exist");
+    }
+
+    // ------------------------------------------------------------ owner can adjust the promo
+
+    FestivalPromo.Reward constant OIL = FestivalPromo.Reward.Oil;
+    FestivalPromo.Reward constant RICE = FestivalPromo.Reward.Rice;
+    FestivalPromo.Reward constant RICO_R = FestivalPromo.Reward.Rico;
+
+    function _terms(FestivalPromo p, FestivalPromo.Reward r) internal view returns (uint256 t, uint256 c, uint256 f, uint256 b) {
+        return p.terms(r);
+    }
+
+    function test_termsStartAtTheAnnouncedValuesAndShowInStorage() public view {
+        (uint256 t, uint256 c, uint256 f, uint256 b) = _terms(promo, OIL);
+        assertEq(t, 7);
+        assertEq(c, 1500);
+        assertEq(f, 50);
+        assertEq(b, 250);
+        assertEq(promo.ricoAmount(), 100 ether);
+        assertEq(promo.qualifyingTier(), 5);
+    }
+
+    function test_onlyTheOwnerCanAdjustAnything() public {
+        vm.startPrank(alice);
+        vm.expectRevert();
+        promo.setTerms(OIL, 5, 1500, 50, 250);
+        vm.expectRevert();
+        promo.setRicoAmount(1 ether);
+        vm.expectRevert();
+        promo.extendDeadlines(foodEnd + 1, iphoneEnd + 1);
+        vm.expectRevert();
+        promo.setMode(FestivalPromo.Mode.Track1);
+        vm.expectRevert();
+        promo.setQualifyingTier(3);
+        vm.expectRevert();
+        promo.setFirstEligibleLicenseId(10);
+        vm.stopPrank();
+    }
+
+    function test_setTermsRejectsNonsense() public {
+        uint256 maxTarget = promo.MAX_TARGET();
+        vm.startPrank(owner);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(OIL, 0, 1500, 50, 250); // target 0
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(OIL, maxTarget + 1, 1500, 50, 250);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(OIL, 7, 0, 50, 250); // physical prize needs a supply
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(OIL, 7, 1500, 0, 250);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(OIL, 7, 1500, 50, 0);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(OIL, 7, 40, 50, 250); // first batch bigger than the supply
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(RICO_R, 2, 0, 5, 0); // RICO has no batches
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setTerms(RICO_R, 2, 0, 0, 5);
+        vm.stopPrank();
+    }
+
+    function test_setTermsEmitsAndStores() public {
+        vm.expectEmit(true, false, false, true);
+        emit FestivalPromo.TermsUpdated(RICE, 30, 800, 40, 120);
+        vm.prank(owner);
+        promo.setTerms(RICE, 30, 800, 40, 120);
+        (uint256 t, uint256 c, uint256 f, uint256 b) = _terms(promo, RICE);
+        assertEq(t, 30);
+        assertEq(c, 800);
+        assertEq(f, 40);
+        assertEq(b, 120);
+        FestivalPromo.RewardInfo[4] memory info = promo.getRewards();
+        assertEq(info[2].target, 30);
+        assertEq(info[2].cap, 800);
+        assertEq(info[2].firstBatch, 40);
+        assertEq(info[2].batchSize, 120);
+    }
+
+    function test_capCannotDropBelowSlotsAlreadyTaken() public {
+        Harness h = _asHarness();
+        h.setEligible(OIL, 100);
+        vm.startPrank(owner);
+        vm.expectRevert(FestivalPromo.CapBelowSlotsTaken.selector);
+        h.setTerms(OIL, 7, 99, 50, 250);
+        h.setTerms(OIL, 7, 100, 50, 250); // equal is fine
+        vm.stopPrank();
+    }
+
+    function test_loweringTheTargetLetsPeopleThroughOnRefresh() public {
+        _recordMany(promo, alice, 5);
+        assertEq(promo.position(OIL, alice), 0, "5 referrals is short of 7");
+        vm.prank(owner);
+        promo.setTerms(OIL, 5, 1500, 50, 250);
+        promo.refreshEligibility(alice);
+        assertEq(promo.position(OIL, alice), 1);
+    }
+
+    function test_raisingTheTargetNeverTakesAnExistingSlotAway() public {
+        _recordMany(promo, alice, 7);
+        assertEq(promo.position(OIL, alice), 1);
+        vm.prank(owner);
+        promo.setTerms(OIL, 50, 1500, 50, 250);
+        assertEq(promo.position(OIL, alice), 1, "slot kept");
+        assertTrue(promo.reached(OIL, alice));
+        // a newcomer with 7 no longer qualifies
+        _recordMany(promo, bob, 7);
+        assertEq(promo.position(OIL, bob), 0);
+    }
+
+    function test_changingBatchSizesNeverRetractsARelease() public {
+        Harness h = _asHarness();
+        h.setEligible(OIL, 120); // batch 1 (50) released
+        assertEq(h.releasedPositions(OIL), 50);
+
+        // A bigger first batch would release nothing at 120 eligible, but the 50 already released stay released.
+        vm.prank(owner);
+        h.setTerms(OIL, 7, 1500, 400, 250);
+        assertEq(h.releasedPositions(OIL), 50, "no retraction");
+
+        // A smaller batch size releases more, immediately, as the new rule is applied.
+        vm.prank(owner);
+        h.setTerms(OIL, 7, 1500, 10, 10);
+        assertEq(h.releasedPositions(OIL), 120);
+    }
+
+    function test_aClaimedSlotStaysClaimableWhateverTheTermsBecome() public {
+        Harness h = _asHarness();
+        h.setEligible(OIL, 49);
+        // alice takes slot 50, completing batch 1, and claims it
+        _recordManyOn(h, alice, 7);
+        assertEq(h.position(OIL, alice), 50);
+        vm.prank(alice);
+        h.claimGift(OIL);
+        vm.prank(owner);
+        h.setTerms(OIL, 7, 1500, 1000, 1000);
+        assertTrue(h.claimed(OIL, alice));
+        assertEq(h.releasedPositions(OIL), 50);
+    }
+
+    function _recordManyOn(FestivalPromo p, address referrer, uint256 n) internal {
+        address[] memory list = new address[](n);
+        for (uint256 i = 0; i < n; ++i) list[i] = _referee(referrer, 1);
+        p.recordReferees(list);
+    }
+
+    function test_ricoCanBeCappedAndUncapped() public {
+        vm.prank(owner);
+        promo.setTerms(RICO_R, 2, 2, 0, 0);
+        address c = makeAddr("c");
+        _recordMany(promo, alice, 2);
+        _recordMany(promo, bob, 2);
+        _recordMany(promo, c, 2);
+        assertEq(promo.eligibleCount(RICO_R), 2, "third wallet is sold out");
+        assertEq(promo.position(RICO_R, c), 0);
+        vm.prank(owner);
+        promo.setTerms(RICO_R, 2, 0, 0, 0);
+        promo.refreshEligibility(c);
+        assertEq(promo.position(RICO_R, c), 0, "already marked sold out; the cap change does not rewrite history");
+    }
+
+    // ---- the RICO amount
+
+    function test_newRicoAmountOnlyAppliesToNewWinners() public {
+        rico.mint(address(promo), 1_000 ether);
+        _recordMany(promo, alice, 2); // promised 100
+        vm.prank(owner);
+        promo.setRicoAmount(250 ether);
+        _recordMany(promo, bob, 2); // promised 250
+        assertEq(promo.ricoDue(alice), 100 ether);
+        assertEq(promo.ricoDue(bob), 250 ether);
+        assertEq(promo.ricoOwed(), 350 ether);
+
+        vm.prank(bob);
+        promo.claimRico();
+        assertEq(rico.balanceOf(bob), 250 ether);
+        assertEq(promo.ricoOwed(), 100 ether);
+        vm.prank(alice);
+        promo.claimRico();
+        assertEq(rico.balanceOf(alice), 100 ether, "alice is paid what she was promised");
+        assertEq(promo.ricoOwed(), 0);
+        assertEq(promo.ricoDue(alice), 0);
+    }
+
+    function test_loweringTheAmountNeverCutsAnEarlierWinner() public {
+        rico.mint(address(promo), 1_000 ether);
+        _recordMany(promo, alice, 2);
+        vm.prank(owner);
+        promo.setRicoAmount(1 ether);
+        vm.prank(alice);
+        promo.claimRico();
+        assertEq(rico.balanceOf(alice), 100 ether);
+    }
+
+    function test_ricoAmountBounds() public {
+        uint256 maxAmount = promo.MAX_RICO_AMOUNT();
+        vm.startPrank(owner);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setRicoAmount(0);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setRicoAmount(maxAmount + 1);
+        vm.stopPrank();
+    }
+
+    function test_ownerCannotSweepRicoPromisedAtAnEarlierAmount() public {
+        rico.mint(address(promo), 600 ether);
+        _recordMany(promo, alice, 2);
+        vm.prank(owner);
+        promo.setRicoAmount(500 ether);
+        _recordMany(promo, bob, 2);
+        vm.warp(foodEnd + 1);
+        vm.prank(owner);
+        vm.expectRevert(FestivalPromo.AmountTooHigh.selector);
+        promo.withdrawSurplusRico(owner, 1 ether); // 600 held, 100 + 500 owed
+    }
+
+    // ---- deadlines
+
+    function test_deadlinesCanOnlyMoveLater() public {
+        uint256 tooFar = block.timestamp + promo.MAX_HORIZON() + 1;
+        vm.startPrank(owner);
+        vm.expectRevert(FestivalPromo.DeadlineCannotShrink.selector);
+        promo.extendDeadlines(foodEnd - 1, iphoneEnd);
+        vm.expectRevert(FestivalPromo.DeadlineCannotShrink.selector);
+        promo.extendDeadlines(foodEnd, iphoneEnd - 1);
+        vm.expectRevert(FestivalPromo.InvalidConfig.selector);
+        promo.extendDeadlines(iphoneEnd + 10 days, iphoneEnd + 5 days); // iPhone cannot end before the food promo
+        vm.expectRevert(FestivalPromo.InvalidConfig.selector);
+        promo.extendDeadlines(foodEnd, tooFar);
+
+        vm.expectEmit(false, false, false, true);
+        emit FestivalPromo.DeadlinesExtended(foodEnd + 20 days, iphoneEnd + 30 days);
+        promo.extendDeadlines(foodEnd + 20 days, iphoneEnd + 30 days);
+        vm.stopPrank();
+        assertEq(promo.foodEnd(), foodEnd + 20 days);
+        assertEq(promo.iphoneEnd(), iphoneEnd + 30 days);
+    }
+
+    function test_extendedFoodDeadlineKeepsCountingFoodReferrals() public {
+        _recordMany(promo, alice, 6);
+        vm.prank(owner);
+        promo.extendDeadlines(foodEnd + 20 days, iphoneEnd);
+        vm.warp(foodEnd + 5 days); // past the original deadline, inside the new one
+        _recordMany(promo, alice, 1);
+        assertEq(promo.foodCount(alice), 7);
+        assertEq(promo.position(OIL, alice), 1, "the 7th referral still counts after the old deadline");
+    }
+
+    function test_extendingMovesTheClaimAndSweepWindowsOut() public {
+        rico.mint(address(promo), 100 ether);
+        _recordMany(promo, alice, 2);
+        vm.prank(owner);
+        promo.extendDeadlines(foodEnd + 30 days, iphoneEnd);
+        vm.warp(foodEnd + promo.CLAIM_GRACE() + 1); // the old window would have closed here
+        vm.prank(owner);
+        vm.expectRevert(FestivalPromo.AmountTooHigh.selector);
+        promo.withdrawSurplusRico(owner, 100 ether);
+        vm.prank(alice);
+        promo.claimRico();
+        assertEq(rico.balanceOf(alice), 100 ether);
+    }
+
+    // ---- mode, tier and starting license
+
+    function test_modeCanBeSwitchedAndOnlyAffectsFutureRecordings() public {
+        address onT1 = _referee(alice, 1);
+        promo.recordReferee(onT1); // counted under EitherTrack
+        vm.prank(owner);
+        promo.setMode(FestivalPromo.Mode.Track2);
+        assertEq(promo.foodCount(alice), 1, "already counted stays counted");
+        address another = _referee(alice, 1);
+        assertEq(uint8(_status(another)), uint8(FestivalPromo.Check.PackageNotReached), "track 1 alone no longer enough");
+        address onT2 = _referee(alice, 2);
+        assertEq(uint8(_status(onT2)), uint8(FestivalPromo.Check.Ok));
+    }
+
+    function test_qualifyingTierCanChange() public {
+        uint8 maxTier = promo.MAX_TIER();
+        address r = _referee(alice, 0);
+        hub.setActive(r, 1, 3, true);
+        assertEq(uint8(_status(r)), uint8(FestivalPromo.Check.PackageNotReached));
+        vm.startPrank(owner);
+        promo.setQualifyingTier(3);
+        assertEq(uint8(_status(r)), uint8(FestivalPromo.Check.Ok));
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setQualifyingTier(0);
+        vm.expectRevert(FestivalPromo.InvalidTerms.selector);
+        promo.setQualifyingTier(maxTier + 1);
+        vm.stopPrank();
+    }
+
+    function test_firstEligibleLicenseCanChange() public {
+        assertEq(uint8(_status(alice)), uint8(FestivalPromo.Check.BeforePromo));
+        hub.setActive(alice, 1, QUAL, true);
+        vm.startPrank(owner);
+        promo.setFirstEligibleLicenseId(50); // alice is license 100
+        assertEq(uint8(_status(alice)), uint8(FestivalPromo.Check.Ok));
+        vm.expectRevert(FestivalPromo.InvalidConfig.selector);
+        promo.setFirstEligibleLicenseId(1);
+        vm.stopPrank();
     }
 }

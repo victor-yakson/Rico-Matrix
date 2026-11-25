@@ -9,15 +9,20 @@ promise a contract has no vulnerabilities. Before it holds a meaningful amount o
 ## What was done
 
 - Line-by-line manual review, including the hub it reads (`RoyaltyTradingHub`) and the RICO token it pays in.
-- 52 unit tests covering every rule: who counts, the targets, batches, deadlines, claims, funds, pausing, ownership.
-- 7 invariant properties checked over random sequences of registrations, recordings, claims, owner actions and time
+- 72 unit tests covering every rule: who counts, the targets, batches, deadlines, claims, funds, pausing, ownership,
+  and every setting the owner can change.
+- 9 invariant properties checked over random sequences of registrations, recordings, claims, owner actions and time
   jumps (heavy run: 1,500 sequences x 120 steps = 180,000 calls per property, no violations):
   - supply is never exceeded, and claims and releases never exceed slots held;
   - RICO owed equals exactly 100 per eligible wallet that has not claimed;
   - every slot has exactly one holder, with no gaps;
   - every referee is counted at most once, and the totals add up;
   - RICO is conserved, and the owner can never withdraw RICO still owed to winners inside the protected window;
-  - the pause allowance can never be exceeded.
+  - the pause allowance can never be exceeded;
+  - every RICO claim pays exactly what that wallet was promised when it took its slot, even after the owner changes the
+    RICO amount;
+  - a batch that was released is never taken back, whatever the owner does to the batch terms.
+  The random sequences include the owner changing terms, the RICO amount and the deadlines at arbitrary moments.
 - Mutation check: deliberate bugs were introduced one at a time (forgetting to reduce RICO owed, an off-by-one on the
   supply cap, a claim window that ignores pauses, a pause limit that is not enforced, and letting the owner sweep owed
   RICO) and the unit tests caught every one. The random invariant tests independently catch the sweep bug and the
@@ -34,6 +39,7 @@ promise a contract has no vulnerabilities. Before it holds a meaningful amount o
 | 1 | High | `pause()` had no limit. The owner could pause, wait out the 90-day claim window, then withdraw RICO owed to winners. | **Fixed.** Pauses end by themselves after 7 days, total 21 days ever, and every claim deadline moves out by the time paused. |
 | 2 | Medium | `renounceOwnership()` was live. Renouncing would strand the RICO and make the last batch impossible to release. | **Fixed.** It now reverts. Ownership transfer is two-step. |
 | 3 | Low | Winners could only be listed by scanning events. | **Fixed.** `slotHolder` and `getSlotHolders` list every winner on-chain. |
+| 5 | Design | The owner can change the promo's terms (see below). Changed naively this could take back what winners already hold. | **Guard rails added and tested.** |
 | 4 | Bug in the fix for #1 | The first version of the new pause code reverted on a second pause and on an early unpause (OpenZeppelin's guards read the same state). | **Fixed**, and covered by tests. |
 
 Nothing else was found that lets a user take RICO they are not owed, claim twice, exceed a supply cap, or lock the funds.
@@ -59,8 +65,20 @@ These cannot be removed by the contract. Know them before launching.
 5. **Physical prizes are off-chain.** The contract records that a wallet won and claimed. It cannot make anyone ship
    anything. `markShipped` is the owner's own bookkeeping.
 6. **RICO funding is manual.** Claims revert until the contract holds enough RICO. `ricoOwed` shows how much is needed.
-7. **No upgrade path.** The contract is not upgradeable; the terms (targets, supplies, batch sizes, 100 RICO) are
-   constants. A mistake means redeploying, and the old contract's winners would need to be honoured by hand.
+7. **The owner can adjust the promo.** The owner can change each prize's target, supply and batch sizes, the RICO
+   amount, the qualifying package, the track mode and the first license that counts, and can extend the deadlines.
+   These powers are limited so they cannot be used to take back what winners already hold:
+   - a slot already taken, a batch already released, RICO already owed and a referee already counted are never undone;
+   - a prize's supply cannot be cut below the slots already taken, and releases only ever grow;
+   - a new RICO amount applies to new winners only: each wallet keeps the amount it was promised;
+   - deadlines can be extended but never shortened (and never more than two years out);
+   - every change emits an event, so it is public and auditable.
+   What the owner can still do: raise a target so newcomers need more (or lower it so more people qualify), cut a
+   supply that has room left, lower the first eligible license to admit older sign-ups, or switch the track mode. Those
+   affect future winners, so announce any change. Use a multisig for the owner.
+8. **No upgrade path.** The contract is not upgradeable, and the hub and RICO token addresses are fixed at deploy time.
+   Settings can be adjusted, but the code cannot be changed; a bug in the code means redeploying and honouring the old
+   contract's winners by hand.
 
 ## Contact details (backend and database)
 

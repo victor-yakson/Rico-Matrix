@@ -24,6 +24,19 @@ contract FestivalHandler is Test {
     uint256 public withdrawn;
     bool public withdrewOwedFunds; // the owner took RICO that was still owed inside the protected window
     mapping(address => uint256) public timesCounted;
+    uint256[4] public lastReleased;
+    bool public releaseRetracted; // a batch that had been released was later un-released
+    bool public wrongPayout; // a RICO claim paid something other than what the wallet was promised
+
+    /// After every action, check that no prize ever has fewer slots released than before.
+    modifier tracked() {
+        _;
+        for (uint256 i = 0; i < 4; ++i) {
+            uint256 r = promo.releasedPositions(FestivalPromo.Reward(i));
+            if (r < lastReleased[i]) releaseRetracted = true;
+            lastReleased[i] = r;
+        }
+    }
 
     constructor(FestivalPromo p, MockHub h, MockRico r, address o, uint256 fe) {
         promo = p;
@@ -44,7 +57,7 @@ contract FestivalHandler is Test {
 
     // ---- actions
 
-    function signUp(uint256 who, bool reachesPackage5, bool onTrack2) external {
+    function signUp(uint256 who, bool reachesPackage5, bool onTrack2) external tracked {
         address referrer = referrers[who % referrers.length];
         address referee = address(uint160(0xC0000 + ++nonce));
         hub.register(referee, referrer);
@@ -53,7 +66,7 @@ contract FestivalHandler is Test {
     }
 
     /// Gives a referrer two qualifying referees and records them, so RICO is owed and the funds invariants have something to protect.
-    function seedWinner(uint256 who) external {
+    function seedWinner(uint256 who) external tracked {
         address referrer = referrers[who % referrers.length];
         address[] memory two = new address[](2);
         for (uint256 i = 0; i < 2; ++i) {
@@ -68,12 +81,12 @@ contract FestivalHandler is Test {
         } catch {}
     }
 
-    function upgrade(uint256 which) external {
+    function upgrade(uint256 which) external tracked {
         if (referees.length == 0) return;
         hub.setActive(referees[which % referees.length], 1, 5, true);
     }
 
-    function record(uint256 which, uint256 howMany) external {
+    function record(uint256 which, uint256 howMany) external tracked {
         if (referees.length == 0) return;
         howMany = bound(howMany, 1, 40);
         address[] memory list = new address[](howMany);
@@ -86,7 +99,7 @@ contract FestivalHandler is Test {
         } catch {}
     }
 
-    function recordOne(uint256 which) external {
+    function recordOne(uint256 which) external tracked {
         if (referees.length == 0) return;
         address r = referees[which % referees.length];
         bool wasCounted = promo.counted(r);
@@ -97,56 +110,59 @@ contract FestivalHandler is Test {
         } catch {}
     }
 
-    function claimRico(uint256 who) external {
+    function claimRico(uint256 who) external tracked {
         address u = referrers[who % referrers.length];
         uint256 bal = rico.balanceOf(u);
+        uint256 promised = promo.ricoDue(u);
         vm.prank(u);
         try promo.claimRico() {
-            paidOut += rico.balanceOf(u) - bal;
+            uint256 got = rico.balanceOf(u) - bal;
+            paidOut += got;
+            if (got != promised) wrongPayout = true;
         } catch {}
     }
 
-    function claimGift(uint256 who, uint256 rewardIdx) external {
+    function claimGift(uint256 who, uint256 rewardIdx) external tracked {
         address u = referrers[who % referrers.length];
         vm.prank(u);
         try promo.claimGift(FestivalPromo.Reward(1 + (rewardIdx % 3))) {} catch {}
     }
 
-    function fund(uint256 amount) external {
+    function fund(uint256 amount) external tracked {
         amount = bound(amount, 1 ether, 5_000 ether);
         rico.mint(address(promo), amount);
         funded += amount;
     }
 
-    function warp(uint256 secs) external {
+    function warp(uint256 secs) external tracked {
         vm.warp(block.timestamp + bound(secs, 1, 20 days));
     }
 
-    function pause() external {
+    function pause() external tracked {
         vm.prank(owner);
         try promo.pause() {} catch {}
     }
 
-    function unpause() external {
+    function unpause() external tracked {
         vm.prank(owner);
         try promo.unpause() {} catch {}
     }
 
-    function bar(uint256 who, bool status) external {
+    function bar(uint256 who, bool status) external tracked {
         vm.prank(owner);
         promo.setDisqualified(referrers[who % referrers.length], status);
     }
 
-    function refresh(uint256 who) external {
+    function refresh(uint256 who) external tracked {
         try promo.refreshEligibility(referrers[who % referrers.length]) {} catch {}
     }
 
-    function finalize(uint256 rewardIdx) external {
+    function finalize(uint256 rewardIdx) external tracked {
         vm.prank(owner);
         try promo.finalizeBatch(FestivalPromo.Reward(1 + (rewardIdx % 3))) {} catch {}
     }
 
-    function ship(uint256 who, uint256 rewardIdx) external {
+    function ship(uint256 who, uint256 rewardIdx) external tracked {
         address[] memory one = new address[](1);
         one[0] = referrers[who % referrers.length];
         vm.prank(owner);
@@ -154,11 +170,11 @@ contract FestivalHandler is Test {
     }
 
     /// The owner tries to take the whole balance.
-    function withdrawAll() external {
+    function withdrawAll() external tracked {
         _withdraw(rico.balanceOf(address(promo)));
     }
 
-    function withdraw(uint256 amount) external {
+    function withdraw(uint256 amount) external tracked {
         _withdraw(bound(amount, 0, rico.balanceOf(address(promo))));
     }
 
@@ -174,6 +190,38 @@ contract FestivalHandler is Test {
             uint256 spare = bal > owed ? bal - owed : 0;
             if (protectedWindow && amount > spare) withdrewOwedFunds = true;
         } catch {}
+    }
+
+    // ---- the owner adjusting the promo
+
+    /// Random valid terms for one prize. The cap never goes below the slots already taken (the contract would refuse).
+    function adjustTerms(uint256 rewardIdx, uint256 seed) external tracked {
+        FestivalPromo.Reward r = FestivalPromo.Reward(rewardIdx % 4);
+        uint256 taken = promo.eligibleCount(r);
+        uint256 target = bound(seed, 1, 30);
+        vm.prank(owner);
+        if (r == FestivalPromo.Reward.Rico) {
+            uint256 cap = (seed >> 8) % 3 == 0 ? 0 : taken + bound(seed >> 16, 0, 40);
+            try promo.setTerms(r, target, cap, 0, 0) {} catch {}
+        } else {
+            uint256 cap = taken + bound(seed >> 8, 1, 300);
+            uint256 first = bound(seed >> 24, 1, cap);
+            uint256 step = bound(seed >> 40, 1, 120);
+            try promo.setTerms(r, target, cap, first, step) {} catch {}
+        }
+    }
+
+    function setAmount(uint256 amount) external tracked {
+        vm.prank(owner);
+        try promo.setRicoAmount(bound(amount, 1 ether, 500 ether)) {} catch {}
+    }
+
+    function extend(uint256 a, uint256 b) external tracked {
+        uint256 newFood = promo.foodEnd() + bound(a, 0, 30 days);
+        uint256 newPhone = promo.iphoneEnd() + bound(b, 0, 60 days);
+        if (newPhone < newFood) newPhone = newFood;
+        vm.prank(owner);
+        try promo.extendDeadlines(newFood, newPhone) {} catch {}
     }
 }
 
@@ -198,7 +246,7 @@ contract FestivalInvariantTest is Test {
         promo = new FestivalPromo(owner, address(hub), address(rico), 3784, foodEnd, iphoneEnd, FestivalPromo.Mode.EitherTrack);
         handler = new FestivalHandler(promo, hub, rico, owner, foodEnd);
 
-        bytes4[] memory sel = new bytes4[](17);
+        bytes4[] memory sel = new bytes4[](20);
         sel[0] = handler.signUp.selector;
         sel[1] = handler.upgrade.selector;
         sel[2] = handler.record.selector;
@@ -216,6 +264,9 @@ contract FestivalInvariantTest is Test {
         sel[14] = handler.seedWinner.selector;
         sel[15] = handler.withdrawAll.selector;
         sel[16] = handler.fund.selector;
+        sel[17] = handler.adjustTerms.selector;
+        sel[18] = handler.setAmount.selector;
+        sel[19] = handler.extend.selector;
         targetSelector(FuzzSelector({addr: address(handler), selectors: sel}));
         targetContract(address(handler));
     }
@@ -242,10 +293,27 @@ contract FestivalInvariantTest is Test {
         }
     }
 
-    /// RICO owed is exactly 100 for every eligible wallet that has not claimed.
-    function invariant_ricoOwedMatchesUnclaimedSlots() public view {
+    /// RICO owed is exactly what each eligible, unclaimed wallet was promised when it took its slot, even after the
+    /// owner changes the RICO amount.
+    function invariant_ricoOwedMatchesWhatWinnersWerePromised() public view {
         FestivalPromo.Reward r = FestivalPromo.Reward.Rico;
-        assertEq(promo.ricoOwed(), (promo.eligibleCount(r) - promo.claimedCount(r)) * promo.RICO_AMOUNT());
+        uint256 due;
+        for (uint256 i = 0; i < 6; ++i) {
+            address u = handler.referrerAt(i);
+            if (promo.position(r, u) > 0 && !promo.claimed(r, u)) due += promo.ricoDue(u);
+            else assertEq(promo.ricoDue(u), 0, "a wallet with no open claim is owed nothing");
+        }
+        assertEq(promo.ricoOwed(), due);
+    }
+
+    /// Every RICO claim pays exactly what the wallet was promised when it took its slot.
+    function invariant_everyPayoutMatchesThePromise() public view {
+        assertFalse(handler.wrongPayout(), "a claim paid a different amount than promised");
+    }
+
+    /// Whatever the owner does to the terms, a batch that was released stays released.
+    function invariant_releasesNeverRetract() public view {
+        assertFalse(handler.releaseRetracted(), "a released batch was taken back");
     }
 
     /// Every slot 1..n has exactly one holder, and that holder's position points back at it.

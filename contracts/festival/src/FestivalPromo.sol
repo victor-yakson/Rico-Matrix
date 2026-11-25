@@ -26,14 +26,19 @@ interface IFranchiseMigrator {
 ///
 /// A direct referral counts once the referee
 ///   - registered during the promo (license id >= `firstEligibleLicenseId`, and is not a migrated legacy wallet), and
-///   - reached Package `QUALIFYING_TIER` (5) on the track(s) required by `mode`.
+///   - reached Package `qualifyingTier` (5 by default) on the track(s) required by `mode`.
 /// Anyone may "record" a qualifying referee; it is counted once, for the referee's direct referrer.
 ///
-/// Incentives (one claim per wallet per incentive, for life):
+/// Incentives at launch (one claim per wallet per incentive, for life):
 ///   RICO     2 referrals      100 RICO, paid from this contract, no cap, no batches
 ///   OIL      7 referrals      5L vegetable oil,       1,500 total, batch 1 at 50 eligible,  then every 250
 ///   RICE     25 referrals     25kg rice + T-shirt,      500 total, batch 1 at 20 eligible,  then every 100
 ///   IPHONE   1,200 referrals  iPhone 18 Pro Max 512GB,  150 total, batch 1 at 2 eligible,   then every 50
+///
+/// The owner can adjust these terms (targets, supplies, batch sizes, the RICO amount, the tier, the track mode, the
+/// first eligible license) and extend the deadlines. Changes apply to FUTURE slots and recordings only: a slot already
+/// taken, a batch already released, RICO already owed, and a referee already counted are never taken back, and a
+/// deadline can be extended but never cut short.
 ///
 /// RICO, OIL and RICE only count referrals recorded up to `foodEnd`; the iPhone keeps counting up to `iphoneEnd`.
 /// Physical gifts cannot be shipped by a contract: a claim here registers the winner on-chain and the team ships it
@@ -71,6 +76,15 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         bool finalized; // owner closed the last, partly filled batch
     }
 
+    /// What a winner needs and how a prize is handed out. `cap` 0 means unlimited (RICO only); `firstBatch` and
+    /// `batchSize` are 0 for RICO, which has no batches.
+    struct Terms {
+        uint256 target;
+        uint256 cap;
+        uint256 firstBatch;
+        uint256 batchSize;
+    }
+
     struct RewardStatus {
         bool reached; // hit the target in time
         uint256 position; // 1-based slot in the order users hit the target (0 = no slot)
@@ -82,8 +96,14 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
 
     // ---------------------------------------------------------------- terms
 
-    uint8 public constant QUALIFYING_TIER = 5;
-    uint256 public constant RICO_AMOUNT = 100 ether; // RICO has 18 decimals (checked in the constructor)
+    // The terms themselves are storage (see `terms`, `ricoAmount`, `qualifyingTier`) so the owner can adjust them.
+    // These bounds only stop a typo from setting something absurd.
+    uint256 public constant MAX_TARGET = 1_000_000;
+    uint256 public constant MAX_RICO_AMOUNT = 1_000_000 ether;
+    uint8 public constant MAX_TIER = 20;
+    /// A deadline can never be extended further out than this from now.
+    uint256 public constant MAX_HORIZON = 730 days;
+
     /// Claims stay open this long after an incentive's end, then unreserved RICO can be swept.
     uint256 public constant CLAIM_GRACE = 90 days;
 
@@ -92,34 +112,25 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     uint256 public constant MAX_PAUSE = 7 days;
     uint256 public constant PAUSE_BUDGET = 21 days;
 
-    uint256 public constant RICO_TARGET = 2;
-
-    uint256 public constant OIL_TARGET = 7;
-    uint256 public constant OIL_CAP = 1_500;
-    uint256 public constant OIL_FIRST_BATCH = 50;
-    uint256 public constant OIL_BATCH_SIZE = 250;
-
-    uint256 public constant RICE_TARGET = 25;
-    uint256 public constant RICE_CAP = 500;
-    uint256 public constant RICE_FIRST_BATCH = 20;
-    uint256 public constant RICE_BATCH_SIZE = 100;
-
-    uint256 public constant IPHONE_TARGET = 1_200;
-    uint256 public constant IPHONE_CAP = 150;
-    uint256 public constant IPHONE_FIRST_BATCH = 2;
-    uint256 public constant IPHONE_BATCH_SIZE = 50;
-
     // ---------------------------------------------------------------- config
 
     IFranchiseHub public immutable hub;
     IERC20 public immutable rico;
+
     /// Licenses with a lower id registered before the promo and never count.
-    uint256 public immutable firstEligibleLicenseId;
-    /// Last moment a referral counts towards RICO, OIL and RICE.
-    uint256 public immutable foodEnd;
+    uint256 public firstEligibleLicenseId;
+    /// Last moment a referral counts towards RICO, OIL and RICE. Can be extended, never shortened.
+    uint256 public foodEnd;
     /// Last moment a referral counts towards the iPhone. Also the last moment anything can be recorded.
-    uint256 public immutable iphoneEnd;
-    Mode public immutable mode;
+    uint256 public iphoneEnd;
+    /// Which tracks need Package `qualifyingTier` for a referee to count.
+    Mode public mode;
+    /// The package a referee must reach (5 at launch).
+    uint8 public qualifyingTier;
+    /// RICO owed to each new RICO winner. Fixed per wallet when its slot is taken.
+    uint256 public ricoAmount;
+    /// The terms of each incentive.
+    mapping(Reward => Terms) public terms;
 
     // ---------------------------------------------------------------- state
 
@@ -144,8 +155,13 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     /// Wallets barred from taking a slot or claiming (self-dealing, bots).
     mapping(address => bool) public disqualified;
 
-    /// RICO promised to eligible users who have not claimed yet.
+    /// RICO promised to eligible users who have not claimed yet (the sum of `ricoDue` for unclaimed slots).
     uint256 public ricoOwed;
+    /// RICO each RICO winner is owed: the amount in force when its slot was taken, so a later change to `ricoAmount`
+    /// never alters what an earlier winner was promised.
+    mapping(address => uint256) public ricoDue;
+    /// Reward => slots already released. Releases only ever grow, whatever the owner does to the batch terms.
+    mapping(Reward => uint256) public releasedMark;
 
     /// Pause accounting: total pause time granted so far, and when the current pause ends on its own.
     uint256 public pauseBudgetUsed;
@@ -162,6 +178,12 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     event BatchFinalized(Reward indexed reward, uint256 positionsReleased);
     event Disqualified(address indexed user, bool status);
     event SurplusWithdrawn(address indexed to, uint256 amount);
+    event TermsUpdated(Reward indexed reward, uint256 target, uint256 cap, uint256 firstBatch, uint256 batchSize);
+    event RicoAmountUpdated(uint256 amount);
+    event DeadlinesExtended(uint256 foodEnd, uint256 iphoneEnd);
+    event ModeUpdated(Mode mode);
+    event QualifyingTierUpdated(uint8 tier);
+    event FirstEligibleLicenseUpdated(uint256 licenseId);
 
     // ---------------------------------------------------------------- errors
 
@@ -182,6 +204,9 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     error AlreadyPaused();
     error PauseBudgetSpent();
     error RenounceDisabled();
+    error InvalidTerms();
+    error CapBelowSlotsTaken();
+    error DeadlineCannotShrink();
 
     constructor(
         address initialOwner,
@@ -204,6 +229,14 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         foodEnd = foodEnd_;
         iphoneEnd = iphoneEnd_;
         mode = mode_;
+        qualifyingTier = 5;
+        ricoAmount = 100 ether;
+
+        // The announced terms. The owner can adjust them later with `setTerms` and friends.
+        terms[Reward.Rico] = Terms({target: 2, cap: 0, firstBatch: 0, batchSize: 0});
+        terms[Reward.Oil] = Terms({target: 7, cap: 1_500, firstBatch: 50, batchSize: 250});
+        terms[Reward.Rice] = Terms({target: 25, cap: 500, firstBatch: 20, batchSize: 100});
+        terms[Reward.Iphone] = Terms({target: 1_200, cap: 150, firstBatch: 2, batchSize: 50});
     }
 
     // ================================================================
@@ -260,12 +293,12 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
 
     function _reachedQualifyingTier(address referee) internal view returns (bool) {
         Mode m = mode;
-        if (m == Mode.Track1) return hub.isPackageActive(referee, 1, QUALIFYING_TIER);
-        if (m == Mode.Track2) return hub.isPackageActive(referee, 2, QUALIFYING_TIER);
+        if (m == Mode.Track1) return hub.isPackageActive(referee, 1, qualifyingTier);
+        if (m == Mode.Track2) return hub.isPackageActive(referee, 2, qualifyingTier);
         if (m == Mode.BothTracks) {
-            return hub.isPackageActive(referee, 1, QUALIFYING_TIER) && hub.isPackageActive(referee, 2, QUALIFYING_TIER);
+            return hub.isPackageActive(referee, 1, qualifyingTier) && hub.isPackageActive(referee, 2, qualifyingTier);
         }
-        return hub.isPackageActive(referee, 1, QUALIFYING_TIER) || hub.isPackageActive(referee, 2, QUALIFYING_TIER);
+        return hub.isPackageActive(referee, 1, qualifyingTier) || hub.isPackageActive(referee, 2, qualifyingTier);
     }
 
     function _isMigrated(address account) internal view returns (bool) {
@@ -307,7 +340,10 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
             eligibleCount[r] = taken + 1;
             position[r][user] = taken + 1;
             slotHolder[r][taken + 1] = user;
-            if (r == Reward.Rico) ricoOwed += RICO_AMOUNT;
+            if (r == Reward.Rico) {
+                ricoDue[user] = ricoAmount;
+                ricoOwed += ricoAmount;
+            }
             emit EligibilityReached(r, user, taken + 1);
         }
     }
@@ -316,14 +352,17 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     //                              CLAIMING
     // ================================================================
 
-    /// @notice Claim the 100 RICO once you have 2 qualifying referrals. Needs this contract to hold the RICO.
+    /// @notice Claim your RICO once you have enough qualifying referrals. Pays the amount in force when your slot was
+    /// taken. Needs this contract to hold the RICO.
     function claimRico() external nonReentrant whenNotPaused {
         _openClaim(Reward.Rico, msg.sender);
+        uint256 due = ricoDue[msg.sender];
         claimed[Reward.Rico][msg.sender] = true;
         claimedCount[Reward.Rico] += 1;
-        ricoOwed -= RICO_AMOUNT;
-        rico.safeTransfer(msg.sender, RICO_AMOUNT);
-        emit RicoClaimed(msg.sender, RICO_AMOUNT);
+        ricoDue[msg.sender] = 0;
+        ricoOwed -= due;
+        rico.safeTransfer(msg.sender, due);
+        emit RicoClaimed(msg.sender, due);
     }
 
     /// @notice Claim a physical gift (OIL, RICE or IPHONE) once its batch has been released. This registers you as a
@@ -353,34 +392,42 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     // ================================================================
 
     /// @notice Slots released for claiming so far. A batch is released the moment its eligible-user target is hit;
-    /// once the supply is fully allocated, or the owner finalizes, every slot is released.
+    /// once the supply is fully allocated, or the owner finalizes, every slot is released. Never goes backwards, even
+    /// when the owner changes the batch sizes.
     function releasedPositions(Reward reward) public view returns (uint256) {
         uint256 n = eligibleCount[reward];
         if (reward == Reward.Rico) return n;
 
-        (, uint256 cap, uint256 first, uint256 step) = _terms(reward);
-        if (finalized[reward] || n >= cap) return n;
-        if (n < first) return 0;
-        return first + ((n - first) / step) * step;
+        Terms memory t = terms[reward];
+        uint256 released = releasedMark[reward];
+        if (n >= t.cap) {
+            released = n;
+        } else if (n >= t.firstBatch) {
+            uint256 byBatches = t.firstBatch + ((n - t.firstBatch) / t.batchSize) * t.batchSize;
+            if (byBatches > released) released = byBatches;
+        }
+        return released > n ? n : released;
     }
 
     /// @notice The eligible count that releases the next batch, or 0 when none is left.
     function nextRelease(Reward reward) public view returns (uint256) {
-        if (reward == Reward.Rico || finalized[reward]) return 0;
-        (, uint256 cap, uint256 first, uint256 step) = _terms(reward);
+        if (reward == Reward.Rico) return 0;
+        // Finalized after the incentive ended: nothing more can qualify, so there is no next batch.
+        if (finalized[reward] && block.timestamp > _endOf(reward)) return 0;
+        Terms memory t = terms[reward];
         uint256 n = eligibleCount[reward];
-        if (n >= cap) return 0;
+        if (n >= t.cap) return 0;
 
-        uint256 next = n < first ? first : first + (((n - first) / step) + 1) * step;
-        return next > cap ? cap : next;
+        uint256 next = n < t.firstBatch ? t.firstBatch : t.firstBatch + (((n - t.firstBatch) / t.batchSize) + 1) * t.batchSize;
+        return next > t.cap ? t.cap : next;
     }
 
-    /// @notice Batch number of a 1-based slot (0 for RICO, which has no batches).
-    function batchOf(Reward reward, uint256 pos) public pure returns (uint256) {
+    /// @notice Batch number of a 1-based slot under the current terms (0 for RICO, which has no batches).
+    function batchOf(Reward reward, uint256 pos) public view returns (uint256) {
         if (reward == Reward.Rico || pos == 0) return 0;
-        (,, uint256 first, uint256 step) = _terms(reward);
-        if (pos <= first) return 1;
-        return 2 + (pos - first - 1) / step;
+        Terms memory t = terms[reward];
+        if (pos <= t.firstBatch) return 1;
+        return 2 + (pos - t.firstBatch - 1) / t.batchSize;
     }
 
     // ================================================================
@@ -391,9 +438,11 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     function finalizeBatch(Reward reward) external onlyOwner {
         if (reward == Reward.Rico) revert WrongReward();
         if (block.timestamp <= _endOf(reward)) revert StillRunning();
-        if (finalized[reward]) revert AlreadyFinalized();
+        uint256 n = eligibleCount[reward];
+        if (releasedPositions(reward) >= n) revert AlreadyFinalized(); // nothing left to release
         finalized[reward] = true;
-        emit BatchFinalized(reward, eligibleCount[reward]);
+        releasedMark[reward] = n;
+        emit BatchFinalized(reward, n);
     }
 
     /// @notice Record that claimed gifts have been delivered.
@@ -414,6 +463,64 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     function setDisqualified(address user, bool status) external onlyOwner {
         disqualified[user] = status;
         emit Disqualified(user, status);
+    }
+
+    // ---------------------------------------------------------------- adjusting the promo
+    //
+    // Every change below applies to future slots and recordings only. A slot already taken, a batch already released,
+    // RICO already owed and a referee already counted are never taken back, and deadlines only ever move later.
+
+    /// @notice Change what an incentive needs and how many there are. `cap` cannot drop below the slots already taken,
+    /// and batches already released stay released. For RICO, `firstBatch` and `batchSize` must be 0 and `cap` 0 means
+    /// unlimited; for the physical prizes all four must be set and `firstBatch` cannot exceed `cap`.
+    function setTerms(Reward reward, uint256 target, uint256 cap, uint256 firstBatch, uint256 batchSize) external onlyOwner {
+        if (target == 0 || target > MAX_TARGET) revert InvalidTerms();
+        if (reward == Reward.Rico) {
+            if (firstBatch != 0 || batchSize != 0) revert InvalidTerms();
+        } else if (cap == 0 || firstBatch == 0 || batchSize == 0 || firstBatch > cap) {
+            revert InvalidTerms();
+        }
+        if (cap != 0 && cap < eligibleCount[reward]) revert CapBelowSlotsTaken();
+
+        releasedMark[reward] = releasedPositions(reward); // lock in what is already released before the rule changes
+        terms[reward] = Terms({target: target, cap: cap, firstBatch: firstBatch, batchSize: batchSize});
+        emit TermsUpdated(reward, target, cap, firstBatch, batchSize);
+    }
+
+    /// @notice Change the RICO owed to NEW RICO winners. Wallets that already hold a slot keep the amount they were promised.
+    function setRicoAmount(uint256 amount) external onlyOwner {
+        if (amount == 0 || amount > MAX_RICO_AMOUNT) revert InvalidTerms();
+        ricoAmount = amount;
+        emit RicoAmountUpdated(amount);
+    }
+
+    /// @notice Move the deadlines later. They can never be shortened, and cannot be set more than two years out.
+    function extendDeadlines(uint256 newFoodEnd, uint256 newIphoneEnd) external onlyOwner {
+        if (newFoodEnd < foodEnd || newIphoneEnd < iphoneEnd) revert DeadlineCannotShrink();
+        if (newIphoneEnd < newFoodEnd || newIphoneEnd > block.timestamp + MAX_HORIZON) revert InvalidConfig();
+        foodEnd = newFoodEnd;
+        iphoneEnd = newIphoneEnd;
+        emit DeadlinesExtended(newFoodEnd, newIphoneEnd);
+    }
+
+    /// @notice Change which tracks need the qualifying package. Referees already counted stay counted.
+    function setMode(Mode newMode) external onlyOwner {
+        mode = newMode;
+        emit ModeUpdated(newMode);
+    }
+
+    /// @notice Change the package a referee must reach (1 to `MAX_TIER`). Referees already counted stay counted.
+    function setQualifyingTier(uint8 tier) external onlyOwner {
+        if (tier == 0 || tier > MAX_TIER) revert InvalidTerms();
+        qualifyingTier = tier;
+        emit QualifyingTierUpdated(tier);
+    }
+
+    /// @notice Change the first license id that counts (at least 2: license 1 is the root). Affects future recordings only.
+    function setFirstEligibleLicenseId(uint256 licenseId) external onlyOwner {
+        if (licenseId < 2) revert InvalidConfig();
+        firstEligibleLicenseId = licenseId;
+        emit FirstEligibleLicenseUpdated(licenseId);
     }
 
     /// @notice Pause recording and claims for up to `MAX_PAUSE` (it lifts by itself), drawing on a total `PAUSE_BUDGET`.
@@ -535,11 +642,9 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     //                              INTERNAL
     // ================================================================
 
-    function _terms(Reward r) internal pure returns (uint256 target, uint256 cap, uint256 first, uint256 step) {
-        if (r == Reward.Rico) return (RICO_TARGET, 0, 0, 0);
-        if (r == Reward.Oil) return (OIL_TARGET, OIL_CAP, OIL_FIRST_BATCH, OIL_BATCH_SIZE);
-        if (r == Reward.Rice) return (RICE_TARGET, RICE_CAP, RICE_FIRST_BATCH, RICE_BATCH_SIZE);
-        return (IPHONE_TARGET, IPHONE_CAP, IPHONE_FIRST_BATCH, IPHONE_BATCH_SIZE);
+    function _terms(Reward r) internal view returns (uint256 target, uint256 cap, uint256 first, uint256 step) {
+        Terms memory t = terms[r];
+        return (t.target, t.cap, t.firstBatch, t.batchSize);
     }
 
     /// Last moment a claim for `r` can be made: the end of the incentive, the grace period, and any time spent paused.
