@@ -20,3 +20,8 @@ bsc = "${BSC_RPC_URL}"
 
 [etherscan]
 bsc = { key = "${BSCSCAN_API_KEY}", chain = 56 }
+
+[invariant]
+runs = 300
+depth = 60
+fail_on_revert = false

@@ -87,6 +87,11 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     /// Claims stay open this long after an incentive's end, then unreserved RICO can be swept.
     uint256 public constant CLAIM_GRACE = 90 days;
 
+    /// The owner can pause recording and claims for at most this long at a time, and for `PAUSE_BUDGET` in total, so a
+    /// pause can never be used to run out a winner's claim window. Claim deadlines stretch by the time paused.
+    uint256 public constant MAX_PAUSE = 7 days;
+    uint256 public constant PAUSE_BUDGET = 21 days;
+
     uint256 public constant RICO_TARGET = 2;
 
     uint256 public constant OIL_TARGET = 7;
@@ -131,6 +136,8 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     mapping(Reward => bool) public finalized;
     mapping(Reward => mapping(address => bool)) public reached;
     mapping(Reward => mapping(address => uint256)) public position;
+    /// Reward => 1-based slot => the wallet holding it. Lets the backend list every winner without scanning events.
+    mapping(Reward => mapping(uint256 => address)) public slotHolder;
     mapping(Reward => mapping(address => bool)) public claimed;
     mapping(Reward => mapping(address => bool)) public shipped;
 
@@ -139,6 +146,10 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
 
     /// RICO promised to eligible users who have not claimed yet.
     uint256 public ricoOwed;
+
+    /// Pause accounting: total pause time granted so far, and when the current pause ends on its own.
+    uint256 public pauseBudgetUsed;
+    uint256 public pausedUntil;
 
     // ---------------------------------------------------------------- events
 
@@ -168,6 +179,9 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
     error AlreadyShipped();
     error AmountTooHigh();
     error CannotRescueRico();
+    error AlreadyPaused();
+    error PauseBudgetSpent();
+    error RenounceDisabled();
 
     constructor(
         address initialOwner,
@@ -292,6 +306,7 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
 
             eligibleCount[r] = taken + 1;
             position[r][user] = taken + 1;
+            slotHolder[r][taken + 1] = user;
             if (r == Reward.Rico) ricoOwed += RICO_AMOUNT;
             emit EligibilityReached(r, user, taken + 1);
         }
@@ -330,7 +345,7 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         if (disqualified[user]) revert NotEligible();
         if (position[reward][user] == 0) revert NotEligible();
         if (claimed[reward][user]) revert AlreadyClaimed();
-        if (block.timestamp > _endOf(reward) + CLAIM_GRACE) revert ClaimWindowClosed();
+        if (block.timestamp > _claimDeadline(reward)) revert ClaimWindowClosed();
     }
 
     // ================================================================
@@ -401,12 +416,34 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         emit Disqualified(user, status);
     }
 
+    /// @notice Pause recording and claims for up to `MAX_PAUSE` (it lifts by itself), drawing on a total `PAUSE_BUDGET`.
     function pause() external onlyOwner {
+        if (paused()) revert AlreadyPaused();
+        uint256 left = PAUSE_BUDGET - pauseBudgetUsed;
+        if (left == 0) revert PauseBudgetSpent();
+        uint256 span = left < MAX_PAUSE ? left : MAX_PAUSE;
+        // OpenZeppelin's guard reads `paused()`, so flip its flag before the end time is moved.
         _pause();
+        pauseBudgetUsed += span;
+        pausedUntil = block.timestamp + span;
     }
 
+    /// @notice Lift a pause early and give back the time that was not used.
     function unpause() external onlyOwner {
-        _unpause();
+        uint256 remaining = pausedUntil > block.timestamp ? pausedUntil - block.timestamp : 0;
+        _unpause(); // reverts unless a pause is still running
+        pauseBudgetUsed -= remaining;
+        pausedUntil = 0;
+    }
+
+    /// @dev A pause ends on its own at `pausedUntil`, even if nobody calls `unpause`.
+    function paused() public view override returns (bool) {
+        return super.paused() && block.timestamp < pausedUntil;
+    }
+
+    /// @dev Renouncing would strand the RICO and make the last batch impossible to release.
+    function renounceOwnership() public view override onlyOwner {
+        revert RenounceDisabled();
     }
 
     /// @notice Take back RICO nobody is owed. While claims can still be made this keeps `ricoOwed` in the contract,
@@ -416,7 +453,7 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         if (block.timestamp <= foodEnd) revert StillRunning();
 
         uint256 balance = rico.balanceOf(address(this));
-        uint256 reserved = block.timestamp <= foodEnd + CLAIM_GRACE ? ricoOwed : 0;
+        uint256 reserved = block.timestamp <= _claimDeadline(Reward.Rico) ? ricoOwed : 0;
         uint256 surplus = balance > reserved ? balance - reserved : 0;
         if (amount > surplus) revert AmountTooHigh();
 
@@ -479,6 +516,17 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         }
     }
 
+    /// @notice Wallets holding slots `offset+1 ... offset+limit` of an incentive, in the order they qualified.
+    function getSlotHolders(Reward reward, uint256 offset, uint256 limit) external view returns (address[] memory holders) {
+        uint256 n = eligibleCount[reward];
+        if (offset >= n) return new address[](0);
+        uint256 end = offset + limit > n ? n : offset + limit;
+        holders = new address[](end - offset);
+        for (uint256 i = 0; i < holders.length; ++i) {
+            holders[i] = slotHolder[reward][offset + i + 1];
+        }
+    }
+
     function ricoBalance() external view returns (uint256) {
         return rico.balanceOf(address(this));
     }
@@ -492,6 +540,11 @@ contract FestivalPromo is Ownable2Step, Pausable, ReentrancyGuard {
         if (r == Reward.Oil) return (OIL_TARGET, OIL_CAP, OIL_FIRST_BATCH, OIL_BATCH_SIZE);
         if (r == Reward.Rice) return (RICE_TARGET, RICE_CAP, RICE_FIRST_BATCH, RICE_BATCH_SIZE);
         return (IPHONE_TARGET, IPHONE_CAP, IPHONE_FIRST_BATCH, IPHONE_BATCH_SIZE);
+    }
+
+    /// Last moment a claim for `r` can be made: the end of the incentive, the grace period, and any time spent paused.
+    function _claimDeadline(Reward r) internal view returns (uint256) {
+        return _endOf(r) + CLAIM_GRACE + pauseBudgetUsed;
     }
 
     function _endOf(Reward r) internal view returns (uint256) {

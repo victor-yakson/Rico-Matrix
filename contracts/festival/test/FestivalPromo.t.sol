@@ -853,4 +853,128 @@ contract FestivalPromoTest is Test {
         assertEq(r[1].nextRelease, 50);
         assertEq(r[2].eligible, 0);
     }
+
+    // ------------------------------------------------------------ bounded pause
+
+    function test_pauseLiftsByItself() public {
+        vm.prank(owner);
+        promo.pause();
+        assertTrue(promo.paused());
+        vm.warp(block.timestamp + promo.MAX_PAUSE() - 1);
+        assertTrue(promo.paused());
+        vm.warp(block.timestamp + 1);
+        assertFalse(promo.paused(), "ends on its own after 7 days");
+        // and recording works again without anyone calling unpause
+        address r = _referee(alice, 1);
+        promo.recordReferee(r);
+    }
+
+    function test_pauseBudgetIsLimitedAndEarlyUnpauseRefunds() public {
+        // three full 7-day pauses spend the 21-day budget
+        for (uint256 i = 0; i < 3; ++i) {
+            vm.prank(owner);
+            promo.pause();
+            vm.warp(block.timestamp + promo.MAX_PAUSE());
+        }
+        assertEq(promo.pauseBudgetUsed(), promo.PAUSE_BUDGET());
+        vm.prank(owner);
+        vm.expectRevert(FestivalPromo.PauseBudgetSpent.selector);
+        promo.pause();
+    }
+
+    function test_unpauseRefundsTheUnusedTime() public {
+        vm.prank(owner);
+        promo.pause();
+        assertEq(promo.pauseBudgetUsed(), 7 days);
+        vm.warp(block.timestamp + 2 days);
+        vm.prank(owner);
+        promo.unpause();
+        assertEq(promo.pauseBudgetUsed(), 2 days, "only the time actually paused is spent");
+        assertFalse(promo.paused());
+    }
+
+    function test_cannotPauseTwiceAtOnce() public {
+        vm.startPrank(owner);
+        promo.pause();
+        vm.expectRevert(FestivalPromo.AlreadyPaused.selector);
+        promo.pause();
+        vm.stopPrank();
+    }
+
+    function test_pauseCannotRunOutAWinnersClaimWindow() public {
+        rico.mint(address(promo), 100 ether);
+        _recordMany(promo, alice, 2); // alice is owed 100 RICO
+
+        // the owner burns the whole pause budget, then waits out the normal 90-day grace
+        for (uint256 i = 0; i < 3; ++i) {
+            vm.prank(owner);
+            promo.pause();
+            vm.warp(block.timestamp + promo.MAX_PAUSE());
+        }
+        vm.warp(foodEnd + promo.CLAIM_GRACE() + 1);
+
+        // the sweep is still blocked: the claim deadline moved out by the 21 paused days
+        vm.prank(owner);
+        vm.expectRevert(FestivalPromo.AmountTooHigh.selector);
+        promo.withdrawSurplusRico(owner, 100 ether);
+
+        // and alice can still claim
+        vm.prank(alice);
+        promo.claimRico();
+        assertEq(rico.balanceOf(alice), 100 ether);
+    }
+
+    function test_withdrawStillWorksOnceTheStretchedWindowEnds() public {
+        rico.mint(address(promo), 100 ether);
+        _recordMany(promo, alice, 2);
+        vm.prank(owner);
+        promo.pause();
+        vm.warp(foodEnd + promo.CLAIM_GRACE() + promo.pauseBudgetUsed() + 1);
+        vm.prank(owner);
+        promo.withdrawSurplusRico(owner, 100 ether);
+        assertEq(rico.balanceOf(owner), 100 ether);
+    }
+
+    function test_ownershipCannotBeRenounced() public {
+        vm.prank(owner);
+        vm.expectRevert(FestivalPromo.RenounceDisabled.selector);
+        promo.renounceOwnership();
+        assertEq(promo.owner(), owner);
+        vm.prank(alice);
+        vm.expectRevert();
+        promo.renounceOwnership();
+    }
+
+    // ------------------------------------------------------------ winners list
+
+    function test_slotHoldersAreListedInQualifyingOrder() public {
+        _recordMany(promo, alice, 7);
+        _recordMany(promo, bob, 7);
+        FestivalPromo.Reward oil = FestivalPromo.Reward.Oil;
+        assertEq(promo.slotHolder(oil, 1), alice);
+        assertEq(promo.slotHolder(oil, 2), bob);
+        assertEq(promo.slotHolder(oil, 3), address(0));
+
+        address[] memory page = promo.getSlotHolders(oil, 0, 10);
+        assertEq(page.length, 2);
+        assertEq(page[0], alice);
+        assertEq(page[1], bob);
+
+        page = promo.getSlotHolders(oil, 1, 10);
+        assertEq(page.length, 1);
+        assertEq(page[0], bob);
+        assertEq(promo.getSlotHolders(oil, 2, 10).length, 0);
+        assertEq(promo.getSlotHolders(oil, 99, 10).length, 0);
+        assertEq(promo.getSlotHolders(oil, 0, 1).length, 1, "limit is respected");
+    }
+
+    function test_soldOutWalletIsNotListedAsAHolder() public {
+        Harness h = _asHarness();
+        FestivalPromo.Reward phone = FestivalPromo.Reward.Iphone;
+        h.setEligible(phone, 150);
+        h.setTotalCount(alice, 1199);
+        h.recordReferee(_referee(alice, 1));
+        assertEq(h.slotHolder(phone, 151), address(0));
+        assertEq(h.getSlotHolders(phone, 149, 10).length, 1, "only the 150 real slots exist");
+    }
 }

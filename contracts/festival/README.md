@@ -48,17 +48,30 @@ Referrals not recorded before a deadline do not count towards that incentive, so
 
 * `setDisqualified` bars a wallet from taking a slot or claiming (self-referral rings, bots). A slot it already
   holds stays reserved.
-* `pause` / `unpause` stop recording and claims.
+* `pause` stops recording and claims for at most 7 days (21 days in total, ever) and lifts by itself; claim
+  deadlines move out by the time paused, so a pause can never run out a winner's window. `unpause` lifts it early.
+* `renounceOwnership` is disabled; ownership moves in two steps.
 * `withdrawSurplusRico` only works after 31 Dec 2026, and never touches RICO owed to eligible users until
   90 days after the incentive ended (`CLAIM_GRACE`).
 * The terms (targets, supply, batch sizes, RICO amount) are constants and cannot be changed after deploy.
 * Ownership is two-step (`transferOwnership` then `acceptOwnership`).
 
+## Winners and contact details
+
+* `slotHolder(reward, slot)` and `getSlotHolders(reward, offset, limit)` list every winner in qualifying order.
+* Winners save a name, phone and email on `/festival`; they live in Supabase, never on-chain (see `SECURITY.md`).
+  The admin page's **Festival winners** tab joins the two so the team can reach every winner, physical prizes included.
+* The admin page's **Festival promo** section (once `NEXT_PUBLIC_FESTIVAL_PROMO_ADDRESS` is set) has a button for
+  every owner function: mark shipped, release the last batch, bar a wallet, pause, withdraw, fund, ownership.
+
+See [`SECURITY.md`](./SECURITY.md) for the review, findings and trust assumptions.
+
 ## Build, test, deploy
 
 ```bash
 forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0   # once
-forge test
+forge test                       # 52 unit tests + 7 invariants
+FOUNDRY_INVARIANT_RUNS=1500 FOUNDRY_INVARIANT_DEPTH=120 forge test --match-contract Invariant   # heavy run
 BSC_RPC_URL=... forge script script/DeployFestivalPromo.s.sol --rpc-url bsc --broadcast --private-key $PK
 ```
 
