@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState, useSyncExternalStore, type CSSP
 import { motion, useReducedMotion } from "framer-motion";
 import { useNow } from "./format";
 
-// Christmas dressing for /festival. All of it is decoration (hidden from assistive tech) and is switched off,
+// Christmas dressing for /bonus. All of it is decoration (hidden from assistive tech) and is switched off,
 // or kept very quiet, for visitors who ask for reduced motion.
 
 /** Small seeded generator so positions are the same on the server and the client (no Math.random while rendering). */

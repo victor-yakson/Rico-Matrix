@@ -25,7 +25,7 @@ import {
   type RewardLive,
 } from "./festival";
 
-// Server-side reads for /api/festival. A referee counts when they registered in the promo window (license id from
+// Server-side reads for /api/festival (the /bonus page). A referee counts when they registered in the promo window (license id from
 // the first eligible id), are not a migrated legacy wallet, and reached Package 5 on the track(s) the mode asks for.
 // This mirrors FestivalPromo.checkReferee, so the numbers match what the contract will accept.
 

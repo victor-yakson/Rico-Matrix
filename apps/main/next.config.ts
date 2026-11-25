@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/lookup", destination: "/proof", permanent: true },
+      // The festival promo lives at /bonus; keep any link shared earlier working.
+      { source: "/festival", destination: "/bonus", permanent: true },
       { source: "/api/lookup/card", destination: "/api/proof/card", permanent: true },
       { source: "/api/lookup", destination: "/api/proof", permanent: true },
     ];

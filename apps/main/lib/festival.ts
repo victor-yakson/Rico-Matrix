@@ -1,7 +1,7 @@
 // Festival Promo: terms, shared types and the batch maths. Safe on the server and in the browser.
 //
 // The rules live on-chain in contracts/festival (FestivalPromo.sol). Everything here mirrors that contract so the
-// /festival page can show the same numbers before the contract is deployed; once NEXT_PUBLIC_FESTIVAL_PROMO_ADDRESS
+// /bonus page can show the same numbers before the contract is deployed; once NEXT_PUBLIC_FESTIVAL_PROMO_ADDRESS
 // is set, the contract's own state replaces these estimates.
 
 export type RewardKey = "rico" | "oil" | "rice" | "iphone";
@@ -113,7 +113,7 @@ export const DEFAULT_MODE: FestivalMode = MODES.includes(
   process.env.NEXT_PUBLIC_FESTIVAL_MODE as FestivalMode,
 )
   ? (process.env.NEXT_PUBLIC_FESTIVAL_MODE as FestivalMode)
-  : "either";
+  : "both"; // Package 5 on both tracks is the promo rule; the contract's own setting wins once it is live
 /** Order of the contract's Mode enum. */
 export const modeFromIndex = (i: number): FestivalMode => MODES[i] ?? "either";
 
