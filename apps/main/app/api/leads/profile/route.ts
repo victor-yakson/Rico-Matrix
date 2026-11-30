@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { LEAD_ACTIONS, leadMessage, normalizeSrc, parseLeadFields, signableFields, type WalletProfileStatus } from "@/lib/leads";
 import { fail, failFrom, ipOf, NO_STORE, readBody } from "@/lib/leadsApi";
-import { getLeadByWallet, LEAD_COOKIE, readLeadCookie, syncProfile, throttled, verifyWalletMessage } from "@/lib/leadsServer";
+import { getLeadByWallet, LEAD_COOKIE, leadCookieOptions, readLeadCookie, signLeadCookie, syncProfile, throttled, verifyWalletMessage } from "@/lib/leadsServer";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +36,10 @@ export async function POST(req: NextRequest) {
 
   try {
     const { lead, created } = await syncProfile(sig.wallet, parsed.value, normalizeSrc(body.src), body.issuedAt as number);
-    return NextResponse.json({ ok: true, created, registered: Boolean(lead.license_id) }, { headers: NO_STORE });
+    const res = NextResponse.json({ ok: true, created, registered: Boolean(lead.license_id) }, { headers: NO_STORE });
+    // The wallet just proved it owns this profile, so this browser is now a known one: reconnecting later must not show the sign-up form again.
+    res.cookies.set(LEAD_COOKIE, signLeadCookie(lead.id), leadCookieOptions);
+    return res;
   } catch (e) {
     return failFrom(e, "profile sync");
   }

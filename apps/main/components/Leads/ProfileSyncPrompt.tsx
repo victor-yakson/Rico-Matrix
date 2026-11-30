@@ -3,16 +3,20 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { toast } from "sonner";
-import { useAccount, useSignMessage } from "wagmi";
+import { useAccount, useDisconnect, useSignMessage } from "wagmi";
 import { LEAD_ACTIONS, leadMessage, signableFields } from "../../lib/leads";
 import { postJson, walletErrorMessage, captureLeadParams } from "../../lib/leadsClient";
 import { useNow } from "../Festival/format";
 import { useLeadGate } from "./LeadGate";
 import { LeadForm, type LeadFormValues } from "./LeadForm";
 
-// "Verify & Unlock": a connected wallet that has no profile on file is asked, once, to add it. It never blocks the
-// contract and can be put off for a day. A new visitor who already filled in the quick profile only has to sign once to
-// link their wallet to it.
+// "Verify & Unlock": what a connected wallet is asked for, depending on who it is (see WalletState in LeadGate):
+//   link  - this browser already filled in the quick profile: one free signature links the wallet to it.
+//   other - this browser's profile belongs to a different wallet: say so, and let them switch back or add this wallet's own.
+//   new   - nothing on file for this wallet or browser: ask for the details once.
+// It never blocks the contract and can be put off for a day. A wallet that already has a profile is never asked.
+
+const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 const SNOOZE_MS = 24 * 60 * 60 * 1000;
 const snoozeKey = (wallet: string) => `rico_profile_snooze_${wallet.toLowerCase()}`;
@@ -41,6 +45,8 @@ export function ProfileSyncPrompt() {
   const { signMessageAsync } = useSignMessage();
   const pathname = usePathname();
   const gate = useLeadGate();
+  const { disconnect } = useDisconnect();
+  const [ownProfile, setOwnProfile] = useState(false); // "other" case: the visitor chose to add a profile for this wallet
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,10 +55,11 @@ export function ProfileSyncPrompt() {
   const now = useNow();
   const snoozed = now === 0 || now < until;
 
-  const { profile, profileOpen, closeProfile, refreshProfile, refreshMe } = gate;
+  const { walletState, linkedWallet, profileOpen, closeProfile, refreshProfile, refreshMe } = gate;
   const quiet = pathname === "/join"; // the page that is itself the form
   const forced = profileOpen;
-  const show = Boolean(address) && profile.linked === false && !quiet && (forced || !snoozed);
+  const needsProfile = walletState === "link" || walletState === "other" || walletState === "new";
+  const show = Boolean(address) && needsProfile && !quiet && (forced || !snoozed);
 
   const later = useCallback(() => {
     if (address) {
@@ -123,42 +130,79 @@ export function ProfileSyncPrompt() {
           ✕
         </button>
 
-        {profile.hasLead ? (
+        {walletState === "link" && (
           <>
             <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-amber-300">Step 2 of 2</p>
             <h2 id="profile-title" className="mt-1 text-2xl font-bold tracking-tight text-white">
               Link your wallet
             </h2>
-            <p className="mt-1 text-sm text-white/60">One free signature connects this wallet to the profile you just filled in. No transaction, no cost.</p>
-            <button type="button" onClick={() => void linkExisting()} disabled={busy} className="theme-button-primary mt-5 w-full rounded-xl px-5 py-3 text-sm font-bold disabled:opacity-60">
+            <p className="mt-1 text-sm text-white/60">One free signature connects wallet {short(address)} to the profile you just filled in. No transaction, no cost.</p>
+            <button type="button" onClick={() => void linkExisting()} disabled={busy} className="theme-button-primary mt-5 h-12 w-full rounded-xl px-5 text-[0.95rem] font-bold disabled:opacity-60">
               {busy ? "Waiting for your wallet…" : "Sign & link my wallet"}
             </button>
             {error && <p className="mt-3 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">{error}</p>}
+            <button type="button" onClick={later} className="mt-4 w-full text-center text-sm font-semibold text-white/50 underline underline-offset-4 hover:text-white">
+              Maybe later
+            </button>
           </>
-        ) : (
+        )}
+
+        {walletState === "other" && !ownProfile && (
           <>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-amber-300">One time only</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-amber-300">Different wallet</p>
+            <h2 id="profile-title" className="mt-1 text-2xl font-bold tracking-tight text-white">
+              This is not your profile wallet
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/65">
+              The profile saved on this device belongs to wallet <b className="font-mono text-amber-200">{linkedWallet ? short(linkedWallet) : "another wallet"}</b>. You have connected{" "}
+              <b className="font-mono text-white">{short(address)}</b>, which has no profile yet.
+            </p>
+            <div className="mt-5 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  closeProfile();
+                  disconnect();
+                  toast.message(`Disconnected. Connect ${linkedWallet ? short(linkedWallet) : "your profile wallet"} to continue.`);
+                }}
+                className="theme-button-primary h-12 w-full rounded-xl px-5 text-[0.95rem] font-bold"
+              >
+                Switch back to my profile wallet
+              </button>
+              <button type="button" onClick={() => setOwnProfile(true)} className="h-12 w-full rounded-xl border border-white/15 bg-white/[0.05] px-5 text-[0.95rem] font-semibold text-white/85 transition hover:bg-white/10">
+                This wallet is also mine: add its details
+              </button>
+            </div>
+            <p className="mt-3 text-xs text-white/45">Each wallet has its own profile, with its own phone number and email.</p>
+            <button type="button" onClick={later} className="mt-3 w-full text-center text-sm font-semibold text-white/50 underline underline-offset-4 hover:text-white">
+              Maybe later
+            </button>
+          </>
+        )}
+
+        {(walletState === "new" || (walletState === "other" && ownProfile)) && (
+          <>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-amber-300">{walletState === "other" ? "This wallet" : "One time only"}</p>
             <h2 id="profile-title" className="mt-1 text-2xl font-bold tracking-tight text-white">
               Verify &amp; unlock
             </h2>
-            <p className="mb-5 mt-1 text-sm text-white/60">Add your contact details so the team can reach you about rewards, prizes and support. Nothing here blocks your wallet.</p>
+            <p className="mb-5 mt-1 text-sm text-white/60">
+              {walletState === "other"
+                ? "Use a phone number and email that are not already on another profile. Nothing here blocks your wallet."
+                : "Add your contact details so the team can reach you about rewards, prizes and support. Nothing here blocks your wallet."}
+            </p>
             <LeadForm
               variant="profile"
               submitLabel="Sign & save my profile"
               busyLabel="Waiting for your wallet…"
               onSubmit={saveProfile}
               footer={
-                <button type="button" onClick={later} className="w-full text-center text-sm font-semibold text-white/50 underline underline-offset-4 hover:text-white">
-                  Maybe later
+                <button type="button" onClick={walletState === "other" ? () => setOwnProfile(false) : later} className="w-full text-center text-sm font-semibold text-white/50 underline underline-offset-4 hover:text-white">
+                  {walletState === "other" ? "Back" : "Maybe later"}
                 </button>
               }
             />
           </>
-        )}
-        {profile.hasLead && (
-          <button type="button" onClick={later} className="mt-4 w-full text-center text-sm font-semibold text-white/50 underline underline-offset-4 hover:text-white">
-            Maybe later
-          </button>
         )}
       </div>
     </div>

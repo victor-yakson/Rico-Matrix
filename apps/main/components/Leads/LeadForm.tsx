@@ -265,6 +265,20 @@ const countryForDialled = (digits: string, current: string): { country: string; 
   return null;
 };
 
+/**
+ * What people paste into the referral box: a wallet address, a license number, or the whole invite link
+ * ("https://…/?ref=0x…"). Anything recognisable is reduced to the address or number; the rest is left as typed.
+ */
+const cleanRef = (raw: string) => {
+  const t = raw.trim();
+  const fromLink = /[?&]ref=(0x[0-9a-fA-F]{40}|#?\d{1,9})(?![0-9a-zA-Z])/.exec(t);
+  if (fromLink) return fromLink[1];
+  const address = /0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/.exec(t);
+  if (address) return address[0];
+  return t.replace(/\s/g, "");
+};
+const shortRef = (r: string) => (/^0x[0-9a-fA-F]{40}$/.test(r) ? `${r.slice(0, 6)}…${r.slice(-4)}` : r.startsWith("#") ? r : `#${r}`);
+
 const EMAIL_DOMAINS = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com"];
 const EMAIL_TYPOS: Record<string, string> = {
   "gmial.com": "gmail.com",
@@ -369,6 +383,7 @@ export function LeadForm({ variant, linkedRef, submitLabel, busyLabel = "Saving�
   const [errors, setErrors] = useState<Partial<Record<LeadFieldName | "form", string>>>({});
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
+  const [editRef, setEditRef] = useState(false); // the visitor chose to replace the referrer that came with the link
   const top = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
@@ -553,11 +568,49 @@ export function LeadForm({ variant, linkedRef, submitLabel, busyLabel = "Saving�
             />
           )}
 
-          {variant === "gate" && (
-            <Shell label="Who referred you? (optional code)" error={errors.ref} hint={linkedRef ? "✓ Taken from your invitation link." : "Their license number or wallet address. Leave blank if nobody did."}>
-              <input className={`${CONTROL} ${linkedRef ? "cursor-not-allowed text-white/60" : ""}`} value={v.ref} onChange={(e) => upd("ref", e.target.value.replace(/\s/g, ""))} readOnly={Boolean(linkedRef)} placeholder="e.g. 20 or 0x…" autoCapitalize="none" autoCorrect="off" maxLength={42} autoComplete="off" />
-            </Shell>
-          )}
+          {variant === "gate" &&
+            (linkedRef && !editRef ? (
+              <div className="flex items-center gap-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] px-3.5 py-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-white/45">Referred by</span>
+                  <span className="block truncate font-mono text-[0.95rem] text-white">{shortRef(linkedRef)}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditRef(true);
+                    upd("ref", "");
+                  }}
+                  className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/60 underline underline-offset-4 hover:text-white"
+                >
+                  Change
+                </button>
+              </div>
+            ) : (
+              <Shell
+                label="Who referred you? (optional)"
+                error={errors.ref}
+                ok={/^0x[0-9a-fA-F]{40}$/.test(v.ref) || /^#?\d{1,9}$/.test(v.ref)}
+                hint="Paste their invite link, wallet address or license number. Leave blank if nobody did."
+              >
+                <input
+                  className={`${CONTROL} pr-6`}
+                  value={v.ref}
+                  onChange={(e) => upd("ref", cleanRef(e.target.value))}
+                  placeholder="Wallet address, license no. or link"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  maxLength={200}
+                  autoComplete="off"
+                />
+              </Shell>
+            ))}
 
           {variant === "prospect" && (
             <>

@@ -212,6 +212,8 @@ export type LeadMe = {
   hasLead: boolean;
   /** The lead is already linked to a wallet. */
   linked: boolean;
+  /** The wallet this browser's profile is linked to (the owner of the cookie may see it), so the app can tell them when they connect a different one. */
+  linkedWallet: string | null;
   /** This browser's own lead id. It grants nothing by itself: the wallet must sign it and the cookie must match. */
   leadId: string | null;
   /** The referrer held for this lead while the 30-day lock runs (a wallet), so registration credits them. */

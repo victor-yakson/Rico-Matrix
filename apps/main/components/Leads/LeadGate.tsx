@@ -13,7 +13,37 @@ import { LeadForm, type LeadFormValues } from "./LeadForm";
 // not filled in the quick profile sees it before they can connect. Wallets that are already connected are never blocked;
 // they get the one-time "Verify & Unlock" prompt instead (see ProfileSyncPrompt).
 
+// Remembered in this browser once a wallet with a profile has connected, so reconnecting never asks for the form again
+// (the cookie can be missing: a different browser profile, cleared site data, or a wallet verified through the prompt).
+const KNOWN_KEY = "rico_known_member";
+const isKnown = () => {
+  try {
+    return window.localStorage.getItem(KNOWN_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const rememberKnown = () => {
+  try {
+    window.localStorage.setItem(KNOWN_KEY, "1");
+  } catch {
+    // storage can be blocked; the cookie still covers most people
+  }
+};
+
 export type WalletProfile = { linked: boolean | null; hasLead: boolean };
+
+/**
+ * What the connected wallet needs, decided from three facts: does this wallet have a profile, does this browser hold one,
+ * and is that one linked to this same wallet.
+ *  - none:     no wallet connected
+ *  - checking: still finding out
+ *  - ready:    this wallet already has a profile. Nothing to ask.
+ *  - link:     this browser has a profile that is not linked to any wallet yet. One signature links it.
+ *  - other:    this browser's profile is linked to a DIFFERENT wallet than the one just connected.
+ *  - new:      neither this wallet nor this browser has a profile. Ask for the details (Verify & unlock).
+ */
+export type WalletState = "none" | "checking" | "ready" | "link" | "other" | "new";
 
 type GateCtx = {
   /** Runs `proceed` straight away if this browser has submitted the quick profile; otherwise shows the form first. */
@@ -23,6 +53,9 @@ type GateCtx = {
   lockedReferrer: string | null;
   /** Whether the connected wallet already has a profile on file. */
   profile: WalletProfile;
+  walletState: WalletState;
+  /** The wallet this browser's profile is linked to, when there is one. */
+  linkedWallet: string | null;
   profileOpen: boolean;
   openProfile: () => void;
   closeProfile: () => void;
@@ -35,6 +68,8 @@ const Ctx = createContext<GateCtx>({
   me: null,
   lockedReferrer: null,
   profile: { linked: null, hasLead: false },
+  walletState: "none",
+  linkedWallet: null,
   profileOpen: false,
   openProfile: () => {},
   closeProfile: () => {},
@@ -67,7 +102,11 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
   // Does the connected wallet already have a profile?
   const profileQuery = useQuery({
     queryKey: ["lead", "profile", address],
-    queryFn: async () => (await getJson<WalletProfileStatus>(`/api/leads/profile?wallet=${address}`)) ?? null,
+    queryFn: async () => {
+      const status = (await getJson<WalletProfileStatus>(`/api/leads/profile?wallet=${address}`)) ?? null;
+      if (status?.linked) rememberKnown();
+      return status;
+    },
     enabled: Boolean(address),
     staleTime: 30_000,
   });
@@ -86,7 +125,7 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
       void (async () => {
         let current = qc.getQueryData<LeadMe | null>(ME_KEY);
         if (current === undefined) current = await qc.fetchQuery({ queryKey: ME_KEY, queryFn: async () => (await fetchLeadMe()) ?? null }); // clicked before the first check came back
-        if (current?.hasLead) return proceed();
+        if (current?.hasLead || isKnown()) return proceed();
         pending.current = proceed;
         setGateOpen(true);
       })();
@@ -94,11 +133,27 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
     [qc],
   );
 
+  const walletState = useMemo<WalletState>(() => {
+    if (!address) return "none";
+    if (profile.linked === null || !me) return "checking";
+    if (profile.linked) return "ready";
+    if (!me.hasLead) return "new";
+    if (!me.linked) return "link";
+    return me.linkedWallet?.toLowerCase() === address.toLowerCase() ? "checking" : "other";
+  }, [address, profile.linked, me]);
+
+  // The 30-day referrer lock belongs to this browser's profile. It must not follow a different wallet that was connected
+  // here (a shared phone, a second wallet), or that wallet's registration would credit someone else's referrer.
+  const foreignProfile = Boolean(address && me?.linked && me.linkedWallet && me.linkedWallet.toLowerCase() !== address.toLowerCase());
+  const lockedReferrer = foreignProfile ? null : (me?.lockedReferrer ?? null);
+
   const value = useMemo<GateCtx>(
     () => ({
       require,
       me,
-      lockedReferrer: me?.lockedReferrer ?? null,
+      lockedReferrer,
+      walletState,
+      linkedWallet: me?.linkedWallet ?? null,
       profile,
       profileOpen,
       openProfile: () => setProfileOpen(true),
@@ -106,7 +161,7 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
       refreshMe,
       refreshProfile,
     }),
-    [require, me, profile, profileOpen, refreshMe, refreshProfile],
+    [require, me, lockedReferrer, walletState, profile, profileOpen, refreshMe, refreshProfile],
   );
 
   const done = async () => {
@@ -117,15 +172,34 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
     go?.();
   };
 
+  // "Already signed up": connect without the form. The wallet is checked once it connects, and anyone without a profile is
+  // asked for it then (the verify prompt, and before they can register), so nothing is skipped for good. Only a wallet the server
+  // confirms has a profile is remembered (see profileQuery).
+  const returning = () => {
+    setGateOpen(false);
+    const go = pending.current;
+    pending.current = null;
+    go?.();
+  };
+
   return (
     <Ctx.Provider value={value}>
       {children}
-      {gateOpen && <GateModal onClose={() => { pending.current = null; setGateOpen(false); }} onDone={done} />}
+      {gateOpen && (
+        <GateModal
+          onClose={() => {
+            pending.current = null;
+            setGateOpen(false);
+          }}
+          onDone={done}
+          onReturning={returning}
+        />
+      )}
     </Ctx.Provider>
   );
 }
 
-function GateModal({ onClose, onDone }: { onClose: () => void; onDone: () => Promise<void> }) {
+function GateModal({ onClose, onDone, onReturning }: { onClose: () => void; onDone: () => Promise<void>; onReturning: () => void }) {
   // Read once when the form opens: the referral code and channel that came with the link.
   const [params, setParams] = useState(() => captureLeadParams());
 
@@ -168,7 +242,17 @@ function GateModal({ onClose, onDone }: { onClose: () => void; onDone: () => Pro
         <h2 id="lead-gate-title" className="mt-1 text-2xl font-bold tracking-tight text-white">
           Quick profile
         </h2>
-        <p className="mb-5 mt-1 text-sm text-white/60">One minute, no password. Then you can connect your wallet.</p>
+        <p className="mt-1 text-sm text-white/60">One minute, no password. Then you can connect your wallet.</p>
+        <button
+          type="button"
+          onClick={onReturning}
+          className="mb-5 mt-3 flex w-full items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-left text-sm text-white/80 transition hover:border-amber-300/50 hover:bg-white/[0.07] active:scale-[0.99]"
+        >
+          <span>
+            <b className="font-semibold text-white">Already signed up?</b> <span className="text-white/60">Just connect your wallet.</span>
+          </span>
+          <span aria-hidden="true" className="text-amber-300">→</span>
+        </button>
         <LeadForm
           variant="gate"
           linkedRef={params.ref || undefined}
