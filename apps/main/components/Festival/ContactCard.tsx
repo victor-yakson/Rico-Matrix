@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useSignMessage } from "wagmi";
-import { useConnectModal } from "@rainbow-me/rainbowkit";
+import { useGatedConnect } from "../Leads/LeadGate";
 import { CONTACT_ACTION_DELETE, CONTACT_ACTION_SAVE, contactMessage, parseContact, type ContactInput } from "../../lib/festivalContact";
 
 type Props = {
@@ -25,7 +25,7 @@ const messageOf = (e: unknown) => {
  */
 export function ContactCard({ address, saved, onChanged }: Props) {
   const { signMessageAsync } = useSignMessage();
-  const { openConnectModal } = useConnectModal();
+  const openConnectModal = useGatedConnect();
   const [form, setForm] = useState<ContactInput>({ name: "", phone: "", email: "" });
   const [busy, setBusy] = useState<"save" | "delete" | null>(null);
   const [error, setError] = useState<string | null>(null);

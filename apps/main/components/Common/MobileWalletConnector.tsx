@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import ReactDOM from "react-dom";
 import { ConnectButton, useConnectModal } from "@rainbow-me/rainbowkit";
+import { useLeadGate } from "../Leads/LeadGate";
 import { WalletId } from "@/types/wallet";
 import { WALLETS } from "@/utils/wallets";
 import { DeeplinkService } from "@/services/deeplink";
@@ -42,7 +43,10 @@ const MobileWalletConnector: React.FC<MobileWalletConnectorProps> = ({
   desktopButtonLabel = "Connect Wallet",
   mobileButtonLabel = "Launch App",
 }) => {
-  const { openConnectModal } = useConnectModal();
+  const { openConnectModal: rawOpenConnectModal } = useConnectModal();
+  // Everything that opens a wallet window goes through the quick-profile gate first.
+  const gate = useLeadGate();
+  const openConnectModal = rawOpenConnectModal ? () => gate.require(rawOpenConnectModal) : undefined;
   const [showModal, setShowModal] = useState<boolean>(false);
   const [isMobileDevice, setIsMobileDevice] = useState<boolean>(false);
 
@@ -459,7 +463,7 @@ const MobileWalletConnector: React.FC<MobileWalletConnectorProps> = ({
           if (isInAppWalletBrowser && openConnectModal) {
             openConnectModal();
           } else {
-            setShowModal(true);
+            gate.require(() => setShowModal(true));
           }
         }}
         className={mobileButtonClass}

@@ -5,6 +5,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useReadContract, useAccount } from "wagmi";
 import { useTranslations } from "next-intl";
 import { FRANCHISE_DEFAULT_REFERRER_ADDRESS } from "@rico-matrix/contracts";
+import { useLeadGate } from "../Leads/LeadGate";
 
 interface RegistrationSectionProps {
   referralAddress: string | null;
@@ -89,6 +90,12 @@ export const RegistrationSection = ({
 
   const { address: userAddress } = useAccount();
   const registrationUpgradeBlocked = isRegistrationUpgradeBlocked(userAddress);
+  const gate = useLeadGate();
+  // The referrer holding the 30-day lock on this person's lead. Using it here is what makes the credit real: the on-chain
+  // sponsor (and so the Festival Promo count) goes to the member who brought them, whichever link was opened last.
+  const lockedReferrer = gate.lockedReferrer;
+  // A new registration needs a profile on file (one wallet signature). Existing members are never blocked.
+  const profileBlocked = !userData?.exists && gate.profile.linked === false;
   const t = useTranslations("Dashboard.Registration");
 
   // State for managing referral
@@ -139,10 +146,10 @@ export const RegistrationSection = ({
   }, [referralAddress, userData?.exists]);
 
   // Use persisted referral first, then the URL referral, then the default referrer.
-  const hasProvidedReferral = Boolean(persistedReferralAddress || referralAddress);
+  const hasProvidedReferral = Boolean(lockedReferrer || persistedReferralAddress || referralAddress);
   const effectiveReferralAddress = userData?.exists
     ? null
-    : persistedReferralAddress || referralAddress || FALLBACK_REFERRER;
+    : lockedReferrer || persistedReferralAddress || referralAddress || FALLBACK_REFERRER;
   const usingDefaultReferral = Boolean(
     !userData?.exists &&
       !hasProvidedReferral &&
@@ -308,6 +315,10 @@ export const RegistrationSection = ({
   };
 
   const handleApprove = async () => {
+    if (profileBlocked) {
+      gate.openProfile();
+      return;
+    }
     if (registrationUpgradeBlocked) return;
     if (!canProceed || isProcessing || userData?.exists) return;
 
@@ -327,6 +338,10 @@ export const RegistrationSection = ({
   };
 
   const handleRegister = async () => {
+    if (profileBlocked) {
+      gate.openProfile();
+      return;
+    }
     if (registrationUpgradeBlocked) return;
     // If user is already registered, don't proceed
     if (userData?.exists) {
@@ -475,6 +490,17 @@ export const RegistrationSection = ({
   return (
     <>
       <section className="space-y-5 md:space-y-6">
+        {profileBlocked && (
+          <div className="flex flex-col gap-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-amber-100">Complete your profile to register</p>
+              <p className="mt-0.5 text-xs text-amber-100/70">One free signature links your contact details to this wallet. It takes a minute.</p>
+            </div>
+            <button type="button" onClick={gate.openProfile} className="shrink-0 rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-300">
+              Complete profile
+            </button>
+          </div>
+        )}
         {/* Top label + title */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>

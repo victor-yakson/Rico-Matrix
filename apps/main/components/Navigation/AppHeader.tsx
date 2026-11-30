@@ -4,6 +4,7 @@ import { Header as SharedHeader, type HeaderNavItem } from "@rico-matrix/ui";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "../Common/LanguageSwitcher";
+import { useLeadGate } from "../Leads/LeadGate";
 
 const svg = (path: React.ReactNode) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -29,6 +30,7 @@ const ICONS = {
 export const Header = () => {
   const pathname = usePathname();
   const t = useTranslations("Header");
+  const gate = useLeadGate();
 
   const navigation: HeaderNavItem[] = [
     // The first four appear in the mobile tab bar; the rest live under "More".
@@ -47,6 +49,7 @@ export const Header = () => {
   return (
     <SharedHeader
       navigation={navigation}
+      onBeforeConnect={gate.require}
       languageSwitcher={<LanguageSwitcher />}
       mobileLogoSrc="/card/logo-wordmark.png"
     />

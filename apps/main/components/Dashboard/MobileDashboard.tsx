@@ -12,6 +12,7 @@ import { FRANCHISE_RICO_TOKEN_ADDRESS } from "@rico-matrix/contracts";
 import { RICO_CLAIM_DISABLED, ROYALTY_CLAIMS_DISABLED } from "../../hooks/useQuantuMatrix";
 import { useGlobalSales } from "../../hooks/useGlobalSales";
 import { UptimeValue } from "../Common/Uptime";
+import { ReferralTools } from "../Leads/ReferralTools";
 
 // Phone-first dashboard: one glanceable money card, thumb-reach actions, compact tiles and
 // tabbed leaderboards. Rendered below the md breakpoint; desktop keeps its own layout.
@@ -308,6 +309,9 @@ export function MobileDashboard({
             <Ico d={I.share} size={16} />
             {t("actions.share")}
           </button>
+        </div>
+        <div className="mt-4 border-t border-white/[0.06] pt-4">
+          <ReferralTools tone="gold" />
         </div>
       </motion.section>
 

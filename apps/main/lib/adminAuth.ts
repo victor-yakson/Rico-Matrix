@@ -7,6 +7,8 @@ import { FRANCHISE_ADMIN_ADDRESS } from "@rico-matrix/contracts";
 /** Action names the admin wallet signs for. */
 export const ACTION_READ_REGISTRATIONS = "read-event-registrations";
 export const ACTION_READ_FESTIVAL_WINNERS = "read-festival-winners";
+/** One signature covers reading and updating the lead pipeline for a few minutes. */
+export const ACTION_LEADS_ADMIN = "leads-admin";
 
 const MAX_AGE_MS = 5 * 60 * 1000;
 const MAX_SKEW_MS = 30 * 1000;

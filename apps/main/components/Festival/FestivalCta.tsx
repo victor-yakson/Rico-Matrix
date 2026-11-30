@@ -2,7 +2,7 @@
 
 import { toast } from "sonner";
 import { useAccount } from "wagmi";
-import { useConnectModal } from "@rainbow-me/rainbowkit";
+import { useGatedConnect } from "../Leads/LeadGate";
 
 const SHARE_TEXT = (link: string) =>
   `Join me on RicoMatrix this Christmas! 🎄 Sign up with my link and we both get a shot at RICO, food hampers and an iPhone 18 Pro Max: ${link}`;
@@ -31,7 +31,7 @@ async function copy(text: string) {
  */
 export function FestivalCta({ onCelebrate, small = false, primaryOnly = false }: { onCelebrate?: () => void; small?: boolean; primaryOnly?: boolean }) {
   const { address } = useAccount();
-  const { openConnectModal } = useConnectModal();
+  const openConnectModal = useGatedConnect();
 
   const link = () => `${window.location.origin}?ref=${address}`;
 

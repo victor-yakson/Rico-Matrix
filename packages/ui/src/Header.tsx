@@ -66,6 +66,7 @@ export const Header = ({
   mobileLogoSrc,
   mobileTabCount = 4,
   desktopInlineCount = 6,
+  onBeforeConnect,
 }: {
   navigation: HeaderNavItem[];
   languageSwitcher?: React.ReactNode;
@@ -75,6 +76,8 @@ export const Header = ({
   tagline?: string;
   socialLinks?: HeaderSocialLink[];
   showConnectWallet?: boolean;
+  /** Runs before the wallet window opens; call `proceed` to open it (see ConnectWallet). */
+  onBeforeConnect?: (proceed: () => void) => void;
   /** Wide wordmark shown instead of the square logo on small screens. */
   mobileLogoSrc?: string;
   /** How many nav items sit in the mobile tab bar; the rest go in the More sheet. */
@@ -258,11 +261,11 @@ export const Header = ({
               {showConnectWallet && (
                 <>
                   <div className="hidden sm:flex items-center">
-                    <ConnectWallet />
+                    <ConnectWallet beforeConnect={onBeforeConnect} />
                   </div>
 
                   <div className="flex sm:hidden items-center">
-                    <ConnectWallet />
+                    <ConnectWallet beforeConnect={onBeforeConnect} />
                   </div>
                 </>
               )}

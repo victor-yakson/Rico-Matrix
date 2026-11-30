@@ -4,7 +4,11 @@ import { ConnectButton as RainbowConnectButton } from '@rainbow-me/rainbowkit';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
-export  function ConnectWallet() {
+/**
+ * `beforeConnect`, when given, runs first and decides when the wallet window opens: call `proceed` to open it. Apps use it to
+ * put a sign-up step in front of the connection. Without it the button behaves exactly as before.
+ */
+export function ConnectWallet({ beforeConnect }: { beforeConnect?: (proceed: () => void) => void } = {}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -61,7 +65,7 @@ export  function ConnectWallet() {
                   <motion.button
                     whileTap={{ scale: 0.95 }}
                     whileHover={{ scale: 1.02 }}
-                    onClick={openConnectModal}
+                    onClick={() => (beforeConnect ? beforeConnect(() => openConnectModal()) : openConnectModal())}
                     className="theme-button-primary h-10 min-w-[118px] rounded-full px-4 text-[0.82rem] md:h-auto md:min-w-[148px] md:rounded-2xl md:px-4 md:py-2.5 md:text-[0.95rem]"
                   >
                     Connect Wallet

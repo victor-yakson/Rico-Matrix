@@ -3,6 +3,7 @@
 import { useAccount } from 'wagmi';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { ReferralTools } from '../Leads/ReferralTools';
 
 export const ReferralSection = () => {
   const { address } = useAccount();
@@ -131,6 +132,11 @@ export const ReferralSection = () => {
           <span className="mr-2">🐦</span>
           {t('share.button')}
         </button>
+      </div>
+
+      {/* Tracked links per channel and the prospect portal */}
+      <div className="mb-4">
+        <ReferralTools />
       </div>
 
       {/* Referral Stats */}
